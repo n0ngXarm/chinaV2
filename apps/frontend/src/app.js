@@ -1,327 +1,284 @@
-const API_BASE_URL = (() => {
-  const { hostname, protocol } = window.location;
-  if (hostname === "localhost" || hostname === "127.0.0.1") {
-    return "http://localhost:5101";
-  }
-  return `${protocol}//${hostname}:5101`;
-})();
+/* ═══════════════════════════════════════════════════════════
+   CHINA-V2  ·  app.js  ·  Main Page Logic
+   ═══════════════════════════════════════════════════════════ */
 
-const state = {
-  lessons: [],
-  selectedLessonId: null,
-  activeTab: "overview",
-  lessonDetail: null,
-};
+// ─── Data ─────────────────────────────────────────────────
 
-const els = {
-  apiState: document.querySelector("#apiState"),
-  apiUrl: document.querySelector("#apiUrl"),
-  lessonList: document.querySelector("#lessonList"),
-  lessonTitle: document.querySelector("#lessonTitle"),
-  lessonTheme: document.querySelector("#lessonTheme"),
-  lessonSubtitle: document.querySelector("#lessonSubtitle"),
-  lessonDescription: document.querySelector("#lessonDescription"),
-  metricVocab: document.querySelector("#metricVocab"),
-  metricGrammar: document.querySelector("#metricGrammar"),
-  metricQuiz: document.querySelector("#metricQuiz"),
-  contentPanel: document.querySelector("#contentPanel"),
-  refreshButton: document.querySelector("#refreshButton"),
-};
 
-els.apiUrl.textContent = API_BASE_URL;
 
-async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
+const TIMES = new Map([
+  [9,  { zh: '九点',   pinyin: 'jiǔ diǎn',    th: '9 โมงเช้า'    }],
+  [12, { zh: '十二点', pinyin: 'shí èr diǎn', th: '12 โมงเที่ยง' }],
+  [15, { zh: '三点',   pinyin: 'sān diǎn',    th: '3 โมงบ่าย'    }],
+  [17, { zh: '五点',   pinyin: 'wǔ diǎn',     th: '5 โมงเย็น'    }],
+  [18, { zh: '六点',   pinyin: 'liù diǎn',    th: '6 โมงเย็น'    }],
+  [20, { zh: '八点',   pinyin: 'bā diǎn',     th: '4 ทุ่ม'        }],
+]);
+
+const DAYS = new Map([
+  [1, { zh: '星期一', pinyin: 'xīng qī yī',  th: 'วันจันทร์'  }],
+  [2, { zh: '星期二', pinyin: 'xīng qī èr',  th: 'วันอังคาร' }],
+  [3, { zh: '星期三', pinyin: 'xīng qī sān', th: 'วันพุธ'     }],
+  [4, { zh: '星期四', pinyin: 'xīng qī sì',  th: 'วันพฤหัสฯ' }],
+  [5, { zh: '星期五', pinyin: 'xīng qī wǔ',  th: 'วันศุกร์'   }],
+  [6, { zh: '星期六', pinyin: 'xīng qī liù', th: 'วันเสาร์'   }],
+  [7, { zh: '星期日', pinyin: 'xīng qī rì',  th: 'วันอาทิตย์' }],
+]);
+
+const STATIC_TASKS = [
+  { title: 'เตรียมคำศัพท์จากหนังสือเรียน', owner: 'โก้',         status: 'doing', due: 'สัปดาห์ที่ 2' },
+  { title: 'เติมไวยากรณ์และบทสนทนา',       owner: 'โก้ / เพชร', status: 'todo',  due: 'สัปดาห์ที่ 2' },
+  { title: 'ทำ frontend drill-down',         owner: 'อาร์ม',      status: 'done',  due: 'สัปดาห์ที่ 3' },
+  { title: 'ทำ quiz และกิจกรรมนัดหมาย',     owner: 'เพชร',       status: 'todo',  due: 'สัปดาห์ที่ 3' },
+  { title: 'บันทึก prompt และเขียนรายงาน',  owner: 'ทุกคน',      status: 'doing', due: 'ตลอดโครงการ' },
+  { title: 'deploy ผ่าน Docker',             owner: 'อาร์ม',      status: 'done',  due: 'สัปดาห์ที่ 6' },
+];
+
+// ─── State ─────────────────────────────────────────────────
+
+let simState = { day: null, time: null };
+
+// ─── Simulator ────────────────────────────────────────────
+
+function openSimulator() {
+  const overlay = document.getElementById('simulator-overlay');
+  overlay.classList.add('open');
+  overlay.focus();
+  document.body.style.overflow = 'hidden';
+
+  const btn = document.getElementById('btn-open-sim');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+}
+
+function closeSimulator() {
+  const overlay = document.getElementById('simulator-overlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+
+  const btn = document.getElementById('btn-open-sim');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+// Close on overlay backdrop click
+document.getElementById('simulator-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeSimulator();
+});
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeSimulator();
+});
+
+function selectDay(dayNum) {
+  simState.day = dayNum;
+  document.querySelectorAll('.sim-day-btn').forEach(btn => {
+    const isSelected = Number(btn.dataset.day) === dayNum;
+    btn.classList.toggle('selected', isSelected);
+    btn.setAttribute('aria-pressed', String(isSelected));
   });
-
-  if (!response.ok) {
-    throw new Error(`API ${response.status}: ${response.statusText}`);
-  }
-
-  return response.json();
+  renderDialogue();
 }
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-function setApiStatus(ok, text) {
-  els.apiState.textContent = text;
-  document.body.dataset.api = ok ? "ok" : "error";
-}
-
-function renderLessonList() {
-  els.lessonList.innerHTML = state.lessons
-    .map((lesson) => {
-      const activeClass = lesson.id === state.selectedLessonId ? " is-active" : "";
-      return `
-        <button class="lesson-link${activeClass}" data-lesson-id="${lesson.id}" type="button">
-          <span>${escapeHtml(lesson.code)}</span>
-          <strong>${escapeHtml(lesson.title)}</strong>
-        </button>
-      `;
-    })
-    .join("");
-}
-
-function renderHeader() {
-  const lesson = state.lessonDetail;
-  if (!lesson) return;
-
-  els.lessonTitle.textContent = lesson.title;
-  els.lessonTheme.textContent = lesson.theme;
-  els.lessonSubtitle.textContent = lesson.subtitle;
-  els.lessonDescription.textContent = lesson.description;
-  els.metricVocab.textContent = lesson.vocabulary.length;
-  els.metricGrammar.textContent = lesson.grammar.length;
-  els.metricQuiz.textContent = lesson.quiz.length;
-}
-
-function renderOverview() {
-  const lesson = state.lessonDetail;
-  return `
-    <div class="section-heading">
-      <h2>Lesson flow</h2>
-      <p>โครงสำหรับแยกงานให้เพื่อนเติมเนื้อหาและกิจกรรม</p>
-    </div>
-    <div class="flow-grid">
-      ${[
-        ["1", "Vocabulary", "ใส่คำจีน พินอิน คำแปล และตัวอย่าง"],
-        ["2", "Grammar", "สรุปโครงสร้างประโยคที่ต้องใช้ในบท"],
-        ["3", "Dialogue", "ใส่บทสนทนาจากหนังสือหรือสถานการณ์"],
-        ["4", "Practice", "ออกแบบเกมหรือแบบฝึกหัดท้ายบท"],
-      ]
-        .map(
-          ([step, title, text]) => `
-            <article class="flow-item">
-              <span>${step}</span>
-              <h3>${title}</h3>
-              <p>${text}</p>
-            </article>
-          `,
-        )
-        .join("")}
-    </div>
-    <div class="note-band">
-      <strong>Next content owner:</strong>
-      <span>${escapeHtml(lesson.owner_note)}</span>
-    </div>
-  `;
-}
-
-function renderVocabulary() {
-  const rows = state.lessonDetail.vocabulary
-    .map(
-      (item) => `
-        <tr>
-          <td class="hanzi">${escapeHtml(item.hanzi)}</td>
-          <td>${escapeHtml(item.pinyin)}</td>
-          <td>${escapeHtml(item.thai)}</td>
-          <td>${escapeHtml(item.example)}</td>
-        </tr>
-      `,
-    )
-    .join("");
-
-  return `
-    <div class="section-heading">
-      <h2>Vocabulary</h2>
-      <p>ตารางนี้ดึงจาก backend/database เพื่อนเติมคำศัพท์เพิ่มได้ทีหลัง</p>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>จีน</th>
-            <th>พินอิน</th>
-            <th>ไทย</th>
-            <th>ตัวอย่าง</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-  `;
-}
-
-function renderGrammar() {
-  return `
-    <div class="section-heading">
-      <h2>Grammar</h2>
-      <p>โครงสร้างประโยคสำคัญของบทเรียน</p>
-    </div>
-    <div class="grammar-list">
-      ${state.lessonDetail.grammar
-        .map(
-          (item) => `
-            <article class="grammar-item">
-              <h3>${escapeHtml(item.pattern)}</h3>
-              <p>${escapeHtml(item.explanation)}</p>
-              <code>${escapeHtml(item.example)}</code>
-            </article>
-          `,
-        )
-        .join("")}
-    </div>
-  `;
+function selectTime(timeNum) {
+  simState.time = timeNum;
+  document.querySelectorAll('.sim-time-btn').forEach(btn => {
+    const isSelected = Number(btn.dataset.time) === timeNum;
+    btn.classList.toggle('selected', isSelected);
+    btn.setAttribute('aria-pressed', String(isSelected));
+  });
+  renderDialogue();
 }
 
 function renderDialogue() {
-  return `
-    <div class="section-heading">
-      <h2>Dialogue</h2>
-      <p>บทสนทนาตัวอย่างสำหรับหน้า drill-down</p>
-    </div>
-    <div class="dialogue-list">
-      ${state.lessonDetail.dialogues
-        .map(
-          (line) => `
-            <article class="dialogue-line">
-              <span>${escapeHtml(line.speaker)}</span>
-              <div>
-                <strong>${escapeHtml(line.hanzi)}</strong>
-                <p>${escapeHtml(line.pinyin)}</p>
-                <small>${escapeHtml(line.thai)}</small>
-              </div>
-            </article>
-          `,
-        )
-        .join("")}
-    </div>
-  `;
-}
+  const box = document.getElementById('sim-dialogue');
+  if (!box) return;
 
-function renderQuiz() {
-  return `
-    <div class="section-heading">
-      <h2>Quiz</h2>
-      <p>Prototype แบบทดสอบท้ายบท แสดงคะแนนได้ทันที</p>
-    </div>
-    <form id="quizForm" class="quiz-form">
-      ${state.lessonDetail.quiz
-        .map(
-          (question, index) => `
-            <fieldset class="quiz-question">
-              <legend>${index + 1}. ${escapeHtml(question.question)}</legend>
-              ${question.options
-                .map(
-                  (option) => `
-                    <label>
-                      <input type="radio" name="q_${question.id}" value="${option.id}" />
-                      <span>${escapeHtml(option.label)}</span>
-                    </label>
-                  `,
-                )
-                .join("")}
-            </fieldset>
-          `,
-        )
-        .join("")}
-      <button type="submit">Submit quiz</button>
-      <output id="quizResult"></output>
-    </form>
-  `;
-}
+  const { day, time } = simState;
+  if (!day && !time) return;
 
-function renderReport() {
-  const lesson = state.lessonDetail;
-  return `
-    <div class="section-heading">
-      <h2>Report draft</h2>
-      <p>สรุปข้อมูลที่ดึงไปใส่รายงานได้</p>
-    </div>
-    <div class="report-block">
-      <p><strong>บทเรียน:</strong> ${escapeHtml(lesson.title)}</p>
-      <p><strong>แนวคิด:</strong> ${escapeHtml(lesson.theme)}</p>
-      <p><strong>จำนวนคำศัพท์:</strong> ${lesson.vocabulary.length}</p>
-      <p><strong>จำนวนไวยากรณ์:</strong> ${lesson.grammar.length}</p>
-      <p><strong>จำนวนคำถาม:</strong> ${lesson.quiz.length}</p>
-    </div>
-  `;
-}
+  const d = day  ? DAYS.get(day)   : null;
+  const t = time ? TIMES.get(time) : null;
 
-function renderPanel() {
-  const renderers = {
-    overview: renderOverview,
-    vocabulary: renderVocabulary,
-    grammar: renderGrammar,
-    dialogue: renderDialogue,
-    quiz: renderQuiz,
-    report: renderReport,
-  };
+  if (d) {
+    box.append(dialogueLine('A', '今天星期几？', 'jīn tiān xīng qī jǐ?', 'วันนี้วันอะไร?'));
+    box.append(dialogueLine('B', `今天${d.zh}。`, `jīn tiān ${d.pinyin}.`, `วันนี้${d.th}`));
+  }
 
-  els.contentPanel.innerHTML = renderers[state.activeTab]();
-
-  if (state.activeTab === "quiz") {
-    document.querySelector("#quizForm").addEventListener("submit", submitQuiz);
+  if (t) {
+    box.append(dialogueLine('A', '我们几点见面？', 'wǒ men jǐ diǎn jiàn miàn?', 'พวกเราพบกันกี่โมง?'));
+    box.append(dialogueLine('B', `${t.zh}见面。`, `${t.pinyin} jiàn miàn.`, `เจอกัน${t.th}`));
   }
 }
 
-async function selectLesson(lessonId) {
-  state.selectedLessonId = lessonId;
-  state.lessonDetail = await request(`/api/lessons/${lessonId}`);
-  renderLessonList();
-  renderHeader();
-  renderPanel();
+function dialogueLine(speaker, zh, pinyin, thai) {
+  const cls = speaker === 'A' ? 'a-speaker' : 'b-speaker';
+
+  const wrap    = document.createElement('div');
+  wrap.className = 'dialogue-line';
+
+  const spkEl    = document.createElement('div');
+  spkEl.className = `d-speaker ${cls}`;
+  spkEl.textContent = speaker;
+
+  const bubble    = document.createElement('div');
+  bubble.className = 'd-bubble';
+
+  const zhEl = document.createElement('div');
+  zhEl.className = 'd-zh';
+  zhEl.textContent = zh;
+
+  const pinyinEl = document.createElement('div');
+  pinyinEl.className = 'd-pinyin';
+  pinyinEl.textContent = pinyin;
+
+  const thaiEl = document.createElement('div');
+  thaiEl.className = 'd-thai th';
+  thaiEl.textContent = thai;
+
+  bubble.append(zhEl, pinyinEl, thaiEl);
+  wrap.append(spkEl, bubble);
+  return wrap;
 }
 
-async function submitQuiz(event) {
-  event.preventDefault();
-  const formData = new FormData(event.currentTarget);
-  const answers = [...formData.entries()].map(([key, value]) => ({
-    questionId: Number(key.replace("q_", "")),
-    optionId: Number(value),
-  }));
+// ─── Task List Renderer ───────────────────────────────────
 
-  const result = await request("/api/quiz/submit", {
-    method: "POST",
-    body: JSON.stringify({ lessonId: state.selectedLessonId, answers }),
-  });
+function renderTasks(tasks, fromApi) {
+  const body = document.getElementById('task-list-body');
+  const badge = document.getElementById('api-state-badge');
+  if (!body) return;
 
-  document.querySelector("#quizResult").textContent = `คะแนน ${result.score}/${result.total}`;
+  if (fromApi) {
+    badge.textContent = '🟢 Live API';
+    badge.className = 'api-state api-live';
+  } else {
+    badge.textContent = '💾 Static Mode';
+    badge.className = 'api-state api-local';
+  }
+
+  const done  = tasks.filter(t => t.status === 'done').length;
+  const pct   = Math.round((done / tasks.length) * 100);
+
+  // Update progress bar
+  const fill  = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-text');
+  if (fill)  fill.style.width  = `${pct}%`;
+  if (label) label.textContent = `${pct}%`;
+
+  // Update stat cards
+  const doneEl = document.getElementById('d-done-tasks');
+  if (doneEl) doneEl.textContent = done;
+
+  const DOT_CLASS   = new Map([['done','dot-done'],['doing','dot-doing'],['todo','dot-todo']]);
+  const BADGE_CLASS  = new Map([['done','badge-done'],['doing','badge-doing'],['todo','badge-todo']]);
+  const BADGE_TEXT   = new Map([['done','✅ เสร็จแล้ว'],['doing','🔄 กำลังทำ'],['todo','📋 รอทำ']]);
+
+  body.innerHTML = '';
+  for (const t of tasks) {
+    const status = ['done','doing','todo'].includes(t.status) ? t.status : 'todo';
+
+    const row = document.createElement('div');
+    row.className = 'task-item';
+
+    const dot = document.createElement('div');
+    dot.className = `task-dot ${DOT_CLASS.get(status)}`;
+    dot.setAttribute('aria-hidden', 'true');
+
+    const info = document.createElement('div');
+    info.className = 'task-info';
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'task-title th';
+    titleEl.textContent = t.title;
+
+    const metaEl = document.createElement('div');
+    metaEl.className = 'task-meta';
+    metaEl.textContent = `👤 ${t.owner || '-'} · 📅 ${t.due_label || t.due || '-'}`;
+
+    info.append(titleEl, metaEl);
+
+    const badge = document.createElement('span');
+    badge.className = `task-badge ${BADGE_CLASS.get(status)}`;
+    badge.textContent = BADGE_TEXT.get(status);
+
+    row.append(dot, info, badge);
+    body.appendChild(row);
+  }
 }
 
-async function loadApp() {
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ─── API Dashboard Fetch ──────────────────────────────────
+
+async function loadDashboard() {
   try {
-    setApiStatus(true, "กำลังโหลดข้อมูล");
-    const health = await request("/health");
-    state.lessons = await request("/api/lessons");
-    setApiStatus(health.database === "ok", "API พร้อมใช้งาน");
-    await selectLesson(state.selectedLessonId || state.lessons[0].id);
-  } catch (error) {
-    setApiStatus(false, "API เชื่อมต่อไม่ได้");
-    els.contentPanel.innerHTML = `
-      <div class="error-state">
-        <h2>โหลดข้อมูลไม่สำเร็จ</h2>
-        <p>${escapeHtml(error.message)}</p>
-      </div>
-    `;
+    const res = await fetch('/api/dashboard', { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    // Update hero stats
+    const s = data.summary || {};
+    setTextSafe('stat-lessons', s.total_lessons ?? 6);
+    setTextSafe('stat-groups',  s.total_groups  ?? 6);
+    setTextSafe('stat-tasks',   s.total_tasks   ?? 6);
+
+    // Update dashboard stats
+    setTextSafe('d-total-lessons', s.total_lessons ?? 6);
+    setTextSafe('d-total-groups',  s.total_groups  ?? 6);
+    setTextSafe('d-running',       s.running_deployments ?? 0);
+
+    // Find group-4 lesson tasks
+    const l4 = (data.lessons || []).find(l => l.id === 'lesson-4');
+    const tasks = l4?.tasks?.length ? l4.tasks : STATIC_TASKS;
+    renderTasks(tasks, !!l4?.tasks?.length);
+  } catch {
+    // Graceful fallback to static data
+    renderTasks(STATIC_TASKS, false);
   }
 }
 
-els.lessonList.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-lesson-id]");
-  if (!button) return;
-  selectLesson(button.dataset.lessonId);
+function setTextSafe(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+// ─── Scroll Reveal ────────────────────────────────────────
+
+function initReveal() {
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ─── Navbar Shadow on Scroll ──────────────────────────────
+
+function initNavbar() {
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(6,11,18,0.95)'
+      : 'rgba(6,11,18,0.72)';
+  }, { passive: true });
+}
+
+// ─── Boot ─────────────────────────────────────────────────
+
+document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  initNavbar();
+  loadDashboard();
 });
-
-document.querySelectorAll(".tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((item) => item.classList.remove("is-active"));
-    tab.classList.add("is-active");
-    state.activeTab = tab.dataset.tab;
-    renderPanel();
-  });
-});
-
-els.refreshButton.addEventListener("click", loadApp);
-
-loadApp();
-

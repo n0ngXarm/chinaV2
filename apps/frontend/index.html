@@ -3,81 +3,518 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>China-v2 Lesson Studio</title>
+    <title>中文学习 · เว็บไซต์สอนภาษาจีน — กลุ่มที่ 4</title>
+    <meta name="description" content="ศูนย์กลางโครงการเว็บไซต์สอนภาษาจีน บทเรียนวันเวลาและปฏิทิน พร้อม Interactive Simulator สำหรับกลุ่มที่ 4" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Lesson navigation">
-        <div class="brand">
-          <span class="brand-mark">中</span>
-          <div>
-            <strong>China-v2</strong>
-            <span>Lesson Studio</span>
-          </div>
+
+    <!-- ════════════════════════════════════════════════
+         NAVBAR
+    ════════════════════════════════════════════════ -->
+    <nav id="navbar" role="navigation" aria-label="Main Navigation">
+      <div class="nav-brand">
+        <div class="nav-mark" aria-hidden="true">中</div>
+        <div class="nav-wordmark">
+          <strong>中文学习</strong>
+          <span>Chinese Learning Project</span>
+        </div>
+      </div>
+      <ul class="nav-links" role="list">
+        <li><a href="#lessons-section">บทเรียน</a></li>
+        <li><a href="#dashboard-section">ความคืบหน้า</a></li>
+        <li><a href="#team-section">ทีม</a></li>
+        <li><a href="#send-section">ส่งงาน</a></li>
+      </ul>
+      <div class="nav-status" aria-label="สถานะระบบ">
+        <div class="status-dot" role="status" aria-label="ระบบออนไลน์"></div>
+        กลุ่มที่ 4 · กำลังพัฒนา
+      </div>
+    </nav>
+
+    <!-- ════════════════════════════════════════════════
+         HERO  (Full Screen)
+    ════════════════════════════════════════════════ -->
+    <section id="hero" aria-label="Hero Banner">
+      <div class="hero-stars" aria-hidden="true"></div>
+
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span>🇨🇳</span>
+          โครงการวิชา Computer &amp; Chinese Lesson Project
         </div>
 
-        <div class="sidebar-section">
-          <p class="section-label">บทเรียน</p>
-          <nav id="lessonList" class="lesson-list"></nav>
+        <h1 class="hero-title">
+          เรียนรู้<br>
+          <span class="accent-jade">ภาษาจีน</span><br>
+          <span class="accent-crimson">แบบ</span>
+          <span class="accent-gold">Interactive</span>
+        </h1>
+
+        <p class="hero-sub th">
+          เว็บไซต์สอนภาษาจีนสำหรับกลุ่มที่&nbsp;4 บทเรียน&quot;วันเวลาและปฏิทิน&quot; พร้อมคำศัพท์ ไวยากรณ์ บทสนทนา และ Quiz แบบ Interactive — เพื่อนทุกคนเข้ามาดูโครงสร้างและส่งข้อมูลงานได้ที่นี่เลย
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#lessons-section" class="btn-primary" id="btn-view-lessons">
+            📚 ดูบทเรียนทั้งหมด
+          </a>
+          <a href="#send-section" class="btn-outline" id="btn-send-work">
+            📤 วิธีส่งงาน
+          </a>
         </div>
 
-        <div class="status-panel">
-          <span class="status-dot"></span>
+        <div class="hero-stats">
           <div>
-            <strong id="apiState">กำลังเชื่อมต่อ API</strong>
-            <span id="apiUrl"></span>
+            <div class="hero-stat-num" id="stat-lessons"><span>6</span></div>
+            <div class="hero-stat-label">บทเรียน</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" id="stat-groups"><span>6</span></div>
+            <div class="hero-stat-label">กลุ่ม</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" id="stat-tasks"><span>6</span></div>
+            <div class="hero-stat-label">งานในมือ</div>
           </div>
         </div>
-      </aside>
+      </div>
 
-      <main class="workspace">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">Frontend drill-down prototype</p>
-            <h1 id="lessonTitle">กำลังโหลดบทเรียน</h1>
-          </div>
-          <div class="topbar-actions">
-            <button id="refreshButton" type="button">Refresh</button>
-          </div>
-        </header>
-
-        <section class="lesson-hero">
-          <div>
-            <p id="lessonTheme" class="lesson-theme"></p>
-            <h2 id="lessonSubtitle"></h2>
-            <p id="lessonDescription"></p>
-          </div>
-          <dl class="metric-grid">
-            <div>
-              <dt>คำศัพท์</dt>
-              <dd id="metricVocab">0</dd>
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-img-wrap">
+          <img
+            src="/src/assets/hero.png"
+            alt="ภาพประกอบการเรียนภาษาจีนแบบ interactive"
+            width="600"
+            loading="eager"
+          />
+          <div class="hero-badge">
+            <div class="hero-badge-icon">📅</div>
+            <div class="hero-badge-text">
+              <strong>L4 · 今天星期几？</strong>
+              <span class="th">วันเวลาและปฏิทิน — Simulation นัดหมาย</span>
             </div>
-            <div>
-              <dt>ไวยากรณ์</dt>
-              <dd id="metricGrammar">0</dd>
-            </div>
-            <div>
-              <dt>Quiz</dt>
-              <dd id="metricQuiz">0</dd>
-            </div>
-          </dl>
-        </section>
+          </div>
+        </div>
+      </div>
 
-        <div class="tabbar" role="tablist" aria-label="Lesson sections">
-          <button class="tab is-active" data-tab="overview" type="button">Overview</button>
-          <button class="tab" data-tab="vocabulary" type="button">Vocabulary</button>
-          <button class="tab" data-tab="grammar" type="button">Grammar</button>
-          <button class="tab" data-tab="dialogue" type="button">Dialogue</button>
-          <button class="tab" data-tab="quiz" type="button">Quiz</button>
-          <button class="tab" data-tab="report" type="button">Report</button>
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-mouse"></div>
+        <span>scroll</span>
+      </div>
+    </section>
+
+    <hr class="hr-glow" />
+
+    <!-- ════════════════════════════════════════════════
+         VIDEO SHOWCASE
+    ════════════════════════════════════════════════ -->
+    <section id="video-section" class="section" aria-labelledby="video-heading">
+      <div class="section-head reveal">
+        <div class="section-pill pill-gold">🎬 Video Showcase</div>
+        <h2 class="section-title" id="video-heading">ดูตัวอย่างการเรียน<br>ภาษาจีนได้เลย</h2>
+        <p class="section-desc">วิดีโอแนะนำการเรียนภาษาจีนพื้นฐาน ให้เพื่อน ๆ ดูเป็นไอเดีย และศึกษาก่อนทำเนื้อหาในบทของตัวเอง</p>
+      </div>
+      <div class="video-frame reveal reveal-delay-1">
+        <iframe
+          id="chinese-intro-video"
+          src="https://www.youtube.com/embed/swiBh66zqnA?rel=0&modestbranding=1&color=white"
+          title="เรียนภาษาจีนพื้นฐาน — Chinese for Beginners"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <p class="video-caption reveal reveal-delay-2">
+        📌 วิดีโอ: <strong>ภาษาจีนพื้นฐานสำหรับผู้เริ่มต้น</strong> — ใช้เป็นอ้างอิงในการทำเนื้อหาบทเรียน
+      </p>
+    </section>
+
+    <hr class="hr-glow" />
+
+    <!-- ════════════════════════════════════════════════
+         LESSON CARDS
+    ════════════════════════════════════════════════ -->
+    <section id="lessons-section" class="section" aria-labelledby="lessons-heading">
+      <div class="section-head reveal">
+        <div class="section-pill pill-jade">📖 Lessons</div>
+        <h2 class="section-title" id="lessons-heading">บทเรียนและแนวทาง<br>ของแต่ละกลุ่ม</h2>
+        <p class="section-desc">แต่ละกลุ่มรับผิดชอบหนึ่งบทเรียน กลุ่มที่ 4 (กลุ่มเรา) รับผิดชอบบทที่ 4 — วันเวลาและปฏิทิน พร้อม Interactive Simulator</p>
+      </div>
+
+      <div class="lesson-grid" role="list">
+
+        <article class="lesson-card reveal reveal-delay-1" role="listitem">
+          <div class="lesson-code">L1</div>
+          <div class="lesson-title th">คำทักทายและการแนะนำตัว</div>
+          <div class="lesson-theme th">ฝึกทักทาย บอกชื่อ และแนะนำตัวเอง</div>
+          <div class="lesson-tag tag-waiting">🎮 Quiz / Flashcard</div>
+        </article>
+
+        <article class="lesson-card reveal reveal-delay-1" role="listitem">
+          <div class="lesson-code">L2</div>
+          <div class="lesson-title th">ตัวเลขและการนับ</div>
+          <div class="lesson-theme th">ฝึกตัวเลข การนับ และการถามจำนวน</div>
+          <div class="lesson-tag tag-waiting">🎨 การ์ตูน 4 ช่อง</div>
+        </article>
+
+        <article class="lesson-card reveal reveal-delay-2" role="listitem">
+          <div class="lesson-code">L3</div>
+          <div class="lesson-title th">ครอบครัวและเครือญาติ</div>
+          <div class="lesson-theme th">ฝึกแนะนำสมาชิกครอบครัวและความสัมพันธ์</div>
+          <div class="lesson-tag tag-waiting">🌳 ผังต้นไม้ครอบครัว Interactive</div>
+        </article>
+
+        <article class="lesson-card active reveal reveal-delay-2" role="listitem" aria-label="บทเรียนที่กลุ่มเรารับผิดชอบ">
+          <div class="lesson-code">L4</div>
+          <div class="lesson-title th">วันเวลาและปฏิทิน ⭐</div>
+          <div class="lesson-theme th">ฝึกถามวัน เวลา และการนัดหมาย — กลุ่มเรา: โก้ / อาร์ม / เพชร</div>
+          <div class="lesson-tag tag-active">🗓️ Simulation นัดหมาย</div>
+          <button
+            class="lesson-sim-btn"
+            id="btn-open-sim"
+            onclick="openSimulator()"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+          >
+            ✨ ลองนัดหมายภาษาจีน
+          </button>
+        </article>
+
+        <article class="lesson-card reveal reveal-delay-3" role="listitem">
+          <div class="lesson-code">L5</div>
+          <div class="lesson-title th">อาหารและการสั่งอาหาร</div>
+          <div class="lesson-theme th">ฝึกสั่งอาหาร ถามราคา และบอกความต้องการ</div>
+          <div class="lesson-tag tag-waiting">🍜 Roleplay ร้านอาหาร</div>
+        </article>
+
+        <article class="lesson-card reveal reveal-delay-3" role="listitem">
+          <div class="lesson-code">L6</div>
+          <div class="lesson-title th">การเดินทางและทิศทาง</div>
+          <div class="lesson-theme th">ฝึกถามทาง บอกทิศทาง และใช้แผนที่</div>
+          <div class="lesson-tag tag-waiting">🗺️ Interactive Map</div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════
+         CALENDAR SIMULATOR MODAL
+    ════════════════════════════════════════════════ -->
+    <div
+      id="simulator-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sim-modal-title"
+      tabindex="-1"
+    >
+      <div class="sim-panel">
+        <div class="sim-header">
+          <div class="sim-title">
+            <strong id="sim-modal-title">📅 Simulator · นัดหมายภาษาจีน</strong>
+            <span class="th">L4 วันเวลาและปฏิทิน — เลือกวันและเวลาเพื่อฝึกบทสนทนา</span>
+          </div>
+          <button
+            class="sim-close"
+            onclick="closeSimulator()"
+            aria-label="ปิด Simulator"
+          >✕</button>
         </div>
 
-        <section id="contentPanel" class="content-panel" aria-live="polite"></section>
-      </main>
+        <div class="sim-body">
+          <!-- Calendar Image -->
+          <div class="sim-visual">
+            <img
+              src="/src/assets/calendar.png"
+              alt="ภาพปฏิทินและนาฬิกาภาษาจีน"
+              id="sim-calendar-img"
+            />
+          </div>
+
+          <!-- Controls + Dialogue -->
+          <div class="sim-controls">
+
+            <div>
+              <span class="sim-label" id="day-selector-label">📅 เลือกวันในสัปดาห์</span>
+              <div
+                class="sim-day-grid"
+                role="group"
+                aria-labelledby="day-selector-label"
+              >
+                <button class="sim-day-btn" data-day="1" aria-pressed="false" onclick="selectDay(1)">จันทร์<br>星期一</button>
+                <button class="sim-day-btn" data-day="2" aria-pressed="false" onclick="selectDay(2)">อังคาร<br>星期二</button>
+                <button class="sim-day-btn" data-day="3" aria-pressed="false" onclick="selectDay(3)">พุธ<br>星期三</button>
+                <button class="sim-day-btn" data-day="4" aria-pressed="false" onclick="selectDay(4)">พฤหัสฯ<br>星期四</button>
+                <button class="sim-day-btn" data-day="5" aria-pressed="false" onclick="selectDay(5)">ศุกร์<br>星期五</button>
+                <button class="sim-day-btn" data-day="6" aria-pressed="false" onclick="selectDay(6)">เสาร์<br>星期六</button>
+                <button class="sim-day-btn" data-day="7" aria-pressed="false" onclick="selectDay(7)">อาทิตย์<br>星期日</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="sim-label" id="time-selector-label">⏰ เลือกเวลานัด</span>
+              <div
+                class="sim-time-row"
+                role="group"
+                aria-labelledby="time-selector-label"
+              >
+                <button class="sim-time-btn" data-time="9" aria-pressed="false" onclick="selectTime(9)">09:00<br>九点</button>
+                <button class="sim-time-btn" data-time="12" aria-pressed="false" onclick="selectTime(12)">12:00<br>十二点</button>
+                <button class="sim-time-btn" data-time="15" aria-pressed="false" onclick="selectTime(15)">15:00<br>三点</button>
+                <button class="sim-time-btn" data-time="17" aria-pressed="false" onclick="selectTime(17)">17:00<br>五点</button>
+                <button class="sim-time-btn" data-time="18" aria-pressed="false" onclick="selectTime(18)">18:00<br>六点</button>
+                <button class="sim-time-btn" data-time="20" aria-pressed="false" onclick="selectTime(20)">20:00<br>八点</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="sim-label">💬 บทสนทนาที่เกิดขึ้น</span>
+              <div class="sim-dialogue-box" id="sim-dialogue" aria-live="polite" aria-atomic="true">
+                <div class="sim-placeholder">
+                  <span>🗓️</span>
+                  <span class="th">เลือกวันและเวลาเพื่อดูบทสนทนา</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
     </div>
 
-    <script type="module" src="/src/app.js"></script>
+    <hr class="hr-glow" />
+
+    <!-- ════════════════════════════════════════════════
+         DASHBOARD
+    ════════════════════════════════════════════════ -->
+    <section id="dashboard-section" class="section" aria-labelledby="dashboard-heading">
+      <div class="section-head reveal">
+        <div class="section-pill pill-jade">📊 Project Dashboard</div>
+        <h2 class="section-title" id="dashboard-heading">ความคืบหน้า<br>โครงการกลุ่มเรา</h2>
+        <p class="section-desc">สถานะงานทั้งหมดของกลุ่มที่ 4 อัปเดตแบบ Real-time จาก Backend API</p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="dashboard-grid reveal">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-num jade" id="d-total-lessons">6</div>
+          <div class="stat-label">บทเรียนทั้งหมด</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-num white" id="d-total-groups">6</div>
+          <div class="stat-label">กลุ่มทั้งหมด</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-num gold" id="d-done-tasks">2</div>
+          <div class="stat-label">งานเสร็จแล้ว</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚀</div>
+          <div class="stat-num red" id="d-running">1</div>
+          <div class="stat-label">Deployment ที่ Running</div>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="task-list-wrap reveal reveal-delay-1">
+        <div class="task-list-head">
+          <h3>📋 งานกลุ่มที่ 4 · บทวันเวลาและปฏิทิน</h3>
+          <span class="api-state api-local" id="api-state-badge">💾 Static Mode</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrap" aria-label="ความคืบหน้าโดยรวม">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 33%"></div>
+          </div>
+          <span class="progress-label" id="progress-text">33%</span>
+        </div>
+
+        <!-- Task Items (populated by JS) -->
+        <div id="task-list-body">
+          <!-- skeleton loading state -->
+          <div class="task-item" aria-hidden="true">
+            <div class="skeleton" style="width:10px;height:10px;border-radius:50%;flex-shrink:0"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+              <div class="skeleton" style="width:60%;height:14px"></div>
+              <div class="skeleton" style="width:35%;height:11px"></div>
+            </div>
+          </div>
+          <div class="task-item" aria-hidden="true">
+            <div class="skeleton" style="width:10px;height:10px;border-radius:50%;flex-shrink:0"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+              <div class="skeleton" style="width:75%;height:14px"></div>
+              <div class="skeleton" style="width:40%;height:11px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="hr-glow" />
+
+    <!-- ════════════════════════════════════════════════
+         HOW IT WORKS
+    ════════════════════════════════════════════════ -->
+    <section id="workflow-section" class="section" aria-labelledby="workflow-heading">
+      <div class="section-head reveal">
+        <div class="section-pill pill-gold">⚙️ Workflow</div>
+        <h2 class="section-title" id="workflow-heading">ทำงานแบบนี้<br>จะง่ายที่สุด</h2>
+        <p class="section-desc">เพื่อนในกลุ่มไม่ต้องแก้โค้ดเอง แค่เตรียมข้อมูลและส่งให้คนรวมงาน</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal" aria-label="ขั้นตอนที่ 1">
+          <div class="step-num n1">1</div>
+          <div class="step-title">เลือกบทของกลุ่ม</div>
+          <p class="step-desc th">ดูว่ากลุ่มตัวเองรับผิดชอบบทไหน เช่น บทที่ 4 วันเวลาและปฏิทิน ศึกษาเนื้อหาจากหนังสือเรียน</p>
+        </article>
+        <article class="step-card reveal reveal-delay-1" aria-label="ขั้นตอนที่ 2">
+          <div class="step-num n2">2</div>
+          <div class="step-title">แบ่งงาน 3 คน</div>
+          <p class="step-desc th">คนหนึ่งทำคำศัพท์ คนหนึ่งทำไวยากรณ์/บทสนทนา อีกคนทำ Quiz และบันทึก Prompt AI</p>
+        </article>
+        <article class="step-card reveal reveal-delay-2" aria-label="ขั้นตอนที่ 3">
+          <div class="step-num n3">3</div>
+          <div class="step-title">ส่งข้อมูลให้คนรวมเว็บ</div>
+          <p class="step-desc th">ส่งเป็นข้อความหรือตาราง ผ่าน LINE / Messenger / Google Docs เดี๋ยวคนรวมเว็บเอาไปใส่ระบบเอง</p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="hr-glow" />
+
+    <!-- ════════════════════════════════════════════════
+         TEAM SECTION
+    ════════════════════════════════════════════════ -->
+    <section id="team-section" class="section" aria-labelledby="team-heading">
+      <div class="section-head reveal">
+        <div class="section-pill pill-red">👥 Our Team</div>
+        <h2 class="section-title" id="team-heading">ทีมกลุ่มที่ 4</h2>
+        <p class="section-desc">แบ่งหน้าที่กันชัดเจน — ทำงานเป็นระบบ ส่งตรงเวลา</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="team-card reveal" aria-label="สมาชิก โก้">
+          <div class="team-avatar avatar-jade" aria-hidden="true">ก</div>
+          <div class="team-name">โก้</div>
+          <div class="team-role">Content Owner</div>
+          <p class="team-resp">รวบรวมคำศัพท์ ไวยากรณ์ และบทสนทนาจากหนังสือเรียน ตรวจความถูกต้องกับเนื้อหาในชั้นเรียน</p>
+          <div class="team-skills">
+            <span class="skill-tag">📚 คำศัพท์</span>
+            <span class="skill-tag">✍️ ไวยากรณ์</span>
+            <span class="skill-tag">💬 บทสนทนา</span>
+          </div>
+        </article>
+
+        <article class="team-card reveal reveal-delay-1" aria-label="สมาชิก อาร์ม">
+          <div class="team-avatar avatar-red" aria-hidden="true">อ</div>
+          <div class="team-name">อาร์ม</div>
+          <div class="team-role">Frontend / Deploy</div>
+          <p class="team-resp">ทำโครงเว็บ จัดการระบบ API จัด Docker Compose และ Deploy บน Server ดูแลระบบทั้งหมดให้ใช้งานได้</p>
+          <div class="team-skills">
+            <span class="skill-tag">💻 Frontend</span>
+            <span class="skill-tag">🐳 Docker</span>
+            <span class="skill-tag">🚀 Deploy</span>
+          </div>
+        </article>
+
+        <article class="team-card reveal reveal-delay-2" aria-label="สมาชิก เพชร">
+          <div class="team-avatar avatar-gold" aria-hidden="true">พ</div>
+          <div class="team-name">เพชร</div>
+          <div class="team-role">Activity Owner</div>
+          <p class="team-resp">ออกแบบและทำ Quiz กิจกรรม นัดหมาย Simulation บันทึก AI Prompt Log และตรวจเนื้อหาก่อนส่ง</p>
+          <div class="team-skills">
+            <span class="skill-tag">❓ Quiz</span>
+            <span class="skill-tag">🤖 AI Log</span>
+            <span class="skill-tag">✅ QA</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="hr-glow" />
+
+    <!-- ════════════════════════════════════════════════
+         SEND WORK SECTION
+    ════════════════════════════════════════════════ -->
+    <section id="send-section" class="section" aria-labelledby="send-heading">
+      <div class="section-head reveal">
+        <div class="section-pill pill-jade">📤 Send Work</div>
+        <h2 class="section-title" id="send-heading">เพื่อนต้องส่ง<br>ข้อมูลแบบไหน?</h2>
+        <p class="section-desc">เพื่อนไม่ต้องแก้โค้ดเอง แค่เตรียมข้อมูลตามหัวข้อเหล่านี้แล้วส่งให้อาร์ม</p>
+      </div>
+
+      <div class="send-grid">
+        <div class="check-list reveal" role="list" aria-label="รายการสิ่งที่ต้องส่ง">
+          <label class="check-item" role="listitem">
+            <input type="checkbox" id="chk-vocab" aria-label="คำศัพท์" />
+            <span class="th">📝 คำศัพท์: จีน + พินอิน + แปลไทย + ตัวอย่างประโยค</span>
+          </label>
+          <label class="check-item" role="listitem">
+            <input type="checkbox" id="chk-grammar" aria-label="ไวยากรณ์" />
+            <span class="th">📐 ไวยากรณ์: รูปแบบประโยค + คำอธิบาย + ตัวอย่าง</span>
+          </label>
+          <label class="check-item" role="listitem">
+            <input type="checkbox" id="chk-dialogue" aria-label="บทสนทนา" />
+            <span class="th">💬 บทสนทนา: ผู้พูด A/B + จีน + พินอิน + แปลไทย</span>
+          </label>
+          <label class="check-item" role="listitem">
+            <input type="checkbox" id="chk-quiz" aria-label="Quiz" />
+            <span class="th">❓ Quiz: คำถาม + ตัวเลือก + เฉลย</span>
+          </label>
+          <label class="check-item" role="listitem">
+            <input type="checkbox" id="chk-prompt" aria-label="Prompt AI" />
+            <span class="th">🤖 Prompt AI: คำถามที่ใช้ถาม ChatGPT / Gemini / Claude</span>
+          </label>
+        </div>
+
+        <div class="code-box reveal reveal-delay-1">
+          <div class="code-box-head">
+            <div class="dot-red" aria-hidden="true"></div>
+            <div class="dot-yellow" aria-hidden="true"></div>
+            <div class="dot-green" aria-hidden="true"></div>
+            <span>ตัวอย่างรูปแบบที่ส่งได้</span>
+          </div>
+          <pre aria-label="ตัวอย่างข้อมูลที่ต้องส่ง"><span class="kw"># คำศัพท์ (Vocabulary)</span>
+<span class="str">今天</span> | jīn tiān | วันนี้ | 今天星期一。
+<span class="str">明天</span> | míng tiān | พรุ่งนี้ | 明天你有空吗？
+<span class="str">星期</span> | xīng qī | วันในสัปดาห์ | 今天星期几？
+
+<span class="kw"># ไวยากรณ์ (Grammar)</span>
+รูปแบบ: 今天 + 星期 + [วัน]
+อธิบาย: ใช้บอกว่าวันนี้เป็นวันอะไร
+ตัวอย่าง: 今天星期一。(วันนี้วันจันทร์)
+
+<span class="kw"># Prompt ที่ใช้ถาม AI</span>
+<span class="cm">ช่วยทำคำศัพท์บทวันเวลา 10 คำ</span>
+<span class="cm">พร้อมพินอินและคำแปลไทย</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════════ -->
+    <footer id="site-footer" role="contentinfo">
+      <div class="footer-brand">
+        <div class="nav-mark" aria-hidden="true" style="width:36px;height:36px;font-size:18px">中</div>
+        <div class="footer-text">
+          <strong>中文学习 · Chinese Learning Project</strong><br>
+          <span class="th">โครงการเว็บไซต์สอนภาษาจีน · กลุ่มที่ 4 · บทวันเวลาและปฏิทิน</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#lessons-section">บทเรียน</a>
+        <a href="#dashboard-section">Dashboard</a>
+        <a href="#team-section">ทีม</a>
+        <a href="#send-section">ส่งงาน</a>
+      </nav>
+    </footer>
+
+    <script src="/src/app.js"></script>
   </body>
 </html>
-
