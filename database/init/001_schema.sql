@@ -1,0 +1,61 @@
+CREATE TABLE IF NOT EXISTS lessons (
+  id TEXT PRIMARY KEY,
+  code TEXT NOT NULL,
+  title TEXT NOT NULL,
+  subtitle TEXT NOT NULL,
+  theme TEXT NOT NULL,
+  description TEXT NOT NULL,
+  owner_note TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS vocabulary (
+  id BIGSERIAL PRIMARY KEY,
+  lesson_id TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  hanzi TEXT NOT NULL,
+  pinyin TEXT NOT NULL,
+  thai TEXT NOT NULL,
+  example TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS grammar_points (
+  id BIGSERIAL PRIMARY KEY,
+  lesson_id TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  pattern TEXT NOT NULL,
+  explanation TEXT NOT NULL,
+  example TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS dialogues (
+  id BIGSERIAL PRIMARY KEY,
+  lesson_id TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  speaker TEXT NOT NULL,
+  hanzi TEXT NOT NULL,
+  pinyin TEXT NOT NULL,
+  thai TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS quiz_questions (
+  id BIGSERIAL PRIMARY KEY,
+  lesson_id TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  question TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS quiz_options (
+  id BIGSERIAL PRIMARY KEY,
+  question_id BIGINT NOT NULL REFERENCES quiz_questions(id) ON DELETE CASCADE,
+  label TEXT NOT NULL,
+  is_correct BOOLEAN NOT NULL DEFAULT false,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_vocabulary_lesson ON vocabulary(lesson_id);
+CREATE INDEX IF NOT EXISTS idx_grammar_lesson ON grammar_points(lesson_id);
+CREATE INDEX IF NOT EXISTS idx_dialogues_lesson ON dialogues(lesson_id);
+CREATE INDEX IF NOT EXISTS idx_quiz_questions_lesson ON quiz_questions(lesson_id);
+

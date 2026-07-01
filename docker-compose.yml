@@ -1,0 +1,55 @@
+services:
+  frontend:
+    build:
+      context: ./apps/frontend
+    container_name: china-v2-frontend
+    ports:
+      - "${FRONTEND_PORT:-8101}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+
+  backend:
+    build:
+      context: ./apps/backend
+    container_name: china-v2-backend
+    environment:
+      NODE_ENV: production
+      API_PORT: 5101
+      DATABASE_URL: ${DATABASE_URL:-postgres://china_user:change-this-password@db:5432/china_v2}
+      CORS_ORIGIN: "*"
+    ports:
+      - "${API_PORT:-5101}:5101"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+  db:
+    image: postgres:16-alpine
+    container_name: china-v2-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-china_v2}
+      POSTGRES_USER: ${POSTGRES_USER:-china_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-this-password}
+    ports:
+      - "${DB_PORT:-5541}:5432"
+    volumes:
+      - china_v2_pgdata:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-china_user} -d ${POSTGRES_DB:-china_v2}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.75
+
+volumes:
+  china_v2_pgdata:
+

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>China-v2 Lesson Studio</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Lesson navigation">
+        <div class="brand">
+          <span class="brand-mark">中</span>
+          <div>
+            <strong>China-v2</strong>
+            <span>Lesson Studio</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="section-label">บทเรียน</p>
+          <nav id="lessonList" class="lesson-list"></nav>
+        </div>
+
+        <div class="status-panel">
+          <span class="status-dot"></span>
+          <div>
+            <strong id="apiState">กำลังเชื่อมต่อ API</strong>
+            <span id="apiUrl"></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Frontend drill-down prototype</p>
+            <h1 id="lessonTitle">กำลังโหลดบทเรียน</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="refreshButton" type="button">Refresh</button>
+          </div>
+        </header>
+
+        <section class="lesson-hero">
+          <div>
+            <p id="lessonTheme" class="lesson-theme"></p>
+            <h2 id="lessonSubtitle"></h2>
+            <p id="lessonDescription"></p>
+          </div>
+          <dl class="metric-grid">
+            <div>
+              <dt>คำศัพท์</dt>
+              <dd id="metricVocab">0</dd>
+            </div>
+            <div>
+              <dt>ไวยากรณ์</dt>
+              <dd id="metricGrammar">0</dd>
+            </div>
+            <div>
+              <dt>Quiz</dt>
+              <dd id="metricQuiz">0</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="tabbar" role="tablist" aria-label="Lesson sections">
+          <button class="tab is-active" data-tab="overview" type="button">Overview</button>
+          <button class="tab" data-tab="vocabulary" type="button">Vocabulary</button>
+          <button class="tab" data-tab="grammar" type="button">Grammar</button>
+          <button class="tab" data-tab="dialogue" type="button">Dialogue</button>
+          <button class="tab" data-tab="quiz" type="button">Quiz</button>
+          <button class="tab" data-tab="report" type="button">Report</button>
+        </div>
+
+        <section id="contentPanel" class="content-panel" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
+
