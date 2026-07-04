@@ -1,0 +1,63 @@
+// ยูนิตย่อย 2/2.1 — ยูนิตย่อย 2.1
+// ผู้รับผิดชอบ: น้ำ  |  กลุ่มที่ 2: ตัวเลขและการนับ
+// รหัสบทเรียน: lesson-2
+
+import React, { useState } from 'react';
+
+const Unit2_2_1 = () => {
+  const [activeTab, setActiveTab] = useState('vocabulary');
+
+  const tabNames = {
+    vocabulary: 'คำศัพท์',
+    grammar: 'ไวยากรณ์',
+    exercise: 'แบบฝึกหัด',
+    culture: 'วัฒนธรรม'
+  };
+
+  return (
+    <div className="unit-container">
+      <div className="unit-header">
+        <span className="unit-badge">ยูนิต 2/2.1</span>
+        <h2>ยูนิตย่อย 2.1</h2>
+        <p className="unit-owner">ผู้รับผิดชอบ: น้ำ</p>
+      </div>
+
+      <div className="tab-bar">
+        {['vocabulary', 'grammar', 'exercise', 'culture'].map(tab => (
+          <button
+            key={tab}
+            className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tabNames[tab]}
+          </button>
+        ))}
+      </div>
+
+      <div className="tab-content">
+        {activeTab === 'vocabulary' && (
+          <div className="vocabulary-section">
+            <p>🚧 เพิ่มคำศัพท์ของยูนิต 2/2.1 ที่นี่</p>
+          </div>
+        )}
+        {activeTab === 'grammar' && (
+          <div className="grammar-section">
+            <p>🚧 เพิ่มเนื้อหาไวยากรณ์ของยูนิต 2/2.1 ที่นี่</p>
+          </div>
+        )}
+        {activeTab === 'exercise' && (
+          <div className="exercise-section">
+            <p>🚧 เพิ่มแบบฝึกหัดของยูนิต 2/2.1 ที่นี่</p>
+          </div>
+        )}
+        {activeTab === 'culture' && (
+          <div className="culture-section">
+            <p>🚧 เพิ่มข้อมูลวัฒนธรรมของยูนิต 2/2.1 ที่นี่</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Unit2_2_1;

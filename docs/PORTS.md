@@ -22,7 +22,7 @@ Tailscale/server:
 
 ```text
 http://100.87.39.1:8101
-http://100.87.39.1:5101/health
+http://100.87.39.1:8101/health
 ```
 
 ## ProjectChina เดิมที่ปิดแล้ว
@@ -36,3 +36,10 @@ http://100.87.39.1:5101/health
 - `hsk-backend`
 - `hsk-db-main`
 
+## Endpoint สำหรับศูนย์กลาง
+
+```text
+http://localhost:5101/api/dashboard
+http://localhost:5101/api/groups
+http://localhost:5101/api/tasks
+```

@@ -59,3 +59,61 @@ CREATE INDEX IF NOT EXISTS idx_grammar_lesson ON grammar_points(lesson_id);
 CREATE INDEX IF NOT EXISTS idx_dialogues_lesson ON dialogues(lesson_id);
 CREATE INDEX IF NOT EXISTS idx_quiz_questions_lesson ON quiz_questions(lesson_id);
 
+CREATE TABLE IF NOT EXISTS project_groups (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  lesson_id TEXT REFERENCES lessons(id) ON DELETE SET NULL,
+  concept TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'not_started',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS group_members (
+  id BIGSERIAL PRIMARY KEY,
+  group_id TEXT NOT NULL REFERENCES project_groups(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT '',
+  responsibility TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS lesson_tasks (
+  id BIGSERIAL PRIMARY KEY,
+  lesson_id TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  group_id TEXT REFERENCES project_groups(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  owner TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'todo',
+  due_label TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS prompt_logs (
+  id BIGSERIAL PRIMARY KEY,
+  group_id TEXT REFERENCES project_groups(id) ON DELETE SET NULL,
+  lesson_id TEXT REFERENCES lessons(id) ON DELETE SET NULL,
+  ai_tool TEXT NOT NULL,
+  purpose TEXT NOT NULL,
+  prompt_text TEXT NOT NULL,
+  result_summary TEXT NOT NULL DEFAULT '',
+  used_for TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS deployment_status (
+  id BIGSERIAL PRIMARY KEY,
+  lesson_id TEXT NOT NULL UNIQUE REFERENCES lessons(id) ON DELETE CASCADE,
+  port INTEGER,
+  url TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'not_deployed',
+  note TEXT NOT NULL DEFAULT '',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_project_groups_lesson ON project_groups(lesson_id);
+CREATE INDEX IF NOT EXISTS idx_group_members_group ON group_members(group_id);
+CREATE INDEX IF NOT EXISTS idx_lesson_tasks_lesson ON lesson_tasks(lesson_id);
+CREATE INDEX IF NOT EXISTS idx_lesson_tasks_group ON lesson_tasks(group_id);
+CREATE INDEX IF NOT EXISTS idx_prompt_logs_group ON prompt_logs(group_id);
+CREATE INDEX IF NOT EXISTS idx_prompt_logs_lesson ON prompt_logs(lesson_id);

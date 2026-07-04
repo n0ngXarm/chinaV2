@@ -14,19 +14,21 @@
 
 ```text
 http://100.87.39.1:8101
-http://100.87.39.1:5101/health
+http://100.87.39.1:8101/health
 ```
 
 ## โครงสร้าง
 
 ```text
 apps/
-  frontend/       Static frontend drill-down UI
-  backend/        Node.js API
+  frontend/       Node/Vite React + Tailwind MMORPG page
+  backend/        Read-only Node.js API
 database/
   init/           SQL schema และ seed data
+  migrations/     SQL สำหรับอัปเดตฐานข้อมูลที่รันอยู่แล้ว
 docs/
   ARCHITECTURE.md
+  AI_PROMPTS.md
   PORTS.md
 docker-compose.yml
 .env.example
@@ -49,6 +51,9 @@ curl http://localhost:5101/health
 ## API หลัก
 
 - `GET /health`
+- `GET /api/dashboard`
+- `GET /api/groups`
+- `GET /api/tasks`
 - `GET /api/lessons`
 - `GET /api/lessons/:lessonId`
 - `GET /api/lessons/:lessonId/vocabulary`
@@ -60,7 +65,8 @@ curl http://localhost:5101/health
 ## งานที่เพื่อนเติมต่อได้
 
 - เพิ่มข้อมูลบทเรียนใน `database/init/002_seed.sql`
-- ปรับหน้าตา frontend ใน `apps/frontend/src/styles.css`
-- เพิ่ม interaction ใน `apps/frontend/src/app.js`
+- เพิ่ม/ปรับข้อมูลศูนย์กลางใน `database/migrations/001_central_hub.sql` หากฐานข้อมูลรันอยู่แล้ว
+- ปรับหน้า React ใน `apps/frontend/src/App.jsx`
+- ปรับ animation/Tailwind CSS ใน `apps/frontend/src/styles.css`
 - เพิ่ม endpoint backend ใน `apps/backend/src/server.js`
-
+- ใช้ prompt สำหรับ Claude/Gemini/ChatGPT จาก `docs/AI_PROMPTS.md`
