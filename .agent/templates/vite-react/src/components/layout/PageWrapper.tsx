@@ -1,0 +1,31 @@
+import { useRef, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { gsap } from "@/lib/gsap";
+
+export function PageWrapper({ children }: { children: React.ReactNode }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (!prefersReducedMotion) {
+      gsap.from(wrapperRef.current, {
+        opacity: 0,
+        y: 16,
+        duration: 0.5,
+        ease: "power1.out",
+        clearProps: "all",
+      });
+    } else {
+      gsap.set(wrapperRef.current, { opacity: 1 });
+    }
+  }, [pathname]);
+
+  return (
+    <div ref={wrapperRef} className="min-h-dvh">
+      {children}
+    </div>
+  );
+}

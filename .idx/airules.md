@@ -1,0 +1,1 @@
+Before doing anything in this project, read CLAUDE.md at the project root. That file contains the full boot sequence, rules, and context for this project. Do not act on any task until you have read it.

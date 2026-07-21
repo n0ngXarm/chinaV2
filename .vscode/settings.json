@@ -1,0 +1,36 @@
+{
+  // ── Agent system files ───────────────────────────────────────────
+  // Hidden from explorer — still on disk, open via Cmd+P if needed
+  "files.exclude": {
+    "CLAUDE.md":       true,
+    "GEMINI.md":       true,
+    "AGENTS.md":       true,
+    ".agent":          true,
+    ".cursorrules":    true,
+    ".windsurfrules":  true,
+    ".clinerules":     true,
+    ".cursor":         true,
+    ".idx":            true
+  },
+
+  // ── Search: exclude agent files from global search results ───────
+  "search.exclude": {
+    ".agent/**":   true,
+    "CLAUDE.md":   true,
+    "GEMINI.md":   true,
+    "AGENTS.md":   true
+  },
+
+  // ── File nesting: group agent pointer files under CLAUDE.md ──────
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "CLAUDE.md": "GEMINI.md, AGENTS.md, .cursorrules, .windsurfrules, .clinerules",
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, .npmrc, .nvmrc",
+    "tsconfig.json": "tsconfig.*.json",
+    "next.config.*": "next-env.d.ts",
+    "tailwind.config.*": "postcss.config.*"
+  },
+
+  // ── README always visible at top ─────────────────────────────────
+  "explorer.sortOrder": "filesFirst"
+}

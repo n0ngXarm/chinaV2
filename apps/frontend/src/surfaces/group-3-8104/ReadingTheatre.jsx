@@ -1,0 +1,199 @@
+import { useEffect, useState } from "react";
+
+import { COPY } from "./data/copy.js";
+import { CHARACTER_PROFILES, STORY_SCENES } from "./data/story.js";
+import { GROUP3_VOICE_PROFILES, dialogueVoicePath } from "./data/voices.js";
+import { speakChinese, stopChineseVoice } from "./group-3.audio.js";
+import { QteChallenge, SentenceChallenge } from "./components/challenges.jsx";
+import { SourceStamp } from "./components/layout.jsx";
+import { SceneBriefing } from "./components/story.jsx";
+
+export function ReadingTheatre({ initialScene, language, navigate }) {
+  const text = COPY[language];
+  const [sceneIndex, setSceneIndex] = useState(initialScene);
+  const [lineIndex, setLineIndex] = useState(-1);
+  const [resolved, setResolved] = useState([]);
+  const [challenge, setChallenge] = useState(null);
+  const [completed, setCompleted] = useState(false);
+  const [timed, setTimed] = useState(true);
+  const [showTranslation, setShowTranslation] = useState(true);
+  const scene = STORY_SCENES[sceneIndex];
+  const visibleLines = lineIndex < 0 ? [] : scene.lines.slice(0, lineIndex + 1);
+  const currentLine = lineIndex >= 0 ? scene.lines[lineIndex] : null;
+  const currentCharacter = currentLine ? scene.characters.find((item) => CHARACTER_PROFILES[item.profile].hanzi === currentLine.speaker) : null;
+  const currentVoiceProfile = currentCharacter?.profile || "wang";
+  const currentVoice = GROUP3_VOICE_PROFILES[currentVoiceProfile];
+
+  useEffect(() => {
+    setSceneIndex(initialScene);
+  }, [initialScene]);
+
+  useEffect(() => {
+    setLineIndex(-1);
+    setResolved([]);
+    setChallenge(null);
+    setCompleted(false);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [sceneIndex]);
+
+  useEffect(() => {
+    const voicePreloads = scene.lines.map((_, index) => {
+      const audio = new Audio(dialogueVoicePath(scene.id, index));
+      audio.preload = "metadata";
+      return audio;
+    });
+    return () => {
+      voicePreloads.forEach((audio) => { audio.removeAttribute("src"); audio.load(); });
+      stopChineseVoice();
+    };
+  }, [scene]);
+
+  useEffect(() => {
+    if (lineIndex < 0 || challenge || completed) return;
+    if (lineIndex === scene.qte.after && !resolved.includes("qte")) {
+      const timer = window.setTimeout(() => setChallenge({ type: "qte", data: scene.qte }), 520);
+      return () => window.clearTimeout(timer);
+    }
+    if (lineIndex === scene.lines.length - 1 && !resolved.includes("builder")) {
+      const timer = window.setTimeout(() => setChallenge({ type: "builder", data: scene.builder }), 620);
+      return () => window.clearTimeout(timer);
+    }
+    if (lineIndex === scene.lines.length - 1 && resolved.includes("builder")) setCompleted(true);
+    return undefined;
+  }, [challenge, completed, lineIndex, resolved, scene]);
+
+  const resolveChallenge = () => {
+    const type = challenge.type;
+    setResolved((current) => [...current, type]);
+    setChallenge(null);
+    if (type === "builder") setCompleted(true);
+  };
+
+  const nextLine = () => {
+    if (lineIndex < scene.lines.length - 1) setLineIndex((value) => value + 1);
+    else if (resolved.includes("builder")) setCompleted(true);
+  };
+
+  const selectScene = (nextIndex) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("scene", String(nextIndex + 1));
+    history.replaceState({ g3: true }, "", `${url.pathname}${url.search}`);
+    setSceneIndex(nextIndex);
+  };
+
+  return (
+    <main className="g3-reader">
+      <aside className="g3-reader-rail" aria-label={text.catalogTitle}>
+        <button className="g3-reader-exit" type="button" onClick={() => navigate("/home/hsk1/")} aria-label={text.exitReader}>←<span>{text.exitReader}</span></button>
+        <div className="g3-rail-scenes">
+          {STORY_SCENES.map((item, index) => (
+            <button type="button" key={item.id} className={sceneIndex === index ? "active" : ""} onClick={() => selectScene(index)}>
+              <span>{item.number}</span><i>{item.glyph}</i><small>{language === "th" ? item.titleTh : item.title}</small>
+            </button>
+          ))}
+        </div>
+        <SourceStamp compact />
+      </aside>
+
+      <section className="g3-reading-stage" aria-labelledby="g3-scene-title">
+        <header className="g3-stage-heading">
+          <div>
+            <p>{text.stage} {scene.number} · {language === "th" ? scene.placeTh : scene.place}</p>
+            <h1 id="g3-scene-title">{language === "th" ? scene.titleTh : scene.title}</h1>
+            <strong>{language === "th" ? scene.title : scene.titleTh}</strong>
+          </div>
+          <div className="g3-stage-meta">
+            <span>{text.sourcePage}<b>{scene.sourcePage}</b></span>
+            <button type="button" onClick={() => setShowTranslation((value) => !value)} className={showTranslation ? "is-on" : ""}><i className="fas fa-language" aria-hidden="true" />{showTranslation ? text.translationOn : text.translationOff}</button>
+            <button type="button" onClick={() => setTimed((value) => !value)} className={timed ? "is-on" : ""}><i className="fas fa-stopwatch" aria-hidden="true" />{timed ? text.timerOn : text.timerOff}</button>
+          </div>
+        </header>
+
+        <div className="g3-story-context">
+          <span aria-hidden="true">地</span>
+          <div><strong>{language === "th" ? scene.contextTh : scene.context}</strong><p>{language === "th" ? scene.context : scene.contextTh}</p></div>
+          <small>{scene.source}</small>
+        </div>
+
+        <div className="g3-role-map" aria-label={text.roleMap}>
+          <span>{text.roleMap}</span>
+          {scene.characters.map((character, index) => {
+            const profile = CHARACTER_PROFILES[character.profile];
+            const voice = GROUP3_VOICE_PROFILES[character.profile];
+            return (
+              <div key={character.role}>
+                <img src={profile.image} alt="" />
+                <b>{character.role}</b>
+                <span><strong>{language === "th" ? profile.nameTh : profile.hanzi}</strong><small>{language === "th" ? profile.hanzi : profile.pinyin}</small><em className="g3-role-voice"><i className="fas fa-wave-square" aria-hidden="true" />{voice.label}</em></span>
+                {index === 0 && <i aria-hidden="true">↔</i>}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="g3-dialogue-stage" aria-live="polite">
+          {!visibleLines.length && (
+            <SceneBriefing scene={scene} language={language} text={text} onBegin={() => setLineIndex(0)} />
+          )}
+          {visibleLines.map((line, index) => {
+            const character = scene.characters.find((item) => CHARACTER_PROFILES[item.profile].hanzi === line.speaker);
+            const profile = character ? CHARACTER_PROFILES[character.profile] : null;
+            const voiceProfile = character?.profile || "wang";
+            const voice = GROUP3_VOICE_PROFILES[voiceProfile];
+            const audioSrc = dialogueVoicePath(scene.id, index);
+            return (
+              <article key={`${scene.id}-${index}`} className={`g3-dialogue-line role-${line.role.toLowerCase()}${index === lineIndex ? " is-current" : ""}`}>
+                <div className="g3-speaker-mark">
+                  {profile && <img src={profile.image} alt="" />}
+                  <span>{line.role}</span>
+                  <strong>{language === "th" && profile ? profile.nameTh : line.speaker}</strong>
+                  <small>{language === "th" ? `${line.speaker} · ${line.pinyin}` : line.pinyin}</small>
+                </div>
+                <div className="g3-line-copy">
+                  <button type="button" onClick={() => speakChinese(line.hanzi, { audioSrc, profileId: voiceProfile })} aria-label={`${text.speak}: ${line.hanzi} · ${voice.label}`} title={`${text.voiceCast} · ${voice.label}`}><i className="fas fa-volume-high" aria-hidden="true" /></button>
+                  <strong>{line.hanzi}</strong><em>{line.reading}</em>
+                  {showTranslation && <div className="g3-line-translation"><span>{text.thaiMeaning}</span><p>{line.th}</p></div>}
+                </div>
+                <figure className="g3-dialogue-visual">
+                  <img src={scene.image} alt={scene.imageAlt[language]} style={{ objectPosition: line.visual.focus }} />
+                  <figcaption><span>{language === "th" ? "ภาพช่วยจำ" : "视觉记忆"}</span><strong>{language === "th" ? line.visual.th : line.visual.zh}</strong><small>{language === "th" ? line.visual.zh : line.visual.th}</small></figcaption>
+                </figure>
+              </article>
+            );
+          })}
+        </div>
+
+        {currentLine && !completed && (
+          <footer className="g3-reader-controls">
+            <button type="button" onClick={() => setLineIndex((value) => Math.max(0, value - 1))} disabled={lineIndex <= 0}>← {text.previous}</button>
+            <span><b>{lineIndex + 1}</b> / {scene.lines.length}</span>
+            <button className="is-primary" type="button" onClick={nextLine} disabled={Boolean(challenge)}>{lineIndex === scene.lines.length - 1 ? text.finishScene : text.next} →</button>
+          </footer>
+        )}
+
+        {completed && (
+          <section className="g3-scene-complete" aria-live="polite">
+            <span aria-hidden="true">读</span><div><p>SCENE {scene.number} COMPLETE</p><h2>{text.completed}</h2><strong>{text.completedBody}</strong></div>
+            <div>
+              <button type="button" onClick={() => { setLineIndex(-1); setResolved([]); setCompleted(false); }}>{text.restart}</button>
+              {sceneIndex < STORY_SCENES.length - 1
+                ? <button className="is-primary" type="button" onClick={() => selectScene(sceneIndex + 1)}>{text.continueScene} →</button>
+                : <button className="is-primary" type="button" onClick={() => navigate("/home/hsk1/")}>{text.back} →</button>}
+            </div>
+          </section>
+        )}
+      </section>
+
+      <aside className="g3-sentence-lens" aria-label={text.currentLine}>
+        <p>{text.currentLine}</p>
+        {currentLine ? <><strong>{currentLine.hanzi}</strong><em>{currentLine.reading}</em>{showTranslation && <div className="g3-lens-translation"><span>{text.thaiMeaning}</span><b>{currentLine.th}</b></div>}<button type="button" onClick={() => speakChinese(currentLine.hanzi, { audioSrc: dialogueVoicePath(scene.id, lineIndex), profileId: currentVoiceProfile })}><i className="fas fa-volume-high" aria-hidden="true" /><span>{text.speak}<small>{currentVoice.label}</small></span></button></> : <span>…</span>}
+        <small>{scene.source}</small>
+      </aside>
+
+      {challenge?.type === "qte" && <QteChallenge challenge={challenge.data} language={language} timed={timed} onResolve={resolveChallenge} />}
+      {challenge?.type === "builder" && <SentenceChallenge challenge={challenge.data} language={language} onResolve={resolveChallenge} />}
+    </main>
+  );
+}
+
+

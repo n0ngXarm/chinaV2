@@ -1,48 +1,119 @@
-# แผนงานและการแบ่งยูนิตย่อยตามบทเรียน (Project Units & Access Control)
+# งานและความรับผิดชอบของกลุ่ม
 
-ไฟล์นี้กำหนดบทบาท สมาชิก และยูนิตย่อย (Sub-unit) ที่แต่ละคนรับผิดชอบ ระบบ CLI (`work.sh`) จะจำกัดสิทธิ์ให้แต่ละคนเข้าถึงและจัดการเฉพาะไฟล์ในยูนิตย่อยที่ตนเองรับผิดชอบเท่านั้น ไม่สามารถเข้าไปดูหรือก้าวล่วงงานในยูนิตอื่นได้ ยกเว้นผู้ใช้ที่เป็นสิทธิ์ แอดมิน (Admin) ที่สามารถจัดการและเข้าถึงไฟล์งานของทุกคนในโปรเจกต์ได้หมด
+สถานะอ้างอิงจาก source ปัจจุบัน:
 
----
+- Frontend ใช้ React + Vite + Three.js และมีหน้ากลาง HuaYun สำหรับ 5 กลุ่ม
+- Backend ใช้ Express + PostgreSQL และให้ API สำหรับ dashboard, groups, lessons และ quiz
+- Docker Compose สร้าง frontend 6 ตัว: central hub 1 ตัว และหน้าแยกสำหรับ group 1-5
+- Schema และ seed หลักครอบคลุมหนังสือ HSK1, HSK2, HSK3 รวม 48 บท
+- Mapping กลุ่มกับบทเรียนครบ 5 กลุ่มแล้ว
+- สมาชิกจริง 17 คนและ task ของกลุ่ม 3 อยู่ใน migration `002_populate_members_and_tasks.sql`
+- เนื้อหาบทเรียนที่ seed รายละเอียดครบในตอนนี้คือ `hsk1-l10` ของกลุ่ม 3: vocabulary, grammar, dialogue, quiz
+- บทอื่นมี metadata และ mapping แล้ว แต่ยังต้องเติม vocabulary/grammar/dialogue/quiz เพิ่ม
 
-## กลุ่มที่ 1: บทที่ 1 พื้นฐานการออกเสียงภาษาจีนและการเขียนอักษรจีน (L1)
-- รหัสบทเรียน: lesson-1
-- สมาชิกและการจำกัดสิทธิ์:
-  * [ผู้รับผิดชอบ: อุ้ม] | ยูนิต: ยูนิตย่อย 1.1 | ไฟล์ย่อย: main project.doce/UNIT_1_1.md | โฟลเดอร์โค้ด: apps/frontend/src/units/1/1.1
-  * [ผู้รับผิดชอบ: พี] | ยูนิต: ยูนิตย่อย 1.2 | ไฟล์ย่อย: main project.doce/UNIT_1_2.md | โฟลเดอร์โค้ด: apps/frontend/src/units/1/1.2
-  * [ผู้รับผิดชอบ: แอด] | ยูนิต: ยูนิตย่อย 1.3 | ไฟล์ย่อย: main project.doce/UNIT_1_3.md | โฟลเดอร์โค้ด: apps/frontend/src/units/1/1.3
 
-## กลุ่มที่ 2: บทที่ 2 สวัสดีครับ / ค่ะ (L2)
-- รหัสบทเรียน: lesson-2
-- สมาชิกและการจำกัดสิทธิ์:
-  * [ผู้รับผิดชอบ: น้ำ] | ยูนิต: ยูนิตย่อย 2.1 | ไฟล์ย่อย: main project.doce/UNIT_2_1.md | โฟลเดอร์โค้ด: apps/frontend/src/units/2/2.1
-  * [ผู้รับผิดชอบ: ปอนด์] | ยูนิต: ยูนิตย่อย 2.2 | ไฟล์ย่อย: main project.doce/UNIT_2_2.md | โฟลเดอร์โค้ด: apps/frontend/src/units/2/2.2
-  * [ผู้รับผิดชอบ: ซี] | ยูนิต: ยูนิตย่อย 2.3 | ไฟล์ย่อย: main project.doce/UNIT_2_3.md | โฟลเดอร์โค้ด: apps/frontend/src/units/2/2.3
+## กลุ่มที่ 1: การทักทายและแนะนำตัว
 
-## กลุ่มที่ 3: บทที่ 3 บ้านคุณมีกี่คน (L3)
-- รหัสบทเรียน: lesson-3
-- สมาชิกและการจำกัดสิทธิ์:
-  * [ผู้รับผิดชอบ: ณนน] | ยูนิต: ยูนิตย่อย 3.1 | ไฟล์ย่อย: main project.doce/UNIT_3_1.md | โฟลเดอร์โค้ด: apps/frontend/src/units/3/3.1
-  * [ผู้รับผิดชอบ: เอม] | ยูนิต: ยูนิตย่อย 3.2 | ไฟล์ย่อย: main project.doce/UNIT_3_2.md | โฟลเดอร์โค้ด: apps/frontend/src/units/3/3.2
-  * [ผู้รับผิดชอบ: คิว] | ยูนิต: ยูนิตย่อย 3.3 | ไฟล์ย่อย: main project.doce/UNIT_3_3.md | โฟลเดอร์โค้ด: apps/frontend/src/units/3/3.3
-  * [ผู้รับผิดชอบ: นิว] | ยูนิต: ยูนิตย่อย 3.4 | ไฟล์ย่อย: main project.doce/UNIT_3_4.md | โฟลเดอร์โค้ด: apps/frontend/src/units/3/3.4
+- จำนวนบทที่รับผิดชอบ: 8 บท
+- บทเรียน: HSK1 L1, HSK1 L2, HSK1 L3, HSK1 L12, HSK1 L14, HSK2 L13, HSK3 L15, HSK3 L17
+- สถานะข้อมูล: metadata และ mapping พร้อมแล้ว, ต้องเติมเนื้อหาบทเรียนจริง ยกเว้นบางส่วนของกลุ่ม 3 ที่เริ่ม seed แล้ว
 
-## กลุ่มที่ 4: บทที่ 4 ตอนนี้กี่โมงแล้ว (L4)
-- รหัสบทเรียน: lesson-4
-- สมาชิกและการจำกัดสิทธิ์:
-  * [ผู้รับผิดชอบ: โก้] | ยูนิต: ยูนิตย่อย 4.1 | ไฟล์ย่อย: main project.doce/UNIT_4_1.md | โฟลเดอร์โค้ด: apps/frontend/src/units/4/4.1
-  * [ผู้รับผิดชอบ: อาร์ม] | ยูนิต: ยูนิตย่อย 4.2 | ไฟล์ย่อย: main project.doce/UNIT_4_2.md | โฟลเดอร์โค้ด: apps/frontend/src/units/4/4.2
-  * [ผู้รับผิดชอบ: เพชร] | ยูนิต: ยูนิตย่อย 4.3 | ไฟล์ย่อย: main project.doce/UNIT_4_3.md | โฟลเดอร์โค้ด: apps/frontend/src/units/4/4.3
+### สมาชิก
 
-## กลุ่มที่ 5: บทที่ 5 ประเทศจีนมีกี่ฤดู (L5)
-- รหัสบทเรียน: lesson-5
-- สมาชิกและการจำกัดสิทธิ์:
-  * [ผู้รับผิดชอบ: ปาล์ม] | ยูนิต: ยูนิตย่อย 5.1 | ไฟล์ย่อย: main project.doce/UNIT_5_1.md | โฟลเดอร์โค้ด: apps/frontend/src/units/5/5.1
-  * [ผู้รับผิดชอบ: หนึ่ง] | ยูนิต: ยูนิตย่อย 5.2 | ไฟล์ย่อย: main project.doce/UNIT_5_2.md | โฟลเดอร์โค้ด: apps/frontend/src/units/5/5.2
-  * [ผู้รับผิดชอบ: เคเบิ้ล] | ยูนิต: ยูนิตย่อย 5.3 | ไฟล์ย่อย: main project.doce/UNIT_5_3.md | โฟลเดอร์โค้ด: apps/frontend/src/units/5/5.3
+- พงศ์เทพ ลุงหย่า (อุ้ม): Content Owner
+- ภัทรดนัย แก้วจัน (พี): Developer
+- เสกสรรณ์ ชายกวินภพ (แอด): QA
 
-## กลุ่มที่ 6: บทที่ 6 ห้องน้ำอยู่ที่ไหน (L6)
-- รหัสบทเรียน: lesson-6
-- สมาชิกและการจำกัดสิทธิ์:
-  * [ผู้รับผิดชอบ: ต้า] | ยูนิต: ยูนิตย่อย 6.1 | ไฟล์ย่อย: รอสร้าง | โฟลเดอร์โค้ด: apps/frontend/src/units/6/6.1
-  * [ผู้รับผิดชอบ: ฟ้าใส] | ยูนิต: ยูนิตย่อย 6.2 | ไฟล์ย่อย: รอสร้าง | โฟลเดอร์โค้ด: apps/frontend/src/units/6/6.2
-  * [ผู้รับผิดชอบ: พิม] | ยูนิต: ยูนิตย่อย 6.3 | ไฟล์ย่อย: รอสร้าง | โฟลเดอร์โค้ด: apps/frontend/src/units/6/6.3
+### งานหลัก
+
+1. ตรวจชื่อบทและหน้าอ้างอิงจาก `docs/references/hsk/sources/` และ `docs/references/hsk/extracts/`
+2. เติม `vocabulary`, `grammar_points`, `dialogues`, `quiz_questions`, `quiz_options`
+3. เปิดหน้า group port ของตัวเองและตรวจว่าบทแสดงครบ
+4. ทดสอบ quiz อย่างน้อย 1 บทที่มีข้อมูล
+5. บันทึก prompt และแหล่งอ้างอิงที่ใช้ใน `docs/project/ai-prompt-log.md`
+
+
+## กลุ่มที่ 2: ครอบครัวและชีวิตประจำวัน
+
+- จำนวนบทที่รับผิดชอบ: 8 บท
+- บทเรียน: HSK1 L4, HSK1 L5, HSK1 L8, HSK2 L6, HSK2 L14, HSK3 L3, HSK3 L13, HSK3 L18
+- สถานะข้อมูล: metadata และ mapping พร้อมแล้ว, ต้องเติมเนื้อหาบทเรียนจริง ยกเว้นบางส่วนของกลุ่ม 3 ที่เริ่ม seed แล้ว
+
+### สมาชิก
+
+- จตุพล หัวนา (ปาล์ม): Content Owner
+- นภดล ชัยยา (หนึ่ง): Developer
+- ทยากร อินตานอน (เคเบิ้ล): QA
+
+### งานหลัก
+
+1. ตรวจชื่อบทและหน้าอ้างอิงจาก `docs/references/hsk/sources/` และ `docs/references/hsk/extracts/`
+2. เติม `vocabulary`, `grammar_points`, `dialogues`, `quiz_questions`, `quiz_options`
+3. เปิดหน้า group port ของตัวเองและตรวจว่าบทแสดงครบ
+4. ทดสอบ quiz อย่างน้อย 1 บทที่มีข้อมูล
+5. บันทึก prompt และแหล่งอ้างอิงที่ใช้ใน `docs/project/ai-prompt-log.md`
+
+
+## กลุ่มที่ 3: ช้อปปิ้ง อาหาร และร้านค้า
+
+- จำนวนบทที่รับผิดชอบ: 8 บท
+- บทเรียน: HSK1 L10, HSK1 L13, HSK2 L1, HSK2 L4, HSK2 L9, HSK2 L11, HSK3 L2, HSK3 L7
+- สถานะข้อมูล: metadata และ mapping พร้อมแล้ว, ต้องเติมเนื้อหาบทเรียนจริง ยกเว้นบางส่วนของกลุ่ม 3 ที่เริ่ม seed แล้ว
+
+### สมาชิก
+
+- ศุภกร เปรมมะโน (โก้): Content Owner
+- พิสิษฐ์พงษ์ บุญเรือง (อาร์ม): Developer (Frontend / Deploy)
+- เพชรระพีพัฒน์ นันตรัตน์ (เพชร): QA
+
+### งานหลัก
+
+1. ตรวจชื่อบทและหน้าอ้างอิงจาก `docs/references/hsk/sources/` และ `docs/references/hsk/extracts/`
+2. เติม `vocabulary`, `grammar_points`, `dialogues`, `quiz_questions`, `quiz_options`
+3. เปิดหน้า group port ของตัวเองและตรวจว่าบทแสดงครบ
+4. ทดสอบ quiz อย่างน้อย 1 บทที่มีข้อมูล
+5. บันทึก prompt และแหล่งอ้างอิงที่ใช้ใน `docs/project/ai-prompt-log.md`
+
+
+## กลุ่มที่ 4: เวลา วันที่ และการนัดหมาย
+
+- จำนวนบทที่รับผิดชอบ: 12 บท
+- บทเรียน: HSK1 L6, HSK1 L7, HSK1 L9, HSK2 L7, HSK2 L8, HSK2 L10, HSK2 L15, HSK3 L9, HSK3 L10, HSK3 L11, HSK3 L12, HSK3 L14
+- สถานะข้อมูล: metadata และ mapping พร้อมแล้ว, ต้องเติมเนื้อหาบทเรียนจริง ยกเว้นบางส่วนของกลุ่ม 3 ที่เริ่ม seed แล้ว
+
+### สมาชิก
+
+- ณัฐฐ์ณนน โพธิ์อัมพล (ณนน): Content Owner
+- อัมรินทร์ ทองคำ (เอม): Developer
+- ศุภกิจ กิติทรัพย์ (คิว): Developer
+- อมรา อิศระภักดี (นิว): QA
+
+### งานหลัก
+
+1. ตรวจชื่อบทและหน้าอ้างอิงจาก `docs/references/hsk/sources/` และ `docs/references/hsk/extracts/`
+2. เติม `vocabulary`, `grammar_points`, `dialogues`, `quiz_questions`, `quiz_options`
+3. เปิดหน้า group port ของตัวเองและตรวจว่าบทแสดงครบ
+4. ทดสอบ quiz อย่างน้อย 1 บทที่มีข้อมูล
+5. บันทึก prompt และแหล่งอ้างอิงที่ใช้ใน `docs/project/ai-prompt-log.md`
+
+
+## กลุ่มที่ 5: การเดินทางและสถานที่
+
+- จำนวนบทที่รับผิดชอบ: 12 บท
+- บทเรียน: HSK1 L11, HSK1 L15, HSK2 L2, HSK2 L3, HSK2 L5, HSK2 L12, HSK3 L1, HSK3 L4, HSK3 L5, HSK3 L6, HSK3 L8, HSK3 L16
+- สถานะข้อมูล: metadata และ mapping พร้อมแล้ว, ต้องเติมเนื้อหาบทเรียนจริง ยกเว้นบางส่วนของกลุ่ม 3 ที่เริ่ม seed แล้ว
+
+### สมาชิก
+
+- วีรภัทร สมนะ (น้ำ): Content Owner
+- วีราพงศ์ ธรรมใจ (ปอน): Developer
+- พสิษฐ์ ประวรรณ (ซี): Developer
+- กฤษณะ พร้มโยธา (ต้า): QA
+
+### งานหลัก
+
+1. ตรวจชื่อบทและหน้าอ้างอิงจาก `docs/references/hsk/sources/` และ `docs/references/hsk/extracts/`
+2. เติม `vocabulary`, `grammar_points`, `dialogues`, `quiz_questions`, `quiz_options`
+3. เปิดหน้า group port ของตัวเองและตรวจว่าบทแสดงครบ
+4. ทดสอบ quiz อย่างน้อย 1 บทที่มีข้อมูล
+5. บันทึก prompt และแหล่งอ้างอิงที่ใช้ใน `docs/project/ai-prompt-log.md`

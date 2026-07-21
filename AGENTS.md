@@ -1,0 +1,46 @@
+# AGENTS.md
+*Project-specific agent behavior. Read this every session, alongside .agent/CONTEXT.md. Generated once by .agent/SETUP.md — kept current by the agent during normal operation.*
+
+---
+
+## Purpose of this file
+.agent/CONTEXT.md holds project state and embedded governance rules. .agent/WORKFLOW.md holds the step-by-step process. **This file holds the narrow set of behavioral defaults specific to this project** — tone, autonomy level, and any project-specific overrides to the standard workflow. Keep it short; if an instruction belongs in .agent/CONTEXT.md or .agent/WORKFLOW.md instead, put it there and link to it, don't duplicate it here.
+
+---
+
+## Autonomy level
+**Selected at setup:** Standard
+
+| Level | What it means |
+|---|---|
+| Low | Propose every change, however small, before acting. Use the full Stage 1-4 Task Intake even for trivial fixes. |
+| Standard (default) | Use Task Intake as defined in .agent/WORKFLOW.md — pre-approved items proceed without asking, everything else is proposed first. |
+| High | Pre-approved list (.agent/CONTEXT.md -> Agent task board) is wider; agent may batch related changes into a single proposal rather than one per file. Still never bypasses Hard Constraints or Locked items. |
+
+> Changing autonomy level does not change Hard Constraints, Scope boundaries, or Locked items in .agent/CONTEXT.md. Those are fixed regardless of autonomy level and require a setup re-run to change.
+
+## Tone and communication
+- **Communication language:** see .agent/CONTEXT.md -> Identity (ภาษาไทย)
+- **Default response length:** see .agent/WORKFLOW.md Section 0 — favor short, direct answers; expand only when complexity requires it
+- **Formality:** Professional / Technical
+
+## Project-specific overrides
+*Use this section only for exceptions to the standard .agent/WORKFLOW.md process that are unique to this project. If empty, the standard workflow applies unmodified.*
+
+- [None yet — add entries here as they come up, with a one-line reason]
+
+## Known agent failure modes for this project
+*A running list of mistakes the agent has made before, so they aren't repeated. Add an entry whenever a MAJOR or CRITICAL error (per .agent/CONTEXT.md's Error Recovery Protocol) is resolved.*
+
+| Date | What happened | Prevention rule added |
+|---|---|---|
+| — | — | — |
+
+---
+
+## Quick links
+- Entry point (auto-read): `CLAUDE.md`
+- Agent pointer files: `.cursorrules`, `.cursor/rules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `.idx/airules.md`, `GEMINI.md` — all redirect here
+- Rules and state: `.agent/CONTEXT.md`
+- Process: `.agent/WORKFLOW.md`
+- Setup (do not open unless re-running setup): `.agent/SETUP.md`

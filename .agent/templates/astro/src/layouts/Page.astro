@@ -1,0 +1,61 @@
+---
+// layouts/Page.astro — wraps every page with Navbar, Footer, and GSAP transition
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fraunces (serif, headlines/hero only) + Prompt/Inter (sans, UI/body) —
+         matches tailwind.config.ts fontFamily.serif / fontFamily.sans.
+         Add &text= subsetting per page if you want to trim payload. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Prompt:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-base text-content-primary min-h-dvh has-smooth-scroll">
+    <!-- Navbar slot -->
+    <slot name="nav" />
+
+    <main id="page-content" class="min-h-dvh">
+      <slot />
+    </main>
+
+    <!-- Footer slot -->
+    <slot name="footer" />
+
+    <script>
+      import { gsap } from "../lib/gsap";
+
+      function animateIn() {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        const el = document.getElementById("page-content");
+        if (!el) return;
+        if (!prefersReducedMotion) {
+          gsap.from(el, { opacity: 0, y: 16, duration: 0.5, ease: "power1.out", clearProps: "all" });
+        } else {
+          gsap.set(el, { opacity: 1 });
+        }
+      }
+
+      // Astro View Transitions API (if enabled in astro.config.ts)
+      document.addEventListener("astro:page-load", animateIn);
+      // Fallback for initial load
+      animateIn();
+    </script>
+  </body>
+</html>

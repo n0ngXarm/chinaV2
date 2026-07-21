@@ -1,37 +1,41 @@
 # China-v2
 
-โครงโปรเจกต์ใหม่สำหรับเว็บไซต์สอนภาษาจีนแบบบทเรียน มี frontend, backend API, database และ Docker Compose พร้อมใช้งานต่อ
+HuaYun เป็นเว็บไซต์เรียนภาษาจีน HSK1-3 แบบหลายพอร์ต ใช้ frontend source ชุดเดียวสร้าง Central Hub และหน้า Group 1-5 ร่วมกับ Express API, PostgreSQL และ Docker Compose
 
-## Port ที่จองไว้
+## Ports
 
-| Service | Host Port | Container Port | URL |
+| Surface / service | Host port | Container port | URL |
 |---|---:|---:|---|
-| Frontend | 8101 | 80 | `http://localhost:8101` |
+| Central Hub | 8101 | 80 | `http://localhost:8101` |
+| Group 1 | 8102 | 80 | `http://localhost:8102` |
+| Group 2 | 8103 | 80 | `http://localhost:8103` |
+| Group 3 | 8104 | 80 | `http://localhost:8104` |
+| Group 4 | 8105 | 80 | `http://localhost:8105` |
+| Group 5 | 8106 | 80 | `http://localhost:8106` |
 | Backend API | 5101 | 5101 | `http://localhost:5101` |
-| PostgreSQL | 5541 | 5432 | `localhost:5541` |
+| PostgreSQL | Docker network only | 5432 | service `db` |
 
-เมื่อเปิดจากเครื่องอื่นใน Tailscale ให้ใช้ IP server แทน `localhost` เช่น:
-
-```text
-http://100.87.39.1:8101
-http://100.87.39.1:8101/health
-```
-
-## โครงสร้าง
+## โครงสร้างหลัก
 
 ```text
-apps/
-  frontend/       Node/Vite React + Tailwind MMORPG page
-  backend/        Read-only Node.js API
+apps/frontend/src/
+  app/                 surface loader และ registry
+  surfaces/            central-8101 และ group-1-8102 ถึง group-5-8106
+  shared/              UI, Three.js, hooks, services, styles และ group portal ร่วม
+apps/backend/src/
+  app.js               ประกอบ Express application
+  server.js            process entry point
+  modules/             books, dashboard, groups, health, lessons, quiz, tasks
+  lib/                 config, copy และ PostgreSQL client
 database/
-  init/           SQL schema และ seed data
-  migrations/     SQL สำหรับอัปเดตฐานข้อมูลที่รันอยู่แล้ว
+  init/                 schema และ seed สำหรับฐานข้อมูลใหม่
+  migrations/           การอัปเดตฐานข้อมูลที่รันอยู่แล้ว
 docs/
-  ARCHITECTURE.md
-  AI_PROMPTS.md
-  PORTS.md
-docker-compose.yml
-.env.example
+  guides/               architecture, ports และ deployment
+  project/              เอกสารโครงงานและ prompt log
+  references/hsk/       PDF, extracts และภาพอ้างอิง
+scripts/
+  data/ dev/ media/ test/
 ```
 
 ## เริ่มใช้งานด้วย Docker
@@ -46,6 +50,7 @@ docker compose up -d --build
 ```bash
 docker compose ps
 curl http://localhost:5101/health
+node scripts/test/smoke-test.mjs
 ```
 
 ## API หลัก
@@ -61,12 +66,15 @@ curl http://localhost:5101/health
 - `GET /api/lessons/:lessonId/dialogues`
 - `GET /api/lessons/:lessonId/quiz`
 - `POST /api/quiz/submit`
+- `/api/progress/*` คืน HTTP `410` เพราะ progress tracking ถูกปิดใช้งาน
 
 ## งานที่เพื่อนเติมต่อได้
 
 - เพิ่มข้อมูลบทเรียนใน `database/init/002_seed.sql`
 - เพิ่ม/ปรับข้อมูลศูนย์กลางใน `database/migrations/001_central_hub.sql` หากฐานข้อมูลรันอยู่แล้ว
-- ปรับหน้า React ใน `apps/frontend/src/App.jsx`
-- ปรับ animation/Tailwind CSS ใน `apps/frontend/src/styles.css`
-- เพิ่ม endpoint backend ใน `apps/backend/src/server.js`
-- ใช้ prompt สำหรับ Claude/Gemini/ChatGPT จาก `docs/AI_PROMPTS.md`
+- ปรับ Central Hub ใน `apps/frontend/src/surfaces/central-8101/`
+- ปรับ Group 1/2/4/5 ร่วมกันใน `apps/frontend/src/shared/features/group-portal/`
+- ปรับ Group 3 ใน `apps/frontend/src/surfaces/group-3-8104/`
+- ปรับ shared UI/styles ใน `apps/frontend/src/shared/`
+- เพิ่ม endpoint ผ่าน module ที่เกี่ยวข้องใน `apps/backend/src/modules/`
+- ใช้แนวทาง prompt จาก `docs/project/ai-prompts.md` และบันทึกที่ `docs/project/ai-prompt-log.md`

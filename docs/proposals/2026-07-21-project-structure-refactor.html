@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Implemented — Pending Final Verification · Port-oriented Project Structure Refactor</title>
+  <style>
+    :root{--ink:#20231f;--muted:#6a6f66;--paper:#f6f1e7;--card:#fffdf8;--line:#d9d1c2;--red:#a43d32;--gold:#b3843c;--green:#2f7659;--blue:#355f82;--shadow:0 16px 45px #342a1a12}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}.shell{width:min(1180px,calc(100% - 32px));margin:auto}.hero{padding:62px 0 34px;background:linear-gradient(135deg,#262c27,#3b3327);color:#fff}
+    .eyebrow{color:#ebc778;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{max-width:850px;margin:.35rem 0 .7rem;font:800 clamp(2rem,5vw,4.5rem)/1.02 Georgia,serif}
+    .hero p{max-width:790px;color:#e7e2d8;font-size:1.02rem}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid #ffffff35;border-radius:999px;padding:6px 11px;background:#ffffff0d}
+    .status{color:#d4f3df;border-color:#8dd7a8}.nav{position:sticky;top:0;z-index:10;background:#f6f1e7ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav .shell{display:flex;gap:6px;overflow:auto;padding:10px 0}.nav a{white-space:nowrap;text-decoration:none;border-radius:999px;padding:7px 11px;font-size:.82rem}.nav a:hover,.nav a:focus{background:#e8dfcf;outline:none}
+    main{padding:30px 0 70px}.section{scroll-margin-top:72px;margin:0 0 26px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    h2{margin:0 0 8px;font:800 1.65rem/1.2 Georgia,serif}h3{margin:20px 0 7px;font-size:1rem}.lead{color:var(--muted);max-width:880px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric,.note{padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .metric b{display:block;font:800 1.8rem/1 Georgia,serif;color:var(--red)}.metric span,.small{color:var(--muted);font-size:.84rem}.tag{display:inline-block;border-radius:999px;padding:3px 8px;background:#eee5d7;font-size:.75rem;font-weight:750}
+    .ok{color:var(--green)}.warn{color:#8a5715}.risk{color:var(--red)}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+    .scroll{overflow:auto}.tree,.tree ul{list-style:none;margin:0;padding-left:18px}.tree{padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;font-family:ui-monospace,monospace;font-size:.84rem}.tree li{position:relative;padding:3px 0}.tree li::before{content:"";position:absolute;left:-12px;top:13px;width:8px;border-top:1px solid #b7ae9e}.tree strong{color:var(--blue)}
+    .diagram{width:100%;height:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#fff}.phase{border-left:4px solid var(--gold);padding:5px 0 5px 16px;margin:16px 0}.phase.done{border-color:var(--green)}.phase h3{margin:0}.phase p{margin:4px 0;color:var(--muted)}
+    ul,ol{padding-left:20px}.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid;margin-bottom:6px}.decision{padding:15px;border-radius:14px;background:#fbf4e4;border:1px solid #e3c98c}.button-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+    button{border:0;border-radius:10px;padding:11px 15px;background:var(--red);color:#fff;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.08)}#copy-status{color:var(--muted);font-size:.84rem}
+    code{font:inherit;color:#684b1f;background:#efe6d7;border-radius:4px;padding:1px 4px}footer{color:var(--muted);padding:8px 0 35px;text-align:center}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.cols{columns:1}.section{padding:20px}.hero{padding-top:42px}table{min-width:760px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="eyebrow">Architecture proposal · implementation closeout</div>
+      <h1>จัดโครงสร้างตามพอร์ต โดยคงพฤติกรรมเดิมทุกจุด</h1>
+      <p>แผนที่อนุมัติแล้วสำหรับลดไฟล์ซ้ำ แยก frontend ตาม feature และจัดชั้น backend โดยไม่เปลี่ยนหน้าตา พอร์ต API schema dependency หรือข้อมูลในฐานข้อมูล</p>
+      <div class="meta"><span class="pill">วันที่ 2026-07-21</span><span class="pill">ผู้จัดทำ DocsAgent</span><span class="pill status">Implemented — Pending Final Verification</span></div>
+    </div>
+  </header>
+  <nav class="nav" aria-label="สารบัญ"><div class="shell">
+    <a href="#evidence">หลักฐาน</a><a href="#target">โครงสร้างเป้าหมาย</a><a href="#mapping">Mapping</a><a href="#phases">ลำดับงาน</a><a href="#preserve">ต้องคงไว้</a><a href="#gates">Gates</a><a href="#decisions">Owner decisions</a>
+  </div></nav>
+  <main class="shell">
+    <section class="section" id="evidence">
+      <h2>Historical pre-implementation findings</h2>
+      <p class="lead">ส่วนนี้เป็น snapshot ก่อน implementation วันที่ 2026-07-21 ใช้อธิบายเหตุผลของแผน ไม่ใช่ path อ้างอิงสำหรับ source ปัจจุบัน</p>
+      <div class="grid">
+        <div class="metric"><b>59 + 39</b><span>tracked changes + untracked entries; มีความเสี่ยงทับงานเดิม</span></div>
+        <div class="metric"><b>3,801</b><span>บรรทัดใน App.jsx, GroupApp.jsx และ Group3App.jsx รวมกัน</span></div>
+        <div class="metric"><b>11,791</b><span>บรรทัด CSS ใน styles หลัก 3 ไฟล์</span></div>
+      </div>
+      <ul>
+        <li>frontend ชุดเดียว build เป็น 6 container ด้วย <code>VITE_GROUP_ID</code>; Group 3 มี story app เฉพาะ</li>
+        <li>คู่ Navbar, Footer, ThreeBackdrop และ Toast ใน <code>components_legacy</code> เป็น byte-identical กับ canonical copy</li>
+        <li>ก่อน refactor มี shim/dead copies และ tree บทเรียนเก่า; implementation เก็บ legacy units แบบไม่ import ไว้ใต้ Central surface</li>
+        <li>ก่อน refactor governance ระบุ React 18 และ backend ยังไม่มี test script; ปัจจุบันระบุ React 19.2.7/Vite 8 และมี <code>npm test</code></li>
+        <li>เอกสารยังบอก progress API ใช้งาน แต่ server คืน 410; README บอก DB host port 5541 แต่ compose ไม่ expose</li>
+        <li>ก่อน refactor เอกสารและ scripts กระจายอยู่ใน path เก่า; ปัจจุบันจัดหมวดใต้ <code>docs/</code> และ <code>scripts/{data,dev,media,test}</code></li>
+      </ul>
+    </section>
+
+    <section class="section" id="target">
+      <h2>Target: port-oriented tree + shared layer</h2>
+      <ul class="tree">
+        <li><strong>apps/frontend/src</strong><ul>
+          <li>main.jsx — mount เท่านั้น</li><li>app/SurfaceLoader.jsx + surface-registry.js — registry mode 0-5</li>
+          <li>surfaces/<ul><li>central-8101/</li><li>group-1-8102/ ถึง group-5-8106/</li><li>group-3-8104/ — story/data/audio/CSS เฉพาะ</li></ul></li>
+          <li>shared/ — components, generic group portal, hooks, services, lib, data, types, styles</li>
+        </ul></li>
+        <li><strong>apps/backend/src</strong><ul><li>app.js · server.js · lib/ · middleware/</li><li>modules/ — 7 domains แยก route/controller/service/repository</li></ul></li>
+        <li><strong>database</strong> — init และ migrations คงลำดับเดิม</li>
+        <li><strong>docs · scripts · public/assets</strong> — แยก runtime, human docs และ tooling ชัดเจน</li>
+      </ul>
+      <svg class="diagram" viewBox="0 0 1000 250" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">โครงสร้าง runtime ที่ implement แล้ว</title><desc id="diagram-desc">พอร์ต frontend หกพอร์ตเข้า SurfaceLoader และ shared layer ก่อนเรียก backend แบบแบ่ง module และฐานข้อมูล</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8e7755"/></marker></defs>
+        <g font-family="system-ui" text-anchor="middle"><rect x="30" y="35" width="190" height="180" rx="18" fill="#f4ead9" stroke="#c8b89d"/><text x="125" y="65" font-weight="700">Frontend ports</text><text x="125" y="100">8101 · Hub</text><text x="125" y="128">8102–8106 · Groups</text><text x="125" y="156">8104 · Story variant</text><text x="125" y="185" fill="#6a6f66">same source / 6 builds</text>
+        <rect x="300" y="58" width="210" height="134" rx="18" fill="#eef3ed" stroke="#9fb5a3"/><text x="405" y="91" font-weight="700">SurfaceLoader + Registry</text><text x="405" y="124">surfaces + shared UI</text><text x="405" y="153">service / hook / config</text>
+        <rect x="590" y="58" width="190" height="134" rx="18" fill="#edf2f6" stroke="#9cb0c0"/><text x="685" y="91" font-weight="700">Backend 5101</text><text x="685" y="124">route → controller</text><text x="685" y="153">service → repository</text>
+        <rect x="860" y="82" width="110" height="86" rx="18" fill="#f7eae8" stroke="#cfa49e"/><text x="915" y="116" font-weight="700">PostgreSQL</text><text x="915" y="143">volume เดิม</text></g>
+        <path d="M220 125H292M510 125H582M780 125H852" fill="none" stroke="#8e7755" stroke-width="3" marker-end="url(#arrow)"/>
+      </svg>
+    </section>
+
+    <section class="section" id="mapping">
+      <h2>Exact mapping groups</h2>
+      <div class="scroll"><table><thead><tr><th>กลุ่ม</th><th>จาก</th><th>ไป</th><th>เงื่อนไข</th></tr></thead><tbody>
+        <tr><td>Boot</td><td>mode branching</td><td>main.jsx + app/SurfaceLoader.jsx + surface-registry.js</td><td>implemented; mode 0-5 คงเดิม</td></tr>
+        <tr><td>Hub</td><td>monolithic hub</td><td>surfaces/central-8101/{CentralApp,routes,utils,components}</td><td>implemented</td></tr>
+        <tr><td>Groups</td><td>monolithic generic group</td><td>shared/features/group-portal/ + port wrappers</td><td>implemented for 8102/03/05/06</td></tr>
+        <tr><td>Story</td><td>monolithic Group 3</td><td>surfaces/group-3-8104/{components,data,routes,audio,CSS}</td><td>implemented; asset URLs unchanged</td></tr>
+        <tr><td>Shared UI</td><td>scattered shared files</td><td>shared/components/{layout,three,ui}</td><td>implemented</td></tr>
+        <tr><td>Legacy</td><td>orphan unit source</td><td>surfaces/central-8101/legacy-units</td><td>retained without active imports</td></tr>
+        <tr><td>Backend</td><td>monolithic routes</td><td>app/server + modules/* route/controller/service/repository</td><td>implemented; contracts unchanged</td></tr>
+        <tr><td>Docs/tools</td><td>scattered paths</td><td>docs/* + scripts/{data,dev,media,test}</td><td>implemented; final audit pending</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="section" id="phases">
+      <h2>Sequential phases</h2>
+      <div class="phase done"><h3>0 — Safety & approved docs checkpoint</h3><p>บันทึก proposal/plan; inventory dirty tree; ห้าม stash/reset/commit งานของผู้อื่นโดยพลการ</p></div>
+      <div class="phase done"><h3>1 — Design freeze + port registry/wrappers</h3><p>เสร็จแล้วโดยคง behavior เดิม</p></div>
+      <div class="phase done"><h3>2 — Dedupe + mechanical frontend moves</h3><p>เสร็จแล้วและผ่าน build checkpoints</p></div>
+      <div class="phase done"><h3>3 — Frontend decomposition + legacy decision</h3><p>เสร็จแล้ว; legacy units ย้ายใต้ Central surface และยังไม่ถูก import</p></div>
+      <div class="phase done"><h3>4 — Backend layering</h3><p>เสร็จแล้วพร้อม Node tests และ contract verification</p></div>
+      <div class="phase done"><h3>5 — Docs, scripts, assets</h3><p>mechanical organization เสร็จแล้ว</p></div>
+      <div class="phase"><h3>6–8 — Governance, verification, review, closeout</h3><p>แก้ version/API/test documentation, รัน gates เต็ม, review และปิดแผนเมื่อผ่านทั้งหมดเท่านั้น</p></div>
+    </section>
+
+    <section class="section" id="preserve">
+      <h2>Preserve / Out of scope</h2>
+      <div class="grid">
+        <div class="note"><h3 class="ok">ต้องคงไว้</h3><ul><li>Ports 8101–8106 และ 5101</li><li><code>VITE_GROUP_ID</code>, <code>VITE_API_URL</code></li><li>proxy <code>/api</code>, <code>/health</code></li><li>API shape และ progress 410</li><li>DB volume, init order, migrations</li><li>public asset URLs และ UI ทุก breakpoint</li></ul></div>
+        <div class="note"><h3 class="risk">Out of scope</h3><ul><li>เปลี่ยน ports หรือ Docker service contract</li><li>เปลี่ยน API/schema</li><li>เพิ่ม/อัปเกรด dependencies</li><li>visual redesign หรือแก้เนื้อหา</li><li>reset DB / <code>down -v</code></li><li>เปลี่ยน auth/progress policy</li></ul></div>
+        <div class="note"><h3 class="warn">Dirty-tree rule</h3><p>ก่อน Phase 1 ต้องมี owner-approved baseline commit หรือ patch+manifest ที่กู้คืนได้ การ rename กว้าง ๆ ถูกห้ามจนกว่าจะระบุ ownership ของ 59 tracked changes และ 39 untracked entries แล้ว</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="gates">
+      <h2>Quality gates & rollback</h2>
+      <div class="cols"><ul>
+        <li>Frontend build: default และ <code>VITE_GROUP_ID=1..5</code></li><li>Backend: เพิ่ม test script แบบไม่เพิ่ม dependency แล้วรัน <code>npm test</code></li><li><code>docker compose config</code></li><li>API contract/status snapshots รวม progress 410</li><li>smoke: hub → ทุก group → lesson → quiz</li><li>visual comparison desktop/mobile และ reduced motion</li><li>import/orphan audit + public asset URL audit</li><li>ตรวจ docs links และ script paths</li>
+      </ul></div>
+      <p><strong>Rollback:</strong> หนึ่ง checkpoint ต่อ phase และต่อ mapping group; wrapper ต้องคงไว้จน consumers ย้ายครบ หาก gate ใดล้มเหลวให้ย้อนเฉพาะ checkpoint ล่าสุด ห้าม reset ทั้ง repository และห้ามแก้ DB volume เพื่อทำให้ test ผ่าน</p>
+    </section>
+
+    <section class="section" id="decisions">
+      <h2>Assumptions & owner decisions</h2>
+      <p class="lead"><strong>สมมติฐาน:</strong> เป็น structural refactor เท่านั้น, runtime working tree คือหลักฐานล่าสุด, ใช้ JavaScript เดิม, ไม่เพิ่ม dependency และการลบทุกกรณีต้องผ่าน two-pass import/URL audit</p>
+      <ol>
+        <li class="decision"><strong>Dirty baseline:</strong> อนุมัติ checkpoint ของงานปัจจุบันก่อน refactor หรือใช้ patch+manifest แยก? <em>แนะนำ owner-approved checkpoint commit.</em></li>
+        <li class="decision"><strong>Legacy units:</strong> extract เนื้อหาที่ไม่ซ้ำแล้วลบ legacy flow หรือเก็บ dormant? <em>แนะนำ extract → verify → ลบใน commit แยก.</em></li>
+        <li class="decision"><strong>Dead files/assets:</strong> prune หลัง audit หรือเก็บอีกหนึ่ง release? <em>แนะนำ manifest + owner sign-off + prune แยกจาก move.</em></li>
+      </ol>
+      <div class="button-row"><button id="copy-prompt" type="button">Copy as prompt</button><span id="copy-status" role="status" aria-live="polite">พร้อมส่งต่อให้ agent session ถัดไป</span></div>
+      <textarea id="handoff" hidden>อ่าน docs/proposals/2026-07-21-project-structure-refactor.html และ .agent/TASKS.md ก่อน closeout โครงสร้างถูก implement แล้วและรอ compatibility cleanup, final quality gates และ Final Review ห้ามเปลี่ยน ports, API/schema/dependencies, visual behavior, DB volume หรือ public asset URLs</textarea>
+    </section>
+  </main>
+  <footer class="shell">Implemented — Pending Final Verification · ยังไม่ปิดแผนจน final gates และ Final Review ผ่าน</footer>
+  <script>
+    const button=document.getElementById("copy-prompt"),status=document.getElementById("copy-status"),prompt=document.getElementById("handoff");
+    button.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(prompt.value);status.textContent="คัดลอก prompt แล้ว"}catch{prompt.hidden=false;prompt.select();document.execCommand("copy");prompt.hidden=true;status.textContent="คัดลอก prompt แล้ว"}});
+  </script>
+</body>
+</html>

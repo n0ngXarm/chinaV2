@@ -1,10 +1,87 @@
 services:
-  frontend:
+  central-frontend:
     build:
       context: ./apps/frontend
-    container_name: china-v2-frontend
+      args:
+        - VITE_API_URL=${VITE_API_URL:-}
+    container_name: china-v2-central-frontend
     ports:
       - "${FRONTEND_PORT:-8101}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+
+  group1-frontend:
+    build:
+      context: ./apps/frontend
+      args:
+        - VITE_GROUP_ID=1
+        - VITE_API_URL=${VITE_API_URL:-}
+    container_name: china-v2-group1-frontend
+    ports:
+      - "8102:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+
+  group2-frontend:
+    build:
+      context: ./apps/frontend
+      args:
+        - VITE_GROUP_ID=2
+        - VITE_API_URL=${VITE_API_URL:-}
+    container_name: china-v2-group2-frontend
+    ports:
+      - "8103:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+
+  group3-frontend:
+    build:
+      context: ./apps/frontend
+      args:
+        - VITE_GROUP_ID=3
+        - VITE_API_URL=${VITE_API_URL:-}
+    container_name: china-v2-group3-frontend
+    ports:
+      - "8104:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+
+  group4-frontend:
+    build:
+      context: ./apps/frontend
+      args:
+        - VITE_GROUP_ID=4
+        - VITE_API_URL=${VITE_API_URL:-}
+    container_name: china-v2-group4-frontend
+    ports:
+      - "8105:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+
+  group5-frontend:
+    build:
+      context: ./apps/frontend
+      args:
+        - VITE_GROUP_ID=5
+        - VITE_API_URL=${VITE_API_URL:-}
+    container_name: china-v2-group5-frontend
+    ports:
+      - "8106:80"
     depends_on:
       - backend
     restart: unless-stopped
@@ -19,7 +96,7 @@ services:
       NODE_ENV: production
       API_PORT: 5101
       DATABASE_URL: ${DATABASE_URL:-postgres://china_user:change-this-password@db:5432/china_v2}
-      CORS_ORIGIN: "*"
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
     ports:
       - "${API_PORT:-5101}:5101"
     depends_on:

@@ -1,0 +1,36 @@
+export const COPY = {
+  th: {
+    appTitle: "HuaYun 华韵学堂",
+    appSubtitle: "ศูนย์รวมบทเรียนภาษาจีน HSK 1 - HSK 3",
+    navHome: "หน้าแรก",
+    navLessons: "บทเรียนทั้งหมด",
+    navGroups: "กลุ่มโปรเจกต์",
+    navDashboard: "แดชบอร์ด",
+    learnVocab: "คำศัพท์",
+    learnGrammar: "ไวยากรณ์",
+    learnDialogue: "บทสนทนา",
+    quiz: "แบบทดสอบ",
+    score: "คะแนน",
+    submitQuiz: "ส่งแบบทดสอบ",
+    completed: "เสร็จสิ้น",
+    inProgress: "กำลังดำเนินการ",
+  },
+  zh: {
+    appTitle: "华韵学堂",
+    appSubtitle: "HSK 1 - HSK 3 汉语课程中心",
+    navHome: "首页",
+    navLessons: "所有课程",
+    navGroups: "项目小组",
+    navDashboard: "仪表板",
+    learnVocab: "词汇",
+    learnGrammar: "语法",
+    learnDialogue: "对话",
+    quiz: "测验",
+    score: "得分",
+    submitQuiz: "提交测验",
+    completed: "已完成",
+    inProgress: "进行中",
+  },
+};
+
+export default COPY;
