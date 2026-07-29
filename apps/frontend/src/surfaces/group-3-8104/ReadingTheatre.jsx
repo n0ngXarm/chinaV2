@@ -8,6 +8,26 @@ import { QteChallenge, SentenceChallenge } from "./components/challenges.jsx";
 import { SourceStamp } from "./components/layout.jsx";
 import { SceneBriefing } from "./components/story.jsx";
 
+function sceneTitle(scene, language) {
+  return { th: scene.titleTh, zh: scene.title, en: scene.title }[language];
+}
+
+function sceneSupportingTitle(scene, language, text) {
+  return { th: scene.title, zh: scene.titleTh, en: text.educationalUnavailable }[language];
+}
+
+function sceneContext(scene, language) {
+  return { th: scene.contextTh, zh: scene.context, en: scene.context }[language];
+}
+
+function sceneSupportingContext(scene, language, text) {
+  return { th: scene.context, zh: scene.contextTh, en: text.educationalUnavailable }[language];
+}
+
+function profileName(profile, language) {
+  return { th: profile.nameTh, zh: profile.hanzi, en: profile.pinyin }[language];
+}
+
 export function ReadingTheatre({ initialScene, language, navigate }) {
   const text = COPY[language];
   const [sceneIndex, setSceneIndex] = useState(initialScene);
@@ -37,15 +57,7 @@ export function ReadingTheatre({ initialScene, language, navigate }) {
   }, [sceneIndex]);
 
   useEffect(() => {
-    const voicePreloads = scene.lines.map((_, index) => {
-      const audio = new Audio(dialogueVoicePath(scene.id, index));
-      audio.preload = "metadata";
-      return audio;
-    });
-    return () => {
-      voicePreloads.forEach((audio) => { audio.removeAttribute("src"); audio.load(); });
-      stopChineseVoice();
-    };
+    return () => stopChineseVoice();
   }, [scene]);
 
   useEffect(() => {
@@ -88,19 +100,19 @@ export function ReadingTheatre({ initialScene, language, navigate }) {
         <div className="g3-rail-scenes">
           {STORY_SCENES.map((item, index) => (
             <button type="button" key={item.id} className={sceneIndex === index ? "active" : ""} onClick={() => selectScene(index)}>
-              <span>{item.number}</span><i>{item.glyph}</i><small>{language === "th" ? item.titleTh : item.title}</small>
+              <span>{item.number}</span><i>{item.glyph}</i><small>{sceneTitle(item, language)}</small>
             </button>
           ))}
         </div>
         <SourceStamp compact />
       </aside>
 
-      <section className="g3-reading-stage" aria-labelledby="g3-scene-title">
+      <section className="g3-reading-stage" aria-labelledby="g3-scene-title" data-source-ref={scene.sourceRef}>
         <header className="g3-stage-heading">
           <div>
-            <p>{text.stage} {scene.number} · {language === "th" ? scene.placeTh : scene.place}</p>
-            <h1 id="g3-scene-title">{language === "th" ? scene.titleTh : scene.title}</h1>
-            <strong>{language === "th" ? scene.title : scene.titleTh}</strong>
+            <p>{text.stage} {scene.number} · {{ th: scene.placeTh, zh: scene.place, en: scene.place }[language]}</p>
+            <h1 id="g3-scene-title">{sceneTitle(scene, language)}</h1>
+            <strong>{sceneSupportingTitle(scene, language, text)}</strong>
           </div>
           <div className="g3-stage-meta">
             <span>{text.sourcePage}<b>{scene.sourcePage}</b></span>
@@ -111,7 +123,7 @@ export function ReadingTheatre({ initialScene, language, navigate }) {
 
         <div className="g3-story-context">
           <span aria-hidden="true">地</span>
-          <div><strong>{language === "th" ? scene.contextTh : scene.context}</strong><p>{language === "th" ? scene.context : scene.contextTh}</p></div>
+          <div><strong>{sceneContext(scene, language)}</strong><p>{sceneSupportingContext(scene, language, text)}</p></div>
           <small>{scene.source}</small>
         </div>
 
@@ -122,9 +134,9 @@ export function ReadingTheatre({ initialScene, language, navigate }) {
             const voice = GROUP3_VOICE_PROFILES[character.profile];
             return (
               <div key={character.role}>
-                <img src={profile.image} alt="" />
+                <img src={profile.image} alt="" width="640" height="640" loading="lazy" decoding="async" />
                 <b>{character.role}</b>
-                <span><strong>{language === "th" ? profile.nameTh : profile.hanzi}</strong><small>{language === "th" ? profile.hanzi : profile.pinyin}</small><em className="g3-role-voice"><i className="fas fa-wave-square" aria-hidden="true" />{voice.label}</em></span>
+                <span><strong>{profileName(profile, language)}</strong><small>{{ th: profile.hanzi, zh: profile.pinyin, en: profile.hanzi }[language]}</small><em className="g3-role-voice"><i className="fas fa-wave-square" aria-hidden="true" />{voice.label}</em></span>
                 {index === 0 && <i aria-hidden="true">↔</i>}
               </div>
             );
@@ -144,19 +156,19 @@ export function ReadingTheatre({ initialScene, language, navigate }) {
             return (
               <article key={`${scene.id}-${index}`} className={`g3-dialogue-line role-${line.role.toLowerCase()}${index === lineIndex ? " is-current" : ""}`}>
                 <div className="g3-speaker-mark">
-                  {profile && <img src={profile.image} alt="" />}
+                  {profile && <img src={profile.image} alt="" width="640" height="640" loading="lazy" decoding="async" />}
                   <span>{line.role}</span>
-                  <strong>{language === "th" && profile ? profile.nameTh : line.speaker}</strong>
-                  <small>{language === "th" ? `${line.speaker} · ${line.pinyin}` : line.pinyin}</small>
+                  <strong>{profile ? profileName(profile, language) : line.speaker}</strong>
+                  <small>{{ th: `${line.speaker} · ${line.pinyin}`, zh: line.pinyin, en: line.speaker }[language]}</small>
                 </div>
                 <div className="g3-line-copy">
                   <button type="button" onClick={() => speakChinese(line.hanzi, { audioSrc, profileId: voiceProfile })} aria-label={`${text.speak}: ${line.hanzi} · ${voice.label}`} title={`${text.voiceCast} · ${voice.label}`}><i className="fas fa-volume-high" aria-hidden="true" /></button>
                   <strong>{line.hanzi}</strong><em>{line.reading}</em>
-                  {showTranslation && <div className="g3-line-translation"><span>{text.thaiMeaning}</span><p>{line.th}</p></div>}
+                  {showTranslation && <div className="g3-line-translation"><span>{text.thaiMeaning}</span><p>{{ th: line.th, zh: line.th, en: text.educationalUnavailable }[language]}</p></div>}
                 </div>
                 <figure className="g3-dialogue-visual">
-                  <img src={scene.image} alt={scene.imageAlt[language]} style={{ objectPosition: line.visual.focus }} />
-                  <figcaption><span>{language === "th" ? "ภาพช่วยจำ" : "视觉记忆"}</span><strong>{language === "th" ? line.visual.th : line.visual.zh}</strong><small>{language === "th" ? line.visual.zh : line.visual.th}</small></figcaption>
+                  <img src={scene.image} alt={scene.imageAlt[language]} width="1400" height="900" loading="lazy" decoding="async" style={{ objectPosition: line.visual.focus }} />
+                  <figcaption><span>{text.visualMemory}</span><strong>{{ th: line.visual.th, zh: line.visual.zh, en: line.visual.zh }[language]}</strong><small>{{ th: line.visual.zh, zh: line.visual.th, en: text.educationalUnavailable }[language]}</small></figcaption>
                 </figure>
               </article>
             );
@@ -186,7 +198,7 @@ export function ReadingTheatre({ initialScene, language, navigate }) {
 
       <aside className="g3-sentence-lens" aria-label={text.currentLine}>
         <p>{text.currentLine}</p>
-        {currentLine ? <><strong>{currentLine.hanzi}</strong><em>{currentLine.reading}</em>{showTranslation && <div className="g3-lens-translation"><span>{text.thaiMeaning}</span><b>{currentLine.th}</b></div>}<button type="button" onClick={() => speakChinese(currentLine.hanzi, { audioSrc: dialogueVoicePath(scene.id, lineIndex), profileId: currentVoiceProfile })}><i className="fas fa-volume-high" aria-hidden="true" /><span>{text.speak}<small>{currentVoice.label}</small></span></button></> : <span>…</span>}
+        {currentLine ? <><strong>{currentLine.hanzi}</strong><em>{currentLine.reading}</em>{showTranslation && <div className="g3-lens-translation"><span>{text.thaiMeaning}</span><b>{{ th: currentLine.th, zh: currentLine.th, en: text.educationalUnavailable }[language]}</b></div>}<button type="button" onClick={() => speakChinese(currentLine.hanzi, { audioSrc: dialogueVoicePath(scene.id, lineIndex), profileId: currentVoiceProfile })}><i className="fas fa-volume-high" aria-hidden="true" /><span>{text.speak}<small>{currentVoice.label}</small></span></button></> : <span>…</span>}
         <small>{scene.source}</small>
       </aside>
 
@@ -195,5 +207,3 @@ export function ReadingTheatre({ initialScene, language, navigate }) {
     </main>
   );
 }
-
-

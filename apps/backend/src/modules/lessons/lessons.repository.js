@@ -23,6 +23,7 @@ export function findLessons({ book, group }) {
     `
       SELECT DISTINCT
         l.id, l.book_id, l.lesson_number, l.title_zh, l.title_th, l.page_start, l.sort_order,
+        gl.group_id AS group_id,
         (SELECT COUNT(*) FROM vocabulary v WHERE v.lesson_id = l.id)::int AS vocab_count,
         (SELECT COUNT(*) FROM grammar_points gp WHERE gp.lesson_id = l.id)::int AS grammar_count,
         (SELECT COUNT(*) FROM dialogues d WHERE d.lesson_id = l.id)::int AS dialogue_count,
@@ -41,11 +42,13 @@ export function findLessonsByLevel(level) {
     `
       SELECT
         l.id, l.book_id, l.lesson_number, l.title_zh, l.title_th, l.page_start, l.sort_order,
+        gl.group_id AS group_id,
         (SELECT COUNT(*) FROM vocabulary v WHERE v.lesson_id = l.id)::int AS vocab_count,
         (SELECT COUNT(*) FROM grammar_points gp WHERE gp.lesson_id = l.id)::int AS grammar_count,
         (SELECT COUNT(*) FROM dialogues d WHERE d.lesson_id = l.id)::int AS dialogue_count,
         (SELECT COUNT(*) FROM quiz_questions qq WHERE qq.lesson_id = l.id)::int AS quiz_count
       FROM lessons l
+      LEFT JOIN group_lessons gl ON gl.lesson_id = l.id
       WHERE l.book_id = $1
       ORDER BY l.sort_order ASC
     `,

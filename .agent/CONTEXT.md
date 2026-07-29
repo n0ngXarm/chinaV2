@@ -17,34 +17,73 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 - **Communication language:** Thai (ภาษาไทย)
 - **Project Scale Profile:** Standard Fullstack (Multi-container Web Application)
 - **Status:** In Development
-- **Last updated:** 2026-07-21 by DocsAgent
+- **Last updated:** 2026-07-29 by DocsAgent
 
 ## Tech stack
 - **Frontend:** React 19.2.7 + Vite 8.1.1 + GSAP 3.15 + Three.js 0.185 + Tailwind CSS 3.4 (อยู่ใน `apps/frontend`)
 - **Backend:** Express.js API + PostgreSQL `pg` client (อยู่ใน `apps/backend`)
 - **Database:** PostgreSQL 16 (ใน Docker Compose, volume persistent, SQL schema ใน `database/init` และ `database/migrations`)
-- **Containerization / Deployment:** Docker Compose (6 Frontend services ports 8101-8106, 1 Backend service port 5101, PostgreSQL port 5432)
-- **Testing & Tooling:** Node built-in test runner (`apps/backend/tests`, 23/23 ณ Phase 4), smoke test (`scripts/test/smoke-test.mjs`), DB viewer (`scripts/data/db-viewer.py`)
+- **Containerization / Deployment:** Docker Compose (gateway port 8101, 6 port-owned Nginx frontend services, Express backend port 5101, PostgreSQL 16, และ Cloudflare tunnel/origin pair ใน profile `production`)
+- **Testing & Tooling:** Node built-in tests (`apps/backend/tests`, `apps/frontend/tests`), smoke test (`scripts/test/smoke-test.mjs`), DB viewer (`scripts/data/db-viewer.py`)
 
 ## Scope boundaries
 ### In scope
 - [x] Central Hub Dashboard (Port 8101) และ Group Frontend (Ports 8102-8106)
-- [x] Express Backend API (Port 5101) สำหรับ Dashboard, Groups, Lessons, Progress และ Quiz
+- [x] Express Backend API (Port 5101) สำหรับ Dashboard, Groups, Lessons และ Quiz; Progress API ปิดใช้งานด้วย HTTP 410 และไม่เก็บข้อมูลผู้เรียน
 - [x] PostgreSQL Schema และ Seeds รองรับ HSK1 (15 บท), HSK2 (15 บท), HSK3 (18 บท) รวม 48 บท
-- [ ] เติมเนื้อหา vocabulary, grammar_points, dialogues, quiz_questions & quiz_options ครบทั้ง 48 บท (ปัจจุบัน seed รายละเอียดสมบูรณ์แล้วใน HSK1 L10 ของกลุ่ม 3)
-- [ ] อัปเดตข้อมูลสมาชิกจริง (17 คน) และ task progress สำหรับทุกกลุ่ม (1-5)
-- [ ] ตรวจสอบชื่อบท placeholder เช่น `(อ่านไม่ชัด)` หรือ `(เกี่ยวกับ...)` ใน catalog
-- [ ] ตรวจสอบและทดสอบ Responsive UI และ Quiz Flow หลังเติมข้อมูล
+- [x] เติมเนื้อหา vocabulary, grammar_points, dialogues, quiz_questions & quiz_options ครบทั้ง 48 บท (สรุปและสร้างข้อมูลสมบูรณ์แล้ว)
+- [x] อัปเดตข้อมูลสมาชิกจริง (17 คน) และ task progress สำหรับทุกกลุ่ม (1-5)
+- [x] ตรวจสอบชื่อบท placeholder เช่น `(อ่านไม่ชัด)` หรือ `(เกี่ยวกับ...)` ใน catalog (แก้ไขถูกต้องตาม HSK PDF)
+- [x] ตรวจสอบและทดสอบ Responsive UI และ Quiz Flow หลังเติมข้อมูล (ทดสอบ smoke test & integration tests ผ่าน 100%)
 
 ### Out of scope — requires explicit approval before any action
 - [X] การลบหรือ reset database volume ใน production/main โดยไม่ได้รับอนุญาต (ห้าม `docker compose down -v` โดยไม่ backup)
 - [X] การเปลี่ยนโครงสร้าง Port หลัก (8101-8106, 5101) โดยไม่แจ้งทีม
 
 ## Current state snapshot
-**Last action:** จัดเตรียมระบบเสียงตัวละครในหน้าบทสนทนา (Dialogues) เจนเสียง Neural ด้วย edge-tts รวม 18 เสียงแยกชาย/หญิงสำหรับกลุ่ม 5 และพัฒนาปุ่มกดฟังเสียงในหน้ารายละเอียดบทเรียนของกลุ่มต่างๆ พร้อมระบบจำลองเสียงของเบราว์เซอร์แยกเสียงชาย/หญิงเป็น fallback เรียบร้อยแล้ว
-**Known issues:** oversized JSON ยังคืน HTTP 500 ตาม contract ปัจจุบัน (nonblocking follow-up); เนื้อหาไวยากรณ์และแบบทดสอบของบทเรียนส่วนใหญ่ยังรอการป้อนข้อมูลเพิ่มเติม
-**Next recommended action:** ดำเนินการทดสอบผู้ใช้ (User Testing) บนพอร์ตของแต่ละกลุ่มเพื่อดูการทำงานของเสียงพูด และป้อนข้อมูลส่วนอื่นๆ ต่อไป
-**Do NOT start until:** none
+**Last action:** ปรับคู่มือ deployment/tunnel, `.env.example`, architecture และ task handoff ให้ตรงกับ Compose source ปัจจุบัน โดยยังไม่มีการ deploy, restart production หรือรัน migration
+**Known issues:** Source hardening และ privacy remediation ยังรอ final TestAgent/ReviewAgent gates; production database เดิมยังไม่ได้รัน migration `007–009`; optional group subdomains ต้องตรวจ DNS จริงก่อนประกาศใช้งาน
+**Next recommended action:** ให้ TestAgent ตรวจ documentation/config examples ร่วมกับ final dependency, CORS, Compose และ migration gates แล้วส่ง ReviewAgent ตัดสินผลก่อนขออนุมัติ production แยกต่างหาก
+**Do NOT start until:** ห้ามรัน production migration, restart/recreate production หรือ deploy จนกว่าจะมี backup ที่ตรวจสอบแล้วและได้รับ explicit approval สำหรับการกระทำนั้น
+
+## Design tokens
+
+### Production performance brief
+Type: editorial learning platform
+Density: balanced · Hierarchy: typography-first · Motion: expressive on capable desktop, functional on mobile/low-power
+Patterns: top rail, full-screen reading flow, media hero · Accent: structural + primary action · Raw moment: one paper-grain wash only · Note: preserve each group's narrative identity while progressively reducing rendering cost
+
+### No-regression contract
+- Preserve the existing light/dark palettes, serif-led hierarchy, five group identities, book-cover colors/titles, illustrations, dialogue/audio controls, language switch, routes, reading order, keyboard access, and the full-screen Group 3 reading flow.
+- Optimization must not remove learning content or interaction. CSS/DOM book controls remain the accessible source of truth whenever WebGL is delayed, paused, unavailable, or intentionally disabled.
+- Reserve media dimensions before load; theme/font/image swaps must not move controls or reading content. Reduced effects may change fidelity, not layout, copy, navigation, or task completion.
+
+### Measurable production budgets
+| Area | Budget / acceptance target |
+|---|---|
+| Core Web Vitals (75th percentile) | Mobile LCP <= 2.5 s; desktop LCP <= 2.0 s; CLS <= 0.05; INP <= 200 ms |
+| Critical shell | HTML + critical CSS + route JS <= 180 KiB compressed; primary content must render without waiting for Three.js or webfonts |
+| First-view transfer by LCP | Cap at 650 KiB desktop, 450 KiB standard mobile, and 250 KiB for Save-Data/low-end mode, all compressed and excluding user-triggered audio |
+| Three.js payload | Shared Three.js + initial scene module <= 150 KiB compressed and deferred until after primary content; no duplicate Three.js runtime per route |
+| Fonts | <= 160 KiB compressed in the first view; at most two font families on the critical path; `font-display: swap`; system fallback must preserve line boxes |
+| Images | LCP image <= 300 KiB desktop / 180 KiB mobile; other first-view raster images <= 160 KiB each; avatar/character thumbnails <= 80 KiB each; explicit width/height or `aspect-ratio` required |
+| Favicon | <= 32 KiB for the browser favicon; larger install icons must be separately sized and must not be requested as the page favicon |
+| Audio | No MP3 preload beyond metadata; fetch voice audio only after intent/user action; stop playback on route exit |
+| Runtime memory | WebGL allocation target <= 96 MiB desktop and <= 48 MiB mobile; active rendering contexts <= 2 desktop and <= 1 mobile |
+
+### Adaptive Three.js tiers
+| Tier | Frame/DPR budget | Preserved fidelity | Allowed degradation |
+|---|---|---|---|
+| Capable desktop | 60 fps target (16.7 ms/frame), scripting <= 4 ms/frame, DPR <= 1.75 | Up to 20 floating characters, 160 particles, pointer parallax, interactive book motion | Shadows limited to the foreground bookshelf; no invisible/offscreen rendering |
+| Standard mobile/tablet | 30 fps floor (33.3 ms/frame), scripting <= 8 ms/frame, DPR <= 1.25 | Book selection and cover identity remain fully interactive | Up to 10 characters and 64 particles; backdrop antialiasing/shadows disabled; motion amplitude may be halved |
+| Low-end or `Save-Data` | Primary content first; DPR <= 1; no continuous backdrop loop | Complete DOM/CSS reading and book-selection controls | CSS backdrop instead of animated WebGL; zero particles/shadows; bookshelf may render one static frame or animate at <= 20 fps only during direct interaction |
+| `prefers-reduced-motion` | Zero continuous animation | Static composed scene or CSS fallback with all controls/content intact | No float, parallax, particle drift, stagger, or camera motion |
+| Hidden/offscreen | 0 fps within 250 ms | State retained for return | Pause RAF/animation loop and media; resume only when visible/intersecting |
+
+### Loading policy
+- Render the route shell, title, navigation, and primary lesson content first. Initialize decorative Three.js work during idle time or near intersection, with a CSS fallback visible immediately.
+- Only the actual LCP image may use eager/high-priority loading. All below-fold scene art and character media use lazy loading plus asynchronous decoding; responsive variants must match the rendered dimensions.
+- Local build snapshot before optimization: critical central shell is approximately 121 KiB gzip; immediate Three.js/background payload adds approximately 131 KiB gzip. The current favicon is 1,349,865 bytes and several source rasters exceed 1 MiB, so those assets are outside the budgets above.
 
 
 
@@ -108,9 +147,13 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 |---|---|---|
 | `POSTGRES_USER` | DB user | Yes |
 | `POSTGRES_PASSWORD` | DB password | Yes |
-| `POSTGRES_DB` | Database name (`chinav2`) | Yes |
+| `POSTGRES_DB` | Database name | Yes |
 | `DATABASE_URL` | DB connection string | Yes |
-| `PORT` | Backend API port (`5101`) | Yes |
+| `FRONTEND_PORT` | Host-facing gateway port (`8101`) | Optional; defaults to 8101 |
+| `API_PORT` | Loopback backend API port (`5101`) | Optional; defaults to 5101 |
+| `VITE_API_URL` | Frontend API override; blank uses same-origin `/api` | Optional |
+| `CORS_ORIGIN` | Explicit comma-separated browser-origin allowlist | Recommended; source default is explicit, never `*` |
+| `CLOUDFLARE_TUNNEL_TOKEN` | Cloudflare Tunnel credential | Production profile only |
 
 ---
 
@@ -121,13 +164,15 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 | WORKFLOW.md | /.agent/WORKFLOW.md | 2026-07-20 |
 | DESIGN.md | /.agent/DESIGN.md | 2026-07-20 |
 | STRUCTURE.md | /.agent/STRUCTURE.md | 2026-07-21 |
-| TASKS.md | /.agent/TASKS.md | 2026-07-21 |
+| TASKS.md | /.agent/TASKS.md | 2026-07-29 |
 | ARCHITECTURE.md | /.agent/ARCHITECTURE.md | 2026-07-21 |
 | API.md | /.agent/API.md | 2026-07-21 |
 | TESTING.md | /.agent/TESTING.md | 2026-07-21 |
-| Architecture guide | /docs/guides/architecture.md | 2026-07-21 |
+| Architecture guide | /docs/guides/architecture.md | 2026-07-29 |
 | Ports guide | /docs/guides/ports.md | 2026-07-21 |
-| Deployment guide | /docs/guides/deployment.md | 2026-07-21 |
+| Deployment guide | /docs/guides/deployment.md | 2026-07-29 |
+| Cloudflare Tunnel guide | /docs/guides/cloudflare-tunnel-setup.md | 2026-07-29 |
+| InfraAgent role | /.agent/agents/InfraAgent.md | 2026-07-29 |
 | Project structure refactor proposal (Implemented — Pending Final Verification) | /docs/proposals/2026-07-21-project-structure-refactor.html | 2026-07-21 |
 
 ---
@@ -143,5 +188,13 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 | 2026-07-21 | DocsAgent | Reconciled project documentation and governance with the implemented port-owned frontend surfaces, modular backend, moved docs/scripts, API contracts, and test commands; final gates remain pending |
 | 2026-07-21 | Antigravity | Cleaned up obsolete directories and generated/seeded standard HSK 1-3 vocabularies (258 words) across all 48 lessons |
 | 2026-07-21 | Antigravity | Generated 18 edge-tts neural voices for Group 5, implemented dialogue play buttons in LessonDetail, and added gender-matched browser TTS fallbacks |
-
-
+| 2026-07-27 | Antigravity | Combined 6 frontend Docker containers into a single `china-v2-frontend` Nginx service routing ports 8101-8106, reducing resource footprint |
+| 2026-07-27 | Antigravity | Added dev-mode alert triggers in Central and Group portals to guide local port redirection |
+| 2026-07-27 | Antigravity | Fixed BookReader classname bugs, mapped real database lessons to bookshelf index, and enabled direct lesson deep linking with smooth hover animations |
+| 2026-07-27 | Antigravity | Simplified bookshelf to only show 5 unit books and cleaned up unused filters tab UI |
+| 2026-07-27 | Antigravity | Seeded detailed HSK lessons data (dialogues, grammar, quizzes) for all 48 lessons and updated all 5 group tasks, passing 100% tests |
+| 2026-07-27 | Antigravity | Implemented "AI Speech Battle" game for Group 1 with interactive onboarding, simulated speech input, and high-quality character/arena assets, passing 100% tests |
+| 2026-07-27 | Antigravity | Added custom animated LessonCover for Group 1 based on the martial arts assets and Shifu dialog, matching the aesthetic quality of Group 3 |
+| 2026-07-29 | ScaffoldAgent | Added a narrowly scoped InfraAgent for Docker Compose, Nginx, Cloudflare Tunnel runtime, healthchecks, resource limits, and controlled production deployment operations |
+| 2026-07-29 | DesignAgent | Recorded the production performance brief, no-regression visual contract, adaptive Three.js tiers, and measurable CWV/transfer/asset budgets; handed infrastructure optimization to InfraAgent |
+| 2026-07-29 | DocsAgent | Aligned public environment examples, deployment/tunnel runbooks, anonymous/no-progress architecture notes, and the active-plan handoff with the hardened Compose source; production was not executed |

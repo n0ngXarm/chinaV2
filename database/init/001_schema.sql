@@ -122,16 +122,6 @@ CREATE TABLE IF NOT EXISTS deployment_status (
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- ความคืบหน้าผู้เรียน ใช้ร่วมกันระหว่างเว็บศูนย์กลางและเว็บกลุ่มทุกพอร์ต
-CREATE TABLE IF NOT EXISTS learner_progress (
-  learner_id  TEXT NOT NULL,
-  lesson_id   TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
-  completed   BOOLEAN NOT NULL DEFAULT false,
-  score       INTEGER CHECK (score IS NULL OR score >= 0),
-  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY (learner_id, lesson_id)
-);
-
 -- ============================================================
 -- Indexes
 -- ============================================================
@@ -144,5 +134,25 @@ CREATE INDEX IF NOT EXISTS idx_grammar_lesson       ON grammar_points(lesson_id)
 CREATE INDEX IF NOT EXISTS idx_dialogues_lesson     ON dialogues(lesson_id);
 CREATE INDEX IF NOT EXISTS idx_quiz_questions_lesson ON quiz_questions(lesson_id);
 CREATE INDEX IF NOT EXISTS idx_group_tasks_group    ON group_tasks(group_id);
-CREATE INDEX IF NOT EXISTS idx_learner_progress_lesson ON learner_progress(lesson_id);
-CREATE INDEX IF NOT EXISTS idx_learner_progress_updated ON learner_progress(learner_id, updated_at DESC);
+
+-- ============================================================
+-- Issue Reports (User Feedback/Bugs)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS issue_reports (
+  id          BIGSERIAL PRIMARY KEY,
+  category    TEXT NOT NULL
+              CONSTRAINT issue_reports_category_check
+              CHECK (category IN ('bug', 'content', 'design', 'suggestion')),
+  severity    TEXT NOT NULL
+              CONSTRAINT issue_reports_severity_check
+              CHECK (severity IN ('low', 'medium', 'high')),
+  description TEXT NOT NULL
+              CONSTRAINT issue_reports_description_length_check
+              CHECK (char_length(btrim(description)) BETWEEN 10 AND 4000),
+  steps       TEXT
+              CONSTRAINT issue_reports_steps_length_check
+              CHECK (steps IS NULL OR char_length(btrim(steps)) <= 3000),
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_issue_reports_created ON issue_reports(created_at DESC);

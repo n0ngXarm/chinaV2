@@ -22,9 +22,16 @@ export default function Footer({ language, unitId = null }) {
         </div>
 
         <div className={`grid gap-4 ${isUnitFooter ? "max-w-2xl" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
-          {visibleCreditGroups.map((creditGroup) => (
+          {visibleCreditGroups.map((creditGroup) => {
+            const groupNumber = CREDIT_GROUPS.indexOf(creditGroup) + 1;
+            const groupLabel = {
+              th: creditGroup.group,
+              zh: `第 ${groupNumber} 组`,
+              en: `Group ${groupNumber}`,
+            }[language];
+            return (
             <section key={creditGroup.group} className="rounded-lg border border-white/10 bg-white/[0.035] p-4">
-              <h2 className="mb-3 text-sm font-bold text-gold">{language === "zh" ? `第 ${CREDIT_GROUPS.indexOf(creditGroup) + 1} 组` : creditGroup.group}</h2>
+              <h2 className="mb-3 text-sm font-bold text-gold">{groupLabel}</h2>
               <ol className="space-y-2 text-sm text-muted">
                 {creditGroup.members.map((member, index) => (
                   <li key={member} className="flex gap-2 leading-relaxed">
@@ -34,7 +41,8 @@ export default function Footer({ language, unitId = null }) {
                 ))}
               </ol>
             </section>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">

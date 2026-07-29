@@ -1,19 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { Toast } from "../../shared/components/index.js";
+import { ScrollReveal, Toast } from "../../shared/components/index.js";
 import { Footer, Navbar } from "../../shared/components/layout/index.js";
 import { parseRoute } from "./central.routes.js";
 import {
   AboutDetail,
   DictionaryDetail,
+  FeatureCards,
   FinalDetail,
   HeroSection,
   LearningBoard,
   PracticeDetail,
   ReviewDetail,
   SettingsDetail,
-  StatsBar,
   UnitDetail,
+  ReportDetail,
 } from "./components/index.js";
 
 const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
@@ -32,6 +33,7 @@ function App() {
   const [toast, setToast] = useState({ visible: false, message: "" });
   const [dashboard, setDashboard] = useState(null);
   const [projectGroups, setProjectGroups] = useState([]);
+  const [lessons, setLessons] = useState([]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -44,10 +46,15 @@ function App() {
         if (!response.ok) throw new Error(`Groups HTTP ${response.status}`);
         return response.json();
       }),
+      fetch(`${API_BASE}/api/lessons`, { signal: controller.signal }).then((response) => {
+        if (!response.ok) throw new Error(`Lessons HTTP ${response.status}`);
+        return response.json();
+      }),
     ])
-      .then(([dashboardData, groupsData]) => {
+      .then(([dashboardData, groupsData, lessonsData]) => {
         setDashboard(dashboardData);
         setProjectGroups(Array.isArray(groupsData) ? groupsData : []);
+        setLessons(Array.isArray(lessonsData) ? lessonsData : []);
       })
       .catch((error) => {
         if (error.name !== "AbortError") console.warn("Project data unavailable; using built-in current data.", error);
@@ -61,17 +68,28 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = language === "th" ? "th" : "zh-CN";
+    document.documentElement.lang = language === "th" ? "th" : language === "zh" ? "zh-CN" : "en";
   }, [language]);
 
   const closeToast = useCallback(() => setToast({ visible: false, message: "" }), []);
   const toggleTheme = useCallback(() => setTheme((current) => (current === "dark" ? "light" : "dark")), []);
-  const toggleLanguage = useCallback(() => setLanguage((current) => (current === "zh" ? "th" : "zh")), []);
+  const toggleLanguage = useCallback(() => setLanguage((current) => {
+    if (current === "th") return "zh";
+    if (current === "zh") return "en";
+    return "th";
+  }), []);
 
   const applyRoute = useCallback((route, scrollBehavior = "smooth") => {
     if (route.view === "unit" && route.unitId >= 1 && route.unitId <= 5) {
-      const targetPort = 8101 + route.unitId;
-      window.location.href = `${window.location.protocol}//${window.location.hostname}:${targetPort}/home/?theme=${theme}`;
+      if (import.meta.env.DEV) {
+        const targetPort = 8101 + route.unitId;
+        setToast({
+          visible: true,
+          message: `[Local Dev] ระบบจริงจะไปที่พอร์ต ${targetPort} (ในโหมดพัฒนา กรุณาเปลี่ยน VITE_GROUP_ID=${route.unitId} ใน Terminal เพื่อเข้ากลุ่ม)`
+        });
+        return;
+      }
+      window.location.href = `/group${route.unitId}/?theme=${theme}`;
       return;
     }
 
@@ -124,8 +142,15 @@ function App() {
   const goUnit = (id) => {
     const groupId = Number(id);
     if (!Number.isInteger(groupId) || groupId < 1 || groupId > 5) return;
-    const targetPort = 8101 + groupId;
-    window.location.href = `${window.location.protocol}//${window.location.hostname}:${targetPort}/home/?theme=${theme}`;
+    if (import.meta.env.DEV) {
+      const targetPort = 8101 + groupId;
+      setToast({
+        visible: true,
+        message: `[Local Dev] ระบบจริงจะไปที่พอร์ต ${targetPort} (ในโหมดพัฒนา กรุณาเปลี่ยน VITE_GROUP_ID=${groupId} ใน Terminal เพื่อเข้ากลุ่ม)`
+      });
+      return;
+    }
+    window.location.href = `/group${groupId}/?theme=${theme}`;
   };
 
   const goSubUnit = (unitId, subUnitId) => {
@@ -152,6 +177,10 @@ function App() {
     navigateTo("/settings");
   };
 
+  const goReport = () => {
+    navigateTo("/report");
+  };
+
   return (
     <div className="app-shell min-h-screen">
       <a className="app-skip-link" href="#main-content">
@@ -161,10 +190,8 @@ function App() {
         <Navbar
           currentView={view}
           onHome={goHome}
-          onUnits={goUnits}
           onAbout={goAbout}
-          onPractice={goPractice}
-          onDictionary={goDictionary}
+          onReport={goReport}
           onSettings={goSettings}
           theme={theme}
           onToggleTheme={toggleTheme}
@@ -172,15 +199,16 @@ function App() {
           onToggleLanguage={toggleLanguage}
         />
         <Toast message={toast.message} visible={toast.visible} onClose={closeToast} />
-        <main id="main-content" tabIndex="-1">
+        <main id="main-content" tabIndex="-1" className="relative z-20">
         <div key={`${view}-${selectedUnit ?? ""}-${selectedSubUnit ?? ""}`} className="route-transition">
         {view === "home" ? (
           <>
             <HeroSection onStart={goUnits} language={language} />
-            <StatsBar dashboard={dashboard} projectGroups={projectGroups} language={language} />
-            <div id="units-section">
+            <ScrollReveal animation="animate-fade-up"><FeatureCards language={language} /></ScrollReveal>
+            <ScrollReveal animation="animate-fade-up" delay={150}><div id="units-section">
               <LearningBoard
                 dashboard={dashboard}
+                lessons={lessons}
                 language={language}
                 theme={theme}
                 onSelectUnit={goUnit}
@@ -189,10 +217,10 @@ function App() {
                 onPractice={goPractice}
                 onDictionary={goDictionary}
               />
-            </div>
+            </div></ScrollReveal>
           </>
         ) : view === "unit" ? (
-          <UnitDetail
+          <ScrollReveal animation="animate-fade-up"><UnitDetail
             key={selectedUnit}
             unitId={selectedUnit}
             subUnitId={selectedSubUnit}
@@ -201,26 +229,29 @@ function App() {
             onProgressUpdate={() => {}}
             onToast={(message) => setToast({ visible: true, message })}
             language={language}
-          />
+          /></ScrollReveal>
         ) : view === "review" ? (
-          <ReviewDetail onBack={goHome} language={language} />
+          <ScrollReveal animation="animate-fade-up"><ReviewDetail onBack={goHome} language={language} /></ScrollReveal>
         ) : view === "final" ? (
-          <FinalDetail onBack={goHome} onToast={(message) => setToast({ visible: true, message })} language={language} />
+          <ScrollReveal animation="animate-fade-up"><FinalDetail onBack={goHome} onToast={(message) => setToast({ visible: true, message })} language={language} /></ScrollReveal>
         ) : view === "practice" ? (
-          <PracticeDetail onBack={goHome} onReview={goReview} onFinal={goFinal} language={language} />
+          <ScrollReveal animation="animate-fade-up"><PracticeDetail onBack={goHome} onReview={goReview} onFinal={goFinal} language={language} /></ScrollReveal>
         ) : view === "dictionary" ? (
-          <DictionaryDetail onBack={goHome} language={language} />
+          <ScrollReveal animation="animate-fade-up"><DictionaryDetail onBack={goHome} language={language} /></ScrollReveal>
+        ) : view === "report" ? (
+          <ScrollReveal animation="animate-fade-up"><ReportDetail onBack={goHome} language={language} /></ScrollReveal>
         ) : view === "about" ? (
-          <AboutDetail onBack={goHome} language={language} />
+          <ScrollReveal animation="animate-fade-up"><AboutDetail onBack={goHome} language={language} /></ScrollReveal>
         ) : view === "settings" ? (
-          <SettingsDetail
+          <ScrollReveal animation="animate-fade-up"><SettingsDetail
             onBack={goHome}
             onToggleTheme={toggleTheme}
             onToggleLanguage={toggleLanguage}
+            theme={theme}
             language={language}
-          />
+          /></ScrollReveal>
         ) : (
-          <AboutDetail onBack={goHome} language={language} />
+          <ScrollReveal animation="animate-fade-up"><AboutDetail onBack={goHome} language={language} /></ScrollReveal>
         )}
         </div>
         </main>
@@ -231,4 +262,3 @@ function App() {
 }
 
 export default App;
-

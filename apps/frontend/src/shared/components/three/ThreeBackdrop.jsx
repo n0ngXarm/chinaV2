@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { getBrowserAdaptiveThreePolicy } from "../../lib/adaptive-performance.js";
 
 const BACKDROP_PALETTES = {
   light: {
@@ -64,18 +65,20 @@ export default function ThreeBackdrop() {
   useEffect(() => {
     if (!containerRef.current) return undefined;
 
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return undefined;
-    const compactViewport = window.matchMedia?.("(max-width: 768px)").matches;
+    const policy = getBrowserAdaptiveThreePolicy();
+    if (!policy.allowDecorativeWebGL) return undefined;
 
     let frameId = 0;
     let disposed = false;
+    let running = false;
+    let intersectionObserver;
+    let visible = true;
     const container = containerRef.current;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: !compactViewport, alpha: true, powerPreference: "low-power" });
+      renderer = new THREE.WebGLRenderer({ antialias: !policy.mobile, alpha: true, powerPreference: "low-power" });
     } catch (error) {
       console.info("WebGL background disabled; using the CSS background.", error);
       container.classList.add("three-container-fallback");
@@ -88,7 +91,7 @@ export default function ThreeBackdrop() {
 
     camera.position.z = 30;
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, compactViewport ? 1.25 : 2));
+    renderer.setPixelRatio(policy.devicePixelRatio);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
@@ -111,7 +114,7 @@ export default function ThreeBackdrop() {
       let sceneTheme = activeBackdropTheme();
       let palette = BACKDROP_PALETTES[sceneTheme];
 
-      const visibleChars = compactViewport ? chars.slice(0, 10) : chars;
+      const visibleChars = chars.slice(0, policy.visibleCharacterCount);
 
       visibleChars.forEach((char, index) => {
         const texture = makeCharTexture(char, palette.chars[index % palette.chars.length]);
@@ -145,7 +148,7 @@ export default function ThreeBackdrop() {
         disposables.push(texture, material, geometry);
       });
 
-      const particleCount = compactViewport ? 64 : 160;
+      const particleCount = policy.particleCount;
       const particleGeometry = new THREE.BufferGeometry();
       const positions = new Float32Array(particleCount * 3);
 
@@ -201,10 +204,12 @@ export default function ThreeBackdrop() {
       disposables.push({ dispose: () => themeObserver.disconnect() });
 
       let previousFrame = performance.now();
-      const animate = () => {
+      let previousRender = 0;
+      const animate = (now) => {
+        if (!running || disposed || !visible || document.hidden) return;
         frameId = requestAnimationFrame(animate);
-        if (document.hidden) return;
-        const now = performance.now();
+        if (now - previousRender < policy.targetFrameMs) return;
+        previousRender = now;
         const elapsed = (now - startedAt) / 1000;
         const delta = Math.min((now - previousFrame) / 1000, 0.05);
         previousFrame = now;
@@ -233,7 +238,44 @@ export default function ThreeBackdrop() {
         renderer.render(scene, camera);
       };
 
-      animate();
+      const stopAnimation = () => {
+        running = false;
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+      };
+      const startAnimation = () => {
+        if (running || disposed || document.hidden || !visible) return;
+        running = true;
+        previousFrame = performance.now();
+        previousRender = 0;
+        frameId = requestAnimationFrame(animate);
+      };
+      const onVisibilityChange = () => {
+        if (document.hidden) stopAnimation();
+        else startAnimation();
+      };
+
+      if ("IntersectionObserver" in window) {
+        intersectionObserver = new IntersectionObserver(
+          ([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible) startAnimation();
+            else stopAnimation();
+          },
+          { rootMargin: "0px" },
+        );
+        intersectionObserver.observe(container);
+      }
+
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      disposables.push({
+        dispose: () => {
+          stopAnimation();
+          intersectionObserver?.disconnect();
+          document.removeEventListener("visibilitychange", onVisibilityChange);
+        },
+      });
+      startAnimation();
     };
 
     window.addEventListener("mousemove", onMouseMove);

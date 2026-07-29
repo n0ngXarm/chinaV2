@@ -24,7 +24,7 @@
 | --- | --- |
 | `GET /health` | ตรวจ backend และ database |
 | `GET /api/books` | รายชื่อหนังสือ HSK1-3 |
-| `GET /api/dashboard` | summary และ progress ของ 5 กลุ่ม |
+| `GET /api/dashboard` | summary และสถานะงานของ 5 กลุ่ม |
 | `GET /api/groups` | รายชื่อกลุ่มพร้อมสมาชิก |
 | `GET /api/groups/:groupId` | รายละเอียดกลุ่ม สมาชิก บทเรียน task และ deployment |
 | `GET /api/lessons` | รายชื่อบทเรียนทั้งหมด หรือ filter ด้วย `book`/`group` |
@@ -49,7 +49,9 @@ Schema หลักอยู่ที่ `database/init/001_schema.sql`, catalog
 - `quiz_questions`, `quiz_options`: แบบทดสอบ
 - `group_tasks`: งานของกลุ่ม
 - `deployment_status`: สถานะ deploy รายกลุ่ม
-- `learner_progress`: บทที่เรียนจบและคะแนนของ browser/ผู้เรียน
+- `issue_reports`: รายงานปัญหาแบบ anonymous เฉพาะข้อความ
+
+ระบบปัจจุบันไม่เก็บ progress ของผู้เรียน ตาราง legacy `learner_progress` ไม่ใช่ส่วนของ canonical schema และ migration `009_drop_learner_progress.sql` ใช้ลบตารางเดิมหลัง backup และการอนุมัติแบบ explicit เท่านั้น
 
 ## Data Flow
 
@@ -64,4 +66,4 @@ Schema หลักอยู่ที่ `database/init/001_schema.sql`, catalog
 
 - Migration `001_central_hub.sql` เป็น marker ของ schema รุ่นเก่าและไม่แก้ฐานข้อมูลแล้ว
 - PostgreSQL เปิดเฉพาะใน Docker network ไม่ expose port ออก host
-- `docker compose down -v` ลบข้อมูลทั้งหมด ใช้เฉพาะเมื่อตั้งใจทดสอบ fresh install และสำรองข้อมูลแล้ว
+- ห้ามใช้ `docker compose down -v` กับ production หรือฐานข้อมูลที่มีข้อมูลจริง; fresh-init runner มีไว้สำหรับ volume ใหม่ที่ว่างเท่านั้น ส่วนฐานข้อมูลเดิมต้องใช้ one-off migration หลัง backup และ explicit approval

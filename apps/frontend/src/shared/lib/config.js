@@ -1,3 +1,12 @@
+export const REPORT_CONFIG = Object.freeze({
+  categories: Object.freeze(["bug", "content", "design", "suggestion"]),
+  severities: Object.freeze(["low", "medium", "high"]),
+  descriptionMinChars: 10,
+  descriptionMaxChars: 4_000,
+  stepsMaxChars: 3_000,
+  maxPayloadBytes: 60 * 1024,
+});
+
 export const APP_CONFIG = {
   name: "HuaYun China-v2",
   subtitle: "เว็บไซต์เรียนภาษาจีนสำหรับโปรเจกต์กลุ่ม HSK1 - HSK3",
@@ -12,6 +21,7 @@ export const APP_CONFIG = {
     group4: 8105,
     group5: 8106,
   },
+  report: REPORT_CONFIG,
   theme: {
     bgBase: "#faf7f1",
     bgSurface: "#fffdf9",

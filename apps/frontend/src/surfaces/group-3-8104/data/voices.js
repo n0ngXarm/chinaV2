@@ -1,3 +1,5 @@
+import { group3AssetPath } from "../config.js";
+
 export const GROUP3_VOICE_PROFILES = {
   wang: {
     label: "Xiaoxiao",
@@ -31,7 +33,5 @@ export const GROUP3_VOICE_PROFILES = {
 
 
 export function dialogueVoicePath(sceneId, lineIndex) {
-  return `/assets/group3/voices/${sceneId}-${String(lineIndex + 1).padStart(2, "0")}.mp3`;
+  return group3AssetPath(`/assets/group3/voices/${sceneId}-${String(lineIndex + 1).padStart(2, "0")}.mp3`);
 }
-
-

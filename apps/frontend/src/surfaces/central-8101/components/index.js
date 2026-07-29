@@ -1,9 +1,7 @@
 export {
-  DeferredBookshelf,
-  FullBookReader,
+  FeatureCards,
   HeroSection,
   LearningBoard,
-  StatsBar,
 } from "./home.jsx";
 export {
   QuizSection,
@@ -24,5 +22,5 @@ export {
   RankingDetail,
   ReviewDetail,
   SettingsDetail,
+  ReportDetail,
 } from "./details.jsx";
-

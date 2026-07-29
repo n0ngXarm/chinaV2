@@ -1,9 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import "./group-3-story.css";
 
+import { ScrollReveal } from "../../shared/components/ui/index.js";
+import {
+  canonicalSurfaceLocation,
+  surfaceAssetPath,
+  surfaceHref,
+} from "../../shared/lib/surface-url.js";
 import { COPY } from "./data/copy.js";
 import { STORY_SCENES } from "./data/story.js";
 import { getInitialTheme, routeFromLocation } from "./group-3.routes.js";
+import { stopChineseVoice } from "./group-3.audio.js";
 import {
   ContentsPage,
   PrefacePage,
@@ -23,27 +30,55 @@ export default function Group3App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.experience = "group3-reading";
+    document.documentElement.style.setProperty(
+      "--g3-reading-background",
+      `url("${surfaceAssetPath(3, "/assets/group3/reading-background-v1.webp")}")`,
+    );
     return () => { delete document.documentElement.dataset.experience; };
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = language === "zh" ? "zh-CN" : "th";
+    document.documentElement.lang = { th: "th", zh: "zh-CN", en: "en" }[language];
   }, [language]);
+
+  useEffect(() => {
+    stopChineseVoice();
+    return () => stopChineseVoice();
+  }, [language, route.name, route.scene]);
 
   useEffect(() => {
     const sync = () => setRoute(routeFromLocation());
     const initial = routeFromLocation();
     setRoute(initial);
-    const canonicalUrl = new URL(window.location.href);
-    if (canonicalUrl.pathname === "/") canonicalUrl.pathname = "/home/";
-    history.replaceState({ ...(history.state || {}), g3: true }, "", `${canonicalUrl.pathname}${canonicalUrl.search}${canonicalUrl.hash}`);
+    const pathWithoutMount = window.location.pathname.replace(/^\/group3(?=\/|$)/i, "") || "/";
+    if (pathWithoutMount === "/") {
+      history.replaceState(
+        { ...(history.state || {}), g3: true },
+        "",
+        canonicalSurfaceLocation(3, "/home/", { theme: getInitialTheme() }),
+      );
+    } else {
+      history.replaceState(
+        { ...(history.state || {}), g3: true },
+        "",
+        canonicalSurfaceLocation(3, pathWithoutMount, {
+          hash: window.location.hash,
+          scene: initial.name === "reader" ? initial.scene + 1 : null,
+          theme: getInitialTheme(),
+        }),
+      );
+    }
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
 
   useEffect(() => {
     const text = COPY[language];
-    const sceneTitle = language === "th" ? STORY_SCENES[route.scene]?.titleTh : STORY_SCENES[route.scene]?.title;
+    const sceneTitle = {
+      th: STORY_SCENES[route.scene]?.titleTh,
+      zh: STORY_SCENES[route.scene]?.title,
+      en: text.educationalUnavailable,
+    }[language];
     const frontTitles = { preface: text.prefaceTitle, contents: text.contentsTitle, vocabulary: text.vocabularyTitle };
     const title = route.name === "reader" ? `${sceneTitle} · ${text.brand}` : route.name === "catalog" ? `${text.catalogTitle} · ${text.brand}` : frontTitles[route.name] ? `${frontTitles[route.name]} · ${text.brand}` : `${text.brand} · 华韵`;
     document.title = title;
@@ -52,18 +87,19 @@ export default function Group3App() {
   }, [language, route]);
 
   const navigate = (pathname, scene = null) => {
-    const url = new URL(window.location.href);
-    url.pathname = pathname;
-    url.search = "";
-    url.searchParams.set("theme", theme);
-    if (scene) url.searchParams.set("scene", String(scene));
-    history.pushState({ g3: true }, "", `${url.pathname}${url.search}`);
+    history.pushState(
+      { g3: true },
+      "",
+      canonicalSurfaceLocation(3, pathname, { scene, theme }),
+    );
     setRoute(routeFromLocation());
   };
 
   const centralHome = () => {
-    const port = window.location.port && window.location.port !== "80" && window.location.port !== "443" ? ":8101" : "";
-    window.location.href = `${window.location.protocol}//${window.location.hostname}${port}/?theme=${theme}`;
+    window.location.href = surfaceHref("central", "/", {
+      sourceGroupId: 3,
+      theme,
+    });
   };
 
   const content = useMemo(() => {
@@ -77,19 +113,22 @@ export default function Group3App() {
 
   return (
     <div className="g3-story-shell">
-      <a className="g3-skip-link" href="#g3-main">{language === "th" ? "ไปยังเนื้อหา" : "跳到内容"}</a>
+      <a className="g3-skip-link" href="#g3-main">{COPY[language].skip}</a>
       <StoryHeader
         route={route}
         theme={theme}
         language={language}
         onTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")}
-        onLanguage={() => setLanguage((value) => value === "th" ? "zh" : "th")}
+        onLanguage={() => setLanguage((current) => {
+          if (current === "th") return "zh";
+          if (current === "zh") return "en";
+          return "th";
+        })}
         onHome={() => navigate("/home/")}
         onCentral={centralHome}
       />
-      <div id="g3-main" tabIndex="-1">{content}</div>
+      <div id="g3-main" tabIndex="-1"><ScrollReveal animation="animate-fade-up">{content}</ScrollReveal></div>
       {route.name !== "reader" && route.name !== "catalog" && <StoryFooter language={language} />}
     </div>
   );
 }
-

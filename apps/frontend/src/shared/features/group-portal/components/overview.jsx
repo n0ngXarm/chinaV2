@@ -14,8 +14,10 @@ export function HskBook({ level, lessons, onSelect, language }) {
     glyph: "学",
     labelTh: text.bookFallback,
     labelZh: text.bookFallback,
+    labelEn: text.bookFallback,
     chinese: "中文学习",
   };
+  const localizedBookLabel = { th: book.labelTh, zh: book.labelZh, en: book.labelEn }[language];
   const ready = lessons.filter((lesson) => contentCount(lesson) > 0).length;
 
   return (
@@ -30,7 +32,7 @@ export function HskBook({ level, lessons, onSelect, language }) {
         <span className="home-book-series">华韵 · NEW HSK COURSE</span>
         <span className="home-book-glyph" aria-hidden="true">{book.glyph}</span>
         <span className="home-book-title"><span className="home-book-overline">{text.bookOverline}</span><strong>HSK <b>{book.number}</b></strong></span>
-        <span className="home-book-theme"><b>{book.chinese}</b><span className="home-book-subtitle">{language === "zh" ? book.labelZh : book.labelTh}</span></span>
+        <span className="home-book-theme"><b>{book.chinese}</b><span className="home-book-subtitle">{localizedBookLabel}</span></span>
         <span className="home-book-progress"><b>{lessons.length}</b> {text.lessons} <i>·</i> {text.readyCount} <b>{ready}</b></span>
         <span className="home-book-open">{text.openBook} <i aria-hidden="true">→</i></span>
       </span>
@@ -49,6 +51,16 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
     return [...result.entries()];
   }, [group.lessons]);
   const available = (group.lessons || []).filter((lesson) => contentCount(lesson) > 0);
+  const localizedGroupTitle = {
+    th: group.theme || meta.labelTh,
+    zh: meta.labelZh,
+    en: meta.labelEn,
+  }[language];
+  const lessonSubtitle = (lesson) => ({
+    th: lesson.title_th || text.translationPending,
+    zh: LESSON_COVER_META[lesson.id]?.pinyin || text.practicalLesson,
+    en: text.educationalUnavailable,
+  })[language];
 
   if (meta.visual !== "market") {
     return (
@@ -56,7 +68,7 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
         <section className="group-hero standard-group-hero" style={{ "--group-accent": meta.color }}>
           <div className="group-hero-copy">
             <p className="group-eyebrow">HUAYUN LEARNING GROUP · {String(groupId).padStart(2, "0")}</p>
-            <h1><span>{meta.glyph}</span>{language === "zh" ? meta.labelZh : (group.theme || meta.labelTh)}</h1>
+            <h1><span>{meta.glyph}</span>{localizedGroupTitle}</h1>
             <p>{text.standardHeroDescription}</p>
             <div className="group-facts">
               <span><b>{group.lessons?.length || 0}</b> {text.plannedLessons}</span>
@@ -74,15 +86,18 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
           </div>
           <div className="level-grid">
             {levels.map(([level, lessons]) => {
-              const book = HSK_BOOK_META[level] || { number: level.replace("HSK", ""), labelTh: text.bookFallback, labelZh: text.bookFallback };
+              const book = HSK_BOOK_META[level] || { number: level.replace("HSK", ""), labelTh: text.bookFallback, labelZh: text.bookFallback, labelEn: text.bookFallback };
               const ready = lessons.filter((lesson) => contentCount(lesson) > 0).length;
+              const totalVocab = lessons.reduce((sum, l) => sum + (l.vocabulary?.length || 0), 0);
+              const localizedBookLabel = { th: book.labelTh, zh: book.labelZh, en: book.labelEn }[language];
               return (
                 <button className="level-card" type="button" key={level} onClick={() => onSelectLevel(level)} aria-label={text.bookAria(level, lessons.length, ready)}>
                   <span className="level-index">{book.number}</span>
                   <span className="level-copy">
-                    <small>{language === "zh" ? book.labelZh : book.labelTh}</small>
+                    <small>{localizedBookLabel}</small>
                     <strong>{level}</strong>
                     <em>{lessons.length} {text.lessons} · {text.readyCount} {ready}</em>
+                    {totalVocab > 0 && <span className="level-vocab-count">{{ th: `คำศัพท์ ${totalVocab} คำ`, zh: `${totalVocab} 个词汇`, en: `${totalVocab} vocabulary` }[language]}</span>}
                   </span>
                   <span className="level-arrow" aria-hidden="true">→</span>
                 </button>
@@ -98,8 +113,10 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
               {available.map((lesson) => (
                 <button type="button" key={lesson.id} onClick={() => onSelectLesson(lesson)}>
                   <span className="lesson-number">{String(lesson.lesson_number).padStart(2, "0")}</span>
-                  <span className="lesson-name"><strong>{lesson.title_zh || text.lessonFallback(lesson.lesson_number)}</strong><small>{language === "zh" ? (LESSON_COVER_META[lesson.id]?.pinyin || text.practicalLesson) : (lesson.title_th || text.translationPending)}</small></span>
-                  <span className="lesson-tags"><b>{text.ready}</b></span>
+                  <span className="lesson-name"><strong>{lesson.title_zh || text.lessonFallback(lesson.lesson_number)}</strong><small>{lessonSubtitle(lesson)}</small></span>
+                  <span className="lesson-tags">
+                    <b>{text.ready}</b>
+                  </span>
                   <span className="lesson-open" aria-hidden="true">→</span>
                 </button>
               ))}
@@ -116,7 +133,7 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
         <div className="market-side-sign" aria-hidden="true"><span>夜市书铺</span><small>BOOK STALL · 03</small></div>
         <div className="group-hero-copy">
           <p className="group-eyebrow">CHINESE MARKET LIBRARY · GROUP {String(groupId).padStart(2, "0")}</p>
-          <h1><span>{meta.glyph}</span>{language === "zh" ? meta.labelZh : (group.theme || meta.labelTh)}</h1>
+          <h1><span>{meta.glyph}</span>{localizedGroupTitle}</h1>
           <p>{text.heroDescription}</p>
           <div className="group-facts">
             <span><b>{group.lessons?.length || 0}</b> {text.plannedLessons}</span>
@@ -154,7 +171,7 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
                   <span className="ready-lesson-copy">
                     <span>SHOPPING CHINESE · 实用汉语</span>
                     <strong>{lesson.title_zh}</strong>
-                    <small>{language === "zh" ? (coverMeta?.pinyin || text.practicalLesson) : lesson.title_th}</small>
+                    <small>{lessonSubtitle(lesson)}</small>
                     <em>{(coverMeta?.topics?.[language] || text.defaultTopics).join(" · ")}</em>
                   </span>
                   {lesson.id === "hsk1-l10" ? (
@@ -174,5 +191,3 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
     </main>
   );
 }
-
-

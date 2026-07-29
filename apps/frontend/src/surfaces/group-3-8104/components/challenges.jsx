@@ -4,6 +4,7 @@ import { COPY } from "../data/copy.js";
 
 export function QteChallenge({ challenge, language, timed, onResolve }) {
   const text = COPY[language];
+  const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: text.educationalUnavailable }[language];
   const duration = timed ? 15 : null;
   const deadlineRef = useRef(0);
   const intervalRef = useRef(null);
@@ -65,7 +66,7 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
     <div className="g3-challenge-backdrop" role="dialog" aria-modal="true" aria-labelledby="g3-qte-title">
       <section className={`g3-challenge g3-qte is-${status}`}>
         <header>
-          <div><span>{text.qte}</span><strong id="g3-qte-title">{challenge.prompt[language]}</strong></div>
+          <div><span>{text.qte}</span><strong id="g3-qte-title">{prompt}</strong></div>
           <div className="g3-qte-clock" aria-label={timed ? `${Math.ceil(remaining)} ${text.seconds}` : text.timerOff}>
             <b>{timed ? Math.ceil(remaining) : "∞"}</b><small>{timed ? text.seconds : text.timerOff}</small>
           </div>
@@ -77,7 +78,7 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
             <button type="button" key={option.value} onClick={() => pick(option)} disabled={status !== "active" || paused} className={choice === option.value ? "is-selected" : ""}>
               <span>{String.fromCharCode(65 + index)}</span>
               <span className="g3-qte-option-copy">
-                <strong>{language === "th" ? option.th : option.zh}</strong>
+                <strong>{{ th: option.th, zh: option.zh, en: option.zh }[language]}</strong>
                 <small><b>{option.zh}</b>{option.pinyin}</small>
               </span>
             </button>
@@ -86,7 +87,11 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
         {status !== "active" && (
           <div className="g3-challenge-result" aria-live="polite">
             <strong>{status === "correct" ? text.correct : status === "timeout" ? text.timeout : text.wrong}</strong>
-            <p><span>{text.evidence}</span>{language === "th" ? challenge.evidenceTh : challenge.evidence}<small>{language === "th" ? challenge.evidence : ""}</small></p>
+            <p>
+              <span>{text.evidence}</span>
+              {{ th: challenge.evidenceTh, zh: challenge.evidence, en: challenge.evidence }[language]}
+              <small>{{ th: challenge.evidence, zh: "", en: text.educationalUnavailable }[language]}</small>
+            </p>
             <div>
               {status !== "correct" && <button type="button" onClick={armTimer}>{text.retry}</button>}
               {status === "correct" && <button className="is-primary" type="button" onClick={onResolve}>{text.continue} →</button>}
@@ -100,6 +105,7 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
 
 export function SentenceChallenge({ challenge, language, onResolve }) {
   const text = COPY[language];
+  const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: text.educationalUnavailable }[language];
   const [selected, setSelected] = useState([]);
   const [status, setStatus] = useState("active");
   const sentence = selected.map((index) => challenge.tiles[index]);
@@ -123,17 +129,17 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
   return (
     <div className="g3-challenge-backdrop" role="dialog" aria-modal="true" aria-labelledby="g3-builder-title">
       <section className={`g3-challenge g3-builder is-${status}`}>
-        <header><div><span>{text.builder}</span><strong id="g3-builder-title">{challenge.prompt[language]}</strong></div><i aria-hidden="true">句</i></header>
+        <header><div><span>{text.builder}</span><strong id="g3-builder-title">{prompt}</strong></div><i aria-hidden="true">句</i></header>
         <p className="g3-builder-hint">{text.builderHint}</p>
         <div className="g3-sentence-track" aria-live="polite">
           {sentence.length ? sentence.map((word, index) => (
-            <span key={`${word}-${index}`}><b>{word}</b>{language === "th" && <em>{challenge.gloss[word]}</em>}<small>{index + 1}</small></span>
+            <span key={`${word}-${index}`}><b>{word}</b>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}<small>{index + 1}</small></span>
           )) : <em>…</em>}
         </div>
         <div className="g3-word-bank">
           {challenge.tiles.map((word, index) => (
             <button type="button" key={`${word}-${index}`} onClick={() => add(index)} disabled={selected.includes(index) || status === "correct"}>
-              <strong>{word}</strong>{language === "th" && <small>{challenge.gloss[word]}</small>}
+              <strong>{word}</strong>{{ th: <small>{challenge.gloss[word]}</small>, zh: null, en: null }[language]}
             </button>
           ))}
         </div>
@@ -145,7 +151,15 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
         {status !== "active" && (
           <div className="g3-challenge-result" aria-live="polite">
             <strong>{status === "correct" ? text.builderCorrect : text.builderWrong}</strong>
-            <p><span>{text.evidence}</span>{status === "correct" ? challenge.answer.join("") : challenge.evidence}{status === "correct" && language === "th" && <small>{challenge.translationTh}</small>}</p>
+            <p>
+              <span>{text.evidence}</span>
+              {status === "correct" ? challenge.answer.join("") : challenge.evidence}
+              {status === "correct" && {
+                th: <small>{challenge.translationTh}</small>,
+                zh: null,
+                en: <small>{text.educationalUnavailable}</small>,
+              }[language]}
+            </p>
             {status === "correct" && <button className="is-primary" type="button" onClick={onResolve}>{text.continue} →</button>}
           </div>
         )}
@@ -153,5 +167,4 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
     </div>
   );
 }
-
 

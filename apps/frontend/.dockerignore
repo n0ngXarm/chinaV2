@@ -1,0 +1,10 @@
+node_modules
+dist
+tests
+coverage
+npm-debug.log*
+.DS_Store
+public/covers/*.jpg
+public/assets/master_shifu.png
+public/assets/shifu_arena.jpg
+public/assets/young_warrior.png

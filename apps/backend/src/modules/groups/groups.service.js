@@ -1,5 +1,6 @@
 import {
   findAllGroupMembers,
+  findAllGroupLessons,
   findGroup,
   findGroupDeployment,
   findGroupLessons,
@@ -10,7 +11,10 @@ import {
 
 export async function listGroups() {
   const groups = await findGroups();
-  const memberRows = await findAllGroupMembers();
+  const [memberRows, lessonRows] = await Promise.all([
+    findAllGroupMembers(),
+    findAllGroupLessons(),
+  ]);
 
   const membersByGroup = new Map();
   for (const member of memberRows) {
@@ -18,9 +22,16 @@ export async function listGroups() {
     membersByGroup.get(member.group_id).push(member);
   }
 
+  const lessonsByGroup = new Map();
+  for (const lesson of lessonRows) {
+    if (!lessonsByGroup.has(lesson.group_id)) lessonsByGroup.set(lesson.group_id, []);
+    lessonsByGroup.get(lesson.group_id).push(lesson);
+  }
+
   return groups.map((group) => ({
     ...group,
     members: membersByGroup.get(group.id) ?? [],
+    lessons: lessonsByGroup.get(group.id) ?? [],
   }));
 }
 

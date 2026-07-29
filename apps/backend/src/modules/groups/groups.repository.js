@@ -23,6 +23,18 @@ export function findAllGroupMembers() {
   `);
 }
 
+export function findAllGroupLessons() {
+  return query(`
+    SELECT
+      gl.group_id,
+      l.id, l.book_id, l.lesson_number, l.title_zh, l.title_th, l.page_start,
+      gl.sort_order AS group_sort
+    FROM group_lessons gl
+    JOIN lessons l ON l.id = gl.lesson_id
+    ORDER BY gl.group_id ASC, gl.sort_order ASC
+  `);
+}
+
 export function findGroup(groupId) {
   return query(
     `SELECT id, name, theme, member_count, lesson_count, status FROM project_groups WHERE id = $1`,

@@ -1,9 +1,18 @@
+import { group3AssetPath } from "../config.js";
+
+const LESSON_10_SOURCE_FILE = "docs/references/hsk/sources/hsk1-2.pdf";
+
+export function lesson10SourceRef(printedPages, pdfPages) {
+  return `${LESSON_10_SOURCE_FILE}#printed-pages=${printedPages}&pdf-pages=${pdfPages}`;
+}
+
 export const SOURCE = {
   title: "新HSK教程 1 · New HSK Course 1",
   lesson: "Lesson 10 · 这儿的苹果真便宜！",
   printedPages: "70–77",
   pdfPages: "86–93",
   file: "hsk1-2.pdf",
+  sourceRef: lesson10SourceRef("70-77", "86-93"),
 };
 
 
@@ -24,7 +33,10 @@ export const LESSON_OBJECTIVES = [
     zh: "认识人民币。",
     th: "รู้จักเงินเหรินหมินปี้ (RMB)",
   },
-];
+].map((objective) => ({
+  ...objective,
+  sourceRef: lesson10SourceRef("70", "86"),
+}));
 
 
 export const LESSON_CONTENTS = [
@@ -33,7 +45,10 @@ export const LESSON_CONTENTS = [
   { number: "02", title: "在菜市场买水果", titleTh: "ซื้อผลไม้ในตลาดสด", detail: "Text 2 · New Words 8–13", pages: "72–73", scene: 2 },
   { number: "03", title: "在商场买衣服", titleTh: "ซื้อเสื้อผ้าในห้าง", detail: "Text 3 · New Words 14–23", pages: "74–75", scene: 3 },
   { number: "04", title: "课堂练习与综合练习", titleTh: "แบบฝึกในชั้นและแบบฝึกรวม", detail: "Classroom · Comprehensive Exercises", pages: "76–77" },
-];
+].map((item) => ({
+  ...item,
+  sourceRef: SOURCE.sourceRef,
+}));
 
 
 export const LESSON_VOCABULARY = [
@@ -60,7 +75,10 @@ export const LESSON_VOCABULARY = [
   { index: 21, hanzi: "女", pinyin: "nǚ", type: "adj.", en: "female; woman", th: "หญิง", page: 75 },
   { index: 22, hanzi: "男", pinyin: "nán", type: "adj.", en: "male; man", th: "ชาย", page: 75 },
   { index: 23, hanzi: "那儿", pinyin: "nàr", type: "pron.", en: "there; that place", th: "ที่นั่น", page: 75 },
-];
+].map((word) => ({
+  ...word,
+  sourceRef: lesson10SourceRef(String(word.page), String(word.page + 16)),
+}));
 
 
 export const CHARACTER_PROFILES = {
@@ -68,25 +86,25 @@ export const CHARACTER_PROFILES = {
     hanzi: "王一雪",
     pinyin: "Wáng Yīxuě",
     nameTh: "หวังอี้เสวี่ย",
-    image: "/assets/group3/character-wang-yixue.webp",
+    image: group3AssetPath("/assets/group3/character-wang-yixue.webp"),
   },
   shopAssistant: {
     hanzi: "售货员",
     pinyin: "shòuhuòyuán",
     nameTh: "พนักงานขาย",
-    image: "/assets/group3/character-shop-assistant.webp",
+    image: group3AssetPath("/assets/group3/character-shop-assistant.webp"),
   },
   fruitVendor: {
     hanzi: "售货员",
     pinyin: "shòuhuòyuán",
     nameTh: "พนักงานขายผลไม้",
-    image: "/assets/group3/character-fruit-vendor.webp",
+    image: group3AssetPath("/assets/group3/character-fruit-vendor.webp"),
   },
   liu: {
     hanzi: "刘明",
     pinyin: "Liú Míng",
     nameTh: "หลิวหมิง",
-    image: "/assets/group3/character-liu-ming.webp",
+    image: group3AssetPath("/assets/group3/character-liu-ming.webp"),
   },
 };
 
@@ -94,14 +112,15 @@ export const CHARACTER_PROFILES = {
 export const STORY_SCENES = [
   {
     id: "cup",
+    sourceRef: lesson10SourceRef("71", "87"),
     number: "01",
     glyph: "杯",
     title: "在小店买杯子",
     titleTh: "ซื้อแก้วในร้านเล็ก",
     place: "一家小店",
     placeTh: "ร้านเล็ก",
-    image: "/assets/group3/scene-cups.webp",
-    imageAlt: { th: "แก้วหลากสีในร้านจากหน้าหนังสือ", zh: "课本中的彩色杯子图片" },
+    image: group3AssetPath("/assets/group3/scene-cups.webp"),
+    imageAlt: { th: "แก้วหลากสีในร้านจากหน้าหนังสือ", zh: "课本中的彩色杯子图片", en: "Colorful cups shown in the textbook shop scene" },
     source: "Text 1 · หน้าเล่ม 71 · PDF หน้า 87",
     sourcePage: "71",
     context: "在一家小店，王一雪在买杯子。",
@@ -141,14 +160,15 @@ export const STORY_SCENES = [
   },
   {
     id: "fruit",
+    sourceRef: lesson10SourceRef("72-73", "88-89"),
     number: "02",
     glyph: "果",
     title: "在菜市场买水果",
     titleTh: "ซื้อผลไม้ในตลาด",
     place: "菜市场",
     placeTh: "ตลาดสด",
-    image: "/assets/group3/scene-fruit-market.webp",
-    imageAlt: { th: "แผงผลไม้ในตลาดจากหน้าหนังสือ", zh: "课本中的水果摊图片" },
+    image: group3AssetPath("/assets/group3/scene-fruit-market.webp"),
+    imageAlt: { th: "แผงผลไม้ในตลาดจากหน้าหนังสือ", zh: "课本中的水果摊图片", en: "Fruit stall shown in the textbook market scene" },
     source: "Text 2 · หน้าเล่ม 72–73 · PDF หน้า 88–89",
     sourcePage: "73",
     context: "在菜市场，王一雪在买水果。",
@@ -188,14 +208,15 @@ export const STORY_SCENES = [
   },
   {
     id: "clothes",
+    sourceRef: lesson10SourceRef("74-75", "90-91"),
     number: "03",
     glyph: "衣",
     title: "在商场买衣服",
     titleTh: "ซื้อเสื้อผ้าในห้าง",
     place: "商场",
     placeTh: "ห้างสรรพสินค้า",
-    image: "/assets/group3/scene-clothes-shop.webp",
-    imageAlt: { th: "ร้านเสื้อผ้าในห้างจากหน้าหนังสือ", zh: "课本中的商场服装店图片" },
+    image: group3AssetPath("/assets/group3/scene-clothes-shop.webp"),
+    imageAlt: { th: "ร้านเสื้อผ้าในห้างจากหน้าหนังสือ", zh: "课本中的商场服装店图片", en: "Clothing shop shown in the textbook mall scene" },
     source: "Text 3 · หน้าเล่ม 74–75 · PDF หน้า 90–91",
     sourcePage: "75",
     context: "在商场里，刘明和王一雪在给孩子买衣服。",
@@ -235,5 +256,3 @@ export const STORY_SCENES = [
     },
   },
 ];
-
-

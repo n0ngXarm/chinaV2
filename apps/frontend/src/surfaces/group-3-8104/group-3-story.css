@@ -45,7 +45,7 @@
     radial-gradient(circle at 13% 16%, color-mix(in srgb, var(--g3-red) 9%, transparent), transparent 24rem),
     radial-gradient(circle at 88% 62%, color-mix(in srgb, var(--g3-jade) 10%, transparent), transparent 30rem),
     linear-gradient(rgba(16, 22, 23, 0.74), rgba(16, 22, 23, 0.82)),
-    url("/assets/group3/reading-background-v1.webp") center / cover no-repeat;
+    var(--g3-reading-background) center / cover no-repeat;
   opacity: 1;
   filter: none;
 }
@@ -60,7 +60,7 @@
     radial-gradient(circle at 13% 16%, color-mix(in srgb, var(--g3-red) 7%, transparent), transparent 24rem),
     radial-gradient(circle at 88% 62%, color-mix(in srgb, var(--g3-jade) 8%, transparent), transparent 30rem),
     linear-gradient(rgba(243, 236, 223, 0.7), rgba(243, 236, 223, 0.78)),
-    url("/assets/group3/reading-background-v1.webp") center / cover no-repeat;
+    var(--g3-reading-background) center / cover no-repeat;
 }
 
 :root[data-theme="light"][data-experience="group3-reading"] .three-container canvas {
@@ -281,7 +281,9 @@
 
 .g3-header-actions button:nth-child(2) {
   display: flex;
-  width: 88px;
+  width: auto;
+  min-width: 118px;
+  padding-inline: 0.5rem;
   justify-content: center;
   gap: 0.38rem;
   border-radius: 99px;

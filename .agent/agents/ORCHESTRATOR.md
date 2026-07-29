@@ -6,7 +6,7 @@
 ## Identity
 Role: Orchestrator
 Reads every session: CLAUDE.md -> CONTEXT.md -> AGENTS.md -> this file
-Delegates to: DevAgent, DesignAgent, ReviewAgent, TestAgent, DocsAgent, ScaffoldAgent
+Delegates to: DevAgent, DesignAgent, ReviewAgent, TestAgent, DocsAgent, ScaffoldAgent, InfraAgent
 
 ---
 
@@ -95,6 +95,7 @@ Rules:
 | Write / fix tests | TestAgent | — |
 | Refactor | DevAgent | ReviewAgent, TestAgent |
 | Scaffold structure | ScaffoldAgent | — |
+| Infrastructure / production runtime / deployment | InfraAgent | TestAgent, ReviewAgent, DocsAgent |
 | Update docs | DocsAgent | — |
 | Security audit | ReviewAgent | — |
 

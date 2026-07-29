@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 
 import { Footer } from "../../components/layout/index.js";
+import { ScrollReveal } from "../../components/ui/index.js";
+import { surfaceHref } from "../../lib/surface-url.js";
 import { request } from "./group.api.js";
 import { GROUP_META, GROUP_TEXT, LESSON_COVER_META } from "./data/group-content.js";
 import { getInitialTheme, locationForScreen, screenFromLocation } from "./group.routes.js";
 import { GroupHeader, GroupOverview, LessonDetail, LessonList } from "./components/index.js";
 
 export default function GroupApp({ groupId, config }) {
-  const meta = config || GROUP_META[groupId] || GROUP_META[1];
+  const meta = { ...(GROUP_META[groupId] || GROUP_META[1]), ...(config || {}) };
   const [group, setGroup] = useState(null);
   const [screen, setScreen] = useState({ name: "overview" });
   const [error, setError] = useState("");
@@ -16,8 +18,10 @@ export default function GroupApp({ groupId, config }) {
   const text = GROUP_TEXT[language];
 
   const centralHome = () => {
-    const port = window.location.port && window.location.port !== "80" && window.location.port !== "443" ? ":8101" : "";
-    window.location.href = `${window.location.protocol}//${window.location.hostname}${port}/?theme=${theme}`;
+    window.location.href = surfaceHref("central", "/", {
+      sourceGroupId: groupId,
+      theme,
+    });
   };
 
   useEffect(() => {
@@ -25,7 +29,7 @@ export default function GroupApp({ groupId, config }) {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = language === "zh" ? "zh-CN" : "th";
+    document.documentElement.lang = { th: "th", zh: "zh-CN", en: "en" }[language];
   }, [language]);
 
   useEffect(() => {
@@ -48,11 +52,11 @@ export default function GroupApp({ groupId, config }) {
     history.replaceState(
       { ...(history.state || {}), huayunGroup: true, depth: currentDepth },
       "",
-      locationForScreen(initialScreen),
+      locationForScreen(initialScreen, groupId),
     );
     window.addEventListener("popstate", syncScreen);
     return () => window.removeEventListener("popstate", syncScreen);
-  }, [group]);
+  }, [group, groupId]);
 
   useEffect(() => {
     if (!group) return undefined;
@@ -63,23 +67,41 @@ export default function GroupApp({ groupId, config }) {
   useEffect(() => {
     if (!group) return;
     const siteName = "华韵 HuaYun";
-    const groupTitle = language === "zh" ? meta.labelZh : (group.name || meta.labelTh);
+    const groupTitle = {
+      th: group.name || meta.labelTh,
+      zh: meta.labelZh,
+      en: meta.labelEn,
+    }[language];
     let pageTitle = `${groupTitle} · ${siteName}`;
-    let description = language === "zh"
-      ? `第 ${groupId} 组 HSK 1–3 中文学习空间：${meta.labelZh}`
-      : `พื้นที่เรียนภาษาจีน HSK 1–3 ของกลุ่ม ${groupId}: ${group.name || meta.labelTh}`;
+    let description = {
+      th: `พื้นที่เรียนภาษาจีน HSK 1–3 ของกลุ่ม ${groupId}: ${group.name || meta.labelTh}`,
+      zh: `第 ${groupId} 组 HSK 1–3 中文学习空间：${meta.labelZh}`,
+      en: `Group ${groupId} Chinese learning space for HSK 1–3: ${meta.labelEn}`,
+    }[language];
 
     if (screen.name === "level") {
-      pageTitle = language === "zh" ? `${screen.level} · 第 ${groupId} 组 · ${siteName}` : `${screen.level} · กลุ่ม ${groupId} · ${siteName}`;
-      description = language === "zh" ? `第 ${groupId} 组负责的 ${screen.level} 课程列表` : `รายการบทเรียน ${screen.level} ที่กลุ่ม ${groupId} รับผิดชอบ`;
+      pageTitle = {
+        th: `${screen.level} · กลุ่ม ${groupId} · ${siteName}`,
+        zh: `${screen.level} · 第 ${groupId} 组 · ${siteName}`,
+        en: `${screen.level} · Group ${groupId} · ${siteName}`,
+      }[language];
+      description = {
+        th: `รายการบทเรียน ${screen.level} ที่กลุ่ม ${groupId} รับผิดชอบ`,
+        zh: `第 ${groupId} 组负责的 ${screen.level} 课程列表`,
+        en: `${screen.level} lesson list maintained by Group ${groupId}`,
+      }[language];
     }
     if (screen.name === "lesson") {
-      pageTitle = language === "zh"
-        ? `第 ${screen.lesson.lesson_number} 课：${screen.lesson.title_zh || screen.level} · ${siteName}`
-        : `บทที่ ${screen.lesson.lesson_number}: ${screen.lesson.title_zh || screen.level} · ${siteName}`;
-      description = language === "zh"
-        ? (LESSON_COVER_META[screen.lesson.id]?.subtitleZh || `${screen.level} 第 ${screen.lesson.lesson_number} 课`)
-        : (screen.lesson.title_th || `บทเรียน ${screen.level} บทที่ ${screen.lesson.lesson_number}`);
+      pageTitle = {
+        th: `บทที่ ${screen.lesson.lesson_number}: ${screen.lesson.title_zh || screen.level} · ${siteName}`,
+        zh: `第 ${screen.lesson.lesson_number} 课：${screen.lesson.title_zh || screen.level} · ${siteName}`,
+        en: `Lesson ${screen.lesson.lesson_number}: ${screen.lesson.title_zh || screen.level} · ${siteName}`,
+      }[language];
+      description = {
+        th: screen.lesson.title_th || `บทเรียน ${screen.level} บทที่ ${screen.lesson.lesson_number}`,
+        zh: LESSON_COVER_META[screen.lesson.id]?.subtitleZh || `${screen.level} 第 ${screen.lesson.lesson_number} 课`,
+        en: text.educationalUnavailable,
+      }[language];
     }
 
     document.title = pageTitle;
@@ -95,7 +117,7 @@ export default function GroupApp({ groupId, config }) {
     history[replace ? "replaceState" : "pushState"](
       { ...(history.state || {}), huayunGroup: true, depth: nextDepth },
       "",
-      locationForScreen(nextScreen),
+      locationForScreen(nextScreen, groupId),
     );
     setScreen(nextScreen);
   };
@@ -120,15 +142,18 @@ export default function GroupApp({ groupId, config }) {
         theme={theme}
         onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
         language={language}
-        onToggleLanguage={() => setLanguage((current) => current === "zh" ? "th" : "zh")}
+        onToggleLanguage={() => setLanguage((current) => {
+          if (current === "th") return "zh";
+          if (current === "zh") return "en";
+          return "th";
+        })}
       />
       <div id="group-main-content" tabIndex="-1">
-        {screen.name === "overview" && <GroupOverview group={group} groupId={groupId} meta={meta} onSelectLevel={(level) => navigateScreen({ name: "level", level })} onSelectLesson={(lesson) => navigateScreen({ name: "lesson", level: lesson.book_id, lesson })} language={language} />}
-        {screen.name === "level" && <LessonList level={screen.level} lessons={levelLessons} onBack={() => backTo({ name: "overview" })} onSelect={(lesson) => navigateScreen({ name: "lesson", level: screen.level, lesson })} language={language} />}
-        {screen.name === "lesson" && <LessonDetail summary={screen.lesson} groupId={groupId} onBack={() => backTo({ name: "level", level: screen.level })} language={language} />}
+        <ScrollReveal animation="animate-fade-up">{screen.name === "overview" && <GroupOverview group={group} groupId={groupId} meta={meta} onSelectLevel={(level) => navigateScreen({ name: "level", level })} onSelectLesson={(lesson) => navigateScreen({ name: "lesson", level: lesson.book_id, lesson })} language={language} />}</ScrollReveal>
+        <ScrollReveal animation="animate-fade-up">{screen.name === "level" && <LessonList level={screen.level} lessons={levelLessons} onBack={() => backTo({ name: "overview" })} onSelect={(lesson) => navigateScreen({ name: "lesson", level: screen.level, lesson })} language={language} />}</ScrollReveal>
+        <ScrollReveal animation="animate-fade-up">{screen.name === "lesson" && <LessonDetail summary={screen.lesson} groupId={groupId} onBack={() => backTo({ name: "level", level: screen.level })} language={language} />}</ScrollReveal>
       </div>
       <Footer language={language} unitId={groupId} />
     </div>
   );
 }
-

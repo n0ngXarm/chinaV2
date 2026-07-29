@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   UNITS,
@@ -10,6 +10,8 @@ import {
   getFinalUnit,
   getUnitCopy,
 } from "../../../shared/data/constants.js";
+import { REPORT_CONFIG } from "../../../shared/lib/config.js";
+import { COPY as SHARED_COPY } from "../../../shared/lib/copy.js";
 import { speakChinese } from "../central.utils.js";
 import { QuizSection, VocabCard } from "./learning.jsx";
 
@@ -99,10 +101,44 @@ export function FinalDetail({ onBack, onToast, language }) {
 export function PracticeDetail({ onBack, onReview, onFinal, language }) {
   const text = TEXT[language];
   const cards = [
-    { title: text.flashcards, desc: text.reviewDesc, icon: "fa-clone", action: text.openReview, onClick: onReview },
-    { title: text.finalTitle, desc: text.finalDesc, icon: "fa-trophy", action: text.finalStart, onClick: onFinal },
-    { title: text.listeningPractice, desc: text.comingSoon, icon: "fa-headphones", action: text.comingSoon, disabled: true },
-    { title: text.speakingPractice, desc: text.comingSoon, icon: "fa-microphone-lines", action: text.comingSoon, disabled: true },
+    {
+      title: text.flashcards,
+      desc: language === "th"
+        ? "พลิกบัตรคำศัพท์ 300+ คำ HSK 1-3 ฟังเสียงอ่านมาตรฐาน พร้อมคำแปลไทย จีน อังกฤษ"
+        : "HSK 1-3 词汇 300+，翻转卡片学习，含标准发音及多语言翻译",
+      icon: "fa-clone",
+      action: text.openReview,
+      onClick: onReview,
+      disabled: false,
+    },
+    {
+      title: text.finalTitle,
+      desc: language === "th"
+        ? "ข้อสอบรวมทุกกลุ่ม สุ่มคำถามจาก HSK 1-3 ต้องได้ 80% ถึงผ่าน เช็กคะแนนทันที"
+        : "综合测试涵盖 HSK 1-3 全部内容，80% 及格线，即时评分",
+      icon: "fa-trophy",
+      action: text.finalStart,
+      onClick: onFinal,
+      disabled: false,
+    },
+    {
+      title: text.listeningPractice,
+      desc: language === "th"
+        ? "ฟังบทสนทนาจริง พัฒนาทักษะการฟังในสถานการณ์จริง เร็วๆ นี้"
+        : "听中文对话，提升真实场景听力技能 -- 即将推出",
+      icon: "fa-headphones",
+      action: language === "th" ? "เร็วๆ นี้" : "即将推出",
+      disabled: true,
+    },
+    {
+      title: text.speakingPractice,
+      desc: language === "th"
+        ? "ฝึกออกเสียง วิเคราะห์การออกเสียง พัฒนาโทนเสียง เร็วๆ นี้"
+        : "练习中文发音，分析发音准确率 -- 即将推出",
+      icon: "fa-microphone-lines",
+      action: language === "th" ? "เร็วๆ นี้" : "即将推出",
+      disabled: true,
+    },
   ];
 
   return (
@@ -118,7 +154,13 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
         </div>
         <div className="practice-grid">
           {cards.map((card) => (
-            <button key={card.title} className="practice-card" onClick={card.onClick} disabled={card.disabled} aria-disabled={card.disabled || undefined}>
+            <button
+              key={card.title}
+              className="practice-card"
+              onClick={card.onClick}
+              disabled={card.disabled}
+              aria-disabled={card.disabled || undefined}
+            >
               <i className={`fas ${card.icon}`} aria-hidden="true" />
               <strong>{card.title}</strong>
               <span>{card.desc}</span>
@@ -133,12 +175,29 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
 
 export function DictionaryDetail({ onBack, language }) {
   const text = TEXT[language];
+  const searchRef = useRef(null);
   const [query, setQuery] = useState("");
+  const [spokenChar, setSpokenChar] = useState(null);
   const vocab = getAllVocab();
   const rows = vocab.filter((item) => {
     const haystack = `${item.char} ${item.pinyin} ${item.en} ${THAI_MEANINGS[item.char] ?? ""}`.toLowerCase();
     return haystack.includes(query.trim().toLowerCase());
   });
+
+  useEffect(() => {
+    searchRef.current?.focus();
+  }, []);
+
+  const speak = (char) => {
+    setSpokenChar(char);
+    speakChinese(char);
+    setTimeout(() => setSpokenChar(null), 600);
+  };
+
+  const clearSearch = () => {
+    setQuery("");
+    searchRef.current?.focus();
+  };
 
   return (
     <div className="min-h-screen px-6 pb-20 pt-28">
@@ -151,23 +210,51 @@ export function DictionaryDetail({ onBack, language }) {
           <h1 className="font-serif text-4xl font-black">{text.dictionaryTitle}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{text.dictionaryDesc}</p>
         </div>
-        <label className="dictionary-search">
+        <div className="dictionary-search">
           <i className="fas fa-magnifying-glass" aria-hidden="true" />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={text.searchPlaceholder} />
-        </label>
-        <div className="dictionary-grid">
-          {rows.map((item) => (
-            <button key={`${item.char}-${item.pinyin}`} className="dictionary-row" onClick={() => speakChinese(item.char)}>
-              <span className="font-serif text-3xl font-black">{item.char}</span>
-              <div className="dictionary-row-details">
-                <span>{item.pinyin}</span>
-                <span>{item.en}</span>
-                <span>{THAI_MEANINGS[item.char]}</span>
-              </div>
-              <i className="fas fa-volume-up" aria-hidden="true" />
+          <input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={text.searchPlaceholder} />
+          {query && (
+            <button type="button" onClick={clearSearch} className="text-muted hover:text-[var(--fg)] transition-colors cursor-pointer text-sm" aria-label={language === "th" ? "ล้างคำค้นหา" : "Clear search"}>
+              <i className="fas fa-xmark" />
             </button>
-          ))}
+          )}
         </div>
+        <div className="flex items-center gap-2 mb-4 text-xs text-muted">
+          <i className="fas fa-egg" aria-hidden="true" />
+          <span>
+            {query
+              ? (language === "th" ? `พบ ${rows.length} คำ` : `找到 ${rows.length} 个词`)
+              : (language === "th" ? `รวม ${rows.length} คำ` : `共 ${rows.length} 个词`)}
+          </span>
+        </div>
+        {rows.length === 0 ? (
+          <div className="text-center py-16 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+            <i className="fas fa-face-frown text-3xl text-muted/40 mb-3 block" aria-hidden="true" />
+            <p className="text-sm text-muted">
+              {language === "th" ? "ไม่พบคำที่ค้นหา ลองเปลี่ยนคำค้นดูใหม่" : "未找到匹配的词语，请换个关键词试试"}
+            </p>
+          </div>
+        ) : (
+          <div className="dictionary-grid">
+            {rows.map((item) => {
+              const isPlaying = spokenChar === item.char;
+              return (
+                <button
+                  key={`${item.char}-${item.pinyin}`}
+                  className="dictionary-row"
+                  onClick={() => speak(item.char)}
+                  aria-label={`${item.char} - ${item.pinyin} - ${item.en}`}
+                >
+                  <span className="font-serif text-3xl font-black">{item.char}</span>
+                  <span>{item.pinyin}</span>
+                  <span>{item.en}</span>
+                  <span>{THAI_MEANINGS[item.char]}</span>
+                  <i className={`fas ${isPlaying ? "fa-volume-high animate-pulse" : "fa-volume-up"}`} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -481,28 +568,79 @@ export function ProfileDetail({ learner, stats, onBack, onDashboard, onLogout, l
 export function AboutDetail({ onBack, language }) {
   const text = TEXT[language];
 
+  const featureIcons = [
+    "fa-book-open-reader",
+    "fa-cards-blank",
+    "fa-arrow-trend-up",
+    "fa-volume-high",
+    "fa-circle-half-stroke",
+    "fa-language",
+  ];
+
   return (
-    <div className="min-h-screen px-6 pb-20 pt-28">
+    <div className="min-h-screen px-6 pb-28 pt-28">
       <div className="mx-auto max-w-6xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
           <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
         </button>
 
-        <div className="mb-8">
+        <header className="mb-12">
           <p className="board-kicker"><i className="fas fa-circle-info" aria-hidden="true" />{text.aboutNav}</p>
           <h1 className="font-serif text-4xl font-black">{text.aboutTitle}</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{text.aboutDesc}</p>
-        </div>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{text.aboutDesc}</p>
+        </header>
 
-        <section className="mb-8 rounded-lg border border-gold/20 bg-gold/[0.06] p-5">
+        <section className="mb-10 rounded-lg border border-gold/20 bg-gold/[0.06] p-6">
           <h2 className="mb-3 text-lg font-bold text-gold">{text.aboutProjectTitle}</h2>
           <p className="max-w-4xl text-sm leading-relaxed text-muted">{text.aboutProjectDesc}</p>
         </section>
 
-        <section>
-          <div className="mb-5">
-            <p className="board-kicker"><i className="fas fa-users" aria-hidden="true" />{text.aboutTeamTitle}</p>
+        <section className="mb-10">
+          <p className="board-kicker mb-2"><i className="fas fa-star" aria-hidden="true" />{text.aboutFeatureTitle}</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {text.aboutFeatures.map((feature, i) => (
+              <div key={i} className="flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+                  <i className={`fas ${featureIcons[i] ?? "fa-check"} text-xs`} aria-hidden="true" />
+                </span>
+                <span className="text-sm leading-relaxed text-muted">{feature}</span>
+              </div>
+            ))}
           </div>
+        </section>
+
+        <section className="mb-10">
+          <p className="board-kicker mb-2"><i className="fas fa-book-open" aria-hidden="true" />{text.aboutBookTitle}</p>
+          <p className="mb-5 max-w-4xl text-sm leading-relaxed text-muted">{text.aboutBookDesc}</p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-lg border border-vermillion/20 bg-vermillion/[0.06] p-5">
+              <span className="mb-2 inline-block rounded bg-vermillion/15 px-2 py-0.5 text-xs font-bold text-vermillion">HSK 1</span>
+              <h3 className="mb-1 text-sm font-bold">{text.aboutBookLevel1}</h3>
+              <p className="text-xs leading-relaxed text-muted">{text.aboutBookLevel1Desc}</p>
+            </div>
+            <div className="rounded-lg border border-gold/20 bg-gold/[0.06] p-5">
+              <span className="mb-2 inline-block rounded bg-gold/15 px-2 py-0.5 text-xs font-bold text-gold">HSK 2</span>
+              <h3 className="mb-1 text-sm font-bold">{text.aboutBookLevel2}</h3>
+              <p className="text-xs leading-relaxed text-muted">{text.aboutBookLevel2Desc}</p>
+            </div>
+            <div className="rounded-lg border border-teal/20 bg-teal/[0.06] p-5">
+              <span className="mb-2 inline-block rounded bg-teal/15 px-2 py-0.5 text-xs font-bold text-teal">HSK 3</span>
+              <h3 className="mb-1 text-sm font-bold">{text.aboutBookLevel3}</h3>
+              <p className="text-xs leading-relaxed text-muted">{text.aboutBookLevel3Desc}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mb-10 rounded-lg border border-white/10 bg-white/[0.03] p-6">
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
+            <i className="fas fa-sitemap text-gold" aria-hidden="true" />
+            {text.aboutGroupsTitle}
+          </h2>
+          <p className="max-w-4xl text-sm leading-relaxed text-muted">{text.aboutGroupsDesc}</p>
+        </section>
+
+        <section className="mb-10">
+          <p className="board-kicker mb-2"><i className="fas fa-users" aria-hidden="true" />{text.aboutTeamTitle}</p>
           <div className="grid gap-4 md:grid-cols-2">
             {CREDIT_GROUPS.map((creditGroup, index) => {
               const unit = UNITS[index];
@@ -513,9 +651,9 @@ export function AboutDetail({ onBack, language }) {
                   <div className="mb-4 flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">{creditGroup.unit}</p>
-                      <h2 className="mt-1 text-lg font-bold">{copy?.title ?? creditGroup.topic}</h2>
+                      <h3 className="mt-1 text-lg font-bold">{copy?.title ?? creditGroup.topic}</h3>
                     </div>
-                    <span className="rounded-full border border-gold/30 px-3 py-1 text-xs font-bold text-gold">{creditGroup.group}</span>
+                    <span className="shrink-0 rounded-full border border-gold/30 px-3 py-1 text-xs font-bold text-gold">{creditGroup.group}</span>
                   </div>
                   <p className="mb-4 text-sm leading-relaxed text-muted">{creditGroup.responsibility}</p>
                   <ol className="space-y-2 text-sm text-muted">
@@ -531,6 +669,326 @@ export function AboutDetail({ onBack, language }) {
             })}
           </div>
         </section>
+
+        <section className="rounded-lg border border-gold/20 bg-gold/[0.06] p-6">
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-gold">
+            <i className="fas fa-lock-open" aria-hidden="true" />
+            {text.aboutLicenseTitle}
+          </h2>
+          <p className="max-w-4xl text-sm leading-relaxed text-muted">{text.aboutLicenseDesc}</p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+export function ReportDetail({ onBack, language }) {
+  const text = TEXT[language];
+  const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+  const fText = SHARED_COPY[language]?.report ?? SHARED_COPY.en.report;
+  const [category, setCategory] = useState("bug");
+  const [severity, setSeverity] = useState("medium");
+  const [description, setDescription] = useState("");
+  const [steps, setSteps] = useState("");
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [statusMessage, setStatusMessage] = useState("");
+  const formRef = useRef(null);
+  const categoryRef = useRef(null);
+  const severityRef = useRef(null);
+  const descriptionRef = useRef(null);
+  const stepsRef = useRef(null);
+
+  const focusFirstInvalidField = (errors) => {
+    const firstInvalidRef = [
+      ["category", categoryRef],
+      ["severity", severityRef],
+      ["description", descriptionRef],
+      ["steps", stepsRef],
+    ].find(([field]) => errors[field])?.[1];
+
+    requestAnimationFrame(() => firstInvalidRef?.current?.focus());
+  };
+
+  const validateForm = () => {
+    const errors = {};
+    const normalizedDescription = description.trim();
+    const normalizedSteps = steps.trim();
+
+    if (!REPORT_CONFIG.categories.includes(category)) {
+      errors.category = fText.invalidPayload;
+    }
+    if (!REPORT_CONFIG.severities.includes(severity)) {
+      errors.severity = fText.invalidPayload;
+    }
+    if (normalizedDescription.length < REPORT_CONFIG.descriptionMinChars) {
+      errors.description = fText.descriptionTooShort;
+    } else if (normalizedDescription.length > REPORT_CONFIG.descriptionMaxChars) {
+      errors.description = fText.descriptionTooLong;
+    }
+    if (normalizedSteps.length > REPORT_CONFIG.stepsMaxChars) {
+      errors.steps = fText.stepsTooLong;
+    }
+
+    const payload = JSON.stringify({
+      category,
+      severity,
+      description: normalizedDescription,
+      steps: normalizedSteps,
+    });
+    if (new TextEncoder().encode(payload).byteLength > REPORT_CONFIG.maxPayloadBytes) {
+      errors.description = fText.payloadTooLarge;
+    }
+
+    return {
+      errors,
+      payload,
+    };
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const validation = validateForm();
+    if (Object.keys(validation.errors).length > 0) {
+      setFieldErrors(validation.errors);
+      setStatus("idle");
+      setStatusMessage("");
+      focusFirstInvalidField(validation.errors);
+      return;
+    }
+
+    setFieldErrors({});
+    setStatusMessage("");
+    setStatus("submitting");
+
+    try {
+      const response = await fetch(`${API_BASE}/api/reports`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: validation.payload,
+      });
+
+      if (!response.ok) {
+        if (response.status === 400) setStatusMessage(fText.invalidPayload);
+        else if (response.status === 413) setStatusMessage(fText.payloadTooLarge);
+        else if (response.status === 429) setStatusMessage(fText.rateLimited);
+        else setStatusMessage(fText.serverError);
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+      setDescription("");
+      setSteps("");
+    } catch {
+      setStatusMessage(fText.networkError);
+      setStatus("error");
+    }
+  };
+
+  return (
+    <div className="min-h-screen px-6 pb-20 pt-28">
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-8">
+          <button onClick={onBack} className="report-action group flex cursor-pointer items-center gap-2 text-sm text-[var(--muted)] transition-colors hover:text-vermillion">
+            <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          </button>
+        </div>
+
+        <header className="report-heading mb-8">
+          <p className="board-kicker">
+            <i className="fas fa-shield-halved" aria-hidden="true" />
+            {fText.kicker}
+          </p>
+          <h1 className="font-serif text-4xl font-black text-[var(--fg)]">{fText.title}</h1>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] max-w-2xl">{fText.subtitle}</p>
+        </header>
+
+        {status === "success" ? (
+          <section className="report-status report-status-success" role="status" aria-live="polite">
+            <i className="fas fa-circle-check" aria-hidden="true" />
+            <div>
+              <h2>{fText.successTitle}</h2>
+              <p>{fText.successBody}</p>
+              <button
+                type="button"
+                className="report-action report-primary-action"
+                onClick={() => {
+                  setStatus("idle");
+                  setStatusMessage("");
+                  requestAnimationFrame(() => categoryRef.current?.focus());
+                }}
+              >
+                {fText.submitAnother}
+              </button>
+            </div>
+          </section>
+        ) : (
+          <form
+            ref={formRef}
+            onSubmit={handleSubmit}
+            className="report-form"
+            aria-busy={status === "submitting"}
+            noValidate
+          >
+            <aside className="report-privacy-note">
+              <i className="fas fa-user-shield" aria-hidden="true" />
+              <div>
+                <h2>{fText.privacyTitle}</h2>
+                <p>{fText.privacyBody}</p>
+              </div>
+            </aside>
+
+            {status === "error" && (
+              <div className="report-status report-status-error" role="alert" aria-live="assertive">
+                <i className="fas fa-circle-exclamation" aria-hidden="true" />
+                <div>
+                  <h2>{fText.errorTitle}</h2>
+                  <p>{statusMessage}</p>
+                  <button
+                    type="button"
+                    className="report-action report-secondary-action"
+                    onClick={() => formRef.current?.requestSubmit()}
+                  >
+                    {fText.retry}
+                  </button>
+                </div>
+              </div>
+            )}
+
+              <div className="report-field-grid">
+                <div className="report-field">
+                  <label htmlFor="report-category">
+                    {fText.categoryLabel}
+                  </label>
+                  <select
+                    ref={categoryRef}
+                    id="report-category"
+                    value={category}
+                    onChange={(event) => {
+                      setCategory(event.target.value);
+                      setFieldErrors((current) => ({ ...current, category: undefined }));
+                    }}
+                    aria-invalid={Boolean(fieldErrors.category)}
+                    aria-describedby={fieldErrors.category ? "report-category-error" : undefined}
+                    disabled={status === "submitting"}
+                  >
+                    <option value="bug">{fText.categoryBug}</option>
+                    <option value="content">{fText.categoryContent}</option>
+                    <option value="design">{fText.categoryDesign}</option>
+                    <option value="suggestion">{fText.categorySuggestion}</option>
+                  </select>
+                  {fieldErrors.category && <p id="report-category-error" className="report-field-error">{fieldErrors.category}</p>}
+                </div>
+
+                <div className="report-field">
+                  <label htmlFor="report-severity">
+                    {fText.severityLabel}
+                  </label>
+                  <select
+                    ref={severityRef}
+                    id="report-severity"
+                    value={severity}
+                    onChange={(event) => {
+                      setSeverity(event.target.value);
+                      setFieldErrors((current) => ({ ...current, severity: undefined }));
+                    }}
+                    aria-invalid={Boolean(fieldErrors.severity)}
+                    aria-describedby={fieldErrors.severity ? "report-severity-error" : undefined}
+                    disabled={status === "submitting"}
+                  >
+                    <option value="low">{fText.severityLow}</option>
+                    <option value="medium">{fText.severityMedium}</option>
+                    <option value="high">{fText.severityHigh}</option>
+                  </select>
+                  {fieldErrors.severity && <p id="report-severity-error" className="report-field-error">{fieldErrors.severity}</p>}
+                </div>
+              </div>
+
+              <div className="report-field">
+                <label htmlFor="report-desc">
+                  {fText.descriptionLabel}
+                </label>
+                <textarea
+                  ref={descriptionRef}
+                  id="report-desc"
+                  rows="6"
+                  value={description}
+                  onChange={(event) => {
+                    setDescription(event.target.value);
+                    setFieldErrors((current) => ({ ...current, description: undefined }));
+                  }}
+                  placeholder={fText.descriptionPlaceholder}
+                  minLength={REPORT_CONFIG.descriptionMinChars}
+                  maxLength={REPORT_CONFIG.descriptionMaxChars}
+                  aria-invalid={Boolean(fieldErrors.description)}
+                  aria-describedby={`report-desc-hint report-desc-count${fieldErrors.description ? " report-desc-error" : ""}`}
+                  disabled={status === "submitting"}
+                ></textarea>
+                <div className="report-field-meta">
+                  <span id="report-desc-hint">{fText.descriptionHint}</span>
+                  <span id="report-desc-count">{description.length}/{REPORT_CONFIG.descriptionMaxChars} {fText.characterCount}</span>
+                </div>
+                {fieldErrors.description && <p id="report-desc-error" className="report-field-error">{fieldErrors.description}</p>}
+              </div>
+
+              <div className="report-field">
+                <label htmlFor="report-steps">
+                  {fText.stepsLabel}
+                </label>
+                <textarea
+                  ref={stepsRef}
+                  id="report-steps"
+                  rows="5"
+                  value={steps}
+                  onChange={(event) => {
+                    setSteps(event.target.value);
+                    setFieldErrors((current) => ({ ...current, steps: undefined }));
+                  }}
+                  placeholder={fText.stepsPlaceholder}
+                  maxLength={REPORT_CONFIG.stepsMaxChars}
+                  aria-invalid={Boolean(fieldErrors.steps)}
+                  aria-describedby={`report-steps-hint report-steps-count${fieldErrors.steps ? " report-steps-error" : ""}`}
+                  disabled={status === "submitting"}
+                ></textarea>
+                <div className="report-field-meta">
+                  <span id="report-steps-hint">{fText.stepsHint}</span>
+                  <span id="report-steps-count">{steps.length}/{REPORT_CONFIG.stepsMaxChars} {fText.characterCount}</span>
+                </div>
+                {fieldErrors.steps && <p id="report-steps-error" className="report-field-error">{fieldErrors.steps}</p>}
+              </div>
+
+              <div className="report-actions">
+                <button
+                  type="button"
+                  onClick={onBack}
+                  disabled={status === "submitting"}
+                  className="report-action report-secondary-action"
+                >
+                  {fText.cancel}
+                </button>
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="report-action report-primary-action"
+                >
+                  {status === "submitting" ? (
+                    <>
+                      <i className="fas fa-circle-notch fa-spin" aria-hidden="true" />
+                      {fText.submitting}
+                    </>
+                  ) : (
+                    <>
+                      <i className="fas fa-paper-plane" aria-hidden="true" />
+                      {fText.submit}
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+        )}
       </div>
     </div>
   );
@@ -572,8 +1030,19 @@ export function AchievementsDetail({ progress, stats, onBack, language }) {
   );
 }
 
-export function SettingsDetail({ onBack, onToggleTheme, onToggleLanguage, language }) {
+export function SettingsDetail({ onBack, onToggleTheme, onToggleLanguage, theme, language }) {
   const text = TEXT[language];
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    return localStorage.getItem("huayun_sound") !== "off";
+  });
+
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem("huayun_sound", next ? "on" : "off");
+      return next;
+    });
+  };
 
   return (
     <div className="min-h-screen px-6 pb-20 pt-28">
@@ -586,24 +1055,58 @@ export function SettingsDetail({ onBack, onToggleTheme, onToggleLanguage, langua
           <h1 className="font-serif text-4xl font-black">{text.settingsTitle}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{text.settingsDesc}</p>
         </div>
+
         <div className="settings-list">
           <button onClick={onToggleLanguage}>
             <i className="fas fa-language" aria-hidden="true" />
-            <span>{language === "zh" ? text.switchToThai : text.switchToChinese}</span>
+            <span className="flex-1">
+              <span className="block text-sm font-semibold">
+                {language === "th" ? "ภาษา" : language === "zh" ? "语言" : "Language"}
+              </span>
+              <span className="block text-xs font-normal text-muted mt-0.5">
+                {language === "th" ? "ไทย / 中文 / English" : language === "zh" ? "ไทย / 中文 / English" : "ไทย / 中文 / English"}
+              </span>
+            </span>
           </button>
+
           <button onClick={onToggleTheme}>
             <i className="fas fa-circle-half-stroke" aria-hidden="true" />
-            <span>{text.darkMode} / {text.lightMode}</span>
+            <span className="flex-1">
+              <span className="block text-sm font-semibold">
+                {language === "th" ? "ธีม" : language === "zh" ? "主题" : "Theme"}
+              </span>
+              <span className="block text-xs font-normal text-muted mt-0.5">
+                {language === "th"
+                  ? (theme === "dark" ? "โหมดมืด" : "โหมดสว่าง")
+                  : (theme === "dark" ? "深色模式" : "浅色模式")}
+              </span>
+            </span>
           </button>
-          <button>
-            <i className="fas fa-volume-up" aria-hidden="true" />
-            <span>{text.sound}: {text.comingSoon}</span>
+
+          <button onClick={toggleSound} className={soundEnabled ? "" : "opacity-60"}>
+            <i className={`fas ${soundEnabled ? "fa-volume-up" : "fa-volume-xmark"}`} aria-hidden="true" />
+            <span className="flex-1">
+              <span className="block text-sm font-semibold">
+                {language === "th" ? "เสียงอ่าน" : language === "zh" ? "语音朗读" : "Text-to-Speech"}
+              </span>
+              <span className="block text-xs font-normal text-muted mt-0.5">
+                {soundEnabled
+                  ? (language === "th" ? "เปิด" : language === "zh" ? "已启用" : "On")
+                  : (language === "th" ? "ปิด" : language === "zh" ? "已关闭" : "Off")}
+              </span>
+            </span>
           </button>
-          <div className="settings-privacy-note"><i className="fas fa-shield-halved" aria-hidden="true" /><span>{language === "th" ? "เว็บไซต์ไม่สร้างบัญชี ไม่เก็บโปรไฟล์ เลเวล หรือประวัติการเรียน" : "本站不创建账号，也不保存个人资料、等级或学习记录。"}</span></div>
+        </div>
+
+        <div className="settings-privacy-note mt-6">
+          <i className="fas fa-shield-halved" aria-hidden="true" />
+          <span>
+            {language === "th"
+              ? "เว็บไซต์นี้ไม่สร้างบัญชี ไม่มีการเก็บประวัติการเรียน คะแนน หรือข้อมูลส่วนตัว ทุกคนเข้าเรียนได้ทันทีโดยไม่ต้องล็อกอิน"
+              : "本站不创建账号，不保存学习记录、分数或任何个人信息，所有人无需登录即可学习。"}
+          </span>
         </div>
       </div>
     </div>
   );
 }
-
-

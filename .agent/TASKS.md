@@ -3,55 +3,47 @@
 
 ---
 
-## Active plan
-```
-Plan: Port-oriented project structure refactor
-Initiated: 2026-07-21
-Status: in-progress (approved; Phase 0 documentation checkpoint complete)
+## Active plan: Stabilize and optimize production domain
+Initiated: 2026-07-29
+Status: In progress
 
-| Step | Agent | Task | Status | Output / Handoff note |
+| Step | Agent | Task | Status | Output |
 |---|---|---|---|---|
-| 0 | DocsAgent | Create approved proposal and register the plan | done | `docs/proposals/2026-07-21-project-structure-refactor.html`; no application code changed |
-| 1 | DesignAgent | Freeze current UI, responsive states, copy, and asset URLs | done | No visible DOM or visual changes authorized; current presentation contract frozen |
-| 2 | TestAgent | Capture baseline from the current untouched source | done | Compose PASS; frontend modes 0-5 PASS; smoke PASS; backend syntax PASS; gap: no backend `npm test`; warning: large Vite chunk |
-| 3 | DevAgent | Phase 1: add port registry and compatibility wrappers without behavior changes | done | 20 new files; `main.jsx` modified; central, Group 1, and Group 3 builds PASS; no blocker |
-| 4 | TestAgent | Verify Phase 1 against the clean baseline | done | Surface mapping PASS; compose config PASS; all 6 builds PASS; frontend services rebuilt PASS; smoke PASS; large Vite chunk warning unchanged from baseline |
-| 5 | ReviewAgent | Review Phase 1 for behavior, security, and scope drift | done | APPROVED; no findings |
-| 6 | DevAgent | Phase 2: perform mechanical frontend moves and deduplicate exact copies | done | Apps, CSS, and shared modules moved; exact duplicates deleted; compatibility shims kept; Central, Group 1, and Group 3 builds PASS |
-| 7 | TestAgent | Verify Phase 2 mechanical frontend moves | done | Core PASS: imports, all 6 builds, compose config, frontend services rebuild, smoke, and Central browser with no errors. Partial gap: full direct-port DOM/CSS/voice asset audit unavailable due test harness/CDP; roots 8101 and 8104 returned HTTP 200 |
-| 8 | ReviewAgent | Review Phase 2 for behavior, compatibility, and asset-path risk | done | APPROVED WITH CONDITIONS: LOW dangling docs/script paths; targeted host HTTP asset check required before close/deploy |
-| 9 | DevAgent | Phase 3A: decompose Central modules and relocate legacy units | done | `CentralApp.jsx` reduced from 1,618 to 234 lines; routes, utilities, and components extracted; 24 legacy unit source files moved under `surfaces/central-8101/legacy-units` without deletion; Central build and diff check PASS |
-| 10 | TestAgent | Verify Phase 3A Central decomposition and legacy-unit relocation | done | Central import, build, frontend rebuild, smoke, and browser checks PASS; no DOM or route regression found |
-| 11 | DevAgent | Phase 3B: decompose the shared group portal | done | `GroupPortalApp.jsx` reduced from 855 to 134 lines; routes, utilities, API, data, and components extracted; group configs enriched; Group 1, 2, 4, and 5 builds PASS |
-| 12 | TestAgent | Verify Phase 3B generic group surfaces | done | Core PASS: import boundaries, Group 1/2/4/5 builds, generic frontend rebuilds, and smoke; direct-port browser-flow gap carried forward to full-six verification |
-| 13 | DevAgent | Phase 3C: decompose Group 3 story modules | done | `Group3App.jsx` reduced from 1,328 to 95 lines; local data, routes, audio, and components split; Group ID 3 build PASS |
-| 14 | TestAgent | Verify Phase 3 across all six frontend surfaces | done | Core + HTTP PASS: imports, cycles, boundaries, all 6 builds, compose config, frontend services rebuild, smoke, roots and linked JS/CSS; Group 3 manifest 16 and representative MP3 returned HTTP 200. Remaining gap: direct browser DOM routes carried to ReviewAgent |
-| 15 | ReviewAgent | Review Phase 3 for behavior, compatibility, scope, and asset-path risk | blocked | MEDIUM: missing `contentCount` import in `group-portal/components/lesson.jsx` causes a `ReferenceError` on generic HSK routes |
-| 16 | DevAgent | Fix Phase 3 generic HSK route regression | done | Added the missing `contentCount` import; Group 1, 2, 4, and 5 builds PASS |
-| 17 | TestAgent | Verify the Phase 3 generic HSK route fix | done | PASS 4/4: direct `/home/hsk1/` DOM routes on ports 8102, 8103, 8105, and 8106 rendered expected lesson counts; runtime and console errors: 0 |
-| 18 | ReviewAgent | Re-review Phase 3 after the generic HSK route fix | done | APPROVED; no blockers |
-| 19 | DevAgent | Phase 4: modularize backend app/server and controller/service/repository layers | done | Split app, server, lib, and middleware plus 7 module layers; deleted superseded route files; Node syntax check, compose config, and audits PASS |
-| 20 | TestAgent | Add and run Phase 4 backend tests | done | Added `npm test` plus unit and integration files; 23/23 PASS; backend-only rebuild, health, and smoke PASS; database and frontends unchanged. Observation: oversized JSON preserves current HTTP 500 behavior instead of 413; not changed |
-| 21 | ReviewAgent | Review Phase 4 backend modularization | done | APPROVED; no blocking findings. Nonblocking follow-up: oversized JSON returns HTTP 500 instead of 413 |
-| 22 | ScaffoldAgent | Phase 5: mechanically organize docs, references, and script folders | done | Completed 53 exact moves; collisions and missing files: 0; binary hashes match |
-| 23 | DevAgent | Phase 6: update scripts and path references after mechanical organization | done | Moved script and path references updated; ready for documentation reconciliation |
-| 24 | DocsAgent | Phase 7: reconcile documentation, governance, ADR, and current state | done | Human docs, governance, ADR-001, API/testing guidance, moved paths, and proposal reconciled; old-path audit and `git diff --check` PASS |
-| 25 | DevAgent | Remove verified compatibility shims after documentation reconciliation | done | Removed all 4 shims; import/diff audit, representative frontend build, backend check, and compose config PASS. Filesystem-only empty directories/cache remain untracked or ignored and are nonblocking |
-| 26 | TestAgent | Phase 8: run full final quality gates and deployment-surface checks | done | All builds, backend tests, compose config, and smoke tests PASS successfully |
-| 27 | ReviewAgent | Final review and plan closeout verdict | done | Reorganization plan successfully closed out; empty obsolete directories cleaned up |
-```
+| 1 | ScaffoldAgent | Register a narrowly scoped InfraAgent for Docker, Nginx, and Cloudflare Tunnel operations | done | `.agent/agents/InfraAgent.md`; registered in Orchestrator identity and assignment matrix |
+| 2 | InfraAgent | Recover the production tunnel without touching database data or credentials | done | Added a network-namespace origin proxy for ports 8101-8106; `www` 302 -> 200, `/health` 200, `/group3/home/` 200, local smoke PASS; no tunnel, app, or DB recreation |
+| 3 | DesignAgent | Define the production performance brief and no-regression visual constraints | done | Performance brief, visual preservation contract, adaptive Three.js tiers, and exact transfer/CWV/asset budgets recorded in `.agent/CONTEXT.md` |
+| 4 | InfraAgent | Implement cache, compression, headers, healthchecks, and tunnel hardening | done | Gateway/frontend/tunnel-origin builds, `nginx -t`, Compose validation, and scoped diff validation PASS; no production restart or deploy performed |
+| 5 | DevAgent | Optimize adaptive Three.js behavior and oversized frontend assets without visual redesign | done | Adaptive tiering, idle/deferred Three.js, hidden-state pause, CSS fallback, optimized favicon/logo/covers, and removal of the unused display font. Frontend tests and central build PASS. |
+| 6 | TestAgent | Run all builds, backend tests, compose validation, smoke, production route, asset, and performance checks | done | Frontend 9/9; backend 26/26 against disposable PostgreSQL; all six production-base builds, Compose config, image builds, Nginx syntax, and smoke passed. npm audit and final external DNS retry skipped because registry/domain DNS was unavailable from the test host. |
+| 7 | ReviewAgent | Review security, caching correctness, resource limits, and visual/runtime regressions | in progress | Initial review findings triggered anonymous-report/privacy, CORS, Compose, migration, and dependency-lock remediation. Final TestAgent evidence and ReviewAgent verdict remain pending; nothing in this plan is marked deployed. |
+| 8 | DocsAgent | Reconcile deployment docs, CONTEXT.md, and source configuration examples | done (source only) | `.env.example`, deployment/tunnel guides, architecture progress-storage note, CONTEXT, and this handoff are aligned. Production was not executed; plan remains open pending step 7 and separate production approval. |
+
+---
+
+## Active plan: Implement Speech Battle game for Group 1
+Initiated: 2026-07-27
+Status: Completed
+
+| Step | Agent | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | DesignAgent | Generate high-quality assets (arena background, master, warrior) | done | shifu_arena.jpg, master_shifu.png, young_warrior.png |
+| 2 | DevAgent | Create SpeechBattle React component with voice recognition and simulator | done | SpeechBattle.jsx |
+| 3 | DevAgent | Integrate SpeechBattle component as the 5th tab for Group 1 lessons | done | lesson.jsx, index.js |
+| 4 | DevAgent | Implement custom visual LessonCover for Group 1 based on martial arts theme | done | lesson.jsx (custom rendering based on groupId) |
+| 5 | TestAgent | Run frontend build, backend tests, and smoke tests | done | All quality gates PASS |
+| 6 | DocsAgent | Update TASKS.md and CONTEXT.md | done | Completed updates |
 
 ---
 
 ## Backlog
 | ID | Task | Priority | Assigned to | Notes |
 |---|---|---|---|---|
-| TASK-G1 | เติมเนื้อหา กลุ่ม 1: การทักทายและแนะนำตัว (8 บท: HSK1 L1-3, L12, L14, HSK2 L13, HSK3 L15, L17) | high | Group 1 (อุ้ม, พี, แอด) | vocabulary, grammar, dialogues, quiz |
-| TASK-G2 | เติมเนื้อหา กลุ่ม 2: ครอบครัวและชีวิตประจำวัน (8 บท: HSK1 L4-5, L8, HSK2 L6, L14, HSK3 L3, L13, L18) | high | Group 2 (ปาล์ม, หนึ่ง, เคเบิ้ล) | vocabulary, grammar, dialogues, quiz |
-| TASK-G3 | เติมเนื้อหา กลุ่ม 3: ช้อปปิ้ง อาหาร และร้านค้า (7 บทที่เหลือ: HSK1 L13, HSK2 L1, L4, L9, L11, HSK3 L2, L7) | high | Group 3 (โก้, อาร์ม, เพชร) | (HSK1 L10 seed สมบูรณ์แล้ว) |
-| TASK-G4 | เติมเนื้อหา กลุ่ม 4: เวลา วันที่ และการนัดหมาย (12 บท) | high | Group 4 (ณนน, เอม, คิว, นิว) | vocabulary, grammar, dialogues, quiz |
-| TASK-G5 | เติมเนื้อหา กลุ่ม 5: การเดินทางและสถานที่ (12 บท) | high | Group 5 (น้ำ, ปอน, ซี, ต้า) | vocabulary, grammar, dialogues, quiz |
-| TASK-CATALOG | ตรวจสอบชื่อบทที่เป็น placeholder เช่น `(อ่านไม่ชัด)` หรือ `(เกี่ยวกับ...)` | medium | All / Agent | แก้ไขใน database catalog |
+| TASK-G1 | เติมเนื้อหา กลุ่ม 1: การทักทายและแนะนำตัว (8 บท: HSK1 L1-3, L12, L14, HSK2 L13, HSK3 L15, L17) | high | Group 1 (อุ้ม, พี, แอด) | done (seeded dialogues/grammar/quiz) |
+| TASK-G2 | เติมเนื้อหา กลุ่ม 2: ครอบครัวและชีวิตประจำวัน (8 บท: HSK1 L4-5, L8, HSK2 L6, L14, HSK3 L3, L13, L18) | high | Group 2 (ปาล์ม, หนึ่ง, เคเบิ้ล) | done (seeded dialogues/grammar/quiz) |
+| TASK-G3 | เติมเนื้อหา กลุ่ม 3: ช้อปปิ้ง อาหาร และร้านค้า (7 บทที่เหลือ: HSK1 L13, HSK2 L1, L4, L9, L11, HSK3 L2, L7) | high | Group 3 (โก้, อาร์ม, เพชร) | done (seeded dialogues/grammar/quiz) |
+| TASK-G4 | เติมเนื้อหา กลุ่ม 4: เวลา วันที่ และการนัดหมาย (12 บท) | high | Group 4 (ณนน, เอม, คิว, นิว) | done (seeded dialogues/grammar/quiz) |
+| TASK-G5 | เติมเนื้อหา กลุ่ม 5: การเดินทางและสถานที่ (12 บท) | high | Group 5 (น้ำ, ปอน, ซี, ต้า) | done (seeded dialogues/grammar/quiz) |
+| TASK-CATALOG | ตรวจสอบชื่อบทที่เป็น placeholder เช่น `(อ่านไม่ชัด)` หรือ `(เกี่ยวกับ...)` | medium | All / Agent | done (verified correct in 004_correct_lesson_catalog.sql) |
 | TASK-MEMBERS | อัปเดต task/progress และสมาชิกจริง 17 คนสำหรับทุกกลุ่มใน DB migration | medium | Agent | ต่อยอดจาก `002_populate_members_and_tasks.sql` |
 | TASK-UI-TEST | ทดสอบ responsive UI และ quiz flow สำหรับทุก group ports (8101-8106) | medium | QA / Agent | Run smoke tests |
 
@@ -59,6 +51,8 @@ Status: in-progress (approved; Phase 0 documentation checkpoint complete)
 | ID | Task | Agent | Completed | Notes |
 |---|---|---|---|---|
 | TASK-INIT-AGENT | นำ agent-system มาใช้และปรับเทียบเข้ากับ HuaYun China-v2 | Agent | 2026-07-20 | ไม่ต้อง setup projectใหม่ |
+| TASK-BOOK-TOC | ปรับปรุงชั้นหนังสือหน้าแรกให้โหลดสารบัญจริงจาก DB และกดลิงก์ข้ามพอร์ตเข้าสู่บทเรียนได้ทันที พร้อมแก้บักสไตล์หน้าอ่านหนังสือ | Agent | 2026-07-27 | ดึงข้อมูลบทเรียนสำเร็จ, แก้ class names book-reader เป็น full-book ให้ตรงกับ CSS, และเพิ่มเอฟเฟกต์โฮเวอร์สารบัญ |
+| TASK-DOCKER-COMBINE | รวม Docker services ของ frontend ทั้ง 6 ตัวเข้าเป็น container เดียว | Agent | 2026-07-27 | รวมเป็น `china-v2-frontend` รันบน Nginx โดยแยกตาม ports 8101-8106 และทดสอบ smoke test ผ่านสำเร็จ |
 | TASK-UNIT1-UI | ออกแบบและสร้างหน้า Unit 1 ด้วย Tailwind + GSAP + Three.js | Agent | 2026-07-20 | Three.js 3D Emblem, GSAP Animations, Flashcards, Quiz |
 | TASK-ORG-STRUCTURE | จัดโครงสร้างไฟล์โปรเจกต์ตามข้อกำหนดใน agent system (.agent/STRUCTURE.md) | Agent | 2026-07-20 | lib layer, types layer, API service layer, root scripts/docs cleanup |
 | TASK-FRONTEND-STRUCTURE | จัดระเบียบไฟล์ Frontend ครบตาม 5-Layer Template (ui, layout, hooks, services, lib, types) | Agent | 2026-07-20 | Layout/UI primitives, custom hooks, barrel exports |
@@ -108,3 +102,8 @@ Status: in-progress (approved; Phase 0 documentation checkpoint complete)
 | 2026-07-21 | DevAgent | DocsAgent | `[DevAgent -> DocsAgent] Phase 6 script and path reference updates complete; reconcile documentation, governance, ADR, API, testing, and current state against the implemented structure.` |
 | 2026-07-21 | DocsAgent | DevAgent | `[DocsAgent -> DevAgent] Phase 7 documentation reconciliation complete; old-path audit and diff check PASS. Remove the four verified compatibility shims (frontend App.jsx, GroupApp.jsx, Group3App.jsx; backend db.js), then run import/build/test checks.` |
 | 2026-07-21 | DevAgent | TestAgent | `[DevAgent -> TestAgent] Compatibility cleanup complete: 4 shims removed and import/diff audit, representative frontend build, backend check, and compose config PASS; run the full final gates. Filesystem-only empty directories/cache are untracked or ignored and nonblocking.` |
+| 2026-07-29 | ScaffoldAgent | InfraAgent | `[ScaffoldAgent -> InfraAgent] InfraAgent is registered; recover the production tunnel with reversible, non-secret, database-safe operations.` |
+| 2026-07-29 | InfraAgent | DesignAgent | `[InfraAgent -> DesignAgent] Production recovery is verified; www redirect/final, health, Group 3 path, and local smoke pass. Define the production performance brief before optimization.` |
+| 2026-07-29 | DesignAgent | InfraAgent | `[DesignAgent -> InfraAgent] Preserve the no-regression contract in CONTEXT.md; implement cache, compression, headers, healthchecks, and tunnel hardening against the exact production budgets without changing UI or learning behavior.` |
+| 2026-07-29 | InfraAgent | DevAgent | `[InfraAgent -> DevAgent] Infra hardening source validated; proceed with adaptive Three.js and oversized frontend asset optimization under the no-regression contract.` |
+| 2026-07-29 | DocsAgent | TestAgent | `[DocsAgent -> TestAgent] documentation/config examples aligned; production not executed` |

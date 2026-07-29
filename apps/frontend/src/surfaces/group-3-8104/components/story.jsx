@@ -5,6 +5,26 @@ import { CHARACTER_PROFILES, STORY_SCENES } from "../data/story.js";
 import { GROUP3_VOICE_PROFILES } from "../data/voices.js";
 import { MarketIllustration, SourceStamp } from "./layout.jsx";
 
+function sceneTitle(scene, language) {
+  return { th: scene.titleTh, zh: scene.title, en: scene.title }[language];
+}
+
+function sceneSupportingTitle(scene, language, text) {
+  return { th: scene.title, zh: scene.titleTh, en: text.educationalUnavailable }[language];
+}
+
+function sceneContext(scene, language) {
+  return { th: scene.contextTh, zh: scene.context, en: scene.context }[language];
+}
+
+function sceneSupportingContext(scene, language, text) {
+  return { th: scene.context, zh: scene.contextTh, en: text.educationalUnavailable }[language];
+}
+
+function profileName(profile, language) {
+  return { th: profile.nameTh, zh: profile.hanzi, en: profile.pinyin }[language];
+}
+
 export function StoryHome({ language, navigate }) {
   const text = COPY[language];
   const methods = [
@@ -53,10 +73,10 @@ export function StoryHome({ language, navigate }) {
       <section className="g3-scene-preview" aria-label={text.catalogTitle}>
         {STORY_SCENES.map((scene, index) => (
           <button type="button" key={scene.id} onClick={() => navigate("/home/hsk1/lesson-10/", index + 1)}>
-            <img src={scene.image} alt="" loading="lazy" />
+            <img src={scene.image} alt="" loading="lazy" decoding="async" />
             <span>{scene.number}</span><i aria-hidden="true">{scene.glyph}</i>
-            <strong>{language === "th" ? scene.titleTh : scene.title}</strong>
-            <small>{language === "th" ? scene.title : scene.place} · {scene.source}</small>
+            <strong>{sceneTitle(scene, language)}</strong>
+            <small>{sceneSupportingTitle(scene, language, text)} · {scene.source}</small>
           </button>
         ))}
       </section>
@@ -83,29 +103,29 @@ export function StoryCatalog({ language, navigate }) {
         </div>
       </section>
       <section className="g3-catalog-browser" aria-label={text.catalogTitle}>
-        <nav className="g3-catalog-tabs" role="tablist" aria-label={language === "th" ? "เลือกฉากอ่าน" : "选择阅读场景"}>
+        <nav className="g3-catalog-tabs" role="tablist" aria-label={text.scenePicker}>
           {STORY_SCENES.map((item, index) => (
             <button type="button" role="tab" aria-selected={activeScene === index} className={activeScene === index ? "is-active" : ""} key={item.id} onClick={() => setActiveScene(index)}>
-              <span>{item.number}</span><i>{item.glyph}</i><strong>{language === "th" ? item.titleTh : item.title}</strong>
+              <span>{item.number}</span><i>{item.glyph}</i><strong>{sceneTitle(item, language)}</strong>
             </button>
           ))}
         </nav>
-        <article className="g3-catalog-feature" role="tabpanel" key={`${scene.id}-${language}`}>
+        <article className="g3-catalog-feature" role="tabpanel" data-source-ref={scene.sourceRef} key={`${scene.id}-${language}`}>
           <figure className="g3-catalog-feature-image">
-            <img src={scene.image} alt={scene.imageAlt[language]} />
+            <img src={scene.image} alt={scene.imageAlt[language]} width="1400" height="900" decoding="async" />
             <figcaption><span>SCENE {scene.number}</span><i>{scene.glyph}</i><small>{scene.source}</small></figcaption>
           </figure>
           <div className="g3-catalog-feature-copy">
-            <p>{language === "th" ? scene.placeTh : scene.place} · TEXT {activeScene + 1}</p>
-            <h2>{language === "th" ? scene.titleTh : scene.title}</h2>
-            <strong>{language === "th" ? scene.title : scene.titleTh}</strong>
-            <blockquote>{language === "th" ? scene.contextTh : scene.context}</blockquote>
-            <small className="g3-context-original">{language === "th" ? scene.context : scene.contextTh}</small>
+            <p>{{ th: scene.placeTh, zh: scene.place, en: scene.place }[language]} · TEXT {activeScene + 1}</p>
+            <h2>{sceneTitle(scene, language)}</h2>
+            <strong>{sceneSupportingTitle(scene, language, text)}</strong>
+            <blockquote>{sceneContext(scene, language)}</blockquote>
+            <small className="g3-context-original">{sceneSupportingContext(scene, language, text)}</small>
             <div className="g3-catalog-cast">
               {scene.characters.map((character) => {
                 const profile = CHARACTER_PROFILES[character.profile];
                 const voice = GROUP3_VOICE_PROFILES[character.profile];
-                return <span key={character.role}><img src={profile.image} alt="" /><b>{character.role}</b><em>{language === "th" ? profile.nameTh : profile.hanzi}<small>{voice.label}</small></em></span>;
+                return <span key={character.role}><img src={profile.image} alt="" width="640" height="640" loading="lazy" decoding="async" /><b>{character.role}</b><em>{profileName(profile, language)}<small>{voice.label}</small></em></span>;
               })}
             </div>
             <button type="button" onClick={() => navigate("/home/hsk1/lesson-10/", activeScene + 1)}>{text.enterScene}<i aria-hidden="true">↗</i></button>
@@ -129,7 +149,7 @@ export function SceneBriefing({ scene, language, text, onBegin }) {
   return (
     <section className="g3-scene-briefing" aria-labelledby="g3-briefing-title">
       <figure className="g3-briefing-image">
-        <img src={scene.image} alt={scene.imageAlt[language]} />
+        <img src={scene.image} alt={scene.imageAlt[language]} width="1400" height="900" decoding="async" />
         <figcaption><i className="fas fa-file-image" aria-hidden="true" />{text.sceneImage} · {scene.source}</figcaption>
         <button type="button" onClick={() => setImageOpen(true)} aria-label={text.enlargeImage}><i className="fas fa-expand" aria-hidden="true" />{text.enlargeImage}</button>
       </figure>
@@ -138,8 +158,8 @@ export function SceneBriefing({ scene, language, text, onBegin }) {
         <h2 id="g3-briefing-title">{text.beforeReading}</h2>
         <p className="g3-briefing-guide">{text.beforeReadingBody}</p>
         <div className="g3-briefing-context">
-          <strong>{language === "th" ? scene.contextTh : scene.context}</strong>
-          <span>{language === "th" ? scene.context : scene.contextTh}</span>
+          <strong>{sceneContext(scene, language)}</strong>
+          <span>{sceneSupportingContext(scene, language, text)}</span>
         </div>
         <div className="g3-character-intros">
           {scene.characters.map((character) => {
@@ -147,13 +167,13 @@ export function SceneBriefing({ scene, language, text, onBegin }) {
             const voice = GROUP3_VOICE_PROFILES[character.profile];
             return (
               <article key={`${scene.id}-${character.role}`}>
-                <img src={profile.image} alt={language === "th" ? profile.nameTh : profile.hanzi} />
+                <img src={profile.image} alt={profileName(profile, language)} width="640" height="640" loading="lazy" decoding="async" />
                 <div>
                   <span>{text.role} {character.role}</span>
-                  <h3>{language === "th" ? profile.nameTh : profile.hanzi}</h3>
-                  <small>{language === "th" ? `${profile.hanzi} · ${profile.pinyin}` : profile.pinyin}</small>
+                  <h3>{profileName(profile, language)}</h3>
+                  <small>{{ th: `${profile.hanzi} · ${profile.pinyin}`, zh: profile.pinyin, en: profile.hanzi }[language]}</small>
                   <em className="g3-character-voice"><i className="fas fa-wave-square" aria-hidden="true" />{text.voiceCast} · {voice.label}</em>
-                  <p>{language === "th" ? character.noteTh : character.noteZh}</p>
+                  <p>{{ th: character.noteTh, zh: character.noteZh, en: text.educationalUnavailable }[language]}</p>
                 </div>
               </article>
             );
@@ -164,12 +184,10 @@ export function SceneBriefing({ scene, language, text, onBegin }) {
       {imageOpen && (
         <div className="g3-image-lightbox" role="dialog" aria-modal="true" aria-label={text.enlargeImage} onClick={(event) => { if (event.target === event.currentTarget) setImageOpen(false); }}>
           <button type="button" onClick={() => setImageOpen(false)} aria-label={text.closeImage}><i className="fas fa-xmark" aria-hidden="true" /><span>{text.closeImage}</span></button>
-          <img src={scene.image} alt={scene.imageAlt[language]} />
+          <img src={scene.image} alt={scene.imageAlt[language]} width="1400" height="900" decoding="async" />
           <p>{text.sceneImage} · {scene.source}</p>
         </div>
       )}
     </section>
   );
 }
-
-

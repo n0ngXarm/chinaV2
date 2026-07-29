@@ -7,4 +7,3 @@ export {
   LessonList,
   Quiz,
 } from "./lesson.jsx";
-

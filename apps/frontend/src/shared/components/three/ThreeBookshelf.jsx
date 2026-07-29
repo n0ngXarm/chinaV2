@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { getBrowserAdaptiveThreePolicy } from "../../lib/adaptive-performance.js";
 
 function disposeMaterial(material) {
   if (!material) return;
@@ -7,6 +8,62 @@ function disposeMaterial(material) {
     if (value?.isTexture) value.dispose();
   }
   material.dispose?.();
+}
+
+let audioCtx = null;
+let audioReady = false;
+
+function ensureAudioContext() {
+  if (audioCtx) return audioCtx;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  } catch {}
+  return audioCtx;
+}
+
+function activateAudio() {
+  if (!audioCtx || audioReady) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  audioReady = true;
+}
+
+function playHoverSound() {
+  if (!audioReady) return;
+  try {
+    const ctx = audioCtx;
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(140, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.15);
+    gain.gain.setValueAtTime(0.04, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.15);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.15);
+  } catch {}
+}
+
+function playSelectSound() {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  activateAudio();
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(260, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(580, ctx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.22);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.22);
+  } catch {}
 }
 
 function createBookTexture(book, theme) {
@@ -206,6 +263,13 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
   const selectRef = useRef(onSelectBook);
   const [ready, setReady] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
+  const [hoveredId, setHoveredId] = useState(null);
+  const [scrollFocusId, setScrollFocusId] = useState(null);
+
+  const booksRef = useRef(books);
+  useEffect(() => {
+    booksRef.current = books;
+  }, [books]);
 
   const bookSignature = useMemo(
     () => JSON.stringify(books.map((book) => [book.id, book.color, book.zhTitle, book.thTitle, book.no, book.progress])),
@@ -227,14 +291,11 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
 
     setReady(false);
     setUnavailable(false);
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const compactViewport = window.matchMedia?.("(max-width: 768px)").matches;
-    const deviceMemory = Number(navigator.deviceMemory || 0);
-    const processorCount = Number(navigator.hardwareConcurrency || 0);
-    const lowPowerMobile = compactViewport && (
-      (deviceMemory > 0 && deviceMemory <= 3)
-      || (processorCount > 0 && processorCount <= 4)
-    );
+    const policy = getBrowserAdaptiveThreePolicy();
+    if (!policy.allowDecorativeWebGL) {
+      setUnavailable(true);
+      return undefined;
+    }
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 30);
     const raycaster = new THREE.Raycaster();
@@ -251,8 +312,8 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: !reducedMotion && !compactViewport,
-        powerPreference: "high-performance",
+        antialias: !policy.mobile,
+        powerPreference: policy.mobile ? "low-power" : "high-performance",
       });
     } catch (error) {
       console.info("3D books unavailable; using accessible book controls.", error);
@@ -264,7 +325,7 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
-    renderer.shadowMap.enabled = !reducedMotion && window.innerWidth > 640;
+    renderer.shadowMap.enabled = !policy.mobile;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.domElement.className = "three-shelf-webgl";
     renderer.domElement.setAttribute("aria-hidden", "true");
@@ -294,14 +355,14 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
     );
     shelfPlank.position.set(0, -0.96, -0.02);
     shelfPlank.receiveShadow = true;
-    scene.add(shelfPlank);
+    // scene.add(shelfPlank);
     const shelfLip = new THREE.Mesh(
       new THREE.BoxGeometry(1, 0.11, 0.13),
       new THREE.MeshStandardMaterial({ color: lightTheme ? 0x684127 : 0x2e190f, roughness: 0.68 }),
     );
     shelfLip.position.set(0, -0.86, 0.32);
     shelfLip.receiveShadow = true;
-    scene.add(shelfLip);
+    // scene.add(shelfLip);
 
     books.forEach((book, index) => {
       const width = 1.2;
@@ -326,18 +387,36 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
       return hit?.object?.userData?.bookId ?? null;
     };
 
+    let prevHovered = null;
     const onPointerMove = (event) => {
-      hoveredBookId = findBookAtPointer(event);
+      const bookId = findBookAtPointer(event);
+      hoveredBookId = bookId;
       renderer.domElement.style.cursor = hoveredBookId !== null ? "pointer" : "default";
+
+      if (hoveredBookId !== prevHovered) {
+        if (hoveredBookId) {
+          playHoverSound();
+          const found = booksRef.current.find(b => String(b.id) === String(hoveredBookId));
+          setHoveredId(found ?? null);
+        } else {
+          setHoveredId(null);
+        }
+        prevHovered = hoveredBookId;
+      }
     };
 
     const onClick = (event) => {
       const bookId = findBookAtPointer(event);
-      if (bookId !== null) selectRef.current?.(bookId);
+      if (bookId !== null) {
+        playSelectSound();
+        selectRef.current?.(bookId);
+      }
     };
 
     const onPointerLeave = () => {
       hoveredBookId = null;
+      prevHovered = null;
+      setHoveredId(null);
       renderer.domElement.style.cursor = "default";
     };
 
@@ -359,14 +438,18 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
       shelfPlank.scale.x = viewWidth * 0.96;
       shelfLip.scale.x = viewWidth * 0.96;
 
+      const slants = [-0.08, 0.06, -0.01, -0.05, 0.09];
       const slotWidth = viewWidth / Math.max(1, bookGroups.length);
       bookGroups.forEach((bookGroup, index) => {
-        const x = -viewWidth / 2 + slotWidth * (index + 0.5);
+        const slant = slants[index] ?? 0;
+        const x = -viewWidth / 2 + slotWidth * (index + 0.5) + (slant * 0.15);
         bookGroup.userData.homeX = x;
+        bookGroup.userData.homeRotZ = slant;
         bookGroup.position.set(x, bookGroup.userData.homeY, 0);
+        bookGroup.rotation.z = slant;
       });
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, compactViewport ? 1.25 : 1.6));
+      renderer.setPixelRatio(policy.devicePixelRatio);
       renderer.setSize(width, height, false);
     };
 
@@ -374,23 +457,39 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
     resizeObserver.observe(host);
     resize();
 
-    if ("IntersectionObserver" in window) {
-      intersectionObserver = new IntersectionObserver(
-        ([entry]) => { visible = entry.isIntersecting; },
-        { rootMargin: "180px" },
-      );
-      intersectionObserver.observe(host);
-    }
+    /* ── Scroll → camera pan ── */
+    const scrollContainer = host.closest(".three-shelf-scroll") || host.parentElement;
+    let scrollOffset3D = 0;
+
+    const onScroll = () => {
+      const w = Math.max(1, host.clientWidth);
+      const h = Math.max(1, host.clientHeight);
+      const viewW = 3.6 * (w / h);
+      scrollOffset3D = scrollContainer.scrollLeft * (viewW / w);
+
+      if (bookGroups.length && !activeIdRef.current) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        bookGroups.forEach((g, idx) => {
+          const d = Math.abs(g.userData.homeX - scrollOffset3D);
+          if (d < bestDist) { bestDist = d; bestIdx = idx; }
+        });
+        const found = booksRef.current[bestIdx];
+        setScrollFocusId(found?.id ?? null);
+      }
+    };
+    scrollContainer.addEventListener("scroll", onScroll, { passive: true });
 
     let previousFrame = performance.now();
     let previousRender = 0;
-    renderer.setAnimationLoop((frameTime) => {
+    let loopRunning = false;
+    const renderFrame = (frameTime) => {
       if (disposed || !visible || document.hidden) return;
-      if (lowPowerMobile && frameTime - previousRender < 32) return;
+      if (frameTime - previousRender < policy.targetFrameMs - 1) return;
       previousRender = frameTime;
       const delta = Math.min((frameTime - previousFrame) / 1000, 0.05);
       previousFrame = frameTime;
-      const ease = reducedMotion ? 1 : 1 - Math.pow(0.001, delta);
+      const ease = 1 - Math.pow(0.001, delta);
       const activeIndex = bookGroups.findIndex(
         (bookGroup) => String(activeIdRef.current) === String(bookGroup.userData.bookId),
       );
@@ -404,8 +503,15 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
           else if (index < activeIndex) spread = -bookGroup.userData.bookWidth * 0.52;
           else spread = bookGroup.userData.bookWidth * 0.38;
         }
-        const targetX = bookGroup.userData.homeX + spread;
-        const targetY = bookGroup.userData.homeY + (selected ? 0.16 : hovered ? 0.1 : 0);
+        let floatY = 0;
+        let floatRotZ = 0;
+        if (!selected && !hovered) {
+          floatY = Math.sin(frameTime * 0.0018 + index * 1.5) * 0.024;
+          floatRotZ = Math.cos(frameTime * 0.0015 + index * 1.2) * 0.008;
+        }
+
+        const targetX = bookGroup.userData.homeX + spread - scrollOffset3D;
+        const targetY = bookGroup.userData.homeY + (selected ? 0.16 : hovered ? 0.1 : 0) + floatY;
         const targetZ = selected ? 0.72 : hovered ? 0.24 : 0;
         const targetScale = selected ? 1.045 : hovered ? 1.025 : 1;
         bookGroup.position.x += (targetX - bookGroup.position.x) * ease;
@@ -414,7 +520,9 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
         bookGroup.scale.x += (targetScale - bookGroup.scale.x) * ease;
         bookGroup.scale.y += (targetScale - bookGroup.scale.y) * ease;
         bookGroup.scale.z += (targetScale - bookGroup.scale.z) * ease;
-        bookGroup.rotation.z += ((selected ? -0.018 : hovered ? -0.01 : 0) - bookGroup.rotation.z) * ease;
+
+        const targetRotZ = (selected || hovered) ? 0 : ((bookGroup.userData.homeRotZ ?? 0) + floatRotZ);
+        bookGroup.rotation.z += (targetRotZ - bookGroup.rotation.z) * ease;
         const targetCoverRotation = selected ? Math.PI * 0.88 : 0;
         bookGroup.userData.coverPivot.rotation.y += (
           targetCoverRotation - bookGroup.userData.coverPivot.rotation.y
@@ -422,13 +530,45 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
       });
 
       renderer.render(scene, camera);
-    });
+    };
+    const stopAnimationLoop = () => {
+      if (!loopRunning) return;
+      renderer.setAnimationLoop(null);
+      loopRunning = false;
+    };
+    const startAnimationLoop = () => {
+      if (loopRunning || disposed || !visible || document.hidden) return;
+      previousFrame = performance.now();
+      previousRender = 0;
+      renderer.setAnimationLoop(renderFrame);
+      loopRunning = true;
+    };
+    const syncAnimationLoop = () => {
+      if (visible && !document.hidden) startAnimationLoop();
+      else stopAnimationLoop();
+    };
+    const onVisibilityChange = () => syncAnimationLoop();
+
+    if ("IntersectionObserver" in window) {
+      intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          syncAnimationLoop();
+        },
+        { rootMargin: "180px" },
+      );
+      intersectionObserver.observe(host);
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    startAnimationLoop();
 
     setReady(true);
 
     return () => {
       disposed = true;
-      renderer.setAnimationLoop(null);
+      scrollContainer.removeEventListener("scroll", onScroll);
+      stopAnimationLoop();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       resizeObserver?.disconnect();
       intersectionObserver?.disconnect();
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
@@ -479,7 +619,7 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
               <button
                 type="button"
                 key={book.id}
-                className={String(activeId) === String(book.id) ? "active" : ""}
+                className={String(activeId) === String(book.id) ? "active" : (!activeId && String(scrollFocusId) === String(book.id)) ? "is-scroll-focus" : ""}
                 onClick={() => onSelectBook(book.id)}
                 style={{ "--book-color": book.color }}
                 aria-pressed={String(activeId) === String(book.id)}
@@ -492,6 +632,28 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
           </div>
         </div>
       </div>
+
+      {hoveredId && (
+        <div className="premium-preview-card" style={{ "--card-accent": hoveredId.color }}
+          onClick={() => { playSelectSound(); onSelectBook?.(hoveredId.id); }}
+        >
+          <div className="preview-header">
+            <span className="preview-tag" style={{ background: hoveredId.color }}>
+              {hoveredId.type==="unit"?(language==="th"?`หน่วย ${hoveredId.id}`:`第 ${hoveredId.id} 单元`)
+                :hoveredId.type==="tips"?(language==="th"?"คู่มือ":"指南")
+                :(language==="th"?"ทดสอบ":"测验")}
+            </span>
+            <small>{hoveredId.subtitle}</small>
+          </div>
+          <h4>{hoveredId.title}</h4>
+          <p>{hoveredId.desc}</p>
+          <button className="preview-cta">
+            <i className="fas fa-book-open" aria-hidden="true" />
+            <span>{language==="th"?"เปิดอ่านเล่มนี้":"打开阅读"}</span>
+            <i className="fas fa-arrow-right" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

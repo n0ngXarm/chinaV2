@@ -1,3 +1,5 @@
+import { canonicalSurfaceLocation } from "../../lib/surface-url.js";
+
 export function getInitialTheme() {
   const queryTheme = new URLSearchParams(window.location.search).get("theme");
   if (queryTheme === "light" || queryTheme === "dark") return queryTheme;
@@ -10,6 +12,10 @@ export function screenFromLocation(group) {
     .split("/")
     .filter(Boolean)
     .map((part) => decodeURIComponent(part));
+
+  if (path[0] && /^group\d+$/i.test(path[0])) {
+    path.shift();
+  }
 
   if (path[0]?.toLowerCase() === "home") {
     const level = path[1]?.toUpperCase();
@@ -29,34 +35,19 @@ export function screenFromLocation(group) {
     return { name: "overview" };
   }
 
-  // Keep old query links working, then replace them with the canonical path.
-  const params = new URLSearchParams(window.location.search);
-  const lessonId = params.get("lesson");
-  const lesson = group.lessons?.find((item) => item.id === lessonId);
-
-  if (lesson) return { name: "lesson", level: lesson.book_id, lesson };
-
-  const level = params.get("level");
-  if (level && group.lessons?.some((item) => item.book_id === level)) {
-    return { name: "level", level };
-  }
-
   return { name: "overview" };
 }
 
-export function locationForScreen(screen) {
-  const url = new URL(window.location.href);
-  url.searchParams.delete("learner");
-  url.searchParams.delete("level");
-  url.searchParams.delete("lesson");
-
-  url.pathname = "/home/";
-  if (screen.name === "level") url.pathname = `/home/${screen.level.toLowerCase()}/`;
+export function locationForScreen(screen, groupId) {
+  let targetPath = "/home/";
+  if (screen.name === "level") targetPath = `/home/${screen.level.toLowerCase()}/`;
   if (screen.name === "lesson") {
-    url.pathname = `/home/${screen.level.toLowerCase()}/lesson-${screen.lesson.lesson_number}/`;
+    targetPath = `/home/${screen.level.toLowerCase()}/lesson-${screen.lesson.lesson_number}/`;
   }
 
-  return `${url.pathname}${url.search}${url.hash}`;
+  return canonicalSurfaceLocation(groupId, targetPath, {
+    hash: window.location.hash,
+    theme: getInitialTheme(),
+  });
 }
-
 

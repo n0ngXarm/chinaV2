@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { surfaceAssetPath } from "../../../lib/surface-url.js";
 import {
   GROUP_TEXT,
   LESSON_COVER_META,
@@ -7,8 +8,17 @@ import {
 import { request } from "../group.api.js";
 import { contentCount, localizedLesson } from "../group.utils.js";
 
+const SpeechBattle = lazy(() => import("./SpeechBattle.jsx").then((module) => ({
+  default: module.SpeechBattle,
+})));
+
 export function LessonList({ level, lessons, onBack, onSelect, language }) {
   const text = GROUP_TEXT[language];
+  const lessonSubtitle = (lesson) => ({
+    th: lesson.title_th || text.translationPending,
+    zh: LESSON_COVER_META[lesson.id]?.pinyin || text.translationPending,
+    en: text.educationalUnavailable,
+  })[language];
   return (
     <main className="group-main group-inner-main">
       <button className="group-back" type="button" onClick={onBack}>← {text.backOverview}</button>
@@ -20,7 +30,7 @@ export function LessonList({ level, lessons, onBack, onSelect, language }) {
             return (
               <button type="button" key={lesson.id} onClick={() => onSelect(lesson)} className={ready ? "is-ready" : "is-pending"}>
                 <span className="lesson-number">{String(lesson.lesson_number).padStart(2, "0")}</span>
-                <span className="lesson-name"><strong>{lesson.title_zh || text.lessonFallback(lesson.lesson_number)}</strong><small>{language === "zh" ? (LESSON_COVER_META[lesson.id]?.pinyin || text.translationPending) : (lesson.title_th || text.translationPending)}</small></span>
+                <span className="lesson-name"><strong>{lesson.title_zh || text.lessonFallback(lesson.lesson_number)}</strong><small>{lessonSubtitle(lesson)}</small></span>
                 <span className="lesson-tags">
                   {ready ? <b>{text.ready}</b> : <em>{text.pending}</em>}
                 </span>
@@ -67,13 +77,31 @@ export function Quiz({ lesson, language }) {
   };
 
   if (!questions.length) return <div className="empty-content"><span>问</span><h3>{text.quizPreparing}</h3><p>{text.quizMissing}</p></div>;
+
   if (result) {
     const percent = Math.round((result.score / result.total) * 100);
-    return <div className="quiz-result"><span>{percent >= 70 ? "✓" : "再"}</span><h3>{text.quizScore(result.score, result.total)}</h3><p>{percent >= 70 ? text.quizPassed : text.quizReview}</p><button type="button" onClick={() => { setResult(null); setAnswers({}); }}>{text.tryAgain}</button></div>;
+    const passed = percent >= 70;
+    return (
+      <div className="quiz-result">
+        <span>{passed ? "✓" : "再"}</span>
+        <h3>{passed ? text.quizPassed : text.quizReview}</h3>
+        <p>{text.quizScore(result.score, result.total)} · {text.quizAccuracy(percent)}</p>
+        <button type="button" onClick={() => { setResult(null); setAnswers({}); }}>
+          <i className="fas fa-rotate-left" /> {text.tryAgain}
+        </button>
+      </div>
+    );
   }
 
+  const answeredCount = Object.keys(answers).length;
   return (
     <div className="quiz-list">
+      <div className="flex items-center gap-3 mb-4 text-xs text-muted">
+        <span className="flex-1 h-1 rounded-full bg-white/[0.08] overflow-hidden">
+          <span className="block h-full rounded-full bg-[var(--group-accent)] transition-all" style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
+        </span>
+        <span className="font-bold whitespace-nowrap">{answeredCount}/{questions.length}</span>
+      </div>
       {questions.map((question, index) => (
         <fieldset key={question.id}>
           <legend><span>{index + 1}</span>{question.question}</legend>
@@ -87,8 +115,10 @@ export function Quiz({ lesson, language }) {
           </div>
         </fieldset>
       ))}
-      {error && <p className="group-error" role="alert">{error}</p>}
-      <button className="quiz-submit" type="button" disabled={submitting} onClick={submit}>{submitting ? text.checking : text.submit}</button>
+      {error && <p className="group-error" role="alert"><i className="fas fa-circle-exclamation" /> {error}</p>}
+      <button className="quiz-submit" type="button" disabled={submitting} onClick={submit}>
+        {submitting ? <><span className="group-spinner" /> {text.checking}</> : <>{text.submit} <i className="fas fa-paper-plane" /></>}
+      </button>
     </div>
   );
 }
@@ -108,8 +138,14 @@ export function LessonCover({ lesson, groupId, hasAny, onOpen, language }) {
     topics: {
       th: [text.vocabulary, text.grammar, text.dialogue],
       zh: [text.vocabulary, text.grammar, text.dialogue],
+      en: [text.vocabulary, text.grammar, text.dialogue],
     },
   };
+  const localizedSubtitle = {
+    th: lesson.title_th || text.titleTranslationPending,
+    zh: cover.subtitleZh || text.practicalLesson,
+    en: text.educationalUnavailable,
+  }[language];
   const lessonNumber = String(lesson.lesson_number).padStart(2, "0");
   const stats = [
     [lesson.vocabulary.length, text.vocabulary, "字"],
@@ -133,7 +169,7 @@ export function LessonCover({ lesson, groupId, hasAny, onOpen, language }) {
             <p className="lesson-cover-featured"><b>{cover.featuredWord}</b><small>{cover.featuredPinyin}</small></p>
             <h1 id="lesson-cover-title">{lesson.title_zh || text.lessonFallback(lesson.lesson_number)}</h1>
             <p className="lesson-cover-pinyin">{cover.pinyin}</p>
-            <p className="lesson-cover-thai">{language === "zh" ? (cover.subtitleZh || text.practicalLesson) : (lesson.title_th || text.titleTranslationPending)}</p>
+            <p className="lesson-cover-thai">{localizedSubtitle}</p>
             <div className="lesson-cover-topics" aria-label={text.topicAria}>
               {(cover.topics?.[language] || text.defaultTopics).map((topic) => <span key={topic}>{topic}</span>)}
             </div>
@@ -141,12 +177,23 @@ export function LessonCover({ lesson, groupId, hasAny, onOpen, language }) {
 
           <div className="lesson-cover-art" aria-hidden="true">
             <span className="lesson-cover-watermark">{lessonNumber}</span>
-            <div className="market-halo" />
-            <div className="apple apple-one"><i /></div>
-            <div className="apple apple-two"><i /></div>
-            <div className="apple apple-three"><i /></div>
-            <div className="market-basket" />
-            <div className="market-price"><small>新鲜苹果</small><strong>¥ 3</strong><span>/ 斤</span></div>
+            {Number(groupId) === 3 ? (
+              // ปกกลุ่ม 3: ธีมตลาดสด / ช้อปปิ้ง เดิม
+              <>
+                <div className="market-halo" />
+                <div className="apple apple-one"><i /></div>
+                <div className="apple apple-two"><i /></div>
+                <div className="apple apple-three"><i /></div>
+                <div className="market-basket" />
+                <div className="market-price"><small>新鲜苹果</small><strong>¥ 3</strong><span>/ 斤</span></div>
+              </>
+            ) : (
+              // ปกมาตรฐานสำหรับกลุ่มอื่น ๆ
+              <div className="generic-cover-visual absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl border border-gray-700">
+                <span className="text-6xl font-extrabold opacity-10">{lessonNumber}</span>
+                <span className="text-4xl text-amber-500 font-bold">{cover.featuredWord}</span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -174,17 +221,16 @@ function getGenderForSpeaker(speaker) {
   return "female";
 }
 
-function speakWithBrowserVoice(text, speaker) {
-  if (typeof window === "undefined" || !window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  
+function createBrowserUtterance(text, speaker) {
+  if (typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return null;
+
   const gender = getGenderForSpeaker(speaker);
   const voices = window.speechSynthesis.getVoices();
   const chineseVoices = voices.filter((v) => /^zh[-_]/i.test(v.lang));
-  
+
   const femaleHints = ["xiaoxiao", "ting-ting", "mei-jia", "xiaoyi", "huihui", "chen", "hsuan", "female", "woman"];
   const maleHints = ["yunxi", "yunyang", "yunjhe", "wanlung", "kangkang", "male", "man"];
-  
+
   let selectedVoice = null;
   if (gender === "female") {
     selectedVoice = chineseVoices.find((v) => 
@@ -200,7 +246,16 @@ function speakWithBrowserVoice(text, speaker) {
   utterance.lang = "zh-CN";
   utterance.voice = selectedVoice || chineseVoices[0] || null;
   utterance.rate = 0.8;
-  window.speechSynthesis.speak(utterance);
+  return { synthesis: window.speechSynthesis, utterance };
+}
+
+function releaseAudio(audio) {
+  audio.onplay = null;
+  audio.onended = null;
+  audio.onerror = null;
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
 }
 
 export function LessonDetail({ summary, groupId, onBack, language }) {
@@ -211,7 +266,9 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [playingIndex, setPlayingIndex] = useState(null);
-  const [activeAudio, setActiveAudio] = useState(null);
+  const activeAudioRef = useRef(null);
+  const activeUtteranceRef = useRef(null);
+  const playbackTokenRef = useRef(0);
 
   const tabs = [
     ["vocabulary", text.vocabulary, "字"],
@@ -219,47 +276,97 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
     ["dialogues", text.dialogue, "话"],
     ["quiz", text.quiz, "问"],
   ];
+  if (Number(groupId) === 1) {
+    tabs.push(["speechBattle", text.speechBattle, "声"]);
+  }
+
   const displayLesson = useMemo(() => lesson ? localizedLesson(lesson, language) : null, [lesson, language]);
 
-  const stopAudio = () => {
-    if (activeAudio) {
-      activeAudio.pause();
-      activeAudio.removeAttribute("src");
-      activeAudio.load();
-      setActiveAudio(null);
+  const stopAudio = useCallback((resetPlaying = true) => {
+    playbackTokenRef.current += 1;
+
+    const audio = activeAudioRef.current;
+    activeAudioRef.current = null;
+    if (audio) releaseAudio(audio);
+
+    const utterance = activeUtteranceRef.current;
+    activeUtteranceRef.current = null;
+    if (utterance) {
+      utterance.onend = null;
+      utterance.onerror = null;
     }
     if (typeof window !== "undefined" && window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
-    setPlayingIndex(null);
-  };
+    if (resetPlaying) setPlayingIndex(null);
+  }, []);
 
   const playLine = (line, index) => {
     stopAudio();
-    
-    const audioSrc = `/assets/group${groupId}/voices/${displayLesson.id}-${String(index + 1).padStart(2, "0")}.mp3`;
+
+    const playbackToken = playbackTokenRef.current;
+    const audioSrc = surfaceAssetPath(
+      groupId,
+      `/assets/group${groupId}/voices/${displayLesson.id}-${String(index + 1).padStart(2, "0")}.mp3`,
+    );
     const audio = new Audio(audioSrc);
-    
-    let fallbackStarted = false;
-    const triggerFallback = () => {
-      if (fallbackStarted) return;
-      fallbackStarted = true;
-      setPlayingIndex(index);
-      speakWithBrowserVoice(line.hanzi, line.speaker);
+    activeAudioRef.current = audio;
+
+    const finishSpeech = () => {
+      if (playbackToken !== playbackTokenRef.current) return;
+      const utterance = activeUtteranceRef.current;
+      if (utterance) {
+        utterance.onend = null;
+        utterance.onerror = null;
+      }
+      activeUtteranceRef.current = null;
+      setPlayingIndex(null);
     };
 
-    audio.preload = "auto";
-    audio.addEventListener("play", () => {
+    let fallbackStarted = false;
+    const triggerFallback = () => {
+      if (fallbackStarted || playbackToken !== playbackTokenRef.current || activeAudioRef.current !== audio) return;
+      fallbackStarted = true;
+      releaseAudio(audio);
+      activeAudioRef.current = null;
       setPlayingIndex(index);
-    });
-    audio.addEventListener("ended", () => {
+
+      const browserVoice = createBrowserUtterance(line.hanzi, line.speaker);
+      if (!browserVoice) {
+        setPlayingIndex(null);
+        return;
+      }
+
+      const { synthesis, utterance } = browserVoice;
+      utterance.onend = finishSpeech;
+      utterance.onerror = finishSpeech;
+      activeUtteranceRef.current = utterance;
+      try {
+        synthesis.speak(utterance);
+      } catch {
+        finishSpeech();
+      }
+    };
+
+    audio.preload = "metadata";
+    audio.onplay = () => {
+      if (playbackToken === playbackTokenRef.current && activeAudioRef.current === audio) setPlayingIndex(index);
+    };
+    audio.onended = () => {
+      if (playbackToken !== playbackTokenRef.current || activeAudioRef.current !== audio) return;
+      audio.onplay = null;
+      audio.onended = null;
+      audio.onerror = null;
+      activeAudioRef.current = null;
       setPlayingIndex(null);
-      setActiveAudio(null);
-    });
-    audio.addEventListener("error", triggerFallback);
-    
-    setActiveAudio(audio);
-    audio.play().catch(triggerFallback);
+    };
+    audio.onerror = triggerFallback;
+
+    try {
+      audio.play()?.catch(triggerFallback);
+    } catch {
+      triggerFallback();
+    }
   };
 
   useEffect(() => {
@@ -274,15 +381,20 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
   }, [summary.id]);
 
   useEffect(() => {
-    return () => {
-      stopAudio();
-    };
-  }, [tab, summary.id, showCover]);
+    stopAudio();
+  }, [tab, summary.id, showCover, stopAudio]);
+
+  useEffect(() => () => stopAudio(false), [stopAudio]);
 
   if (loading) return <main className="group-main group-state" aria-live="polite"><span className="group-spinner" />{text.loadingLesson}</main>;
   if (loadError || !displayLesson) return <main className="group-main group-state is-error"><b>{text.lessonLoadFailed}</b><span>{loadError}</span><button type="button" onClick={onBack}>{text.back}</button></main>;
 
   const hasAny = displayLesson.vocabulary.length || displayLesson.grammar.length || displayLesson.dialogues.length || displayLesson.quiz.length;
+  const localizedLessonSubtitle = {
+    th: displayLesson.title_th || text.titleTranslationPending,
+    zh: LESSON_COVER_META[displayLesson.id]?.subtitleZh || text.practicalLesson,
+    en: text.educationalUnavailable,
+  }[language];
   return (
     <main className="group-main group-inner-main">
       <button className="group-back" type="button" onClick={onBack}>← {text.backLessons}</button>
@@ -290,7 +402,7 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
         <header className="lesson-detail-header">
           <span>{displayLesson.book_id} · LESSON {displayLesson.lesson_number}</span>
           <h1>{displayLesson.title_zh || text.lessonFallback(displayLesson.lesson_number)}</h1>
-          <p>{language === "zh" ? (LESSON_COVER_META[displayLesson.id]?.subtitleZh || text.practicalLesson) : (displayLesson.title_th || text.titleTranslationPending)}</p>
+          <p>{localizedLessonSubtitle}</p>
           {hasAny && <p className="lesson-private-note"><i className="fas fa-shield-halved" aria-hidden="true" /> {text.privacy}</p>}
           <button className="lesson-cover-return" type="button" onClick={() => setShowCover(true)}><span aria-hidden="true">←</span> {text.cover}</button>
         </header>
@@ -316,7 +428,7 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
                         type="button"
                         className="dialogue-play-btn"
                         onClick={() => playLine(line, index)}
-                        aria-label="Play dialogue"
+                        aria-label={text.playDialogue}
                       >
                         <i className={`fas ${playingIndex === index ? "fa-volume-high animate-pulse" : "fa-volume-up"}`} aria-hidden="true" />
                       </button>
@@ -325,11 +437,16 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
                 </div>
               ) : <EmptyContent title={text.dialogue} language={language} />)}
               {tab === "quiz" && <Quiz lesson={displayLesson} language={language} />}
+              {tab === "speechBattle" && (
+                <Suspense fallback={<div className="empty-content" role="status"><span>声</span><h3>{text.loadingSpeechBattle}</h3></div>}>
+                  <SpeechBattle lesson={displayLesson} language={language} />
+                </Suspense>
+              )}
             </section>
+
           </>
         )}
       </article>}
     </main>
   );
 }
-

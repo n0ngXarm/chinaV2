@@ -62,25 +62,44 @@ GSAP handles all interactive motion. No CSS transitions on interactive elements 
 
 ## 1. Color system
 
-### Palette — warm ivory base, muted gold, muted silver
+### 60-30-10 Rule — Applied
 
 ```
-BASE  — warm ivory, never pure white, never grey-blue
+60%   DOMINANT — Backgrounds, large surfaces, page canvas
+        Light: #FAF7F1 (warm paper) · Dark: #161B22 (warm charcoal)
+
+30%   SECONDARY — Cards, nav, text, borders, section dividers
+        Light fg:  #2B241C (warm espresso)   · Dark fg:  #EDE8DE (warm off-white)
+        Light muted: #7C7264 (warm taupe)    · Dark muted: #9B9184 (warm taupe)
+        Cards/surfaces use semi-transparent versions of bg ±tint
+
+10%   ACCENT — Gold: CTAs, links, highlights, active states, icons
+        Light: #B99A65 (muted antique gold)  · Dark: #C9AA74 (medium gold)
+        Accent-fill (solid bg): Light #86693B · Dark #A88A55
+
+~2%   ALERT / ERROR — Vermillion (muted red), reserved for fail states only
+        #BD6E5C (fill) / #8A3E2E (text) — never used as primary CTA
+```
+
+### Palette — warm ivory base, muted gold, muted silver (light theme)
+
+```
+BASE  — warm ivory, never pure white, never grey-blue ................ 60%
        #FAF7F1   (base background — warm paper)
-       #FFFDF9   (elevated surface, cards — barely lighter than base, not stark white)
+       #FFFDF9   (elevated surface, cards)
        #E7DFD0   (borders, hairline dividers)
        #F2ECDD   (hover states, subtle fills)
 
-ACCENT — muted antique gold, the single signature color
-       #B99A65   (accent / icons, borders, links, text-on-light use)      <- change this one value to rebrand entirely
-       #86693B   (accent-fill — used ONLY as a solid background; deeper so inverse text passes AA)
-       #B99A65CC (accent at 80% opacity)
-       #B99A6533 (accent at 20% opacity, tinted backgrounds — pale gold wash)
-       #B99A6514 (accent at 8% opacity, whisper highlight)
+ACCENT — muted antique gold, the single signature color ............. 10%
+       #B99A65   (accent / icons, borders, links)              <- change to rebrand
+       #86693B   (accent-fill — solid button bg, WCAG AA with inverse text)
+       #B99A65CC (80% opacity)
+       #B99A6533 (20% opacity — tinted backgrounds)
+       #B99A6514 (8% opacity — whisper highlight)
 
-SECONDARY — muted silver, supporting accent for data highlight / tags only, never primary actions
+SECONDARY — muted silver, supporting data highlight / tags ........ 30%
        #B7BCC0   (secondary / quiet metallic accent)
-       #B7BCC03D (secondary at 24% opacity, tinted backgrounds)
+       #B7BCC03D (24% opacity, tinted backgrounds)
 
 TEXT
        #2B241C   (primary text — warm espresso, not pure black)
@@ -88,21 +107,19 @@ TEXT
        #C7BEAE   (disabled / placeholder)
        #FDFBF6   (inverse — text on accent-fill or dark surfaces)
 
-SYSTEM (semantic only — desaturated to sit quietly next to gold/silver; the hex
-below is the fill/badge value, use the darker text variant in parens when the
-color must be legible as running text on base)
+STATUS — semantic only; vermillion is now the muted error red below
        #8FA283 / #4E6440   (success / successText)
-       #BD6E5C / #8A3E2E   (error / errorText)
-       #C6923F / #82601F   (warning / warningText — kept warmer/oranger than
-                             accent gold so the two are never confused side by side)
+       #BD6E5C / #8A3E2E   (error / errorText)        <- vermillion lives here
+       #C6923F / #82601F   (warning / warningText)
        #93A8B8 / #4C6478   (info / infoText)
 ```
 
-**Dark variant:** not used by default. This system is built for a light, soft-lit
-atelier feeling; a dark surface reads as "tech," not "luxury." If a project
-genuinely needs a dark mode toggle, treat it as an explicit exception — propose
-it in Stage 2 (WORKFLOW.md) with its own verified palette rather than inverting
-these tokens automatically.
+**Dark variant:** This project maintains both light and dark themes as an
+implementation choice. The dark theme is a warm-charcoal adaptation of the
+Quiet Luxury palette (not a simple inversion). Gold accent lightens from
+#B99A65 → #C9AA74 to maintain contrast on dark backgrounds, and primary
+text warms to #EDE8DE. All 60-30-10 ratios are preserved in both themes.
+See `global.css` `:root` (dark) and `:root[data-theme="light"]` blocks.
 
 ### WCAG contrast requirements
 - Body text on base background: minimum 7:1 (AAA) — `content.primary` on `base.DEFAULT` is 11.9:1
@@ -201,55 +218,27 @@ TEST 3 — Warning vs. accent drift
 
 ## 2. Tailwind configuration
 
-This is the single source of truth for the project's Tailwind theme. Copy this into `tailwind.config.ts`. Agents must not hardcode hex values in components — always use the token names defined here.
+This is the single source of truth for the project's Tailwind theme. Colors use CSS custom properties with the `rgb()` / `<alpha-value>` pattern so they adapt per theme. Agents must not hardcode hex values in components — always use the token names defined here.
 
 ```typescript
-// tailwind.config.ts
-import type { Config } from "tailwindcss";
-
-const config: Config = {
-  content: [
-    "./src/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
-  darkMode: "class",
+// tailwind.config.js (China-v2)
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        base: {
-          DEFAULT: "#FAF7F1",
-          surface: "#FFFDF9",
-          border:  "#E7DFD0",
-          hover:   "#F2ECDD",
-        },
+        ink: "rgb(var(--color-ink) / <alpha-value>)",         // bg canvas
+        vermillion: "rgb(var(--color-vermillion) / <alpha-value>)", // alert/error only
+        gold: "rgb(var(--color-gold) / <alpha-value>)",       // accent
+        parchment: "rgb(var(--color-parchment) / <alpha-value>)", // light text
+        muted: "rgb(var(--color-muted) / <alpha-value>)",     // secondary/text-muted
         accent: {
-          DEFAULT: "#B99A65",   // text / icon / border on light base only
-          fill:    "#86693B",   // solid background use — pairs with content.inverse
-          80: "#B99A65CC",
-          20: "#B99A6533",
-          8:  "#B99A6514",
+          DEFAULT: "rgb(var(--color-gold) / <alpha-value>)",  // gold — primary CTA
+          fill: "rgb(var(--color-accent-fill) / <alpha-value>)", // darker gold for solid bg
         },
-        secondary: {
-          DEFAULT: "#B7BCC0",   // muted silver — data highlight / tags only
-          24: "#B7BCC03D",
-        },
-        content: {
-          primary:   "#2B241C",
-          secondary: "#7C7264",
-          disabled:  "#C7BEAE",
-          inverse:   "#FDFBF6",  // text on accent.fill
-        },
-        status: {
-          success:     "#8FA283",
-          successText: "#4E6440",
-          error:       "#BD6E5C",
-          errorText:   "#8A3E2E",
-          warning:     "#C6923F",
-          warningText: "#82601F",
-          info:        "#93A8B8",
-          infoText:    "#4C6478",
-        },
+      },
+      boxShadow: {
+        gold: "0 8px 30px rgba(201, 170, 116, 0.35)",        // CTA button glow
       },
       fontFamily: {
         // Fraunces: an "optical size" serif — letterforms get subtly less

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Draft for Review · Central Hub Dashboard (Port 8101) Quiet Luxury Redesign Proposal</title>
+  <style>
+    :root {
+      --ink: #2b241c;
+      --muted: #7c7264;
+      --paper: #faf7f1;
+      --card: #fffdf9;
+      --line: #e7dfd0;
+      --hover: #f2ecdd;
+      --gold: #b99a65;
+      --gold-fill: #86693b;
+      --silver: #b7bcc0;
+      --red: #bd6e5c;
+      --green: #4e6440;
+      --blue: #4c6478;
+      --shadow: 0 16px 45px rgba(43, 36, 28, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Prompt", system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: auto; }
+    .hero {
+      padding: 64px 0 40px;
+      background: linear-gradient(135deg, #1d211e, #2b241c);
+      color: #fdfbf6;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 80% 20%, rgba(185, 154, 101, 0.15), transparent 50%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: #c9aa74;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201, 170, 116, 0.3);
+      padding-bottom: 4px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      max-width: 880px;
+      margin: 0.5rem 0 1rem;
+      font: 700 clamp(2rem, 5vw, 3.75rem)/1.1 "Noto Serif Thai", Georgia, serif;
+    }
+    .hero p { max-width: 780px; color: #e7dfd0; font-size: 1.1rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .pill {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.85rem;
+    }
+    .status { color: #fdfbf6; border-color: var(--gold); background: rgba(185, 154, 101, 0.2); font-weight: 600; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 241, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav .shell { display: flex; gap: 8px; overflow: auto; padding: 12px 0; }
+    .nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .nav a:hover, .nav a:focus { background: var(--hover); color: var(--ink); outline: none; }
+    main { padding: 36px 0 80px; }
+    .section {
+      scroll-margin-top: 80px;
+      margin: 0 0 32px;
+      padding: 32px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font: 700 1.85rem/1.25 "Noto Serif Thai", Georgia, serif;
+      color: var(--ink);
+    }
+    h3 { margin: 24px 0 8px; font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+    .lead { color: var(--muted); max-width: 880px; font-size: 1.05rem; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+    .metric, .note {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .metric b { display: block; font: 700 2rem/1.1 "Noto Serif Thai", Georgia, serif; color: var(--gold-fill); margin-bottom: 6px; }
+    .metric span, .small { color: var(--muted); font-size: 0.88rem; }
+    .brief-box {
+      background: #fdfbf6;
+      border-left: 4px solid var(--gold);
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .brief-box code { font-family: ui-monospace, monospace; color: var(--gold-fill); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 20px 0; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--hover); }
+    .tag { display: inline-block; border-radius: 999px; padding: 4px 10px; background: var(--hover); font-size: 0.78rem; font-weight: 600; }
+    .tag-gold { background: rgba(185, 154, 101, 0.15); color: var(--gold-fill); border: 1px solid rgba(185, 154, 101, 0.3); }
+    .tag-red { background: rgba(189, 110, 92, 0.15); color: #8a3e2e; border: 1px solid rgba(189, 110, 92, 0.3); }
+    .tag-green { background: rgba(143, 162, 131, 0.2); color: #4e6440; border: 1px solid rgba(143, 162, 131, 0.4); }
+    .diagram { width: 100%; height: auto; margin: 24px 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+    .button-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 12px 20px;
+      background: var(--gold-fill);
+      color: #fdfbf6;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(134, 105, 59, 0.25);
+    }
+    button:hover { background: #6e552f; transform: translateY(-1px); }
+    #copy-status { color: var(--green); font-size: 0.9rem; font-weight: 500; }
+    .color-preview { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: middle; border: 1px solid rgba(0,0,0,0.1); }
+    @media (max-width: 800px) {
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+      .section { padding: 20px; }
+      .hero { padding-top: 48px; }
+      table { min-width: 680px; }
+      .table-wrap { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="eyebrow">Stage 2 Proposal · UI Redesign Task</div>
+      <h1>แผนปรับปรุงดีไซน์ Central Hub Dashboard (Port 8101) ใหม่หมด</h1>
+      <p>ยกระดับหน้าแรกและหน้าศูนย์รวมการเรียนรู้ภาษาจีน HSK 1-3 สู่สุนทรียภาพสไตล์ "Quiet Luxury" ตามระบบ Design System อย่างเคร่งครัด พร้อมการเคลื่อนไหวที่นุ่มนวลด้วย GSAP และผสาน Real 3D Bookshelf อย่างกลมกลืน</p>
+      <div class="meta">
+        <span class="pill">วันที่ 2026-07-27</span>
+        <span class="pill">ผู้เสนอ: DesignAgent / Orchestrator</span>
+        <span class="pill status">Stage 2: Draft for Review (Wait for Yes)</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="สารบัญ">
+    <div class="shell">
+      <a href="#analysis">1. วิเคราะห์โจทย์</a>
+      <a href="#brief">2. Design Brief (Gate)</a>
+      <a href="#architecture-svg">3. ไดอะแกรมสถาปัตยกรรม UI</a>
+      <a href="#details">4. รายละเอียดการปรับปรุง</a>
+      <a href="#governance">5. ตรวจสอบ Governance</a>
+      <a href="#next-steps">6. ยืนยันเพื่อเริ่มงาน</a>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <!-- 1. Analysis -->
+    <section class="section" id="analysis">
+      <h2>1. Request Analysis (วิเคราะห์โจทย์และข้อจำกัด)</h2>
+      <p class="lead">การวิเคราะห์ความต้องการจากคำสั่ง "ช่วยลองตตแงหน้า 8101 ใหม่หมดหน่อย" (ตกแต่ง/ออกแบบหน้า 8101 ใหม่หมด) ภายใต้ขอบเขตโปรเจกต์ HuaYun China-v2</p>
+      
+      <div class="grid">
+        <div class="metric"><b>Port 8101</b><span>Central Hub Dashboard ศูนย์รวมบทเรียน HSK 1-3 ทั้ง 48 บท 5 กลุ่ม</span></div>
+        <div class="metric"><b>Quiet Luxury</b><span>เปลี่ยนระบบสีจาก Vermillion เป็น Antique Gold (#B99A65) ตาม DESIGN.md</span></div>
+        <div class="metric"><b>GSAP Motion</b><span>ยกเลิก Tailwind transition-* ที่กระด้าง เปลี่ยนเป็น power1.out ที่นุ่มนวล</span></div>
+      </div>
+
+      <h3>ความเข้าใจในโจทย์ (Understanding)</h3>
+      <p>ผู้ใช้ต้องการปรับโฉมหน้า <b>Central Hub Dashboard (Port 8101)</b> ซึ่งเป็นหน้าแรกสุดและศูนย์รวมของโปรเจกต์ให้มีความสวยงาม โดดเด่น และสร้างความประทับใจตั้งแต่แรกเห็น (Wow factor) โดยต้องสะท้อนอัตลักษณ์ของการเป็นเว็บไซต์เรียนรู้ภาษาจีนชั้นสูงที่รวบรวมผลงานของทีมทั้ง 5 กลุ่ม (48 บทเรียน)</p>
+
+      <h3>แนวทางการดำเนินงาน (Proposed Approach)</h3>
+      <p>เราจะปรับแก้ไฟล์ UI ใน <code>apps/frontend/src/surfaces/central-8101/components/home.jsx</code> และคอมโพเนนต์ที่เกี่ยวข้อง โดยยึดหลักการ 4 ข้อของระบบดีไซน์ <b>Quiet Luxury (DESIGN.md)</b> ได้แก่ <i>Restraint First (คุมโทนสีทอง ~10%), Typography Leads (ใช้ Font Serif สำหรับหัวข้อ), Soft Precision (ขอบโค้งเล็กน้อย คู่กับเงาและเส้นบาง), และ One Honest Texture (ใส่พื้นผิวกระดาษเบาๆ)</i></p>
+
+      <h3>ความคิดเห็นและข้อเสนอแนะจาก Agent (Agent Opinions)</h3>
+      <ul>
+        <li><b>[OK] Fact:</b> ปัจจุบันในไฟล์ <code>home.jsx</code> มีการใช้สี <code>bg-vermillion</code> และ <code>text-vermillion</code> เป็นสีหลักสำหรับปุ่ม CTA และจุดเด่นต่างๆ ซึ่งขัดกับหลักการใน DESIGN.md ที่ระบุว่า Vermillion เป็นสีแจ้งเตือนข้อผิดพลาด (~2%) ห้ามใช้เป็น CTA หลัก</li>
+        <li><b>[OK] Fact:</b> คอมโพเนนต์ <code>Real3DBookshelf</code> มีอยู่แล้วและทำงานได้ดี เราควรจัดวางให้อยู่ในตำแหน่งที่โดดเด่นและมีพื้นหลังที่ส่งเสริมมิติ 3D ให้หรูหรายิ่งขึ้น</li>
+        <li><b>[Tip] Recommendation:</b> ควรปรับการเคลื่อนไหวในหน้าแรกจาก CSS class แบบเดิม (เช่น <code>animate-slide-up</code>) มาใช้ GSAP custom hooks ตามมาตรฐาน Section 4 (เช่น <code>useGSAP</code>, <code>ScrollTrigger</code>, <code>power1.out</code> duration 0.5-0.8s) เพื่อให้ความรู้สึกนุ่มนวล ไม่กระตุกหรือดีดเด้ง</li>
+        <li><b>[ASSUMPTION] Assumption:</b> การปรับโฉมนี้จะเน้นเฉพาะส่วนที่ผู้ใช้มองเห็น (UI/UX Styling & Animation) ใน Port 8101 เท่านั้น โดยไม่กระทบต่อ API endpoints, Database Schema หรือโครงสร้าง Routing ของกลุ่ม 1-5 (Ports 8102-8106)</li>
+      </ul>
+    </section>
+
+    <!-- 2. Design Brief Gate -->
+    <section class="section" id="brief">
+      <h2>2. Design Brief Gate (บังคับผ่านตาม ORCHESTRATOR.md & DESIGN.md §10)</h2>
+      <p class="lead">ก่อนเขียนโค้ด UI ใดๆ DesignAgent ต้องจัดทำและผ่านการอนุมัติ Design Brief 3 บรรทัดตาม DESIGN.md Section 10 Step 5 โดยไม่มีการอ้างอิงชื่อเว็บไซต์ภายนอก</p>
+
+      <div class="brief-box">
+        <p><b>Type:</b> <code>CREATIVE PORTFOLIO / MARKETING</code> (ศูนย์รวมสื่อการสอนภาษาจีนและนิทรรศการผลงานกลุ่ม HSK 1-3)</p>
+        <p><b>Density:</b> <code>open</code> (เน้นพื้นที่ว่าง โปร่งสบาย อ่านง่าย สไตล์ Editorial) &nbsp;·&nbsp; <b>Hierarchy:</b> <code>typography-first</code> (ใช้ฟอนต์ Serif "Noto Serif Thai/Fraunces" ดึงอารมณ์ คู่กับ Prompt สำหรับอ่านเนื้อหา) &nbsp;·&nbsp; <b>Motion:</b> <code>expressive</code> (GSAP ScrollTrigger แย้มตัวอักษรจีนลอยตัว และ Hover Lift นุ่มนวล)</p>
+        <p><b>Patterns:</b> <code>typographic hero</code> (พร้อมอักษรจีนลายน้ำและลอยตัว), <code>soft card grid</code> (สำหรับ Group Showcase และ Curriculum), <code>asymmetric grid</code> (สำหรับ Learning Board) &nbsp;·&nbsp; <b>Accent role:</b> <code>primary action</code> (ปุ่ม Antique Gold fill #86693B) + <code>structural</code> (เส้นทองบางใต้ Eyebrow labels) &nbsp;·&nbsp; <b>Raw moment:</b> <code>grain wash</code> (พื้นผิวกระดาษบางๆ opacity 0.04 หลังโซนฮีโร่และชั้นหนังสือ 3D 1 จุดต่อหน้า)</p>
+        <p style="margin-top: 12px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem;"><i>Note: ถ่ายทอดบรรยากาศห้องทำงานศิลป์จีน (Chinese Atelier) ที่อบอุ่น สงบ และประณีต แทนที่ความฉูดฉาดแบบหน้าเว็บทั่วไป</i></p>
+      </div>
+
+      <h3>การเทียบสีระบบเดิม vs ระบบใหม่ (Color Guard Compliance)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>องค์ประกอบ UI</th>
+              <th>ระบบเดิมใน home.jsx (ไม่ตรงระเบียบ)</th>
+              <th>ระบบใหม่ Quiet Luxury (ตรงระเบียบ DESIGN.md)</th>
+              <th>เหตุผลตาม OKLCH / WCAG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Primary CTA Buttons</b><br>(ปุ่ม "เริ่มเรียนเลย", "สำรวจบทเรียน")</td>
+              <td><span class="tag tag-red"><span class="color-preview" style="background:#bd6e5c"></span>bg-vermillion (#BD6E5C)</span></td>
+              <td><span class="tag tag-gold"><span class="color-preview" style="background:#86693b"></span>bg-accent-fill (#86693B) + text-parchment</span></td>
+              <td>Vermillion สงวนไว้สำหรับ Error เท่านั้น (~2%) Accent Gold (#86693B) ให้คอนทราสต์ > 5.6:1 (AA) บนตัวหนังสือสว่าง</td>
+            </tr>
+            <tr>
+              <td><b>Hero Accent Text</b><br>(ข้อความไฮไลต์หัวข้อหลัก)</td>
+              <td><span class="tag tag-red"><span class="color-preview" style="background:#bd6e5c"></span>text-vermillion</span></td>
+              <td><span class="tag tag-gold"><span class="color-preview" style="background:#b99a65"></span>text-gold (#B99A65)</span></td>
+              <td>ใช้สีทอง Antique Gold เป็นเอกลักษณ์ (Signature Color) 10% ของพื้นที่ตามกฎ 60-30-10</td>
+            </tr>
+            <tr>
+              <td><b>Section Eyebrow</b><br>(ป้ายกำกับหมวดหมู่ด้านบนหัวข้อ)</td>
+              <td><span class="tag" style="background:#eee">badge ทั่วไป bg-vermillion/10</span></td>
+              <td><span class="tag" style="background:#f2ecdd;color:#7c7264">uppercase text-xs tracking-widest + border-b border-gold</span></td>
+              <td>ตาม DESIGN.md §3 Eyebrow ใช้ตัวพิมพ์ใหญ่ เว้นช่องไฟ พร้อมเส้นทองบางๆ ด้านล่าง เรียบหรู</td>
+            </tr>
+            <tr>
+              <td><b>Card & Panel Surfaces</b><br>(การ์ดกลุ่มเรียนและสถิติ)</td>
+              <td><span class="tag" style="background:#fff">bg-white / border-gray-200</span></td>
+              <td><span class="tag" style="background:#fffdf9">bg-base-surface border-base-border shadow-xs rounded</span></td>
+              <td>Soft Precision: โค้งมนเล็กน้อย (0.25rem) ผสานเส้นขอบบางและเงานุ่มนวล ในโทนสีงาช้างอบอุ่น</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. SVG Diagram -->
+    <section class="section" id="architecture-svg">
+      <h2>3. ไดอะแกรมโครงสร้างและอนิเมชัน UI (UI Architecture Diagram)</h2>
+      <p class="lead">การจัดวางลำดับชั้นข้อมูล (Information Hierarchy) และจุดทำงานของ GSAP Motion ในหน้า Central Hub Dashboard</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 1000 520" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; font-family: 'Prompt', sans-serif;">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FAF7F1" />
+              <stop offset="100%" stop-color="#F2ECDD" />
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#86693B" />
+              <stop offset="100%" stop-color="#B99A65" />
+            </linearGradient>
+            <filter id="dropShadow" x="0" y="0" width="200%" height="200%">
+              <feOffset result="offOut" in="SourceAlpha" dx="0" dy="4" />
+              <feGaussianBlur result="blurOut" in="offOut" stdDeviation="6" />
+              <feColorMatrix result="matrixOut" in="blurOut" type="matrix" values="0 0 0 0 0.17  0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0.08 0" />
+              <feBlend in="SourceGraphic" in2="matrixOut" mode="normal" />
+            </filter>
+          </defs>
+
+          <!-- Background Canvas -->
+          <rect x="0" y="0" width="1000" height="520" rx="12" fill="url(#bgGrad)" stroke="#E7DFD0" stroke-width="2" />
+
+          <!-- Title -->
+          <text x="30" y="38" font-size="16" font-weight="700" fill="#2B241C">PORT 8101 · CENTRAL HUB DASHBOARD QUIET LUXURY BLUEPRINT</text>
+          <text x="30" y="56" font-size="12" fill="#7C7264">100% Token Compliance · GSAP ScrollTrigger Powered · Real 3D Bookshelf Integrated</text>
+
+          <!-- Zone 1: Hero -->
+          <g transform="translate(30, 80)">
+            <rect x="0" y="0" width="940" height="110" rx="8" fill="#FFFDF9" stroke="#E7DFD0" stroke-width="1.5" filter="url(#dropShadow)" />
+            <rect x="0" y="0" width="6" height="110" rx="3" fill="url(#goldGrad)" />
+            <text x="24" y="28" font-size="14" font-weight="700" fill="#86693B">ZONE 1: TYPOGRAPHIC HERO &amp; STATS BAR (GSAP Entrance: power1.out duration 0.8s)</text>
+            <text x="24" y="50" font-size="12" fill="#2B241C">· Eyebrow: THE CHINESE LEARNING ATELIER (มีเส้นบางสีทองใต้ข้อความ)</text>
+            <text x="24" y="68" font-size="12" fill="#2B241C">· Hero Title: Serif Display Typography "Noto Serif Thai / Fraunces" เน้นข้อความด้วย Antique Gold (#B99A65)</text>
+            <text x="24" y="86" font-size="12" fill="#7C7264">· Background: Raw Paper Grain Wash (0.04 opacity) + อักษรจีน "学 中 文" ลอยตัวช้าๆ อย่างนุ่มนวล</text>
+            <rect x="760" y="35" width="150" height="40" rx="6" fill="#86693B" />
+            <text x="835" y="60" font-size="13" font-weight="600" fill="#FDFBF6" text-anchor="middle">เริ่มเรียนเลย →</text>
+          </g>
+
+          <!-- Zone 2: Groups Showcase & 3D Bookshelf -->
+          <g transform="translate(30, 205)">
+            <rect x="0" y="0" width="460" height="140" rx="8" fill="#FFFDF9" stroke="#E7DFD0" stroke-width="1.5" filter="url(#dropShadow)" />
+            <text x="20" y="28" font-size="14" font-weight="700" fill="#86693B">ZONE 2A: GROUPS SHOWCASE CARDS</text>
+            <text x="20" y="50" font-size="12" fill="#7C7264">· Soft Card Grid สำหรับ 5 กลุ่มเรียน (Ports 8102-8106)</text>
+            <text x="20" y="70" font-size="12" fill="#2B241C">· GSAP Hover Lift: ยกการ์ดขึ้น -3px นุ่มนวล (sine.inOut)</text>
+            <text x="20" y="90" font-size="12" fill="#2B241C">· โชว์ความคืบหน้า (Progress Bars) ด้วยสีทองและเขียวมินต์</text>
+            <rect x="20" y="105" width="80" height="22" rx="4" fill="#F2ECDD" />
+            <text x="60" y="120" font-size="11" font-weight="600" fill="#7C7264" text-anchor="middle">Group 1</text>
+            <rect x="110" y="105" width="80" height="22" rx="4" fill="#F2ECDD" />
+            <text x="150" y="120" font-size="11" font-weight="600" fill="#7C7264" text-anchor="middle">Group 2</text>
+            <rect x="200" y="105" width="80" height="22" rx="4" fill="#F2ECDD" />
+            <text x="240" y="120" font-size="11" font-weight="600" fill="#7C7264" text-anchor="middle">Group 3...</text>
+          </g>
+
+          <g transform="translate(510, 205)">
+            <rect x="0" y="0" width="460" height="140" rx="8" fill="#FFFDF9" stroke="#E7DFD0" stroke-width="1.5" filter="url(#dropShadow)" />
+            <text x="20" y="28" font-size="14" font-weight="700" fill="#86693B">ZONE 2B: REAL 3D BOOKSHELF SHOWCASE</text>
+            <text x="20" y="50" font-size="12" fill="#7C7264">· ฝังคอมโพเนนต์ Real3DBookshelf (Three.js 0.185)</text>
+            <text x="20" y="70" font-size="12" fill="#2B241C">· จัดกรอบและแสงเงาให้เสมือนตู้หนังสือในห้องสมุดจริง</text>
+            <text x="20" y="90" font-size="12" fill="#2B241C">· เลือกหนังสือเพื่อเปิดเข้าสู่บทเรียน 48 บทได้อย่างไร้รอยต่อ</text>
+            <!-- Mini bookshelf illustration -->
+            <rect x="320" y="40" width="110" height="80" rx="4" fill="#2B241C" />
+            <rect x="335" y="50" width="15" height="60" rx="2" fill="#B99A65" />
+            <rect x="355" y="55" width="15" height="55" rx="2" fill="#7C7264" />
+            <rect x="375" y="45" width="18" height="65" rx="2" fill="#86693B" />
+            <rect x="398" y="52" width="14" height="58" rx="2" fill="#E7DFD0" />
+          </g>
+
+          <!-- Zone 3: Learning Board & Curriculum Path -->
+          <g transform="translate(30, 360)">
+            <rect x="0" y="0" width="940" height="135" rx="8" fill="#FFFDF9" stroke="#E7DFD0" stroke-width="1.5" filter="url(#dropShadow)" />
+            <text x="24" y="28" font-size="14" font-weight="700" fill="#86693B">ZONE 3: HSK CURRICULUM PATH &amp; LEARNING BOARD (GSAP ScrollTrigger Reveal)</text>
+            <text x="24" y="50" font-size="12" fill="#7C7264">· Asymmetric Grid Layout: แสดงเส้นทางไวยากรณ์ คำศัพท์ 258 คำ และระบบทดสอบ Quiz</text>
+            <text x="24" y="72" font-size="12" fill="#2B241C">· ทางเข้าโหมดทบทวน (Review), โหมดข้อสอบรวม (Final Exam), โหมดฝึกฝน (Practice) และพจนานุกรม (Dictionary)</text>
+            <text x="24" y="94" font-size="12" fill="#2B241C">· สอดแทรกคำคมภาษาจีน (Proverb / Wisdom) ด้วยฟอนต์ Serif ประดับเส้นแบ่งบางสีทอง (Hairline Divider)</text>
+            <rect x="24" y="105" width="200" height="18" rx="3" fill="rgba(185, 154, 101, 0.2)" />
+            <text x="124" y="118" font-size="10" font-weight="600" fill="#86693B" text-anchor="middle">HSK 1 · 15 Lessons (500 Words)</text>
+            <rect x="234" y="105" width="200" height="18" rx="3" fill="rgba(185, 154, 101, 0.2)" />
+            <text x="334" y="118" font-size="10" font-weight="600" fill="#86693B" text-anchor="middle">HSK 2 · 15 Lessons (1000 Words)</text>
+            <rect x="444" y="105" width="200" height="18" rx="3" fill="rgba(185, 154, 101, 0.2)" />
+            <text x="544" y="118" font-size="10" font-weight="600" fill="#86693B" text-anchor="middle">HSK 3 · 18 Lessons (1500 Words)</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. Details -->
+    <section class="section" id="details">
+      <h2>4. รายละเอียดแผนการปรับปรุง UI (Implementation Plan)</h2>
+      <p class="lead">รายการปรับปรุงในแต่ละ Section ของไฟล์ <code>home.jsx</code> และคอมโพเนนต์ที่เกี่ยวข้องเพื่อยกระดับสู่สุนทรียภาพสูงสุด</p>
+
+      <div class="grid-2">
+        <div class="note">
+          <h3 style="margin-top:0; color:var(--gold-fill);">1. Hero Section &amp; Stats Bar</h3>
+          <ul style="padding-left:18px; margin-bottom:0;">
+            <li>เปลี่ยนปุ่ม CTA จาก <code>bg-vermillion</code> เป็น <code>bg-accent-fill text-parchment hover:shadow-gold</code></li>
+            <li>เพิ่มป้าย Eyebrow <code>tracking-widest uppercase text-xs</code> พร้อมเส้นทองขีดล่าง</li>
+            <li>เปลี่ยนอนิเมชันลอยตัวของอักษรจีนให้ใช้ GSAP easing <code>power1.out</code> นุ่มนวล ดูมีระดับ</li>
+            <li>ปรับแถบสถิติ (Stats Bar) ให้เป็นการ์ดลอยตัวขอบโค้ง 0.25rem พร้อมเงา <code>shadow-xs</code></li>
+          </ul>
+        </div>
+        <div class="note">
+          <h3 style="margin-top:0; color:var(--gold-fill);">2. Groups Showcase &amp; 3D Bookshelf</h3>
+          <ul style="padding-left:18px; margin-bottom:0;">
+            <li>จัดวาง <code>Real3DBookshelf</code> ให้อยู่ในกรอบนิทรรศการ (Showcase Frame) ที่โดดเด่น</li>
+            <li>การ์ดกลุ่มเรียน 1-5 ใช้ระบบสีโทนอุ่น (Warm Espresso &amp; Warm Taupe)</li>
+            <li>เพิ่มเอฟเฟกต์ GSAP Hover Lift ยกการ์ดขึ้นนุ่มนวลโดยไม่ใช้ transition-* ของ CSS</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h3 style="margin-top:0; color:var(--gold-fill);">3. HSK Curriculum Path &amp; How It Works</h3>
+          <ul style="padding-left:18px; margin-bottom:0;">
+            <li>เปลี่ยนการแสดงผลลำดับขั้นตอนให้เป็นสไตล์ Editorial สะอาดตา</li>
+            <li>ใช้ตัวเลขแบบอักษร Serif ดึงดูดสายตา เช่น <code>01 —</code>, <code>02 —</code></li>
+            <li>ใช้เส้นแบ่ง (Dividers) สี <code>base-border (#E7DFD0)</code> ไม่ให้แย่งสายตา</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h3 style="margin-top:0; color:var(--gold-fill);">4. Learning Board &amp; CTA Section</h3>
+          <ul style="padding-left:18px; margin-bottom:0;">
+            <li>จัดระเบียบปุ่มเข้าสู่โหมด Review, Final Exam, Practice, Dictionary ให้คุมโทน 60-30-10</li>
+            <li>ส่วนล่างสุด (CTA Section) ปรับให้ดูเป็นบทสรุปคำคมภาษาจีนที่สร้างแรงบันดาลใจในการเรียน</li>
+            <li>รองรับทั้งภาษาไทยและจีนกลาง (i18n) ได้อย่างสมบูรณ์แบบโดยไม่เสียโครงสร้างเลย์เอาต์</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Governance -->
+    <section class="section" id="governance">
+      <h2>5. ตรวจสอบความสอดคล้องกับระเบียบบริหารโครงการ (Governance Compliance)</h2>
+      <p class="lead">การตรวจสอบข้อกำหนด Hard Constraints, Scope Boundaries และ Quality Gates ตาม CONTEXT.md และ AGENTS.md</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>รายการตรวจสอบ (Governance Rule)</th>
+            <th>สถานะ</th>
+            <th>หมายเหตุ / รายละเอียดการปฏิบัติตาม</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>In Scope / Out of Scope Check</b><br>(CONTEXT.md Scope boundaries)</td>
+            <td><span class="tag tag-green">✓ In Scope</span></td>
+            <td>อยู่ในขอบเขต "Central Hub Dashboard (Port 8101)" และ "ปรับแต่ง UI component, CSS styles, responsive layouts" โดยไม่มีการแตะต้องฐานข้อมูลหรือลบ Docker volume</td>
+          </tr>
+          <tr>
+            <td><b>Hard Constraints</b><br>(ห้ามเมกข้อมูล / ห้าม bypass build gate)</td>
+            <td><span class="tag tag-green">✓ Compliant</span></td>
+            <td>ไม่มั่วข้อมูลบทเรียน ใช้ข้อมูลจริงจาก Constants &amp; API เดิม และจะรันคำสั่ง Build เพื่อตรวจสอบความถูกต้องของโค้ดทุกครั้ง</td>
+          </tr>
+          <tr>
+            <td><b>Design System Compliance</b><br>(DESIGN.md Section 1-8)</td>
+            <td><span class="tag tag-green">✓ Compliant</span></td>
+            <td>ใช้ Tailwind Token <code>bg-accent-fill</code>, <code>text-content-primary</code>, <code>font-serif</code> ตามระเบียบ 100% ห้าม hardcode hex ใน JSX</td>
+          </tr>
+          <tr>
+            <td><b>Quality Gate: Frontend Build</b><br><code>cd apps/frontend &amp;&amp; npm run build</code></td>
+            <td><span class="tag tag-gold">⏳ Ready to Run</span></td>
+            <td>จะดำเนินการรันทันทีหลังจากการเขียนโค้ด UI ปรับปรุงเสร็จสิ้น (Stage 4 Execution)</td>
+          </tr>
+          <tr>
+            <td><b>Quality Gate: Smoke Test</b><br><code>node scripts/test/smoke-test.mjs</code></td>
+            <td><span class="tag tag-gold">⏳ Ready to Run</span></td>
+            <td>เพื่อยืนยันว่าหน้า Central Hub ยังตอบสนองและไม่มี Runtime Errors</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. Next Steps -->
+    <section class="section" id="next-steps">
+      <h2>6. ขั้นตอนต่อไปและการยืนยันเพื่อเริ่มงาน (Confirmation to Build)</h2>
+      <p class="lead">ตามกระบวนการ WORKFLOW.md Stage 4 กรุณาตรวจสอบและยืนยันเพื่ออนุญาตให้เอเจนต์ดำเนินการปรับแก้โค้ด</p>
+
+      <div class="note" style="background:#fdfbf6; border-color:var(--gold);">
+        <h3 style="margin-top:0; color:var(--gold-fill);">รายการไฟล์ที่จะถูกปรับแก้ (Files to Modify):</h3>
+        <ul style="margin-bottom:12px;">
+          <li><code>apps/frontend/src/surfaces/central-8101/components/home.jsx</code> — ปรับโฉม Hero, Showcase, Curriculum, How It Works, Learning Board และ CTA ให้เป็น Quiet Luxury ตามระบบสีและ GSAP ใหม่</li>
+          <li><code>apps/frontend/src/surfaces/central-8101/CentralApp.jsx</code> — ปรับพื้นหลัง shell และ spacing ให้รับกับดีไซน์ใหม่ (หากจำเป็น)</li>
+        </ul>
+        <p style="margin-bottom:0;"><b>สิ่งที่ไม่ทำ (Will NOT do):</b> ไม่แก้ไข API routes, ไม่แก้ไข Database Schema, ไม่แก้ไฟล์กลุ่ม 1-5 (8102-8106)</p>
+      </div>
+
+      <div class="button-row">
+        <button onclick="navigator.clipboard.writeText('yes').then(()=>{document.getElementById('copy-status').textContent='✓ คัดลอกคำว่า yes แล้ว! กด Paste ในแชทได้เลย';})">
+          📋 คัดลอกคำยืนยัน "yes" เพื่อเริ่มงานทันที
+        </button>
+        <span id="copy-status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      HuaYun China-v2 · Central Hub Dashboard Redesign Proposal · Governed by CLAUDE.md &amp; CONTEXT.md
+    </div>
+  </footer>
+</body>
+</html>

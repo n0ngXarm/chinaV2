@@ -8,52 +8,12 @@ import {
   getUnitCopy,
 } from "../../../shared/data/constants.js";
 
-const ThreeBookshelf = lazy(() => import("../../../shared/components/three/index.js"));
+import { ScrollReveal } from "../../../shared/components/ui/index.js";
+import BookGrid from "../../../shared/components/BookGrid.jsx";
+import BookReader from "../../../shared/components/BookReader.jsx";
+import { getBrowserAdaptiveThreePolicy } from "../../../shared/lib/adaptive-performance.js";
 
-export function DeferredBookshelf(props) {
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const boundaryRef = useRef(null);
-
-  useEffect(() => {
-    const boundary = boundaryRef.current;
-    if (!boundary || shouldLoad) return undefined;
-
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setShouldLoad(true);
-      return undefined;
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      setShouldLoad(true);
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setShouldLoad(true);
-        observer.disconnect();
-      },
-      { rootMargin: "480px 0px" },
-    );
-    observer.observe(boundary);
-    return () => observer.disconnect();
-  }, [shouldLoad]);
-
-  const loadingLabel = props.language === "th" ? "กำลังเตรียมชั้นหนังสือ 3D..." : "正在准备三维书架...";
-
-  return (
-    <div ref={boundaryRef} className="three-shelf-deferred">
-      {shouldLoad ? (
-        <Suspense fallback={<div className="three-shelf-placeholder" role="status"><span />{loadingLabel}</div>}>
-          <ThreeBookshelf {...props} />
-        </Suspense>
-      ) : (
-        <div className="three-shelf-placeholder" role="status"><span />{loadingLabel}</div>
-      )}
-    </div>
-  );
-}
+const ThreeBookshelf = lazy(() => import("../../../shared/components/three/ThreeBookshelf.jsx"));
 
 export function HeroSection({ onStart, language }) {
   const text = TEXT[language];
@@ -64,26 +24,23 @@ export function HeroSection({ onStart, language }) {
       <div className="hero-watermark font-serif font-black" aria-hidden="true">
         学
       </div>
-      <div className="translate-y-0 opacity-100">
+      <div className="animate-fade-in">
         <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-vermillion/25 bg-vermillion/10 px-4 py-1.5 text-xs tracking-wider text-vermillion">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-vermillion" />
           {text.badge}
         </div>
       </div>
-      <h1
-        className="hero-title mb-6 translate-y-0 font-serif font-black leading-[1.1] opacity-100"
-      >
+      <h1 className="hero-title mb-6 font-serif font-black leading-[1.1]">
         {text.heroTop}
         <br />
         <span className="text-vermillion">{text.heroAccent}</span>
         {text.heroBottom}
       </h1>
-      <p
-        className="mx-auto mb-10 max-w-lg translate-y-0 text-base leading-relaxed text-muted opacity-100"
-      >
+      <p className="mx-auto mb-10 max-w-lg text-base leading-relaxed text-muted">
         {text.heroBody}
       </p>
-      <div className="flex translate-y-0 flex-col items-center gap-4 opacity-100 sm:flex-row">
+
+      <div className="flex flex-col items-center gap-4 sm:flex-row">
         <button onClick={onStart} className="group cursor-pointer rounded-xl bg-vermillion px-8 py-3.5 text-sm font-semibold tracking-wide text-parchment shadow-red transition-all duration-300 hover:scale-105 active:scale-95">
           {text.start} <i className="fas fa-arrow-down ml-2 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
         </button>
@@ -101,166 +58,41 @@ export function HeroSection({ onStart, language }) {
   );
 }
 
-export function FullBookReader({ book, language, onClose }) {
-  const [spread, setSpread] = useState(0);
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia?.("(max-width: 760px)").matches ?? false);
-  const closeRef = useRef(null);
-  const typeLabel = book.type === "unit"
-    ? (language === "th" ? `เส้นทางกลุ่ม ${book.id}` : `第 ${book.id} 组路线`)
-    : book.type === "tips"
-      ? (language === "th" ? "คู่มือเสริมทักษะ" : "学习技巧指南")
-      : book.type === "review"
-        ? (language === "th" ? "คลังทบทวน" : "综合复习")
-        : (language === "th" ? "สนามทดสอบ" : "最终挑战");
+export function FeatureCards({ language }) {
+  const features = [
+    { icon: "fa-book-open", title: language === "th" ? "48 บทเรียน" : language === "zh" ? "48 课" : "48 Lessons", desc: language === "th" ? "ครบ HSK 1-3" : language === "zh" ? "覆盖 HSK 1-3" : "Covers HSK 1-3" },
+    { icon: "fa-layer-group", title: language === "th" ? "5 กลุ่ม" : language === "zh" ? "5 组" : "5 Groups", desc: language === "th" ? "ตามสถานการณ์จริง" : language === "zh" ? "按主题分组" : "Thematic groups" },
+    { icon: "fa-graduation-cap", title: "HSK 1—3", desc: language === "th" ? "คำศัพท์ ไวยากรณ์ บทสนทนา" : language === "zh" ? "词汇、语法、对话" : "Vocab, grammar, dialogues" },
+    { icon: "fa-door-open", title: language === "th" ? "เข้าเรียนฟรี" : language === "zh" ? "免费学习" : "Open Access", desc: language === "th" ? "ไม่ต้องสมัคร ไม่ต้องล็อกอิน" : language === "zh" ? "无需注册，无需登录" : "No sign-up, no login" },
+  ];
 
-  useEffect(() => setSpread(0), [book.id]);
-
-  useEffect(() => {
-    const media = window.matchMedia?.("(max-width: 760px)");
-    if (!media) return undefined;
-    const sync = () => setIsMobile(media.matches);
-    sync();
-    media.addEventListener?.("change", sync);
-    return () => media.removeEventListener?.("change", sync);
-  }, []);
-
-  useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", closeOnEscape);
-
-    if (!isMobile) return () => window.removeEventListener("keydown", closeOnEscape);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.body.classList.add("full-book-popup-open");
-    const frame = requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
-
-    return () => {
-      cancelAnimationFrame(frame);
-      document.body.style.overflow = previousOverflow;
-      document.body.classList.remove("full-book-popup-open");
-      window.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [isMobile, onClose]);
-
-  const goToSpread = (next) => setSpread(Math.max(0, Math.min(1, next)));
-  const pageLabel = spread === 0 ? "01—02" : "03—04";
-  const trapPopupFocus = (event) => {
-    if (!isMobile || event.key !== "Tab") return;
-    const buttons = [...event.currentTarget.querySelectorAll("button:not(:disabled)")];
-    if (!buttons.length) return;
-    const first = buttons[0];
-    const last = buttons.at(-1);
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
-
-  const reader = (
-    <div
-      className={`full-book-reader ${isMobile ? "is-popup" : "is-inline"}`}
-      role={isMobile ? "dialog" : "region"}
-      aria-modal={isMobile || undefined}
-      aria-label={`${language === "th" ? "หนังสือ" : "书籍"} ${book.title}`}
-      onKeyDown={trapPopupFocus}
-      onMouseDown={(event) => { if (isMobile && event.target === event.currentTarget) onClose(); }}
-    >
-      <div className="full-book-frame" style={{ "--book-accent": book.color }}>
-        <header className="full-book-toolbar">
-          <div><span>{typeLabel}</span><strong>{book.zhTitle}</strong></div>
-          <div>
-            <span>{language === "th" ? `หน้าคู่ ${pageLabel}` : `跨页 ${pageLabel}`}</span>
-            <button ref={closeRef} type="button" onClick={onClose} aria-label={language === "th" ? "ปิดหนังสือ" : "合上书本"}>
-              <i className="fas fa-xmark" aria-hidden="true" />
-            </button>
-          </div>
-        </header>
-
-        <div className="full-book-spread" key={`${book.id}-${spread}`}>
-          {spread === 0 ? (
-            <>
-              <article className="full-book-page full-book-title-page">
-                <span className="full-book-page-number">01</span>
-                <div className="full-book-cover-mark" aria-hidden="true"><i>{book.no}</i><span>{book.zhTitle}</span></div>
-                <p>{typeLabel}</p>
-                <h3>{book.title}</h3>
-                <small>{book.subtitle}</small>
-                <footer><span>华韵学堂</span><b>HUAYUN LEARNING HUB</b></footer>
-              </article>
-
-              <article className="full-book-page full-book-overview-page">
-                <span className="full-book-page-number">02</span>
-                <p className="full-book-kicker">{language === "th" ? "เกี่ยวกับหนังสือเล่มนี้" : "关于这本书"}</p>
-                <h3>{language === "th" ? "ภาพรวมการเรียนรู้" : "学习概览"}</h3>
-                <p className="full-book-body">{book.desc}</p>
-                <div className="full-book-facts">
-                  {(book.items || []).slice(0, 3).map((item, index) => (
-                    <div key={item.label}><span>{String(index + 1).padStart(2, "0")}</span><p>{item.label}</p></div>
-                  ))}
-                </div>
-                {book.type === "unit" && <p className="full-book-private-note"><i className="fas fa-door-open" aria-hidden="true" /> {language === "th" ? "เปิดเรียนได้ทันที ไม่ต้องเข้าสู่ระบบ" : "无需登录，即刻学习"}</p>}
-                <button type="button" className="full-book-turn-hint" onClick={() => goToSpread(1)}>
-                  {language === "th" ? "เปิดสารบัญ" : "打开目录"}<i className="fas fa-arrow-right" aria-hidden="true" />
-                </button>
-              </article>
-            </>
-          ) : (
-            <>
-              <article className="full-book-page full-book-contents-page">
-                <span className="full-book-page-number">03</span>
-                <p className="full-book-kicker">CONTENTS · 目录</p>
-                <h3>{language === "th" ? "สิ่งที่อยู่ในเล่ม" : "本书内容"}</h3>
-                <div className="full-book-toc">
-                  {(book.items || []).map((item, index) => (
-                    <div key={item.label}><span>{String(index + 1).padStart(2, "0")}</span><p>{item.label}</p><i>{String((index + 1) * 4 + 1).padStart(2, "0")}</i></div>
-                  ))}
-                </div>
-                <blockquote>{language === "th" ? "เรียนทีละส่วน ฝึกซ้ำ และกลับมาทบทวนได้ทุกเวลา" : "逐步学习、反复练习，随时回来复习。"}</blockquote>
-              </article>
-
-              <article className="full-book-page full-book-start-page">
-                <span className="full-book-page-number">04</span>
-                <div className="full-book-start-seal" aria-hidden="true">学</div>
-                <p className="full-book-kicker">{language === "th" ? "พร้อมเริ่มแล้ว" : "准备开始"}</p>
-                <h3>{book.title}</h3>
-                <p className="full-book-body">{language === "th" ? "เปิดพื้นที่เรียนของเล่มนี้เพื่อดูบทเรียนและทำแบบฝึกได้ทันที โดยไม่มีการเก็บข้อมูลผู้เรียน" : "进入学习空间即可查看课程和练习，不收集学习者资料。"}</p>
-                <button type="button" className="full-book-start-button" onClick={book.onStart}>
-                  <span>{book.actionLabel}<small>{language === "th" ? "เข้าใช้ได้ทันทีโดยไม่ต้องสมัคร" : "无需注册即可使用"}</small></span>
-                  <i className="fas fa-arrow-right" aria-hidden="true" />
-                </button>
-              </article>
-            </>
-          )}
-        </div>
-
-        <footer className="full-book-controls">
-          <button type="button" disabled={spread === 0} onClick={() => goToSpread(spread - 1)}>
-            <i className="fas fa-arrow-left" aria-hidden="true" />{language === "th" ? "หน้าก่อน" : "上一页"}
-          </button>
-          <div aria-label={language === "th" ? `หน้าคู่ที่ ${spread + 1} จาก 2` : `第 ${spread + 1} / 2 跨页`}>
-            {[0, 1].map((index) => <button type="button" key={index} className={spread === index ? "active" : ""} onClick={() => goToSpread(index)} aria-label={`${language === "th" ? "ไปหน้าคู่" : "前往跨页"} ${index + 1}`} />)}
-          </div>
-          <button type="button" disabled={spread === 1} onClick={() => goToSpread(spread + 1)}>
-            {language === "th" ? "หน้าถัดไป" : "下一页"}<i className="fas fa-arrow-right" aria-hidden="true" />
-          </button>
-        </footer>
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-20">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {features.map((f, i) => (
+          <ScrollReveal key={f.title} animation="animate-fade-up" delay={i * 100}>
+            <div className="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-6 text-center backdrop-blur-sm transition-all duration-300 hover:border-white/15 hover:bg-white/[0.06]">
+              <i className={`fas ${f.icon} mb-3 text-2xl text-vermillion`} aria-hidden="true" />
+              <div className="text-base font-bold">{f.title}</div>
+              <div className="mt-1 text-xs leading-relaxed text-muted/80">{f.desc}</div>
+            </div>
+          </ScrollReveal>
+        ))}
       </div>
-    </div>
+    </section>
   );
-
-  return isMobile ? createPortal(reader, document.body) : reader;
 }
 
-export function LearningBoard({ language, theme, dashboard, onSelectUnit, onReview, onFinal, onPractice, onDictionary }) {
+export function LearningBoard({ language, theme, dashboard, lessons, onSelectUnit, onReview, onFinal, onPractice, onDictionary }) {
   const text = TEXT[language];
+  const threePolicy = useMemo(() => getBrowserAdaptiveThreePolicy(), []);
   const [activeId, setActiveId] = useState(null);
+  const [viewMode, setViewMode] = useState(threePolicy.allowDecorativeWebGL ? "3d" : "grid");
+  const [mountThreeBookshelf, setMountThreeBookshelf] = useState(false);
+  const [readingBook, setReadingBook] = useState(null);
   const [category, setCategory] = useState("units");
   const detailRef = useRef(null);
+  const shelfPanelRef = useRef(null);
 
   const books = useMemo(() => {
     const numerals = ["一", "二", "三", "四", "五"];
@@ -272,6 +104,39 @@ export function LearningBoard({ language, theme, dashboard, onSelectUnit, onRevi
       const lessonCount = Number(liveGroup?.lesson_count ?? unit.lessonCount);
       const memberCount = Number(liveGroup?.member_count ?? unit.memberCount);
 
+      const groupLessons = Array.isArray(lessons) ? lessons.filter((l) => l.group_id === unit.groupId) : [];
+      const hasLessons = groupLessons.length > 0;
+      const liveLessonCount = groupLessons.length || lessonCount;
+      const items = hasLessons
+        ? groupLessons.map((l) => ({
+            label: language === "th"
+              ? `บท ${l.lesson_number}: ${l.title_zh} (${l.title_th || 'รอคำแปล'})`
+              : language === "zh"
+              ? `第 ${l.lesson_number} 课: ${l.title_zh}`
+              : `${language === "th" ? "บทที่" : "Lesson"} ${l.lesson_number}: ${l.title_zh}`,
+            lessonId: l.id,
+            groupId: l.group_id,
+            bookId: l.book_id,
+            lessonNumber: l.lesson_number
+          }))
+        : (language === "th"
+          ? [
+              { label: `📖 ${lessonCount} บทเรียนที่วางแผนไว้` },
+              { label: `👥 สมาชิก ${memberCount} คน` },
+              { label: "📚 เนื้อหา HSK 1-3" },
+            ]
+          : language === "zh"
+          ? [
+              { label: `📖 计划 ${lessonCount} 课` },
+              { label: `👥 团队成员 ${memberCount} 人` },
+              { label: "📚 HSK 1-3 教材" },
+            ]
+          : [
+              { label: `📖 ${lessonCount} planned lessons` },
+              { label: `👥 ${memberCount} members` },
+              { label: "📚 HSK 1-3 materials" },
+            ]);
+
       return {
         type: "unit",
         id: unit.id,
@@ -282,119 +147,39 @@ export function LearningBoard({ language, theme, dashboard, onSelectUnit, onRevi
         no: numerals[index],
         zhTitle: unit.title,
         thTitle: shortThaiTitles[index],
-        items: language === "th"
-          ? [
-              { label: `บทเรียน ${lessonCount} บท` },
-              { label: `สมาชิก ${memberCount} คน` },
-              { label: "หนังสือ HSK 1-3" },
-            ]
-          : [
-              { label: `课程内容 ${lessonCount} 课` },
-              { label: `学习团队 ${memberCount} 人` },
-              { label: "HSK 1-3 教材" },
-            ],
+        items,
         actionLabel: language === "th" ? "เข้าสู่กลุ่ม" : "进入学习",
         onStart: () => onSelectUnit(unit.id),
+        onSelectLesson: (item) => {
+          const groupIdNum = Number(item.groupId.replace("group-", ""));
+          const cleanPath = `/home/${item.bookId.toLowerCase()}/lesson-${item.lessonNumber}/?theme=${theme}`;
+          if (import.meta.env.DEV) {
+            const targetPort = 8101 + groupIdNum;
+            alert(`[Local Dev] ระบบจริงจะนำทางตรงเข้าสู่บทเรียน: HSK ${item.lessonNumber} ที่พอร์ต ${targetPort}\n(ในโหมดพัฒนา กรุณาสตาร์ท VITE_GROUP_ID=${groupIdNum} ใน Terminal)`);
+            return;
+          }
+          window.location.href = `/group${groupIdNum}${cleanPath}`;
+        }
       };
     });
 
-    const guideBooks = [
-      {
-        type: "tips",
-        id: "tips-memory",
-        title: language === "th" ? "เทคนิคการจำ" : "记忆技巧",
-        subtitle: "Memory",
-        desc: language === "th"
-          ? "จำคำศัพท์จีนด้วยการเชื่อมโยงภาพ เสียง และความหมาย เพื่อเรียกคืนได้ง่ายขึ้น"
-          : "通过图像、声音和意义之间的联想，更轻松地记住中文词汇。",
-        color: "#5B7E6C",
-        progress: 0,
-        no: "技",
-        zhTitle: "记忆技巧",
-        thTitle: "เทคนิคจำ",
-        items: language === "th"
-          ? [{ label: "จำด้วยภาพ" }, { label: "เชื่อมโยงเสียง" }, { label: "สร้างประโยค" }]
-          : [{ label: "图像联想" }, { label: "声音联想" }, { label: "造句练习" }],
-        actionLabel: language === "th" ? "เปิดโหมดฝึก" : "开始练习",
-        onStart: onPractice,
-      },
-      {
-        type: "tips",
-        id: "tips-pronunciation",
-        title: language === "th" ? "เทคนิคออกเสียง" : "发音技巧",
-        subtitle: "Pronunciation",
-        desc: language === "th"
-          ? "ฝึกพินอิน วรรณยุกต์ทั้ง 4 เสียง และพยัญชนะจีนที่มักออกเสียงยาก"
-          : "练习拼音、四声和容易混淆的中文声母。",
-        color: "#7A4E8B",
-        progress: 0,
-        no: "音",
-        zhTitle: "发音技巧",
-        thTitle: "เทคนิคเสียง",
-        items: language === "th"
-          ? [{ label: "4 วรรณยุกต์" }, { label: "พยัญชนะยาก" }, { label: "ฝึกออกเสียง" }]
-          : [{ label: "四声声调" }, { label: "难发声母" }, { label: "发音练习" }],
-        actionLabel: language === "th" ? "เปิดคลังคำศัพท์" : "打开词典",
-        onStart: onDictionary,
-      },
-    ];
+    return unitBooks;
+  }, [dashboard, language, lessons, theme, onSelectUnit]);
 
-    const examBooks = [
-      {
-        type: "review",
-        id: "review",
-        title: text.reviewTitle,
-        subtitle: text.reviewSubtitle,
-        desc: text.reviewDesc,
-        color: "#7B8EC2",
-        progress: 0,
-        no: "七",
-        zhTitle: "词汇复习",
-        thTitle: "ทบทวนรวม",
-        items: language === "th"
-          ? [{ label: `คำศัพท์ ${TOTAL_VOCAB} คำ` }, { label: "ฝึกฟังและพูด" }]
-          : [{ label: `词汇 ${TOTAL_VOCAB} 词` }, { label: "听说练习" }],
-        actionLabel: text.openReview,
-        onStart: onReview,
-      },
-      {
-        type: "final",
-        id: "final",
-        title: text.finalTitle,
-        subtitle: text.finalSubtitle,
-        desc: text.finalDesc,
-        color: "#D4A853",
-        progress: 0,
-        no: "八",
-        zhTitle: "最终挑战",
-        thTitle: "ด่านสุดท้าย",
-        items: language === "th"
-          ? [{ label: "แบบทดสอบรวมทุกบท" }, { label: "สุ่มคำถาม" }]
-          : [{ label: "全课程测验" }, { label: "随机题目" }],
-        actionLabel: text.finalStart,
-        onStart: onFinal,
-      },
-    ];
+  const visibleBooks = useMemo(() => {
+    return books.filter((book) => {
+      if (category === "units") return book.type === "unit";
+      if (category === "skills") return book.type === "tips";
+      if (category === "challenges") return book.type === "review" || book.type === "final";
+      return true;
+    });
+  }, [books, category]);
 
-    return [...unitBooks, ...guideBooks, ...examBooks];
-  }, [dashboard, language, onDictionary, onFinal, onPractice, onReview, onSelectUnit, text]);
-
-  const activeBook = books.find((book) => String(book.id) === String(activeId)) ?? null;
-  const categories = [
-    { id: "units", icon: "fa-book-open", label: language === "th" ? "5 กลุ่มเรียน" : "五个学习小组" },
-    { id: "skills", icon: "fa-lightbulb", label: language === "th" ? "เทคนิคการเรียน" : "学习技巧" },
-    { id: "challenges", icon: "fa-trophy", label: language === "th" ? "ทบทวนและทดสอบ" : "复习与挑战" },
-    { id: "all", icon: "fa-layer-group", label: language === "th" ? "หนังสือทั้งหมด" : "全部书籍" },
-  ];
-  const visibleBooks = books.filter((book) => {
-    if (category === "units") return book.type === "unit";
-    if (category === "skills") return book.type === "tips";
-    if (category === "challenges") return book.type === "review" || book.type === "final";
-    return true;
-  });
   const selectBook = useCallback((id) => {
     setActiveId((current) => (String(current) === String(id) ? null : id));
-  }, []);
+    const found = books.find((b) => String(b.id) === String(id)) ?? null;
+    setReadingBook(found);
+  }, [books]);
 
   useEffect(() => {
     if (!activeId || window.innerWidth <= 760) return undefined;
@@ -405,6 +190,28 @@ export function LearningBoard({ language, theme, dashboard, onSelectUnit, onRevi
     return () => clearTimeout(timer);
   }, [activeId]);
 
+  useEffect(() => {
+    if (viewMode !== "3d" || !threePolicy.allowDecorativeWebGL || mountThreeBookshelf) {
+      return undefined;
+    }
+    const target = shelfPanelRef.current;
+    if (!target || !("IntersectionObserver" in window)) {
+      setMountThreeBookshelf(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setMountThreeBookshelf(true);
+        observer.disconnect();
+      },
+      { rootMargin: "320px" },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [mountThreeBookshelf, threePolicy.allowDecorativeWebGL, viewMode]);
+
   return (
     <section className="library-experience" aria-labelledby="library-title">
       <div className="library-shell">
@@ -414,57 +221,76 @@ export function LearningBoard({ language, theme, dashboard, onSelectUnit, onRevi
             <h2 id="library-title">{language === "th" ? "เลือกหนังสือ แล้วเริ่มเส้นทางของคุณ" : "选一本书，开始你的学习旅程"}</h2>
             <span>{language === "th" ? "หยิบหน้าปกเพื่อดูเนื้อหา แล้วเข้าสู่พื้นที่เรียนได้ทันที" : "点击封面查看内容，无需登录即可开始学习。"}</span>
           </div>
-          <div className="library-progress-summary is-open-access">
-            <span><i className="fas fa-unlock-keyhole" aria-hidden="true" /></span>
-            <div><strong>{language === "th" ? "เปิดให้ทุกคน" : "向所有人开放"}</strong><small>{language === "th" ? "ไม่ต้อง Login หรือ Sign up" : "无需登录或注册"}</small></div>
-          </div>
         </header>
 
-        <div className="library-filters" role="group" aria-label={language === "th" ? "หมวดหนังสือ" : "书籍分类"}>
-          {categories.map((item) => (
+        <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "1.2rem" }}>
+          <div className="view-mode-toggle" role="group" aria-label={language === "th" ? "มุมมอง" : "视图模式"}>
             <button
               type="button"
-              key={item.id}
-              className={category === item.id ? "active" : ""}
-              aria-pressed={category === item.id}
-              onClick={() => { setCategory(item.id); setActiveId(null); }}
+              className={viewMode === "3d" ? "active" : ""}
+              aria-pressed={viewMode === "3d"}
+              onClick={() => setViewMode("3d")}
+              disabled={!threePolicy.allowDecorativeWebGL}
+              title={language === "th" ? "มุมมอง 3D" : "3D 视图"}
             >
-              <i className={`fas ${item.icon}`} aria-hidden="true" />
-              {item.label}
-              <span>{item.id === "units" ? 5 : item.id === "skills" ? 2 : item.id === "challenges" ? 2 : books.length}</span>
+              <i className="fas fa-cube" aria-hidden="true" />
             </button>
-          ))}
+            <button
+              type="button"
+              className={viewMode === "grid" ? "active" : ""}
+              aria-pressed={viewMode === "grid"}
+              onClick={() => setViewMode("grid")}
+              title={language === "th" ? "มุมมองกริด" : "网格视图"}
+            >
+              <i className="fas fa-th-large" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        <div className={`library-stage ${activeBook ? "has-active-book" : ""}`}>
-          <div className="library-shelf-panel">
+        <div className={`library-stage ${readingBook ? "has-reader" : ""}`}>
+          <div className="library-shelf-panel" ref={shelfPanelRef}>
             <div className="library-shelf-heading">
-              <div><span aria-hidden="true">书</span><strong>{categories.find((item) => item.id === category)?.label}</strong></div>
+              <div><span aria-hidden="true">书</span><strong>{language === "th" ? "กลุ่มเรียนทั้งหมด" : "所有学习小组"}</strong></div>
               <small>{language === "th" ? `${visibleBooks.length} เล่ม · เลือกได้ทุกเล่ม` : `${visibleBooks.length} 本 · 均可选择`}</small>
             </div>
-            <DeferredBookshelf
-              books={visibleBooks}
-              activeId={activeId}
-              onSelectBook={selectBook}
-              language={language}
-              theme={theme}
-            />
+            {viewMode === "3d" && threePolicy.allowDecorativeWebGL && mountThreeBookshelf ? (
+              <Suspense
+                fallback={(
+                  <BookGrid
+                    books={visibleBooks}
+                    activeId={activeId}
+                    onSelectBook={selectBook}
+                    language={language}
+                    theme={theme}
+                  />
+                )}
+              >
+                <ThreeBookshelf
+                  books={visibleBooks}
+                  activeId={activeId}
+                  onSelectBook={selectBook}
+                  language={language}
+                  theme={theme}
+                />
+              </Suspense>
+            ) : (
+              <BookGrid
+                books={visibleBooks}
+                activeId={activeId}
+                onSelectBook={selectBook}
+                language={language}
+                theme={theme}
+              />
+            )}
           </div>
 
-          {activeBook ? (
-            <div ref={detailRef} className="library-full-book-slot" aria-live="polite">
-              <FullBookReader book={activeBook} language={language} onClose={() => setActiveId(null)} />
-            </div>
-          ) : (
-            <aside ref={detailRef} className="library-book-detail" style={{ "--active-book": "var(--accent)" }}>
-              <div className="library-book-guide">
-                <div className="library-guide-seal" aria-hidden="true"><span>阅</span><i /></div>
-                <p>{language === "th" ? "พร้อมให้คุณค้นพบ" : "等待你的探索"}</p>
-                <h3>{language === "th" ? "หยิบหนังสือจากชั้น" : "从书架上选一本书"}</h3>
-                <span>{language === "th" ? "คลิกหน้าปก 3D หรือชื่อหนังสือด้านล่าง แล้วหนังสือจะเปิดพร้อมรายละเอียด" : "点击三维封面或下方书名，即可打开并查看详细内容。"}</span>
-                <div><b><i className="fas fa-hand-pointer" aria-hidden="true" />{language === "th" ? "เลือก" : "选择"}</b><span aria-hidden="true">→</span><b><i className="fas fa-book-open" aria-hidden="true" />{language === "th" ? "เปิด" : "打开"}</b><span aria-hidden="true">→</span><b><i className="fas fa-graduation-cap" aria-hidden="true" />{language === "th" ? "เรียน" : "学习"}</b></div>
-              </div>
-            </aside>
+          {readingBook && (
+            <BookReader
+              book={readingBook}
+              language={language}
+              onClose={() => { setReadingBook(null); setActiveId(null); }}
+              forcePopup
+            />
           )}
         </div>
       </div>
@@ -472,34 +298,39 @@ export function LearningBoard({ language, theme, dashboard, onSelectUnit, onRevi
   );
 }
 
-
-
 export function StatsBar({ dashboard, projectGroups, language }) {
   const text = TEXT[language];
   const summary = dashboard?.summary ?? {};
   const memberTotal = projectGroups?.length
     ? projectGroups.reduce((sum, group) => sum + Number(group.member_count ?? 0), 0)
     : 17;
+  const totalContent = projectGroups?.length
+    ? projectGroups.reduce((sum, group) => sum + (group.lesson_count ?? 0), 0)
+    : 48;
   const stats = [
-    { label: text.statUnits, value: summary.total_groups ?? 5, icon: "fa-layer-group", color: "var(--accent)" },
-    { label: text.statVocab, value: summary.total_lessons ?? 48, icon: "fa-book-open", color: "var(--gold)" },
-    { label: text.statQuiz, value: "1—3", icon: "fa-graduation-cap", color: "#5BA8C8" },
-    { label: text.statSpeech, value: memberTotal, icon: "fa-user-group", color: "#E8726C" },
+    { label: text.statUnits, value: summary.total_groups ?? 5, icon: "fa-layer-group", color: "var(--accent)", detail: language === "th" ? "กลุ่มการเรียนรู้" : language === "zh" ? "学习组" : "Learning groups" },
+    { label: text.statVocab, value: totalContent, icon: "fa-book-open", color: "var(--gold)", detail: language === "th" ? "บทเรียนทั้งหมด" : language === "zh" ? "总课程数" : "Total lessons" },
+    { label: "HSK", value: "1—3", icon: "fa-graduation-cap", color: "#5BA8C8", detail: language === "th" ? "ระดับภาษา" : language === "zh" ? "语言等级" : "Language levels" },
+    { label: text.statSpeech, value: memberTotal, icon: "fa-user-group", color: "#E8726C", detail: language === "th" ? "สมาชิกโครงการ" : language === "zh" ? "项目成员" : "Project members" },
   ];
 
   return (
     <section className="mx-auto max-w-7xl px-6 pb-16">
+      <div className="mb-6 text-center">
+        <p className="text-xs font-bold tracking-[0.3em] text-vermillion uppercase">
+          {language === "th" ? "ภาพรวมโครงการ" : language === "zh" ? "项目概览" : "Project Overview"}
+        </p>
+      </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="stat-card text-center">
             <i className={`fas ${stat.icon} mb-2 text-lg`} style={{ color: stat.color }} aria-hidden="true" />
             <div className="mb-1 font-serif text-2xl font-bold">{stat.value}</div>
             <div className="text-xs text-muted">{stat.label}</div>
+            <div className="mt-1 text-[9px] leading-tight text-muted/60">{stat.detail}</div>
           </div>
         ))}
       </div>
     </section>
   );
 }
-
-
