@@ -37,6 +37,18 @@ DELETE FROM grammar_points WHERE lesson_id = 'hsk1-l10';
 DELETE FROM dialogues WHERE lesson_id = 'hsk1-l10';
 DELETE FROM quiz_questions WHERE lesson_id = 'hsk1-l10';
 
+-- HSK1 Lesson 10 source:
+--   docs/references/hsk/sources/hsk1-2.pdf
+--   SHA-256:
+--     0a7522345f38c2be4d1b868ef69a25ed9d9fe34a8749fd64ed6454e95f0684fb
+--   printed pp. 70-77 (PDF file pages 86-93)
+--
+-- The textbook supports the shopping/price context, money expressions,
+-- adjectival-predicate sentences, and the cited lesson vocabulary. The Thai
+-- explanations and translations below are editorial aids. Keep them concise:
+-- do not add Chinese examples or unit conversions that those lesson pages do
+-- not state. Migration 010 enforces the same five editorial values when an
+-- existing database is upgraded from the historical migration path.
 INSERT INTO vocabulary (lesson_id, hanzi, pinyin, thai, example, sort_order) VALUES
   ('hsk1-l10', '苹果', 'píngguǒ', 'แอปเปิ้ล', '我买了一些苹果。 (ฉันซื้อแอปเปิ้ลมาบ้างแล้ว)', 1),
   ('hsk1-l10', '便宜', 'piányi', 'ถูก (ราคา)', '这儿的苹果真便宜！ (แอปเปิ้ลที่นี่ถูกจริงๆ!)', 2),

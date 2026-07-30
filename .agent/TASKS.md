@@ -20,6 +20,21 @@ Status: In progress
 
 ---
 
+## Active plan: Implement custom design for Group 1 (Port 8102)
+Initiated: 2026-07-30
+Status: Completed
+
+| Step | Agent | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | DesignAgent | Propose custom design in HTML and detail layout structure | done | `docs/proposals/2026-07-30-group-1-custom-redesign.html` |
+| 2 | ScaffoldAgent | Scaffold custom components and folders for Group 1 | done | `apps/frontend/src/surfaces/group-1-8102/components/` (`Group1ThreeHero.jsx`, `VocabFlipCards.jsx`, `PinyinTonesGuide.jsx`, `index.js`) |
+| 3 | DesignAgent | Implement 3D Hero, Flip Cards, and Pinyin Guide UI/CSS/GSAP | done | `apps/frontend/src/surfaces/group-1-8102/components/` populated, CSS updated |
+| 4 | DevAgent | Integrate custom UI into Group1App, fetch dynamic API data, and wire speech battle | done | `apps/frontend/src/surfaces/group-1-8102/Group1App.jsx`, `apps/frontend/src/surfaces/group-1-8102/components/Group1LessonDetail.jsx` |
+| 5 | TestAgent | Validate builds, routes, voice fallbacks, and run smoke tests | done | `npm run build` and `smoke-test` passed 100% |
+| 6 | DocsAgent | Update TASKS.md active plan and CONTEXT.md changelog | done | Reconciled TASKS.md and CONTEXT.md changelog |
+
+---
+
 ## Active plan: Implement Speech Battle game for Group 1
 Initiated: 2026-07-27
 Status: Completed

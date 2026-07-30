@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import "./group-3-story.css";
 
 import { ScrollReveal } from "../../shared/components/ui/index.js";
+import { getBrowserAdaptiveThreePolicy } from "../../shared/lib/adaptive-performance.js";
 import {
   canonicalSurfaceLocation,
   surfaceAssetPath,
@@ -26,16 +26,29 @@ export default function Group3App() {
   const [route, setRoute] = useState(routeFromLocation);
   const [theme, setTheme] = useState(getInitialTheme);
   const [language, setLanguage] = useState("th");
+  const lowData = useMemo(() => {
+    const policy = getBrowserAdaptiveThreePolicy();
+    return policy.saveData || policy.lowEnd;
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.experience = "group3-reading";
-    document.documentElement.style.setProperty(
-      "--g3-reading-background",
-      `url("${surfaceAssetPath(3, "/assets/group3/reading-background-v1.webp")}")`,
-    );
-    return () => { delete document.documentElement.dataset.experience; };
-  }, [theme]);
+    document.documentElement.dataset.lowData = String(lowData);
+    if (lowData) {
+      document.documentElement.style.removeProperty("--g3-reading-background");
+    } else {
+      document.documentElement.style.setProperty(
+        "--g3-reading-background",
+        `url("${surfaceAssetPath(3, "/assets/group3/reading-background-v1.webp")}")`,
+      );
+    }
+    return () => {
+      delete document.documentElement.dataset.experience;
+      delete document.documentElement.dataset.lowData;
+      document.documentElement.style.removeProperty("--g3-reading-background");
+    };
+  }, [lowData, theme]);
 
   useEffect(() => {
     document.documentElement.lang = { th: "th", zh: "zh-CN", en: "en" }[language];
@@ -103,13 +116,13 @@ export default function Group3App() {
   };
 
   const content = useMemo(() => {
-    if (route.name === "reader") return <ReadingTheatre initialScene={route.scene} language={language} navigate={navigate} />;
-    if (route.name === "catalog") return <StoryCatalog language={language} navigate={navigate} />;
+    if (route.name === "reader") return <ReadingTheatre initialScene={route.scene} language={language} navigate={navigate} lowData={lowData} />;
+    if (route.name === "catalog") return <StoryCatalog language={language} navigate={navigate} lowData={lowData} />;
     if (route.name === "preface") return <PrefacePage language={language} navigate={navigate} />;
     if (route.name === "contents") return <ContentsPage language={language} navigate={navigate} />;
     if (route.name === "vocabulary") return <VocabularyPage language={language} navigate={navigate} />;
-    return <StoryHome language={language} navigate={navigate} />;
-  }, [language, route, theme]);
+    return <StoryHome language={language} navigate={navigate} lowData={lowData} />;
+  }, [language, lowData, route, theme]);
 
   return (
     <div className="g3-story-shell">

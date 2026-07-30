@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root[data-experience="group3-reading"] {
   --g3-bg: #101617;
   --g3-bg-soft: #172022;
@@ -78,9 +82,12 @@
 .g3-story-shell {
   position: relative;
   z-index: 3;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
+  overflow-x: clip;
   color: var(--g3-ink);
-  font-family: "Space Grotesk", "Noto Sans Thai", system-ui, sans-serif;
+  font-family: var(--font-reading);
 }
 
 .g3-story-shell::after {
@@ -135,7 +142,7 @@
   z-index: 80;
   top: 0;
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   min-height: 76px;
   padding: 0.6rem clamp(1rem, 3.7vw, 4rem);
@@ -149,6 +156,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
   min-height: 48px;
   padding: 0;
   border: 0;
@@ -166,7 +174,8 @@
   color: #fff8e8;
   background: var(--g3-red);
   box-shadow: inset 0 0 0 0.35rem rgba(255, 255, 255, 0.08);
-  font-family: "Noto Serif SC", serif;
+  flex: 0 0 auto;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 900;
   transform: rotate(-4deg);
@@ -178,8 +187,11 @@
 }
 
 .g3-brand strong {
-  font-family: "Noto Serif SC", "Noto Sans Thai", serif;
+  overflow: hidden;
+  font-family: var(--font-display);
   font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .g3-brand small {
@@ -262,8 +274,15 @@
 
 .g3-header-actions {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 0.4rem;
+  min-width: 0;
+}
+
+.g3-header-actions .ui-icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 .g3-header-actions button {
@@ -609,7 +628,7 @@
 
 .g3-hero-copy h1 {
   margin: 1.15rem 0 1.25rem;
-  font-family: "Noto Serif SC", "Noto Sans Thai", serif;
+  font-family: var(--font-display);
   font-size: clamp(3rem, min(5vw, 8vh), 5.4rem);
   font-weight: 900;
   letter-spacing: -0.06em;
@@ -723,6 +742,25 @@
   background-size: 100% 100%, 220% 100%;
   animation: g3-market-light-pass 10s ease-in-out infinite;
   pointer-events: none;
+}
+
+.g3-market-art[data-low-data="true"] {
+  border-radius: 2.8rem 0.7rem 3.5rem 0.8rem;
+  background:
+    radial-gradient(circle at 76% 24%, color-mix(in srgb, var(--g3-gold) 24%, transparent), transparent 34%),
+    radial-gradient(circle at 24% 78%, color-mix(in srgb, var(--g3-jade) 22%, transparent), transparent 40%),
+    linear-gradient(145deg, color-mix(in srgb, var(--g3-paper) 86%, var(--g3-jade)), color-mix(in srgb, var(--g3-paper) 82%, var(--g3-red)));
+  box-shadow: 0 2.2rem 5rem rgba(0, 0, 0, 0.2);
+}
+
+.g3-market-art[data-low-data="true"] .g3-market-insert {
+  visibility: hidden;
+}
+
+.g3-market-art[data-low-data="true"] .g3-market-image-shade {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--g3-bg) 18%, transparent), transparent 36%, color-mix(in srgb, var(--g3-bg) 14%, transparent)),
+    repeating-linear-gradient(115deg, transparent 0 2.4rem, color-mix(in srgb, var(--g3-gold) 8%, transparent) 2.4rem 2.55rem);
 }
 
 @keyframes g3-market-breathe {
@@ -2921,7 +2959,7 @@
 
 @media (max-width: 900px) {
   .g3-header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .g3-route-mark,
@@ -2986,7 +3024,7 @@
   .g3-brand strong { font-size: 0.94rem; }
   .g3-brand small { display: none; }
   .g3-header-actions { gap: 0.25rem; }
-  .g3-header-actions button:nth-child(2) { width: 78px; }
+  .g3-header-actions button:nth-child(2) { width: 78px; min-width: 78px; }
 
   .g3-front-matter {
     width: calc(100% - 1.4rem);
@@ -3420,6 +3458,25 @@
   .g3-builder-hint, .g3-word-bank { padding-inline: 1.2rem; }
   .g3-sentence-track { margin-inline: 1.2rem; }
   .g3-builder-controls { padding: 1rem 1.2rem; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .g3-hero-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g3-hero-actions .g3-primary-action,
+  .g3-hero-actions .g3-text-action {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    justify-content: space-between;
+    white-space: normal;
+  }
+
+  .g3-hero-actions .g3-text-action {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-height: 720px) and (min-width: 701px) {

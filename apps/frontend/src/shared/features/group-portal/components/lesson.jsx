@@ -1,5 +1,14 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import Icon from "../../../components/ui/Icon.jsx";
+import {
+  circleExclamationIcon,
+  paperPlaneIcon,
+  rotateLeftIcon,
+  shieldHalvedIcon,
+  volumeHighIcon,
+  volumeUpIcon,
+} from "../../../components/ui/iconPaths.js";
 import { surfaceAssetPath } from "../../../lib/surface-url.js";
 import {
   GROUP_TEXT,
@@ -87,7 +96,7 @@ export function Quiz({ lesson, language }) {
         <h3>{passed ? text.quizPassed : text.quizReview}</h3>
         <p>{text.quizScore(result.score, result.total)} · {text.quizAccuracy(percent)}</p>
         <button type="button" onClick={() => { setResult(null); setAnswers({}); }}>
-          <i className="fas fa-rotate-left" /> {text.tryAgain}
+          <Icon paths={rotateLeftIcon} /> {text.tryAgain}
         </button>
       </div>
     );
@@ -115,9 +124,9 @@ export function Quiz({ lesson, language }) {
           </div>
         </fieldset>
       ))}
-      {error && <p className="group-error" role="alert"><i className="fas fa-circle-exclamation" /> {error}</p>}
+      {error && <p className="group-error" role="alert"><Icon paths={circleExclamationIcon} /> {error}</p>}
       <button className="quiz-submit" type="button" disabled={submitting} onClick={submit}>
-        {submitting ? <><span className="group-spinner" /> {text.checking}</> : <>{text.submit} <i className="fas fa-paper-plane" /></>}
+        {submitting ? <><span className="group-spinner" /> {text.checking}</> : <>{text.submit} <Icon paths={paperPlaneIcon} /></>}
       </button>
     </div>
   );
@@ -403,7 +412,7 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
           <span>{displayLesson.book_id} · LESSON {displayLesson.lesson_number}</span>
           <h1>{displayLesson.title_zh || text.lessonFallback(displayLesson.lesson_number)}</h1>
           <p>{localizedLessonSubtitle}</p>
-          {hasAny && <p className="lesson-private-note"><i className="fas fa-shield-halved" aria-hidden="true" /> {text.privacy}</p>}
+          {hasAny && <p className="lesson-private-note"><Icon paths={shieldHalvedIcon} /> {text.privacy}</p>}
           <button className="lesson-cover-return" type="button" onClick={() => setShowCover(true)}><span aria-hidden="true">←</span> {text.cover}</button>
         </header>
         {!hasAny ? <EmptyContent title={text.lessonContent} language={language} /> : (
@@ -430,7 +439,7 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
                         onClick={() => playLine(line, index)}
                         aria-label={text.playDialogue}
                       >
-                        <i className={`fas ${playingIndex === index ? "fa-volume-high animate-pulse" : "fa-volume-up"}`} aria-hidden="true" />
+                        <Icon paths={playingIndex === index ? volumeHighIcon : volumeUpIcon} className={playingIndex === index ? "animate-pulse" : ""} />
                       </button>
                     </article>
                   ))}

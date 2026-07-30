@@ -3,8 +3,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ["Noto Serif SC", "serif"],
-        sans: ["Space Grotesk", "system-ui", "sans-serif"],
+        serif: ["var(--font-display)"],
+        sans: ["var(--font-reading)"],
       },
       colors: {
         ink: "rgb(var(--color-ink) / <alpha-value>)",

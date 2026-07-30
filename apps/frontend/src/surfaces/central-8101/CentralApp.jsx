@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { ScrollReveal, Toast } from "../../shared/components/index.js";
 import { Footer, Navbar } from "../../shared/components/layout/index.js";
+import { surfaceHref } from "../../shared/lib/surface-url.js";
 import { parseRoute } from "./central.routes.js";
 import {
   AboutDetail,
@@ -89,7 +90,10 @@ function App() {
         });
         return;
       }
-      window.location.href = `/group${route.unitId}/?theme=${theme}`;
+      window.location.href = surfaceHref(route.unitId, "/home/", {
+        sourceGroupId: "central",
+        theme,
+      });
       return;
     }
 
@@ -150,7 +154,10 @@ function App() {
       });
       return;
     }
-    window.location.href = `/group${groupId}/?theme=${theme}`;
+    window.location.href = surfaceHref(groupId, "/home/", {
+      sourceGroupId: "central",
+      theme,
+    });
   };
 
   const goSubUnit = (unitId, subUnitId) => {

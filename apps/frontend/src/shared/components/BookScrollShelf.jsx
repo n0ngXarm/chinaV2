@@ -13,6 +13,8 @@
 
 import { useRef } from "react";
 import SingleBookCanvas from "./SingleBookCanvas.jsx";
+import Icon from "./ui/Icon.jsx";
+import { arrowRightIcon, bookOpenIcon } from "./ui/iconPaths.js";
 
 // ── helper: convert hex/rgb color to a darker shade for text contrast ──
 function darkenHex(hex, amount = 0.35) {
@@ -89,10 +91,10 @@ function BookRow({ book, index, isActive, onSelect, language, theme }) {
 
         <div className="bss-cta" style={{ "--bss-color": book.color }}>
           <span className="bss-cta-inner">
-            <i className="fas fa-book-open" aria-hidden="true" />
+            <Icon paths={bookOpenIcon} />
             {book.actionLabel ?? (language === "th" ? "ดูรายละเอียด" : "查看详情")}
           </span>
-          <i className="fas fa-arrow-right bss-cta-arrow" aria-hidden="true" />
+          <Icon paths={arrowRightIcon} className="bss-cta-arrow" />
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
 import { useMemo } from "react";
+import Icon from "./ui/Icon.jsx";
+import { arrowRightIcon, bookOpenIcon } from "./ui/iconPaths.js";
 
 export default function BookGrid({
   books = [],
@@ -50,9 +52,9 @@ export default function BookGrid({
               className="book-grid-start-btn"
               onClick={(e) => { e.stopPropagation(); onSelectBook?.(book.id); }}
             >
-              <i className="fas fa-book-open" aria-hidden="true" />
+              <Icon paths={bookOpenIcon} />
               <span>{book.actionLabel ?? (language === "th" ? "เริ่มเรียน" : "开始学习")}</span>
-              <i className="fas fa-arrow-right" aria-hidden="true" style={{ marginLeft: "auto" }} />
+              <Icon paths={arrowRightIcon} style={{ marginLeft: "auto" }} />
             </button>
           </div>
         </article>

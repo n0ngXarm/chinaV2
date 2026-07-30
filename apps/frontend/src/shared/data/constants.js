@@ -1,3 +1,25 @@
+import {
+  basketShoppingIcon,
+  calendarDaysIcon,
+  clockIcon,
+  commentsIcon,
+  houseChimneyIcon,
+  layerGroupIcon,
+  locationDotIcon,
+  peopleRoofIcon,
+  storeIcon,
+  trophyIcon,
+  routeIcon,
+} from "../components/ui/iconPaths.js";
+
+export const NAV_GROUPS = Object.freeze([
+  { id: 1, icon: commentsIcon },
+  { id: 2, icon: houseChimneyIcon },
+  { id: 3, icon: basketShoppingIcon },
+  { id: 4, icon: clockIcon },
+  { id: 5, icon: routeIcon },
+]);
+
 export const UNITS = [
   {
     id: 1,
@@ -307,6 +329,14 @@ export const CREDIT_GROUPS = [
 
 export const TEXT = {
   zh: {
+    brandTitle: "华韵",
+    brandSubtitle: "HUAYUN",
+    navigationLabel: "主导航",
+    menuMain: "导航",
+    hubLabel: "学习中心",
+    groupLabels: ["第一组: 问候", "第二组: 家庭", "第三组: 购物", "第四组: 时间", "第五组: 出行"],
+    openAccess: "无需登录",
+    languageLabel: "切换界面语言",
     homeLabel: "返回首页",
     completed: "完成",
     switchToThai: "เปลี่ยนเป็นภาษาไทย",
@@ -411,6 +441,14 @@ export const TEXT = {
     reportTitle: "项目开发报告",
   },
   th: {
+    brandTitle: "华韵",
+    brandSubtitle: "HUAYUN",
+    navigationLabel: "การนำทางหลัก",
+    menuMain: "เมนูหลัก",
+    hubLabel: "ศูนย์กลางการเรียนรู้ (Hub)",
+    groupLabels: ["กลุ่ม 1: ทักทายและแนะนำตัว", "กลุ่ม 2: ครอบครัวและกิจวัตร", "กลุ่ม 3: ช้อปปิ้งและอาหาร", "กลุ่ม 4: เวลาและนัดหมาย", "กลุ่ม 5: เดินทางและสถานที่"],
+    openAccess: "เข้าเรียนได้ทันที",
+    languageLabel: "เปลี่ยนภาษาของหน้าเว็บ",
     homeLabel: "กลับหน้าแรก",
     completed: "สำเร็จ",
     switchToThai: "เปลี่ยนเป็นภาษาไทย",
@@ -515,6 +553,14 @@ export const TEXT = {
     reportTitle: "รายงานการพัฒนาโครงการ",
   },
   en: {
+    brandTitle: "华韵",
+    brandSubtitle: "HUAYUN",
+    navigationLabel: "Primary navigation",
+    menuMain: "Navigation",
+    hubLabel: "Learning Hub",
+    groupLabels: ["Group 1: Greetings", "Group 2: Family", "Group 3: Shopping", "Group 4: Time", "Group 5: Travel"],
+    openAccess: "Open Access",
+    languageLabel: "Change interface language",
     homeLabel: "Back to Home",
     completed: "Completed",
     switchToThai: "เปลี่ยนเป็นภาษาไทย",
@@ -621,13 +667,13 @@ export const TEXT = {
 };
 
 export const CARD_ART = {
-  1: { className: "art-greeting", icon: "fa-comments", chars: ["你", "好"], label: "GREET" },
-  2: { className: "art-family", icon: "fa-people-roof", chars: ["家"], label: "FAMILY" },
-  3: { className: "art-colors", icon: "fa-store", chars: ["买", "食"], label: "MARKET" },
-  4: { className: "art-time", icon: "fa-calendar-days", chars: ["时"], label: "TIME" },
-  5: { className: "art-phrases", icon: "fa-location-dot", chars: ["行", "路"], label: "TRAVEL" },
-  review: { className: "art-review", icon: "fa-layer-group", chars: ["习"], label: "REVIEW" },
-  final: { className: "art-final", icon: "fa-trophy", chars: ["龙"], label: "FINAL" },
+  1: { className: "art-greeting", icon: commentsIcon, chars: ["你", "好"], label: "GREET" },
+  2: { className: "art-family", icon: peopleRoofIcon, chars: ["家"], label: "FAMILY" },
+  3: { className: "art-colors", icon: storeIcon, chars: ["买", "食"], label: "MARKET" },
+  4: { className: "art-time", icon: calendarDaysIcon, chars: ["时"], label: "TIME" },
+  5: { className: "art-phrases", icon: locationDotIcon, chars: ["行", "路"], label: "TRAVEL" },
+  review: { className: "art-review", icon: layerGroupIcon, chars: ["习"], label: "REVIEW" },
+  final: { className: "art-final", icon: trophyIcon, chars: ["龙"], label: "FINAL" },
 };
 
 export function getAllVocab() {

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import Icon from "../../../shared/components/ui/Icon.jsx";
+import { pauseIcon, playIcon } from "../../../shared/components/ui/iconPaths.js";
 import { COPY } from "../data/copy.js";
 
 export function QteChallenge({ challenge, language, timed, onResolve }) {
@@ -72,7 +74,7 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
           </div>
         </header>
         <div className="g3-qte-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
-        {timed && status === "active" && <button className="g3-pause-time" type="button" onClick={togglePause}><i className={`fas ${paused ? "fa-play" : "fa-pause"}`} aria-hidden="true" />{paused ? text.resume : text.pause}</button>}
+        {timed && status === "active" && <button className="g3-pause-time" type="button" onClick={togglePause}><Icon paths={paused ? playIcon : pauseIcon} />{paused ? text.resume : text.pause}</button>}
         <div className="g3-qte-options">
           {challenge.options.map((option, index) => (
             <button type="button" key={option.value} onClick={() => pick(option)} disabled={status !== "active" || paused} className={choice === option.value ? "is-selected" : ""}>
@@ -167,4 +169,3 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
     </div>
   );
 }
-

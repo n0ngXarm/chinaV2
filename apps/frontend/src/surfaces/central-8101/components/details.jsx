@@ -12,6 +12,8 @@ import {
 } from "../../../shared/data/constants.js";
 import { REPORT_CONFIG } from "../../../shared/lib/config.js";
 import { COPY as SHARED_COPY } from "../../../shared/lib/copy.js";
+import Icon from "../../../shared/components/ui/Icon.jsx";
+import * as iconPaths from "../../../shared/components/ui/iconPaths.js";
 import { speakChinese } from "../central.utils.js";
 import { QuizSection, VocabCard } from "./learning.jsx";
 
@@ -24,7 +26,7 @@ export function ReviewDetail({ onBack, language }) {
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-6xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -38,7 +40,7 @@ export function ReviewDetail({ onBack, language }) {
               className={`cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium transition-all ${mode === "review" ? "shadow-lg" : ""}`}
               style={{ background: mode === "review" ? "var(--accent)" : "transparent", color: mode === "review" ? "var(--fg)" : "var(--muted)" }}
             >
-              <i className="fas fa-layer-group mr-2" aria-hidden="true" />
+              <Icon paths={iconPaths.layerGroupIcon} className="mr-2" />
               {text.openReview}
             </button>
             <button
@@ -46,7 +48,7 @@ export function ReviewDetail({ onBack, language }) {
               className={`cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium transition-all ${mode === "quiz" ? "shadow-lg" : ""}`}
               style={{ background: mode === "quiz" ? "var(--gold)" : "transparent", color: mode === "quiz" ? "#080810" : "var(--muted)" }}
             >
-              <i className="fas fa-trophy mr-2" aria-hidden="true" />
+              <Icon paths={iconPaths.trophyIcon} className="mr-2" />
               {text.finalStart}
             </button>
           </div>
@@ -76,7 +78,7 @@ export function FinalDetail({ onBack, onToast, language }) {
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-5xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="mb-10 text-center">
           <p className="mb-2 text-xs font-bold tracking-[0.3em] text-gold">{text.finalSubtitle}</p>
@@ -106,7 +108,7 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
       desc: language === "th"
         ? "พลิกบัตรคำศัพท์ 300+ คำ HSK 1-3 ฟังเสียงอ่านมาตรฐาน พร้อมคำแปลไทย จีน อังกฤษ"
         : "HSK 1-3 词汇 300+，翻转卡片学习，含标准发音及多语言翻译",
-      icon: "fa-clone",
+      icon: iconPaths.cloneIcon,
       action: text.openReview,
       onClick: onReview,
       disabled: false,
@@ -116,7 +118,7 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
       desc: language === "th"
         ? "ข้อสอบรวมทุกกลุ่ม สุ่มคำถามจาก HSK 1-3 ต้องได้ 80% ถึงผ่าน เช็กคะแนนทันที"
         : "综合测试涵盖 HSK 1-3 全部内容，80% 及格线，即时评分",
-      icon: "fa-trophy",
+      icon: iconPaths.trophyIcon,
       action: text.finalStart,
       onClick: onFinal,
       disabled: false,
@@ -126,7 +128,7 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
       desc: language === "th"
         ? "ฟังบทสนทนาจริง พัฒนาทักษะการฟังในสถานการณ์จริง เร็วๆ นี้"
         : "听中文对话，提升真实场景听力技能 -- 即将推出",
-      icon: "fa-headphones",
+      icon: iconPaths.headphonesIcon,
       action: language === "th" ? "เร็วๆ นี้" : "即将推出",
       disabled: true,
     },
@@ -135,7 +137,7 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
       desc: language === "th"
         ? "ฝึกออกเสียง วิเคราะห์การออกเสียง พัฒนาโทนเสียง เร็วๆ นี้"
         : "练习中文发音，分析发音准确率 -- 即将推出",
-      icon: "fa-microphone-lines",
+      icon: iconPaths.microphoneLinesIcon,
       action: language === "th" ? "เร็วๆ นี้" : "即将推出",
       disabled: true,
     },
@@ -145,10 +147,10 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-6xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="mb-8">
-          <p className="board-kicker"><i className="fas fa-dumbbell" aria-hidden="true" />{text.practiceNav}</p>
+          <p className="board-kicker"><Icon paths={iconPaths.dumbbellIcon} />{text.practiceNav}</p>
           <h1 className="font-serif text-4xl font-black">{text.practiceTitle}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{text.practiceDesc}</p>
         </div>
@@ -161,10 +163,10 @@ export function PracticeDetail({ onBack, onReview, onFinal, language }) {
               disabled={card.disabled}
               aria-disabled={card.disabled || undefined}
             >
-              <i className={`fas ${card.icon}`} aria-hidden="true" />
+              <Icon paths={card.icon} />
               <strong>{card.title}</strong>
               <span>{card.desc}</span>
-              <small>{card.action} <i className="fas fa-arrow-right" aria-hidden="true" /></small>
+              <small>{card.action} <Icon paths={iconPaths.arrowRightIcon} /></small>
             </button>
           ))}
         </div>
@@ -203,24 +205,24 @@ export function DictionaryDetail({ onBack, language }) {
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-6xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="mb-8">
-          <p className="board-kicker"><i className="fas fa-book" aria-hidden="true" />{text.dictionaryNav}</p>
+          <p className="board-kicker"><Icon paths={iconPaths.bookIcon} />{text.dictionaryNav}</p>
           <h1 className="font-serif text-4xl font-black">{text.dictionaryTitle}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{text.dictionaryDesc}</p>
         </div>
         <div className="dictionary-search">
-          <i className="fas fa-magnifying-glass" aria-hidden="true" />
+          <Icon paths={iconPaths.magnifyingGlassIcon} />
           <input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={text.searchPlaceholder} />
           {query && (
             <button type="button" onClick={clearSearch} className="text-muted hover:text-[var(--fg)] transition-colors cursor-pointer text-sm" aria-label={language === "th" ? "ล้างคำค้นหา" : "Clear search"}>
-              <i className="fas fa-xmark" />
+              <Icon paths={iconPaths.xmarkIcon} />
             </button>
           )}
         </div>
         <div className="flex items-center gap-2 mb-4 text-xs text-muted">
-          <i className="fas fa-egg" aria-hidden="true" />
+          <Icon paths={iconPaths.eggIcon} />
           <span>
             {query
               ? (language === "th" ? `พบ ${rows.length} คำ` : `找到 ${rows.length} 个词`)
@@ -229,7 +231,7 @@ export function DictionaryDetail({ onBack, language }) {
         </div>
         {rows.length === 0 ? (
           <div className="text-center py-16 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
-            <i className="fas fa-face-frown text-3xl text-muted/40 mb-3 block" aria-hidden="true" />
+            <Icon paths={iconPaths.faceFrownIcon} className="mx-auto mb-3 block text-3xl text-muted/40" />
             <p className="text-sm text-muted">
               {language === "th" ? "ไม่พบคำที่ค้นหา ลองเปลี่ยนคำค้นดูใหม่" : "未找到匹配的词语，请换个关键词试试"}
             </p>
@@ -249,7 +251,7 @@ export function DictionaryDetail({ onBack, language }) {
                   <span>{item.pinyin}</span>
                   <span>{item.en}</span>
                   <span>{THAI_MEANINGS[item.char]}</span>
-                  <i className={`fas ${isPlaying ? "fa-volume-high animate-pulse" : "fa-volume-up"}`} aria-hidden="true" />
+                  <Icon paths={iconPaths.volumeIcon} className={isPlaying ? "animate-pulse" : ""} />
                 </button>
               );
             })}
@@ -306,7 +308,7 @@ export function AuthModal({ mode, language, onClose, onSubmit }) {
               <p className="auth-graphic-desc">{text.tagline}</p>
             </div>
             <div className="auth-graphic-footer">
-              <i className="fas fa-gem text-gold mr-2 animate-float" />
+              <Icon paths={iconPaths.gemIcon} className="mr-2 animate-float text-gold" />
               <span>5 Learning Groups · HSK 1-3 Vocabulary</span>
             </div>
           </div>
@@ -315,12 +317,12 @@ export function AuthModal({ mode, language, onClose, onSubmit }) {
         {/* Right Side: Interactive Form */}
         <form className="auth-form-side" onSubmit={handleSubmit}>
           <button type="button" className="auth-close-btn" onClick={onClose} aria-label="Close" autoFocus>
-            <i className="fas fa-xmark" aria-hidden="true" />
+            <Icon paths={iconPaths.xmarkIcon} />
           </button>
           
           <div className="auth-form-header">
             <div className="auth-logo-badge">
-              <i className={`fas ${isSignup ? "fa-user-plus" : "fa-user"}`} aria-hidden="true" />
+              <Icon paths={isSignup ? iconPaths.userPlusIcon : iconPaths.userIcon} />
             </div>
             <h2 id="auth-modal-title">{isSignup ? text.signupTitle : text.loginTitle}</h2>
             <p className="auth-form-subtitle">{text.authDesc}</p>
@@ -350,7 +352,7 @@ export function AuthModal({ mode, language, onClose, onSubmit }) {
               <div className="auth-input-group">
                 <label className="auth-input-label" htmlFor="learner-name">{text.nameLabel}</label>
                 <div className="auth-input-wrapper">
-                  <i className="fas fa-user auth-input-icon" />
+                  <Icon paths={iconPaths.userIcon} className="auth-input-icon" />
                   <input
                     id="learner-name"
                     type="text"
@@ -366,7 +368,7 @@ export function AuthModal({ mode, language, onClose, onSubmit }) {
             <div className="auth-input-group">
               <label className="auth-input-label" htmlFor="learner-email">{text.emailLabel}</label>
               <div className="auth-input-wrapper">
-                <i className="fas fa-envelope auth-input-icon" />
+                <Icon paths={iconPaths.envelopeIcon} className="auth-input-icon" />
                 <input
                   id="learner-email"
                   name="email"
@@ -382,7 +384,7 @@ export function AuthModal({ mode, language, onClose, onSubmit }) {
 
           <button className="auth-submit-btn" type="submit">
             <span>{isSignup ? text.switchSignup : text.switchLogin}</span>
-            <i className="fas fa-arrow-right" />
+            <Icon paths={iconPaths.arrowRightIcon} />
           </button>
 
           <div className="auth-footer-prompt">
@@ -416,7 +418,7 @@ export function DashboardDetail({ progress, learner, stats, onBack, onRanking, o
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-6xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="profile-hero">
           <div>
@@ -434,27 +436,27 @@ export function DashboardDetail({ progress, learner, stats, onBack, onRanking, o
                 <span>{text.level} {stats.level}</span>
                 <strong>{stats.exp} {text.exp}</strong>
               </div>
-              <i className="fas fa-bolt text-3xl text-gold" aria-hidden="true" />
+              <Icon paths={iconPaths.boltIcon} className="text-3xl text-gold" />
             </div>
             <div className="dashboard-exp"><span style={{ width: `${stats.expPercent}%` }} /></div>
           </div>
           <div className="dashboard-card">
-            <i className="dashboard-icon fas fa-fire" aria-hidden="true" />
+            <Icon paths={iconPaths.fireIcon} className="dashboard-icon" />
             <span>{text.streak}</span>
             <strong>{stats.streak} {text.days}</strong>
           </div>
           <button className="dashboard-card text-left" onClick={onRanking}>
-            <i className="dashboard-icon fas fa-ranking-star" aria-hidden="true" />
+            <Icon paths={iconPaths.rankingStarIcon} className="dashboard-icon" />
             <span>{text.rank}</span>
             <strong>#{stats.rank}</strong>
           </button>
           <div className="dashboard-card">
-            <i className="dashboard-icon fas fa-circle-check" aria-hidden="true" />
+            <Icon paths={iconPaths.circleCheckIcon} className="dashboard-icon" />
             <span>{text.completedUnits}</span>
             <strong>{stats.completed}/{UNIT_COUNT}</strong>
           </div>
           <div className="dashboard-card wide">
-            <i className="dashboard-icon fas fa-bullseye" aria-hidden="true" />
+            <Icon paths={iconPaths.bullseyeIcon} className="dashboard-icon" />
             <span>{text.nextGoal}</span>
             <strong>{text.nextGoalText}</strong>
           </div>
@@ -471,7 +473,10 @@ export function DashboardDetail({ progress, learner, stats, onBack, onRanking, o
                   <strong>{copy.title}</strong>
                   <small>{copy.subtitle}</small>
                 </div>
-                <i className={`fas ${done ? "fa-check text-green-400" : "fa-lock text-muted"}`} aria-hidden="true" />
+                <Icon
+                  paths={done ? iconPaths.checkIcon : iconPaths.lockIcon}
+                  className={done ? "text-green-400" : "text-muted"}
+                />
               </div>
             );
           })}
@@ -491,10 +496,10 @@ export function RankingDetail({ learner, stats, onBack, language }) {
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-5xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="mb-8">
-          <p className="board-kicker"><i className="fas fa-ranking-star" aria-hidden="true" />{text.ranking}</p>
+          <p className="board-kicker"><Icon paths={iconPaths.rankingStarIcon} />{text.ranking}</p>
           <h1 className="font-serif text-4xl font-black">{text.rankingTitle}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{text.rankingDesc}</p>
         </div>
@@ -524,7 +529,7 @@ export function ProfileDetail({ learner, stats, onBack, onDashboard, onLogout, l
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-4xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="profile-card">
           <div className="profile-avatar-large">{name.slice(0, 1).toUpperCase()}</div>
@@ -540,22 +545,22 @@ export function ProfileDetail({ learner, stats, onBack, onDashboard, onLogout, l
         </div>
         <div className="dashboard-grid mt-6">
           <div className="dashboard-card">
-            <i className="dashboard-icon fas fa-star" aria-hidden="true" />
+            <Icon paths={iconPaths.starIcon} className="dashboard-icon" />
             <span>{text.level}</span>
             <strong>{stats.level}</strong>
           </div>
           <div className="dashboard-card">
-            <i className="dashboard-icon fas fa-bolt" aria-hidden="true" />
+            <Icon paths={iconPaths.boltIcon} className="dashboard-icon" />
             <span>{text.exp}</span>
             <strong>{stats.exp}</strong>
           </div>
           <div className="dashboard-card">
-            <i className="dashboard-icon fas fa-fire" aria-hidden="true" />
+            <Icon paths={iconPaths.fireIcon} className="dashboard-icon" />
             <span>{text.streak}</span>
             <strong>{stats.streak} {text.days}</strong>
           </div>
           <div className="dashboard-card">
-            <i className="dashboard-icon fas fa-ranking-star" aria-hidden="true" />
+            <Icon paths={iconPaths.rankingStarIcon} className="dashboard-icon" />
             <span>{text.rank}</span>
             <strong>#{stats.rank}</strong>
           </div>
@@ -569,23 +574,23 @@ export function AboutDetail({ onBack, language }) {
   const text = TEXT[language];
 
   const featureIcons = [
-    "fa-book-open-reader",
-    "fa-cards-blank",
-    "fa-arrow-trend-up",
-    "fa-volume-high",
-    "fa-circle-half-stroke",
-    "fa-language",
+    iconPaths.bookOpenReaderIcon,
+    iconPaths.cardsBlankIcon,
+    iconPaths.arrowTrendUpIcon,
+    iconPaths.volumeHighIcon,
+    iconPaths.circleHalfStrokeIcon,
+    iconPaths.languageIcon,
   ];
 
   return (
     <div className="min-h-screen px-6 pb-28 pt-28">
       <div className="mx-auto max-w-6xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
 
         <header className="mb-12">
-          <p className="board-kicker"><i className="fas fa-circle-info" aria-hidden="true" />{text.aboutNav}</p>
+          <p className="board-kicker"><Icon paths={iconPaths.circleInfoIcon} />{text.aboutNav}</p>
           <h1 className="font-serif text-4xl font-black">{text.aboutTitle}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{text.aboutDesc}</p>
         </header>
@@ -596,12 +601,12 @@ export function AboutDetail({ onBack, language }) {
         </section>
 
         <section className="mb-10">
-          <p className="board-kicker mb-2"><i className="fas fa-star" aria-hidden="true" />{text.aboutFeatureTitle}</p>
+          <p className="board-kicker mb-2"><Icon paths={iconPaths.starIcon} />{text.aboutFeatureTitle}</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {text.aboutFeatures.map((feature, i) => (
               <div key={i} className="flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
-                  <i className={`fas ${featureIcons[i] ?? "fa-check"} text-xs`} aria-hidden="true" />
+                  <Icon paths={featureIcons[i] ?? iconPaths.checkIcon} className="text-xs" />
                 </span>
                 <span className="text-sm leading-relaxed text-muted">{feature}</span>
               </div>
@@ -610,7 +615,7 @@ export function AboutDetail({ onBack, language }) {
         </section>
 
         <section className="mb-10">
-          <p className="board-kicker mb-2"><i className="fas fa-book-open" aria-hidden="true" />{text.aboutBookTitle}</p>
+          <p className="board-kicker mb-2"><Icon paths={iconPaths.bookOpenIcon} />{text.aboutBookTitle}</p>
           <p className="mb-5 max-w-4xl text-sm leading-relaxed text-muted">{text.aboutBookDesc}</p>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-lg border border-vermillion/20 bg-vermillion/[0.06] p-5">
@@ -633,14 +638,14 @@ export function AboutDetail({ onBack, language }) {
 
         <section className="mb-10 rounded-lg border border-white/10 bg-white/[0.03] p-6">
           <h2 className="mb-3 flex items-center gap-2 text-lg font-bold">
-            <i className="fas fa-sitemap text-gold" aria-hidden="true" />
+            <Icon paths={iconPaths.sitemapIcon} className="text-gold" />
             {text.aboutGroupsTitle}
           </h2>
           <p className="max-w-4xl text-sm leading-relaxed text-muted">{text.aboutGroupsDesc}</p>
         </section>
 
         <section className="mb-10">
-          <p className="board-kicker mb-2"><i className="fas fa-users" aria-hidden="true" />{text.aboutTeamTitle}</p>
+          <p className="board-kicker mb-2"><Icon paths={iconPaths.usersIcon} />{text.aboutTeamTitle}</p>
           <div className="grid gap-4 md:grid-cols-2">
             {CREDIT_GROUPS.map((creditGroup, index) => {
               const unit = UNITS[index];
@@ -672,7 +677,7 @@ export function AboutDetail({ onBack, language }) {
 
         <section className="rounded-lg border border-gold/20 bg-gold/[0.06] p-6">
           <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-gold">
-            <i className="fas fa-lock-open" aria-hidden="true" />
+            <Icon paths={iconPaths.lockOpenIcon} />
             {text.aboutLicenseTitle}
           </h2>
           <p className="max-w-4xl text-sm leading-relaxed text-muted">{text.aboutLicenseDesc}</p>
@@ -793,13 +798,13 @@ export function ReportDetail({ onBack, language }) {
       <div className="mx-auto max-w-4xl">
         <div className="mb-8">
           <button onClick={onBack} className="report-action group flex cursor-pointer items-center gap-2 text-sm text-[var(--muted)] transition-colors hover:text-vermillion">
-            <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+            <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
           </button>
         </div>
 
         <header className="report-heading mb-8">
           <p className="board-kicker">
-            <i className="fas fa-shield-halved" aria-hidden="true" />
+            <Icon paths={iconPaths.shieldHalvedIcon} />
             {fText.kicker}
           </p>
           <h1 className="font-serif text-4xl font-black text-[var(--fg)]">{fText.title}</h1>
@@ -808,7 +813,7 @@ export function ReportDetail({ onBack, language }) {
 
         {status === "success" ? (
           <section className="report-status report-status-success" role="status" aria-live="polite">
-            <i className="fas fa-circle-check" aria-hidden="true" />
+            <Icon paths={iconPaths.circleCheckIcon} />
             <div>
               <h2>{fText.successTitle}</h2>
               <p>{fText.successBody}</p>
@@ -834,7 +839,7 @@ export function ReportDetail({ onBack, language }) {
             noValidate
           >
             <aside className="report-privacy-note">
-              <i className="fas fa-user-shield" aria-hidden="true" />
+              <Icon paths={iconPaths.userShieldIcon} />
               <div>
                 <h2>{fText.privacyTitle}</h2>
                 <p>{fText.privacyBody}</p>
@@ -843,7 +848,7 @@ export function ReportDetail({ onBack, language }) {
 
             {status === "error" && (
               <div className="report-status report-status-error" role="alert" aria-live="assertive">
-                <i className="fas fa-circle-exclamation" aria-hidden="true" />
+                <Icon paths={iconPaths.circleExclamationIcon} />
                 <div>
                   <h2>{fText.errorTitle}</h2>
                   <p>{statusMessage}</p>
@@ -976,12 +981,12 @@ export function ReportDetail({ onBack, language }) {
                 >
                   {status === "submitting" ? (
                     <>
-                      <i className="fas fa-circle-notch fa-spin" aria-hidden="true" />
+                      <Icon paths={iconPaths.circleNotchIcon} className="animate-spin" />
                       {fText.submitting}
                     </>
                   ) : (
                     <>
-                      <i className="fas fa-paper-plane" aria-hidden="true" />
+                      <Icon paths={iconPaths.paperPlaneIcon} />
                       {fText.submit}
                     </>
                   )}
@@ -997,29 +1002,29 @@ export function ReportDetail({ onBack, language }) {
 export function AchievementsDetail({ progress, stats, onBack, language }) {
   const text = TEXT[language];
   const badges = [
-    { icon: "fa-seedling", title: "Starter", desc: text.completedUnits, done: stats.completed >= 1 },
-    { icon: "fa-fire", title: "Streak", desc: `${stats.streak} ${text.days}`, done: stats.streak >= 5 },
-    { icon: "fa-star", title: "Level Up", desc: `${text.level} ${stats.level}`, done: stats.level >= 2 },
-    { icon: "fa-trophy", title: "Final", desc: text.finalTitle, done: false },
-    { icon: "fa-book", title: "Dictionary", desc: text.dictionaryTitle, done: true },
-    { icon: "fa-medal", title: "Mastery", desc: `${UNIT_COUNT}/${UNIT_COUNT}`, done: Object.values(progress).filter((value) => Number(value) >= 1).length >= UNIT_COUNT },
+    { icon: iconPaths.seedlingIcon, title: "Starter", desc: text.completedUnits, done: stats.completed >= 1 },
+    { icon: iconPaths.fireIcon, title: "Streak", desc: `${stats.streak} ${text.days}`, done: stats.streak >= 5 },
+    { icon: iconPaths.starIcon, title: "Level Up", desc: `${text.level} ${stats.level}`, done: stats.level >= 2 },
+    { icon: iconPaths.trophyIcon, title: "Final", desc: text.finalTitle, done: false },
+    { icon: iconPaths.bookIcon, title: "Dictionary", desc: text.dictionaryTitle, done: true },
+    { icon: iconPaths.medalIcon, title: "Mastery", desc: `${UNIT_COUNT}/${UNIT_COUNT}`, done: Object.values(progress).filter((value) => Number(value) >= 1).length >= UNIT_COUNT },
   ];
 
   return (
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-6xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="mb-8">
-          <p className="board-kicker"><i className="fas fa-medal" aria-hidden="true" />{text.achievements}</p>
+          <p className="board-kicker"><Icon paths={iconPaths.medalIcon} />{text.achievements}</p>
           <h1 className="font-serif text-4xl font-black">{text.achievementsTitle}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{text.achievementsDesc}</p>
         </div>
         <div className="achievement-grid">
           {badges.map((badge) => (
             <div key={badge.title} className={`achievement-card ${badge.done ? "done" : ""}`}>
-              <i className={`fas ${badge.icon}`} aria-hidden="true" />
+              <Icon paths={badge.icon} />
               <strong>{badge.title}</strong>
               <span>{badge.desc}</span>
             </div>
@@ -1048,17 +1053,17 @@ export function SettingsDetail({ onBack, onToggleTheme, onToggleLanguage, theme,
     <div className="min-h-screen px-6 pb-20 pt-28">
       <div className="mx-auto max-w-4xl">
         <button onClick={onBack} className="group mb-8 flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-vermillion">
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true" /> {text.backUnits}
+          <Icon paths={iconPaths.arrowLeftIcon} className="transition-transform group-hover:-translate-x-1" /> {text.backUnits}
         </button>
         <div className="mb-8">
-          <p className="board-kicker"><i className="fas fa-gear" aria-hidden="true" />{text.settings}</p>
+          <p className="board-kicker"><Icon paths={iconPaths.gearIcon} />{text.settings}</p>
           <h1 className="font-serif text-4xl font-black">{text.settingsTitle}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{text.settingsDesc}</p>
         </div>
 
         <div className="settings-list">
           <button onClick={onToggleLanguage}>
-            <i className="fas fa-language" aria-hidden="true" />
+            <Icon paths={iconPaths.languageIcon} />
             <span className="flex-1">
               <span className="block text-sm font-semibold">
                 {language === "th" ? "ภาษา" : language === "zh" ? "语言" : "Language"}
@@ -1070,7 +1075,7 @@ export function SettingsDetail({ onBack, onToggleTheme, onToggleLanguage, theme,
           </button>
 
           <button onClick={onToggleTheme}>
-            <i className="fas fa-circle-half-stroke" aria-hidden="true" />
+            <Icon paths={iconPaths.circleHalfStrokeIcon} />
             <span className="flex-1">
               <span className="block text-sm font-semibold">
                 {language === "th" ? "ธีม" : language === "zh" ? "主题" : "Theme"}
@@ -1084,7 +1089,7 @@ export function SettingsDetail({ onBack, onToggleTheme, onToggleLanguage, theme,
           </button>
 
           <button onClick={toggleSound} className={soundEnabled ? "" : "opacity-60"}>
-            <i className={`fas ${soundEnabled ? "fa-volume-up" : "fa-volume-xmark"}`} aria-hidden="true" />
+            <Icon paths={soundEnabled ? iconPaths.volumeUpIcon : iconPaths.volumeXmarkIcon} />
             <span className="flex-1">
               <span className="block text-sm font-semibold">
                 {language === "th" ? "เสียงอ่าน" : language === "zh" ? "语音朗读" : "Text-to-Speech"}
@@ -1099,7 +1104,7 @@ export function SettingsDetail({ onBack, onToggleTheme, onToggleLanguage, theme,
         </div>
 
         <div className="settings-privacy-note mt-6">
-          <i className="fas fa-shield-halved" aria-hidden="true" />
+          <Icon paths={iconPaths.shieldHalvedIcon} />
           <span>
             {language === "th"
               ? "เว็บไซต์นี้ไม่สร้างบัญชี ไม่มีการเก็บประวัติการเรียน คะแนน หรือข้อมูลส่วนตัว ทุกคนเข้าเรียนได้ทันทีโดยไม่ต้องล็อกอิน"

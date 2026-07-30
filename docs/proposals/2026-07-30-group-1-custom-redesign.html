@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Draft for Review · Group 1 Custom Redesign Proposal</title>
+  <style>
+    :root {
+      --ink: #2b241c;
+      --muted: #7c7264;
+      --paper: #faf7f1;
+      --card: #fffdf9;
+      --line: #e7dfd0;
+      --hover: #f2ecdd;
+      --gold: #b99a65;
+      --gold-fill: #86693b;
+      --silver: #b7bcc0;
+      --red: #bd6e5c;
+      --green: #4e6440;
+      --blue: #4c6478;
+      --shadow: 0 16px 45px rgba(43, 36, 28, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Prompt", system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: auto; }
+    .hero {
+      padding: 64px 0 40px;
+      background: linear-gradient(135deg, #1d211e, #2b241c);
+      color: #fdfbf6;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 80% 20%, rgba(185, 154, 101, 0.15), transparent 50%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: #c9aa74;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201, 170, 116, 0.3);
+      padding-bottom: 4px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      max-width: 880px;
+      margin: 0.5rem 0 1rem;
+      font: 700 clamp(2rem, 5vw, 3.75rem)/1.1 "Noto Serif Thai", Georgia, serif;
+    }
+    .hero p { max-width: 780px; color: #e7dfd0; font-size: 1.1rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .pill {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.85rem;
+    }
+    .status { color: #fdfbf6; border-color: var(--gold); background: rgba(185, 154, 101, 0.2); font-weight: 600; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 241, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav .shell { display: flex; gap: 8px; overflow: auto; padding: 12px 0; }
+    .nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .nav a:hover, .nav a:focus { background: var(--hover); color: var(--ink); outline: none; }
+    .nav a.active { background: var(--ink); color: var(--paper); }
+    main { padding: 36px 0 80px; }
+    .section {
+      scroll-margin-top: 80px;
+      margin: 0 0 32px;
+      padding: 32px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+    .section h2 {
+      margin: 0 0 20px;
+      font: 500 1.875rem/1.25 "Noto Serif Thai", Georgia, serif;
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+    }
+    .grid { display: grid; grid-template-cols: 1fr; gap: 24px; margin-top: 20px; }
+    @media (min-width: 768px) {
+      .grid { grid-template-cols: 1fr 1fr; }
+    }
+    .card {
+      padding: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+    .card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+    ul { padding-left: 20px; margin: 10px 0 0; }
+    li { margin-bottom: 8px; font-size: 0.95rem; }
+    code { font-family: monospace; background: var(--hover); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 4px; overflow: auto; font-size: 0.88rem; }
+    .diag-wrapper { text-align: center; margin: 24px 0; }
+    .copy-btn {
+      background: var(--gold-fill);
+      color: #fdfbf6;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      transition: all 0.25s;
+    }
+    .copy-btn:hover { background: #6b522d; box-shadow: 0 4px 12px rgba(134, 105, 59, 0.3); }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="shell">
+      <span class="eyebrow">DESIGN PROPOSAL</span>
+      <h1>แผนการพอร์ตและออกแบบเฉพาะตัวสำหรับ Unit 1 (Group 1)</h1>
+      <p>แนวทางการย้ายคุณสมบัติการมีปฏิสัมพันธ์แบบ 3D Hero และการ์ดคำศัพท์อนิเมชันจากหน้าเว็บเดิม เข้าสู่หน้าเว็บแยกของกลุ่ม 1 (Port 8102) ภายใต้ขอบเขตการดีไซน์แบบ Quiet Luxury และขีดจำกัดความเร็วการเรนเดอร์</p>
+      
+      <div class="meta">
+        <span class="pill status">DRAFT FOR REVIEW</span>
+        <span class="pill">วันที่: 2026-07-30</span>
+        <span class="pill">ผู้เสนอ: Antigravity</span>
+        <span class="pill">สิทธิ์การดำเนินการ: Standard Autonomy</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="shell">
+      <a href="#summary" class="active">ภาพรวมโครงการ</a>
+      <a href="#design-brief">Design Brief</a>
+      <a href="#implementation">แผนการพัฒนา</a>
+      <a href="#diagram">แผนผังการไหล</a>
+      <a href="#prompt">คัดลอก Prompt</a>
+    </div>
+  </nav>
+
+  <main class="shell">
+    
+    <section id="summary" class="section">
+      <h2>ภาพรวมโครงการ (Summary)</h2>
+      <p>กลุ่มที่ 1 รับผิดชอบธีม <strong>"การทักทายและแนะนำตัว" (Greeting and Self-Introduction)</strong> ครอบคลุมเนื้อหาหนังสือ HSK1 (บทที่ 1-3, 12, 14), HSK2 (บทที่ 13), และ HSK3 (บทที่ 15, 17) รวม 8 บทเรียน ปัจจุบันหน้าพอร์ตกลุ่ม 1 (Port 8102) ยังคงใช้งานหน้าแชร์พอร์ทัล (Shared Group Portal) ซึ่งเป็นหน้ามาตรฐานทั่วไปที่มีหน้าตาคล้ายกลุ่มอื่นๆ</p>
+      <p>เป้าหมายของแผนนี้คือการพอร์ตคุณสมบัติการมีปฏิสัมพันธ์ที่ยอดเยี่ยม (High-fidelity Interactive Components) จากหน้า <strong>Legacy Unit 1</strong> ของระบบเดิม เพื่อให้หน้าเว็บกลุ่ม 1 มีความน่าดึงดูด น่าตื่นเต้น และโดดเด่นยิ่งขึ้น โดยคงสอดคล้องกับหลักเกณฑ์ความสวยงามและการประหยัดทรัพยากร (Performance budgets)</p>
+      
+      <div class="grid">
+        <div class="card">
+          <h3>คุณสมบัติที่จะนำเข้ามา</h3>
+          <ul>
+            <li><strong>3D Hero Medallion:</strong> เหรียญโบราณ 3D ที่สร้างจาก Three.js หมุนตามการเคลื่อนไหวของเมาส์และลอยตัวได้ พร้อมแสดงอักษรจีน "你好" (สวัสดี)</li>
+            <li><strong>Animated 3D Flip Cards:</strong> การ์ดคำศัพท์ที่พลิกด้านได้แบบ 3D แสดงอักษรจีนด้านหน้าและคำแปล/พินอินพร้อมเสียงเมื่อคลิกพลิกกลับ</li>
+            <li><strong>Pinyin &amp; Tones Guide:</strong> ส่วนอินเทอร์แอคทีฟสำหรับสอนการออกเสียงวรรณยุกต์ 4 เสียงในภาษาจีน (เหมาะสำหรับนักเรียนที่เริ่มบทเรียนทักทาย)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>เกณฑ์การทดสอบความผ่าน (Acceptance Criteria)</h3>
+          <ul>
+            <li>หน้า Group 1 (Port 8102) ใช้โค้ดดีไซน์เฉพาะตัว แยกจากหน้าพอร์ทัลรวม</li>
+            <li>โครงสร้าง 3D Three.js ปรับแต่งตามระดับอุปกรณ์ (Adaptive tiers) และหยุดประมวลผลเมื่อซ่อนหน้า (Hidden/offscreen)</li>
+            <li>การ์ดคำศัพท์ดึงข้อมูลสดจากระบบหลังบ้าน (Express API) และแสดงผลได้อย่างสมบูรณ์แบบ</li>
+            <li>ผ่านการ Build ทั้งหมด และผ่าน smoke test ของโปรเจกต์ 100%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-brief" class="section">
+      <h2>การออกแบบเฉพาะทาง (Design Brief)</h2>
+      <p><strong>Quiet Luxury Principles for Group 1:</strong></p>
+      <ul>
+        <li><strong>โทนสีและดีไซน์:</strong> ใช้สีส้มอิฐ-แดงของกลุ่ม 1 (<code>#d85b47</code>) เป็นสีเน้นหลัก ผสานกับกระดาษ warm ivory (<code>#FAF7F1</code>) และขอบผมบางสีทองเหลือง โดยจำกัดการใช้สีเด่นไม่เกิน 10% ของสเปซ</li>
+        <li><strong>หนึ่งสัมผัสธรรมชาติ (One Raw Moment):</strong> ลวดลายกระดาษโบราณ (Paper Wash Noise) ที่เป็นฉากหลังของ 3D Medallion และกรอบขอบดิบสไตล์พู่กันในส่วนของหัวข้อบทเรียน</li>
+        <li><strong>การจับคู่อักษร (Typography):</strong> หัวข้อหลักใช้ฟอนต์ Serif (Fraunces / Noto Serif Thai) เพื่อส่งต่อความคลาสสิกของวรรณกรรมจีน และข้อความส่วนบรรยายหรือ UI ใช้ฟอนต์ Sans-serif (Prompt) เพื่อความอ่านง่าย</li>
+      </ul>
+      <p><strong>ตัวชี้วัดประสิทธิภาพ (Performance Budgets):</strong></p>
+      <ul>
+        <li>Three.js payload: โค้ด WebGL และ Canvas ทำงานแยกโมดูล โหลดแบบ deferred หลังหน้าหลักเรนเดอร์เสร็จ</li>
+        <li>Runtime memory: ใช้ memory สำหรับ WebGL ในมือถือไม่เกิน 48 MiB และคอมพิวเตอร์ไม่เกิน 96 MiB</li>
+        <li>Frame rate: บน Desktop วิ่งได้เสถียร 60fps และมือถือรัน 30fps เป็นอย่างน้อย</li>
+      </ul>
+    </section>
+
+    <section id="implementation" class="section">
+      <h2>แผนการพัฒนา (Implementation Plan)</h2>
+      <p>การดำเนินการจะแบ่งออกเป็น 4 ขั้นตอนตามบทบาทของ Sub-agents:</p>
+      
+      <div class="grid">
+        <div class="card">
+          <h3>ขั้นตอนที่ 1: การเตรียมโครงสร้าง (Scaffold &amp; Setup)</h3>
+          <p>สร้างโครงสร้างโฟลเดอร์สำหรับส่วนประกอบย่อยเฉพาะกลุ่มที่ 1:</p>
+          <ul>
+            <li>สร้างโฟลเดอร์ <code>apps/frontend/src/surfaces/group-1-8102/components/</code></li>
+            <li>สร้างไฟล์ Component ย่อย: <code>Group1ThreeHero.jsx</code>, <code>VocabFlipCards.jsx</code>, <code>PinyinTonesGuide.jsx</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>ขั้นตอนที่ 2: การพัฒนาโค้ดความสวยงาม (Design &amp; UI)</h3>
+          <p>นำดีไซน์และ CSS/GSAP อนิเมชันจากระบบเดิมมาปรับใช้:</p>
+          <ul>
+            <li>เขียนโค้ด 3D Medallion ที่รองรับการปรับระดับขีดจำกัด (DPR, Frame Rate, Touch interaction)</li>
+            <li>เขียน CSS สำหรับเอฟเฟกต์การพลิกการ์ด 3D (Perspective, Backface visibility)</li>
+            <li>ปรับสไตล์และเลย์เอาต์หน้าหลักของกลุ่ม 1 ให้เชื่อมโยงกับบทเรียนสดในฐานข้อมูล</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>ขั้นตอนที่ 3: การเชื่อมโยงข้อมูลหลังบ้าน (Dev &amp; Integration)</h3>
+          <p>เชื่อมการแสดงผลเข้ากับระบบฐานข้อมูล:</p>
+          <ul>
+            <li>อัปเดต <code>Group1App.jsx</code> ให้ทำหน้าที่ควบคุมเส้นทาง (Routing) และโหลดโครงสร้าง UI ตัวใหม่</li>
+            <li>ดึงคำศัพท์เฉพาะจากบทเรียนย่อยผ่าน Express API มาใส่ในการ์ดคำศัพท์อนิเมชัน</li>
+            <li>เปิดใช้งานฟังก์ชัน AI Speech Battle และ Quiz ในเลย์เอาต์เฉพาะ</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>ขั้นตอนที่ 4: การตรวจสอบคุณภาพและส่งงาน (QA &amp; Verification)</h3>
+          <p>รันการทดสอบและจัดเอกสาร:</p>
+          <ul>
+            <li>รันคำสั่ง <code>npm run build</code> ในหน้าบ้านเพื่อให้มั่นใจว่าไม่มีบักสะกดคำหรือ Type</li>
+            <li>เรียกใช้ smoke test เพื่อยืนยันว่าการเปลี่ยนเส้นทางและฟังก์ชันการเล่นเสียงทำงานถูกต้อง</li>
+            <li>อัปเดต <code>CONTEXT.md</code>, <code>TASKS.md</code> และรายงานสรุปโครงการให้เสร็จสิ้น</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagram" class="section">
+      <h2>แผนผังโครงสร้างของ Group 1 (UI Architecture)</h2>
+      <div class="diag-wrapper">
+        <svg viewBox="0 0 700 280" width="100%" height="auto" style="background:#fff; border:1px solid var(--line); border-radius:4px; padding:10px;">
+          <!-- Central Route -->
+          <rect x="250" y="20" width="200" height="40" rx="4" fill="#2b241c" />
+          <text x="350" y="45" font-family="'Prompt', sans-serif" font-size="14" fill="#faf7f1" text-anchor="middle">Group1App (Port 8102)</text>
+          
+          <path d="M350 60 L350 100" stroke="#b99a65" stroke-width="2" marker-end="url(#arrow)" />
+          
+          <!-- Controller/Routes -->
+          <rect x="230" y="100" width="240" height="40" rx="4" fill="#fffdf9" stroke="#e7dfd0" stroke-width="1.5" />
+          <text x="350" y="125" font-family="'Prompt', sans-serif" font-size="13" fill="#2b241c" text-anchor="middle">Custom Router &amp; State Loader</text>
+          
+          <!-- Branch Lines -->
+          <path d="M350 140 L350 180" stroke="#e7dfd0" stroke-width="1.5" />
+          <path d="M150 160 L550 160" stroke="#e7dfd0" stroke-width="1.5" />
+          <path d="M150 160 L150 180" stroke="#e7dfd0" stroke-width="1.5" />
+          <path d="M550 160 L550 180" stroke="#e7dfd0" stroke-width="1.5" />
+          
+          <!-- Components -->
+          <!-- Left: 3D Hero -->
+          <rect x="50" y="180" width="200" height="60" rx="4" fill="#fffdf9" stroke="#b99a65" stroke-width="1" />
+          <text x="150" y="205" font-family="'Prompt', sans-serif" font-size="12" font-weight="600" fill="#2b241c" text-anchor="middle">Group1ThreeHero.jsx</text>
+          <text x="150" y="225" font-family="'Prompt', sans-serif" font-size="11" fill="#7c7264" text-anchor="middle">(เหรียญ 3D "你好" หมุนตามเมาส์)</text>
+          
+          <!-- Middle: Lesson Cover/Detail -->
+          <rect x="270" y="180" width="160" height="60" rx="4" fill="#fffdf9" stroke="#b99a65" stroke-width="1" />
+          <text x="350" y="205" font-family="'Prompt', sans-serif" font-size="12" font-weight="600" fill="#2b241c" text-anchor="middle">VocabFlipCards.jsx</text>
+          <text x="350" y="225" font-family="'Prompt', sans-serif" font-size="11" fill="#7c7264" text-anchor="middle">(พลิกการ์ดคำศัพท์ 3D)</text>
+          
+          <!-- Right: Pinyin & Tones -->
+          <rect x="450" y="180" width="200" height="60" rx="4" fill="#fffdf9" stroke="#b99a65" stroke-width="1" />
+          <text x="550" y="205" font-family="'Prompt', sans-serif" font-size="12" font-weight="600" fill="#2b241c" text-anchor="middle">PinyinTonesGuide.jsx</text>
+          <text x="550" y="225" font-family="'Prompt', sans-serif" font-size="11" fill="#7c7264" text-anchor="middle">(สอนระบบวรรณยุกต์ 4 เสียง)</text>
+          
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#b99a65" />
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </section>
+
+    <section id="prompt" class="section">
+      <h2>Copy as Prompt (สำหรับสร้างและต่อยอดงาน)</h2>
+      <p>คลิกปุ่มด้านล่างเพื่อคัดลอกข้อสั่งการในการดำเนินการขั้นต่อไปสำหรับชุด Sub-agents:</p>
+      
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('กรุณาเริ่มการพัฒนาพอร์ต Group 1 คัสตอมดีไซน์ โดยดำเนินงานตามขั้นตอนที่วางแผนไว้ในข้อเสนอเริ่มออกแบบ Unit 1 เริ่มต้นจากการสร้างโฟลเดอร์สำหรับ component ย่อยใน apps/frontend/src/surfaces/group-1-8102/components/ และนำส่วนประกอบ 3D Hero, Flip Cards, และ Pinyin Guide เข้าไปติดตั้ง จากนั้นปรับปรุงตัวจัดการเส้นทางใน Group1App.jsx ให้เสร็จสมบูรณ์')">
+        📋 คัดลอก Prompt สำหรับรันงานต่อ
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    // Simple Navigation highlights
+    const links = document.querySelectorAll('.nav a');
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        links.forEach(l => l.classList.remove('active'));
+        e.target.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

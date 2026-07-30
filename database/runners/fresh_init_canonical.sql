@@ -13,6 +13,8 @@
 -- group taxonomy and HSK2 L13-L15 after 005/006. Migration 009 is harmless on
 -- a fresh schema (learner_progress is absent) and remains separately gated by
 -- backup + explicit approval when applied to any existing production database.
+-- Migration 010 then makes the HSK1 L10 editorial text identical on fresh and
+-- historically upgraded databases.
 
 \set ON_ERROR_STOP on
 
@@ -22,3 +24,4 @@
 \ir /canonical-migrations/007_create_issue_reports.sql
 \ir /canonical-migrations/008_canonicalize_learning_data.sql
 \ir /canonical-migrations/009_drop_learner_progress.sql
+\ir /canonical-migrations/010_canonicalize_hsk1_l10_editorial_text.sql

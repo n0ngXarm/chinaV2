@@ -1,0 +1,282 @@
+:root {
+  --font-display:
+    ui-serif,
+    "Songti SC",
+    STSong,
+    "Noto Serif CJK SC",
+    "Noto Serif Thai",
+    Georgia,
+    serif;
+  --font-reading:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Noto Sans Thai",
+    "Noto Sans CJK SC",
+    "Microsoft YaHei UI",
+    "Leelawadee UI",
+    Tahoma,
+    sans-serif;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-soft: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --motion-fast: 220ms;
+  --motion-medium: 420ms;
+  --color-ink: 22 27 34;
+  --color-parchment: 245 240 232;
+  --color-muted: 155 145 132;
+  --color-vermillion: 226 61 40;
+  --color-accent-fill: 176 46 28;
+  --color-gold: 201 170 116;
+  --bg: #161b22;
+  --bg-warm: #1d232b;
+  --page-bg: linear-gradient(180deg, #161b22 0%, #1b2128 48%, #13181d 100%);
+  --fg: #ede8de;
+  --muted: #9b9184;
+  --card: rgba(29, 35, 43, 0.85);
+  --border: rgba(201, 170, 116, 0.14);
+  --nav-bg: rgba(22, 27, 34, 0.9);
+  --control-bg: rgba(255, 255, 255, 0.05);
+  --control-hover: rgba(226, 61, 40, 0.14);
+  --soft-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  --accent: #e23d28;
+  --gold: #c9aa74;
+}
+
+:root[data-theme="light"] {
+  --color-ink: 250 247 241;
+  --color-muted: 124 114 100;
+  --color-vermillion: 215 53 34;
+  --color-accent-fill: 162 42 26;
+  --color-gold: 185 154 101;
+  --bg: #faf7f1;
+  --bg-warm: #fffdf9;
+  --page-bg: linear-gradient(180deg, #fff9ee 0%, #f8efe1 48%, #fffdf8 100%);
+  --fg: #2b241c;
+  --muted: #7c7264;
+  --card: rgba(255, 253, 249, 0.9);
+  --border: rgba(185, 154, 101, 0.18);
+  --nav-bg: rgba(250, 247, 241, 0.9);
+  --control-bg: rgba(43, 36, 28, 0.04);
+  --control-hover: rgba(215, 53, 34, 0.12);
+  --soft-shadow: 0 12px 34px rgba(92, 64, 28, 0.15);
+  --accent: #d73522;
+  --gold: #b99a65;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  font-size: clamp(105%, 0.8vw + 95%, 125%);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--fg);
+  background: var(--page-bg);
+  font-family: var(--font-reading);
+  line-height: 1.65;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-loading {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  color: var(--muted);
+  background: var(--page-bg);
+  font-family: var(--font-reading);
+}
+
+.three-container {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 42% 24%, rgb(var(--color-gold) / 0.04), transparent 48%),
+    linear-gradient(180deg, rgb(var(--color-ink) / 0.18), rgb(var(--color-ink) / 0.08));
+}
+
+.three-container canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 360ms ease;
+}
+
+:root[data-theme="light"] .three-container {
+  background:
+    radial-gradient(circle at 48% 28%, rgb(var(--color-vermillion) / 0.12), transparent 34%),
+    radial-gradient(circle at 78% 74%, rgb(var(--color-gold) / 0.08), transparent 30%);
+}
+
+.three-container-fallback {
+  display: block;
+}
+
+.ui-icon {
+  display: block;
+  width: var(--ui-icon-size, 1em);
+  min-width: var(--ui-icon-size, 1em);
+  height: var(--ui-icon-size, 1em);
+  flex: 0 0 var(--ui-icon-size, 1em);
+  overflow: visible;
+  color: currentColor;
+  vertical-align: -0.125em;
+}
+
+.ui-icon--spin {
+  transform-origin: center;
+  animation: ui-icon-spin 800ms linear infinite;
+}
+
+@keyframes ui-icon-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: runtime-fade-up 600ms var(--motion-ease-out) forwards;
+}
+
+@keyframes runtime-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.875rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nav-dropdown-wrap,
+.group-title-dropdown-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.nav-dropdown-menu,
+.group-title-dropdown-menu {
+  position: absolute;
+  z-index: 150;
+  top: 100%;
+  left: 50%;
+  display: flex;
+  min-width: 15.625rem;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 15%, var(--border));
+  border-radius: 0.85rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--card) 98%, var(--bg));
+  box-shadow: 0 1rem 2.5rem rgb(var(--color-ink) / 0.24);
+  transform: translateX(-50%) translateY(0.625rem);
+  transition:
+    opacity var(--motion-fast) var(--motion-ease-soft),
+    visibility var(--motion-fast) var(--motion-ease-soft),
+    transform var(--motion-fast) var(--motion-ease-soft);
+}
+
+.group-title-dropdown-menu {
+  left: 0;
+  transform: translateY(0.625rem);
+}
+
+:is(.nav-dropdown-wrap, .group-title-dropdown-wrap):is(:hover, :focus-within, [data-disclosure-open="true"]) > :is(.nav-dropdown-menu, .group-title-dropdown-menu) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.group-title-dropdown-wrap:is(:hover, :focus-within, [data-disclosure-open="true"]) > .group-title-dropdown-menu {
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  background: transparent;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dropdown-item > .ui-icon {
+  width: 1rem;
+  min-width: 1rem;
+  height: 1rem;
+  color: var(--gold);
+}
+
+:is(button, a, [role="button"]):focus-visible,
+:is(.nav-dropdown-wrap, .group-title-dropdown-wrap):focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  button,
+  [role="button"],
+  input,
+  select {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ui-icon--spin {
+    animation: none;
+  }
+
+  .three-container canvas {
+    display: none;
+  }
+}

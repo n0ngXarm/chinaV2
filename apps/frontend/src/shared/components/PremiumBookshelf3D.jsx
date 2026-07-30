@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import Icon from "./ui/Icon.jsx";
+import { arrowRightIcon, bookOpenIcon, handPointerIcon } from "./ui/iconPaths.js";
 
 const SHELF_HEIGHT = 0.15;
 const BOOK_ASPECT = 1.5;
@@ -782,15 +784,15 @@ export default function PremiumBookshelf3D({
           <h4>{hoveredId.title}</h4>
           <p>{hoveredId.desc}</p>
           <button className="preview-cta">
-            <i className="fas fa-book-open" aria-hidden="true" />
+            <Icon paths={bookOpenIcon} />
             <span>{language==="th"?"เปิดอ่านเล่มนี้":"打开阅读"}</span>
-            <i className="fas fa-arrow-right" aria-hidden="true" />
+            <Icon paths={arrowRightIcon} />
           </button>
         </div>
       )}
 
       <div className="three-shelf-help">
-        <i className="fas fa-hand-pointer" aria-hidden="true" />
+        <Icon paths={handPointerIcon} />
         <span>{language==="th"?"คลิกหยิบหนังสือเพื่อเปิดอ่าน":"点击书籍即可打开"}</span>
       </div>
     </div>

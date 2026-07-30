@@ -1,15 +1,18 @@
+import { useEffect, useRef, useState } from "react";
+
+import Icon from "../../../shared/components/ui/Icon.jsx";
+import {
+  arrowDownIcon,
+  circleNodesIcon,
+  homeIcon,
+  moonIcon,
+  sunIcon,
+} from "../../../shared/components/ui/iconPaths.js";
+import { GROUP_MENU } from "../../../shared/features/group-portal/data/group-content.js";
 import { COPY } from "../data/copy.js";
 import { SOURCE } from "../data/story.js";
 import { FRONT_MATTER_ROUTES } from "../group-3.routes.js";
 import { surfaceAssetPath, surfaceHref } from "../../../shared/lib/surface-url.js";
-
-const GROUP_MENU = [
-  { id: 1, icon: "fa-comments", label: { th: "กลุ่ม 1: การทักทาย", zh: "第一组: 问候", en: "Group 1: Greetings" } },
-  { id: 2, icon: "fa-house-chimney", label: { th: "กลุ่ม 2: ครอบครัว", zh: "第二组: 家庭", en: "Group 2: Family" } },
-  { id: 3, icon: "fa-basket-shopping", label: { th: "กลุ่ม 3: ช้อปปิ้ง", zh: "第三组: 购物", en: "Group 3: Shopping" } },
-  { id: 4, icon: "fa-clock", label: { th: "กลุ่ม 4: เวลา", zh: "第四组: 时间", en: "Group 4: Time" } },
-  { id: 5, icon: "fa-route", label: { th: "กลุ่ม 5: เดินทาง", zh: "第五组: 出行", en: "Group 5: Travel" } },
-];
 
 export function SourceStamp({ compact = false }) {
   return (
@@ -22,20 +25,51 @@ export function SourceStamp({ compact = false }) {
 
 
 export function StoryHeader({ route, theme, language, onTheme, onLanguage, onHome, onCentral }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const triggerRef = useRef(null);
   const text = COPY[language];
+  const routeLabel = route.name === "reader"
+    ? `${text.stage} 0${route.scene + 1}`
+    : text.routeLabels[route.name] || text.routeLabels.home;
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      triggerRef.current?.focus();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
   return (
     <header className="g3-header">
-      <div className="group-title-dropdown-wrap">
-        <button className="g3-brand" type="button" onClick={onHome} aria-label={text.home}>
+      <div
+        className="group-title-dropdown-wrap"
+        data-disclosure-open={menuOpen}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+        }}
+      >
+        <button
+          aria-controls="g3-group-switcher"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? text.closeGroupMenu : text.groupMenu}
+          className="g3-brand"
+          onClick={() => setMenuOpen((current) => !current)}
+          ref={triggerRef}
+          type="button"
+        >
           <span aria-hidden="true">读</span>
           <span>
             <strong>{text.brand}</strong>
-            <small>{text.group} <i className="fas fa-chevron-down text-[9px] opacity-70" aria-hidden="true" /></small>
+            <small>{text.group} <Icon paths={arrowDownIcon} size="0.65rem" className="opacity-70" /></small>
           </span>
         </button>
-        <div className="group-title-dropdown-menu">
-          <a href={surfaceHref("central", "/", { sourceGroupId: 3, theme })} className="dropdown-item">
-            <i className="fas fa-circle-nodes" /> {{ th: "ศูนย์กลางการเรียนรู้ (Hub)", zh: "学习中心", en: "Learning Hub" }[language]}
+        <div className="group-title-dropdown-menu" id="g3-group-switcher">
+          <a href={surfaceHref("central", "/", { sourceGroupId: 3, theme })} className="dropdown-item" onClick={() => setMenuOpen(false)}>
+            <Icon paths={circleNodesIcon} /> {text.hubLabel}
           </a>
           <div className="dropdown-divider" />
           {GROUP_MENU.map((item) => (
@@ -43,20 +77,26 @@ export function StoryHeader({ route, theme, language, onTheme, onLanguage, onHom
               href={surfaceHref(item.id, "/home/", { sourceGroupId: 3, theme })}
               className={`dropdown-item ${item.id === 3 ? "active" : ""}`}
               key={item.id}
+              onClick={(event) => {
+                setMenuOpen(false);
+                if (item.id !== 3) return;
+                event.preventDefault();
+                onHome();
+              }}
             >
-              <i className={`fas ${item.icon}`} /> {item.label[language]}
+              <Icon paths={item.icon} /> {item.label[language]}
             </a>
           ))}
         </div>
       </div>
 
       <div className="g3-route-mark" aria-hidden="true">
-        <span>{route.name === "reader" ? `SCENE 0${route.scene + 1}` : route.name === "catalog" ? "STORY INDEX" : route.name === "preface" ? "FRONT MATTER · I" : route.name === "contents" ? "CONTENTS · II" : route.name === "vocabulary" ? "NEW WORDS · III" : "GROUP 03"}</span>
+        <span>{routeLabel}</span>
       </div>
       <SourceStamp compact />
-      <nav className="g3-header-actions" aria-label="Page controls">
+      <nav className="g3-header-actions" aria-label={text.navigation}>
         <button type="button" onClick={onTheme} aria-label={theme === "dark" ? text.light : text.dark} title={theme === "dark" ? text.light : text.dark}>
-          <i className={`fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`} aria-hidden="true" />
+          <Icon paths={theme === "dark" ? sunIcon : moonIcon} />
         </button>
         <button className="g3-language-control" type="button" onClick={onLanguage} aria-label={text.switchLanguage} title={text.switchLanguage}>
           <span className={language === "th" ? "is-active" : ""}>TH</span>
@@ -64,7 +104,7 @@ export function StoryHeader({ route, theme, language, onTheme, onLanguage, onHom
           <span className={language === "en" ? "is-active" : ""}>EN</span>
         </button>
         <button type="button" onClick={onCentral} aria-label={text.central} title={text.central}>
-          <i className="fas fa-house" aria-hidden="true" />
+          <Icon paths={homeIcon} />
         </button>
       </nav>
     </header>
@@ -72,7 +112,7 @@ export function StoryHeader({ route, theme, language, onTheme, onLanguage, onHom
 }
 
 
-export function MarketIllustration({ language }) {
+export function MarketIllustration({ language, lowData = false }) {
   const text = COPY[language];
   const dialogueLines = {
     th: [
@@ -95,8 +135,8 @@ export function MarketIllustration({ language }) {
   let characterIndex = 0;
 
   return (
-    <div className="g3-market-art" aria-hidden="true">
-      <img className="g3-market-insert" src={surfaceAssetPath(3, "/assets/group3/hero-market-v2.webp")} alt="" width="1536" height="1024" decoding="async" />
+    <div className="g3-market-art" aria-hidden="true" data-low-data={lowData}>
+      {!lowData && <img className="g3-market-insert" src={surfaceAssetPath(3, "/assets/group3/hero-market-v2.webp")} alt="" width="1536" height="1024" decoding="async" loading="eager" fetchPriority="high" />}
       <div className="g3-market-image-shade" />
       <div className="g3-market-sign">
         <small>{text.marketLabel}</small>

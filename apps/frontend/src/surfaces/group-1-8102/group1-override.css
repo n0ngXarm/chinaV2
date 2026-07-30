@@ -1,0 +1,561 @@
+/* ============================================================
+   Group 1 – Visual Override (Asymmetric & Dojo Aesthetics)
+   Scope: group-1-8102 only. Do NOT import from shared.
+   ============================================================ */
+
+/* ── Container & Watermark ───────────────────────────────── */
+.g1-redesign {
+  position: relative;
+}
+
+.g1-watermark {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -10%);
+  font-size: 120vw;
+  font-family: "Noto Serif SC", serif;
+  color: var(--group-accent);
+  opacity: 0.03;
+  z-index: -1;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Glassmorphic Base ───────────────────────────────────── */
+.g1-glass {
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(185, 154, 101, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .g1-glass, .group-main[data-theme="dark"] .g1-glass {
+    background: rgba(22, 27, 34, 0.5);
+  }
+}
+
+/* ── Hero (62% / 38% Split & Z-Index Overlap) ────────────── */
+.g1-hero {
+  position: relative;
+  overflow: visible; /* allow 3D model to overlap */
+  display: grid;
+  grid-template-columns: 62% 38%;
+  min-height: 420px;
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--group-accent) 22%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 90%, color-mix(in srgb, var(--gold, #b8952a) 12%, transparent) 0%, transparent 50%);
+  z-index: 10;
+  /* Cloud-pattern backdrop decoration brush strokes could be added via radial gradients above */
+}
+
+/* Decorative noise overlay */
+.g1-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.6;
+}
+
+.g1-hero-copy {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1.75rem;
+  border: 1px solid rgba(185, 154, 101, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .g1-hero-copy, .group-main[data-theme="dark"] .g1-hero-copy {
+    background: rgba(22, 27, 34, 0.3);
+  }
+}
+
+
+.g1-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--group-accent) 35%, transparent);
+  border-radius: 2rem;
+  color: var(--group-accent);
+  background: color-mix(in srgb, var(--group-accent) 8%, transparent);
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.g1-hero-copy h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.08;
+}
+
+.g1-hero-copy h1 > span {
+  color: var(--group-accent);
+  font-size: 0.75em;
+}
+
+.g1-hero-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.g1-hero-subtitle span {
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--group-accent) 6%, var(--control-bg));
+  border: 1px solid var(--border);
+}
+
+.g1-hero-copy > p.g1-desc {
+  max-width: 40rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.85;
+}
+
+.g1-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+.g1-fact {
+  display: flex;
+  flex-direction: column;
+  min-width: 7rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(185, 154, 101, 0.25);
+  border-radius: 0.875rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 0.69rem;
+  backdrop-filter: blur(16px);
+  transition: border-color 180ms, transform 180ms;
+}
+@media (prefers-color-scheme: dark) {
+  .g1-fact {
+    background: rgba(22, 27, 34, 0.5);
+  }
+}
+
+.g1-fact:hover {
+  border-color: color-mix(in srgb, var(--group-accent) 50%, var(--border));
+  transform: translateY(-2px);
+}
+
+.g1-fact b {
+  display: block;
+  color: var(--fg);
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.g1-hero-3d {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-15%) scale(1.15); /* Z-index layering & overlap */
+}
+
+/* ── Asymmetric Level Cards ──────────────────────────────── */
+.g1-level-grid-asymmetric {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.g1-level-featured, .g1-level-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.g1-level-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.35rem 1.35rem;
+  border-radius: 1.2rem;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 300ms ease, border-color 300ms ease;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(185, 154, 101, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .g1-level-card {
+    background: rgba(22, 27, 34, 0.5);
+  }
+}
+
+.g1-level-card.featured {
+  height: 100%;
+  padding: 2.5rem 2rem;
+}
+
+.g1-level-card.featured .g1-level-num {
+  width: 72px;
+  height: 88px;
+  font-size: 3rem;
+}
+
+.g1-level-card.featured .g1-level-meta strong {
+  font-size: 2.2rem;
+}
+
+/* Colored top bar per HSK level */
+.g1-level-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--g1-level-bar, var(--group-accent));
+  border-radius: 1.2rem 1.2rem 0 0;
+  transition: height 200ms ease;
+}
+
+.g1-level-card[data-level="HSK1"] { --g1-level-bar: #d85b47; }
+.g1-level-card[data-level="HSK2"] { --g1-level-bar: #c49a2a; }
+.g1-level-card[data-level="HSK3"] { --g1-level-bar: #4a8c6f; }
+
+.g1-level-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--g1-level-bar, var(--group-accent)) 20%, transparent);
+  border-color: color-mix(in srgb, var(--g1-level-bar, var(--group-accent)) 75%, var(--border));
+}
+
+.g1-level-card:hover::before {
+  height: 6px;
+}
+
+.g1-level-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.g1-level-num {
+  display: grid;
+  width: 52px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--g1-level-bar, var(--group-accent)) 40%, var(--border));
+  border-radius: 0.65rem;
+  color: var(--g1-level-bar, var(--group-accent));
+  background: color-mix(in srgb, var(--g1-level-bar, var(--group-accent)) 8%, transparent);
+  font-family: "Noto Serif SC", serif;
+  font-size: 2rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.g1-level-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.g1-level-meta small {
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-style: normal;
+}
+
+.g1-level-meta strong {
+  color: var(--fg);
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.g1-level-desc-en {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.15rem;
+}
+
+.g1-level-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(185, 154, 101, 0.25);
+}
+
+.g1-level-footer em {
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-style: normal;
+}
+
+.g1-level-vocab {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--g1-level-bar, var(--group-accent)) 10%, transparent);
+  color: color-mix(in srgb, var(--g1-level-bar, var(--group-accent)) 80%, var(--fg));
+}
+
+.g1-level-arrow {
+  color: var(--muted);
+  font-size: 1.1rem;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.g1-level-card:hover .g1-level-arrow {
+  transform: translateX(8px) scale(1.1);
+  color: var(--g1-level-bar, var(--group-accent));
+}
+
+/* ── Dojo Team Staggered Cards ───────────────────────────── */
+.g1-dojo-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.g1-dojo-card {
+  position: relative;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-radius: 1.5rem;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(185, 154, 101, 0.25);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 300ms ease, border-color 300ms ease;
+  margin-top: var(--stagger-offset, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  .g1-dojo-card {
+    background: rgba(22, 27, 34, 0.5);
+  }
+}
+
+.g1-dojo-card:nth-child(2) {
+  --stagger-offset: 30px;
+}
+.g1-dojo-card:nth-child(3) {
+  --stagger-offset: 60px;
+}
+
+.g1-dojo-card:hover {
+  transform: translateY(calc(var(--stagger-offset, 0px) - 10px)) scale(1.05);
+  box-shadow: 0 20px 48px rgba(185, 154, 101, 0.2);
+  border-color: rgba(185, 154, 101, 0.7);
+  z-index: 10;
+}
+
+.g1-dojo-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--group-accent), var(--gold, #b8952a));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-family: "Noto Serif SC", serif;
+  margin-bottom: 1rem;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 300ms ease;
+}
+
+.g1-dojo-card:hover .g1-dojo-avatar {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.g1-dojo-info h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  color: var(--fg);
+}
+
+.g1-dojo-info p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.g1-dojo-info p span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+/* ── Ready Lessons ────────────────────────────────────────── */
+.g1-ready-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.g1-ready-card {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 1.2rem;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(185, 154, 101, 0.25);
+  box-shadow: 0 4px 16px rgba(0,0,0,.03);
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 250ms ease, box-shadow 250ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .g1-ready-card {
+    background: rgba(22, 27, 34, 0.5);
+  }
+}
+
+.g1-ready-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: color-mix(in srgb, var(--group-accent) 55%, var(--border));
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--group-accent) 14%, transparent);
+}
+
+.g1-ready-num {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--group-accent) 10%, transparent);
+  color: var(--group-accent);
+  font-family: "Noto Serif SC", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background 250ms ease, color 250ms ease;
+}
+
+.g1-ready-card:hover .g1-ready-num {
+  background: var(--group-accent);
+  color: white;
+}
+
+.g1-ready-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  overflow: hidden;
+}
+
+.g1-ready-text strong {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g1-ready-text .g1-sub-th {
+  font-size: 0.75rem;
+  color: var(--group-accent);
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g1-ready-text .g1-sub-en {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g1-ready-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2rem;
+  background: color-mix(in srgb, #4a8c6f 12%, transparent);
+  color: #3a7060;
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(74, 140, 111, 0.3);
+}
+
+.g1-ready-badge::before {
+  content: "●";
+  font-size: 0.5rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .g1-hero {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+  .g1-hero-3d { display: none; }
+  .g1-level-grid-asymmetric { grid-template-columns: 1fr; }
+  .g1-dojo-grid { flex-direction: column; align-items: center; gap: 1.5rem; }
+  .g1-dojo-card { margin-top: 0 !important; width: 100%; max-width: 320px; }
+  .g1-dojo-card:hover { transform: translateY(-8px) scale(1.02); }
+}
+
+@media (max-width: 1024px) and (min-width: 901px) {
+  .g1-ready-grid { grid-template-columns: 1fr; }
+}

@@ -3,6 +3,24 @@
 @tailwind utilities;
 
 :root {
+  --font-display:
+    ui-serif,
+    "Songti SC",
+    STSong,
+    "Noto Serif CJK SC",
+    "Noto Serif Thai",
+    Georgia,
+    serif;
+  --font-reading:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Noto Sans Thai",
+    "Noto Sans CJK SC",
+    "Microsoft YaHei UI",
+    "Leelawadee UI",
+    Tahoma,
+    sans-serif;
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-soft: cubic-bezier(0.22, 0.8, 0.28, 1);
   --motion-fast: 220ms;
@@ -108,7 +126,7 @@
   body {
     background: var(--page-bg);
     color: var(--fg);
-    font-family: "Noto Sans Thai", "Inter", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-reading);
     margin: 0;
     min-width: 320px;
     overflow-x: hidden;
@@ -222,6 +240,7 @@
     justify-content: space-between;
     margin: 0 auto;
     max-width: 92rem;
+    min-height: 44px;
     padding: 0 1.5rem;
     width: 100%;
   }
@@ -244,6 +263,7 @@
     flex: 0 0 auto;
     gap: 0.5rem;
     justify-content: flex-end;
+    min-width: 0;
   }
 
   .nav-brand {
@@ -258,7 +278,7 @@
     border-radius: 0.5rem;
     color: var(--fg);
     display: flex;
-    font-family: "Noto Serif SC", serif;
+    font-family: var(--font-display);
     font-size: 1.125rem;
     font-weight: 900;
     height: 2.5rem;
@@ -339,6 +359,7 @@
     font-size: 0.78rem;
     font-weight: 800;
     gap: 0.4rem;
+    min-height: 44px;
     padding: 0.55rem 0.72rem;
     transition:
       background-color 180ms ease,
@@ -373,6 +394,40 @@
   .more-menu-trigger {
     background: transparent;
     border: 0;
+  }
+
+  .nav-primary-item {
+    justify-content: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .nav-primary-item > .ui-icon,
+  .theme-toggle > .ui-icon,
+  .more-menu-trigger > .ui-icon,
+  .open-access-badge > .ui-icon {
+    --ui-icon-size: 1rem;
+  }
+
+  .nav-primary-item[data-nav-key="home"] {
+    inline-size: 8.75rem;
+  }
+
+  .nav-primary-item[data-nav-key="about"] {
+    inline-size: 6.75rem;
+  }
+
+  .nav-primary-item[data-nav-key="report"] {
+    inline-size: 9.5rem;
+  }
+
+  .nav-primary-item[data-nav-key="settings"] {
+    inline-size: 7.25rem;
+  }
+
+  :is(.nav-brand, .nav-primary-item, .theme-toggle, .more-menu-trigger, .dropdown-item):focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
   }
 
   /* Upgraded Dropdown Sections & Grid styling */
@@ -2844,7 +2899,9 @@ body::before {
 .open-access-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
+  min-width: 9.75rem;
   min-height: 2.25rem;
   padding: 0 0.85rem;
   border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
@@ -2916,7 +2973,7 @@ body::before {
   --ink: #f2eee6;
 }
 
-.zh { font-family: 'Noto Serif SC', serif; }
+.zh { font-family: var(--font-display); }
 .vertical { writing-mode: vertical-rl; text-orientation: upright; }
 
 .shelf-plank {
@@ -6064,13 +6121,17 @@ body::before {
 
 /* Show Menu on Hover */
 .nav-dropdown-wrap:hover .nav-dropdown-menu,
-.group-title-dropdown-wrap:hover .group-title-dropdown-menu {
+.nav-dropdown-wrap:focus-within .nav-dropdown-menu,
+.nav-dropdown-wrap[data-disclosure-open="true"] .nav-dropdown-menu,
+.group-title-dropdown-wrap:hover .group-title-dropdown-menu,
+.group-title-dropdown-wrap:focus-within .group-title-dropdown-menu,
+.group-title-dropdown-wrap[data-disclosure-open="true"] .group-title-dropdown-menu {
   opacity: 1;
   pointer-events: all;
   transform: translateX(-50%) translateY(0);
 }
 
-.group-title-dropdown-wrap:hover .group-title-dropdown-menu {
+.group-title-dropdown-wrap:is(:hover, :focus-within, [data-disclosure-open="true"]) .group-title-dropdown-menu {
   transform: translateY(0);
 }
 
@@ -6103,6 +6164,13 @@ body::before {
   text-align: center;
 }
 
+.nav-dropdown-menu .dropdown-item > .ui-icon,
+.group-title-dropdown-menu .dropdown-item > .ui-icon {
+  --ui-icon-size: 1rem;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
 .nav-dropdown-menu .dropdown-item:hover,
 .group-title-dropdown-menu .dropdown-item:hover {
   background: color-mix(in srgb, var(--gold) 8%, transparent);
@@ -6133,10 +6201,13 @@ body::before {
 .group-title-trigger-btn {
   background: transparent;
   border: none;
+  min-width: 0;
+  min-height: 44px;
   padding: 0;
   text-align: left;
   cursor: pointer;
   display: block;
+  width: 100%;
 }
 
 .group-title-trigger-btn:hover strong {
@@ -6147,8 +6218,13 @@ body::before {
   transition: transform 200ms ease;
 }
 
-.group-title-dropdown-wrap:hover .group-title-trigger-btn .group-number i {
+.group-title-dropdown-wrap:is(:hover, :focus-within, [data-disclosure-open="true"]) .group-title-trigger-btn .group-number :is(i, .ui-icon) {
   transform: rotate(180deg);
+}
+
+.group-title-trigger-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
 /* G3 Story header dropdown specific styling */

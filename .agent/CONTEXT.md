@@ -41,10 +41,9 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 - [X] การเปลี่ยนโครงสร้าง Port หลัก (8101-8106, 5101) โดยไม่แจ้งทีม
 
 ## Current state snapshot
-**Last action:** ปรับคู่มือ deployment/tunnel, `.env.example`, architecture และ task handoff ให้ตรงกับ Compose source ปัจจุบัน โดยยังไม่มีการ deploy, restart production หรือรัน migration
+**Last action:** พอร์ตดีไซน์เฉพาะตัวสำหรับกลุ่ม 1 (Port 8102) ประกอบด้วย 3D Hero Medallion, 3D Vocabulary Flip Cards, Pinyin & Tones Guide, และจัดโครงสร้าง Group1App.jsx สมบูรณ์และรัน Smoke Test ผ่าน 100%
 **Known issues:** Source hardening และ privacy remediation ยังรอ final TestAgent/ReviewAgent gates; production database เดิมยังไม่ได้รัน migration `007–009`; optional group subdomains ต้องตรวจ DNS จริงก่อนประกาศใช้งาน
-**Next recommended action:** ให้ TestAgent ตรวจ documentation/config examples ร่วมกับ final dependency, CORS, Compose และ migration gates แล้วส่ง ReviewAgent ตัดสินผลก่อนขออนุมัติ production แยกต่างหาก
-**Do NOT start until:** ห้ามรัน production migration, restart/recreate production หรือ deploy จนกว่าจะมี backup ที่ตรวจสอบแล้วและได้รับ explicit approval สำหรับการกระทำนั้น
+**Next recommended action:** ให้ผู้ใช้ตรวจสอบหน้าเว็บของกลุ่ม 1 ผ่านพอร์ต 8102 (หรือ 127.0.0.1:8101/group1/) เพื่อยืนยันว่าการแสดงผล Three.js และการตอบสนองทำงานได้ถูกต้องเรียบร้อยดี
 
 ## Design tokens
 
@@ -174,6 +173,7 @@ Patterns: top rail, full-screen reading flow, media hero · Accent: structural +
 | Cloudflare Tunnel guide | /docs/guides/cloudflare-tunnel-setup.md | 2026-07-29 |
 | InfraAgent role | /.agent/agents/InfraAgent.md | 2026-07-29 |
 | Project structure refactor proposal (Implemented — Pending Final Verification) | /docs/proposals/2026-07-21-project-structure-refactor.html | 2026-07-21 |
+| Group 1 custom design proposal (Draft for Review) | /docs/proposals/2026-07-30-group-1-custom-redesign.html | 2026-07-30 |
 
 ---
 
@@ -197,4 +197,5 @@ Patterns: top rail, full-screen reading flow, media hero · Accent: structural +
 | 2026-07-27 | Antigravity | Added custom animated LessonCover for Group 1 based on the martial arts assets and Shifu dialog, matching the aesthetic quality of Group 3 |
 | 2026-07-29 | ScaffoldAgent | Added a narrowly scoped InfraAgent for Docker Compose, Nginx, Cloudflare Tunnel runtime, healthchecks, resource limits, and controlled production deployment operations |
 | 2026-07-29 | DesignAgent | Recorded the production performance brief, no-regression visual contract, adaptive Three.js tiers, and measurable CWV/transfer/asset budgets; handed infrastructure optimization to InfraAgent |
-| 2026-07-29 | DocsAgent | Aligned public environment examples, deployment/tunnel runbooks, anonymous/no-progress architecture notes, and the active-plan handoff with the hardened Compose source; production was not executed |
+| 2026-07-29 | DocsAgent | Aligned public environment examples, deployment/tunnel guides, architecture progress-storage note, CONTEXT, and this handoff are aligned. Production was not executed; plan remains open pending step 7 and separate production approval. |
+| 2026-07-30 | Antigravity | Separated Group 1 app code (`Group1App.jsx`, `Group1Overview.jsx`, `Group1LessonDetail.jsx`) using custom 3D Hero, VocabFlipCards, and Pinyin Tones Guide components. Passed 100% build and smoke tests. |

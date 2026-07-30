@@ -1,13 +1,14 @@
-const DIRECT_SURFACE_PORTS = Object.freeze({
-  central: "8101",
-  group1: "8102",
-  group2: "8103",
-  group3: "8104",
-  group4: "8105",
-  group5: "8106",
-});
+import { SURFACE_RUNTIME_CONFIG } from "./config.js";
+
+const DIRECT_SURFACE_PORTS = Object.freeze(
+  Object.fromEntries(
+    Object.entries(SURFACE_RUNTIME_CONFIG.directPorts)
+      .map(([surface, port]) => [surface, String(port)]),
+  ),
+);
 
 const GATEWAY_SURFACE_PATTERN = /^\/(central|group[1-5])(?:\/|$)/i;
+const RETIRED_LEARNING_PARAMS = Object.freeze(["learner", "level", "lesson"]);
 
 function currentLocation() {
   if (typeof window === "undefined") {
@@ -37,20 +38,51 @@ function surfaceKey(groupId) {
   return `group${numericGroupId}`;
 }
 
-function isDirectSurface(location) {
-  return Object.values(DIRECT_SURFACE_PORTS).includes(String(location.port || ""));
+function directSurface(location) {
+  const locationPort = String(location.port || "");
+  return Object.entries(DIRECT_SURFACE_PORTS)
+    .find(([, port]) => port === locationPort)?.[0] || null;
+}
+
+function namedProductionSurface(location) {
+  const hostname = String(location.hostname || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\.$/, "");
+  const domain = SURFACE_RUNTIME_CONFIG.productionDomain.toLowerCase();
+  const domainSuffix = `.${domain}`;
+  if (!hostname.endsWith(domainSuffix)) return null;
+
+  const subdomain = hostname.slice(0, -domainSuffix.length);
+  return Object.entries(SURFACE_RUNTIME_CONFIG.subdomains)
+    .find(([, configuredSubdomain]) => configuredSubdomain === subdomain)?.[0] || null;
+}
+
+function namedProductionHostname(surface) {
+  return `${SURFACE_RUNTIME_CONFIG.subdomains[surface]}.${SURFACE_RUNTIME_CONFIG.productionDomain}`;
 }
 
 function gatewaySurface(location) {
-  if (isDirectSurface(location)) return null;
+  if (directSurface(location) || namedProductionSurface(location)) return null;
   return location.pathname?.match(GATEWAY_SURFACE_PATTERN)?.[1]?.toLowerCase() || null;
 }
 
-function withTheme(path, theme) {
-  if (theme !== "light" && theme !== "dark") return path;
+function applyAllowedUiParams(url, theme) {
+  RETIRED_LEARNING_PARAMS.forEach((parameter) => url.searchParams.delete(parameter));
+  if (theme === "light" || theme === "dark") url.searchParams.set("theme", theme);
+  return url;
+}
+
+function localHref(path, theme) {
   const url = new URL(path, "http://huayun.local");
-  url.searchParams.set("theme", theme);
+  applyAllowedUiParams(url, theme);
   return `${url.pathname}${url.search}${url.hash}`;
+}
+
+function absoluteSurfaceHref(origin, path, theme) {
+  const url = new URL(path, origin);
+  applyAllowedUiParams(url, theme);
+  return url.href;
 }
 
 export function surfacePath(groupId, path = "/", location = currentLocation()) {
@@ -79,23 +111,35 @@ export function surfaceHref(
   const target = surfaceKey(targetGroupId);
   const source = sourceGroupId === null ? null : surfaceKey(sourceGroupId);
   const normalizedPath = normalizePath(path);
+  const currentDirectSurface = directSurface(location);
+  const currentNamedSurface = namedProductionSurface(location);
 
   if (gatewaySurface(location)) {
-    return withTheme(`/${target}${normalizedPath}`, theme);
+    return localHref(`/${target}${normalizedPath}`, theme);
   }
 
-  if (!isDirectSurface(location) || target === source) {
-    const localPath = target === source || isDirectSurface(location)
+  if (currentNamedSurface) {
+    if (target === currentNamedSurface) return localHref(normalizedPath, theme);
+
+    const targetOrigin = new URL(
+      `${location.protocol || "https:"}//${namedProductionHostname(target)}`,
+    );
+    if (location.port) targetOrigin.port = String(location.port);
+    return absoluteSurfaceHref(targetOrigin, normalizedPath, theme);
+  }
+
+  if (!currentDirectSurface || target === currentDirectSurface) {
+    const localPath = target === source || currentDirectSurface
       ? normalizedPath
       : `/${target}${normalizedPath}`;
-    return withTheme(localPath, theme);
+    return localHref(localPath, theme);
   }
 
-  const targetUrl = new URL(`${location.protocol || "http:"}//${location.hostname || "localhost"}`);
-  targetUrl.port = DIRECT_SURFACE_PORTS[target];
-  targetUrl.pathname = normalizedPath;
-  if (theme === "light" || theme === "dark") targetUrl.searchParams.set("theme", theme);
-  return targetUrl.href;
+  const targetOrigin = new URL(
+    `${location.protocol || "http:"}//${location.hostname || "localhost"}`,
+  );
+  targetOrigin.port = DIRECT_SURFACE_PORTS[target];
+  return absoluteSurfaceHref(targetOrigin, normalizedPath, theme);
 }
 
 export function canonicalSurfaceLocation(
@@ -109,7 +153,7 @@ export function canonicalSurfaceLocation(
   } = {},
 ) {
   const url = new URL(surfacePath(groupId, path, location), "http://huayun.local");
-  if (theme === "light" || theme === "dark") url.searchParams.set("theme", theme);
+  applyAllowedUiParams(url, theme);
   if (scene !== null && Number.isInteger(Number(scene))) url.searchParams.set("scene", String(scene));
   url.hash = hash;
   return `${url.pathname}${url.search}${url.hash}`;
@@ -120,8 +164,6 @@ export function removeLegacyLearningParams(location = currentLocation()) {
     `${location.pathname || "/"}${location.search || ""}${location.hash || ""}`,
     "http://huayun.local",
   );
-  url.searchParams.delete("learner");
-  url.searchParams.delete("level");
-  url.searchParams.delete("lesson");
+  RETIRED_LEARNING_PARAMS.forEach((parameter) => url.searchParams.delete(parameter));
   return `${url.pathname}${url.search}${url.hash}`;
 }

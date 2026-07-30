@@ -1,3 +1,5 @@
+import Icon from "../../../shared/components/ui/Icon.jsx";
+import { volumeHighIcon } from "../../../shared/components/ui/iconPaths.js";
 import { COPY } from "../data/copy.js";
 import {
   LESSON_CONTENTS,
@@ -96,7 +98,7 @@ export function VocabularyPage({ language, navigate }) {
                 <b>{{ th: word.th, zh: word.en, en: word.sourceRef ? word.en : text.educationalUnavailable }[language]}</b>
               </span>
               <span className="g3-vocab-page">p. {word.page}</span>
-              <i className="fas fa-volume-high" aria-hidden="true" />
+              <Icon paths={volumeHighIcon} />
             </button>
           ))}
         </div>

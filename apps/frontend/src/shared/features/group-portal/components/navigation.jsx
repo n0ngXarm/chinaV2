@@ -1,38 +1,75 @@
-import { GROUP_TEXT } from "../data/group-content.js";
+import { useEffect, useRef, useState } from "react";
+
+import Icon from "../../../components/ui/Icon.jsx";
+import {
+  arrowDownIcon,
+  circleNodesIcon,
+  doorOpenIcon,
+  homeIcon,
+  languageIcon,
+  moonIcon,
+  sunIcon,
+} from "../../../components/ui/iconPaths.js";
+import { GROUP_MENU, GROUP_TEXT } from "../data/group-content.js";
 import { surfaceAssetPath, surfaceHref } from "../../../lib/surface-url.js";
 
-const GROUP_MENU = [
-  { id: 1, icon: "fa-comments", label: { th: "กลุ่ม 1: การทักทาย", zh: "第一组: 问候", en: "Group 1: Greetings" } },
-  { id: 2, icon: "fa-house-chimney", label: { th: "กลุ่ม 2: ครอบครัว", zh: "第二组: 家庭", en: "Group 2: Family" } },
-  { id: 3, icon: "fa-basket-shopping", label: { th: "กลุ่ม 3: ช้อปปิ้ง", zh: "第三组: 购物", en: "Group 3: Shopping" } },
-  { id: 4, icon: "fa-clock", label: { th: "กลุ่ม 4: เวลา", zh: "第四组: 时间", en: "Group 4: Time" } },
-  { id: 5, icon: "fa-route", label: { th: "กลุ่ม 5: เดินทาง", zh: "第五组: 出行", en: "Group 5: Travel" } },
-];
-
 export function GroupHeader({ groupId, meta, onGroupHome, onCentralHome, theme, onToggleTheme, language, onToggleLanguage }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const disclosureRef = useRef(null);
+  const triggerRef = useRef(null);
   const text = GROUP_TEXT[language];
   const groupTitle = { th: meta.labelTh, zh: meta.labelZh, en: meta.labelEn }[language];
   const groupNumber = { th: `กลุ่ม ${groupId}`, zh: `第 ${groupId} 组`, en: `Group ${groupId}` }[language];
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      triggerRef.current?.focus();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
+  const closeOnFocusOut = (event) => {
+    if (event.currentTarget.contains(event.relatedTarget)) return;
+    setMenuOpen(false);
+  };
+
   return (
     <header className="group-header">
       <button className="group-brand" type="button" onClick={onGroupHome} aria-label={text.groupHome(groupId)}>
         <span className="group-brand-seal" aria-hidden="true"><img src={surfaceAssetPath(groupId, "/assets/huayun-logo.webp")} width="128" height="128" alt="" decoding="async" /></span>
-        <span><strong>华韵学堂</strong><small>HUAYUN LEARNING HUB</small></span>
+        <span><strong>{text.brandTitle}</strong><small>{text.brandSubtitle}</small></span>
       </button>
 
-      <div className="group-title-dropdown-wrap">
-        <button className="group-title-trigger-btn" type="button">
+      <div
+        className="group-title-dropdown-wrap"
+        data-disclosure-open={menuOpen}
+        onBlur={closeOnFocusOut}
+        ref={disclosureRef}
+      >
+        <button
+          aria-controls={`group-${groupId}-switcher`}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? text.closeGroupMenu : text.groupMenu}
+          className="group-title-trigger-btn"
+          onClick={() => setMenuOpen((current) => !current)}
+          ref={triggerRef}
+          type="button"
+        >
           <div className="group-header-title">
             <span className="group-number">
               {groupNumber}
-              <i className="fas fa-chevron-down ml-1 text-[10px] opacity-70" aria-hidden="true" />
+              <Icon paths={arrowDownIcon} className="ml-1 opacity-70" size="0.7rem" />
             </span>
             <strong>{groupTitle}</strong>
           </div>
         </button>
-        <div className="group-title-dropdown-menu">
-          <a href={surfaceHref("central", "/", { sourceGroupId: groupId, theme })} className="dropdown-item">
-            <i className="fas fa-circle-nodes" /> {{ th: "ศูนย์กลางการเรียนรู้ (Hub)", zh: "学习中心", en: "Learning Hub" }[language]}
+        <div className="group-title-dropdown-menu" id={`group-${groupId}-switcher`}>
+          <a href={surfaceHref("central", "/", { sourceGroupId: groupId, theme })} className="dropdown-item" onClick={() => setMenuOpen(false)}>
+            <Icon paths={circleNodesIcon} /> {text.hubLabel}
           </a>
           <div className="dropdown-divider" />
           {GROUP_MENU.map((item) => (
@@ -40,29 +77,30 @@ export function GroupHeader({ groupId, meta, onGroupHome, onCentralHome, theme, 
               href={surfaceHref(item.id, "/home/", { sourceGroupId: groupId, theme })}
               className={`dropdown-item ${Number(groupId) === item.id ? "active" : ""}`}
               key={item.id}
+              onClick={() => setMenuOpen(false)}
             >
-              <i className={`fas ${item.icon}`} /> {item.label[language]}
+              <Icon paths={item.icon} /> {item.label[language]}
             </a>
           ))}
         </div>
       </div>
 
       <div className="group-access-note">
-        <i className="fas fa-door-open" aria-hidden="true" />
+        <Icon paths={doorOpenIcon} />
         <span><strong>{text.openNow}</strong><small>{text.noLogin}</small></span>
       </div>
-      <div className="group-header-actions">
+      <nav className="group-header-actions" aria-label={text.navigation}>
         <button className="group-theme-button" type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? text.lightTheme : text.darkTheme}>
-          <i className={`fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`} aria-hidden="true" />
+          <Icon paths={theme === "dark" ? sunIcon : moonIcon} />
         </button>
         <button className="group-language-button" type="button" onClick={onToggleLanguage} aria-label={text.switchLanguage} title={text.switchLanguage}>
-          <i className="fas fa-language" aria-hidden="true" />
+          <Icon paths={languageIcon} />
           <span>{{ th: "TH", zh: "中", en: "EN" }[language]}</span>
         </button>
-        <button className="group-home-button" type="button" onClick={onCentralHome}>
-          <i className="fas fa-house" aria-hidden="true" /><span>{text.central}</span>
+        <button className="group-home-button" type="button" onClick={onCentralHome} aria-label={text.central}>
+          <Icon paths={homeIcon} /><span>{text.central}</span>
         </button>
-      </div>
+      </nav>
     </header>
   );
 }

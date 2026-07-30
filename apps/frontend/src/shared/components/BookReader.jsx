@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Icon from "./ui/Icon.jsx";
+import {
+  arrowLeftIcon,
+  arrowRightIcon,
+  bookOpenIcon,
+  doorOpenIcon,
+  listIcon,
+  quoteLeftIcon,
+  xmarkIcon,
+} from "./ui/iconPaths.js";
 
 export default function BookReader({ book, language, onClose }) {
   const [spread, setSpread] = useState(0);
@@ -81,7 +91,7 @@ export default function BookReader({ book, language, onClose }) {
             onClick={onClose}
             aria-label={language === "th" ? "ปิดหนังสือ" : "合上书本"}
           >
-            <i className="fas fa-xmark" aria-hidden="true" />
+            <Icon paths={xmarkIcon} />
           </button>
         </header>
 
@@ -114,7 +124,7 @@ export default function BookReader({ book, language, onClose }) {
               /* ── TOC page ── */
               <>
                 <header className="book-toc-header">
-                  <i className="fas fa-list" aria-hidden="true" />
+                  <Icon paths={listIcon} />
                   <p className="book-kicker">{language === "th" ? "สารบัญ" : "目 录"}</p>
                 </header>
                 <div className={`book-toc ${(book.items || []).length > 8 ? "has-many" : ""}`}>
@@ -139,7 +149,7 @@ export default function BookReader({ book, language, onClose }) {
                 </div>
                 {(book.items || []).length <= 8 && (
                   <footer className="book-toc-quote">
-                    <i className="fas fa-quote-left" aria-hidden="true" />
+                    <Icon paths={quoteLeftIcon} />
                     <blockquote>{language === "th" ? "เรียนทีละส่วน ฝึกซ้ำ และกลับมาทบทวนได้ทุกเวลา" : "逐步学习、反复练习，随时回来复习。"}</blockquote>
                   </footer>
                 )}
@@ -169,15 +179,15 @@ export default function BookReader({ book, language, onClose }) {
 
                 {book.type === "unit" && (
                   <p className="book-open-note">
-                    <i className="fas fa-door-open" aria-hidden="true" />
+                    <Icon paths={doorOpenIcon} />
                     {language === "th" ? "เปิดเรียนได้ทันที ไม่ต้องเข้าสู่ระบบ" : "无需登录，即刻学习"}
                   </p>
                 )}
 
                 <button type="button" className="book-turn-btn" onClick={() => goToSpread(1)}>
-                  <i className="fas fa-book-open" aria-hidden="true" />
+                  <Icon paths={bookOpenIcon} />
                   {language === "th" ? "เปิดสารบัญ" : "打开目录"}
-                  <i className="fas fa-arrow-right" aria-hidden="true" />
+                  <Icon paths={arrowRightIcon} />
                 </button>
               </>
             ) : (
@@ -196,7 +206,7 @@ export default function BookReader({ book, language, onClose }) {
                     {book.actionLabel}
                     <small>{language === "th" ? "เข้าใช้ได้ทันทีโดยไม่ต้องสมัคร" : "无需注册即可使用"}</small>
                   </span>
-                  <i className="fas fa-arrow-right" aria-hidden="true" />
+                  <Icon paths={arrowRightIcon} />
                 </button>
               </>
             )}
@@ -207,7 +217,7 @@ export default function BookReader({ book, language, onClose }) {
         <footer className="breader-controls">
           <button type="button" disabled={spread === 0} onClick={() => goToSpread(spread - 1)}
             aria-label={language === "th" ? "หน้าก่อน" : "上一页"}>
-            <i className="fas fa-arrow-left" aria-hidden="true" />
+            <Icon paths={arrowLeftIcon} />
             <span>{language === "th" ? "หน้าก่อน" : "上一页"}</span>
           </button>
 
@@ -224,7 +234,7 @@ export default function BookReader({ book, language, onClose }) {
           <button type="button" disabled={spread === 1} onClick={() => goToSpread(spread + 1)}
             aria-label={language === "th" ? "หน้าถัดไป" : "下一页"}>
             <span>{language === "th" ? "หน้าถัดไป" : "下一页"}</span>
-            <i className="fas fa-arrow-right" aria-hidden="true" />
+            <Icon paths={arrowRightIcon} />
           </button>
         </footer>
 

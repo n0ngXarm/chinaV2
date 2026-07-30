@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { CREDIT_GROUPS, TEXT } from "../../data/constants.js";
+import Icon from "../ui/Icon.jsx";
+import { usersIcon } from "../ui/iconPaths.js";
 
 export default function Footer({ language, unitId = null }) {
   const text = TEXT[language];
@@ -15,7 +17,7 @@ export default function Footer({ language, unitId = null }) {
     <footer className="relative z-10 border-t border-gold/15 px-6 py-12">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8">
-          <p className="board-kicker"><i className="fas fa-users" aria-hidden="true" />{text.creditsTitle}</p>
+          <p className="board-kicker"><Icon paths={usersIcon} />{text.creditsTitle}</p>
           <p className="mt-2 max-w-xl text-sm text-muted">
             {isUnitFooter ? `${text.creditsDesc}: ${visibleCreditGroups[0]?.group ?? ""}` : text.creditsDesc}
           </p>

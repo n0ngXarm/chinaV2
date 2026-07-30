@@ -1,5 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { TEXT } from "../../data/constants.js";
+import { NAV_GROUPS, TEXT } from "../../data/constants.js";
+import { surfaceHref } from "../../lib/surface-url.js";
+import Icon from "../ui/Icon.jsx";
+import {
+  arrowDownIcon,
+  circleInfoIcon,
+  circleNodesIcon,
+  doorOpenIcon,
+  ellipsisIcon,
+  fileInvoiceIcon,
+  homeIcon,
+  languageIcon,
+  moonIcon,
+  slidersIcon,
+  sunIcon,
+  xmarkIcon,
+} from "../ui/iconPaths.js";
 import huayunLogo from "../../../assets/huayun-logo.webp";
 
 export default function Navbar({
@@ -15,7 +31,10 @@ export default function Navbar({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [surfaceMenuOpen, setSurfaceMenuOpen] = useState(false);
   const navRef = useRef(null);
+  const surfaceMenuRef = useRef(null);
+  const surfaceTriggerRef = useRef(null);
   const text = TEXT[language];
 
   const openRoute = (action) => {
@@ -58,15 +77,26 @@ export default function Navbar({
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!surfaceMenuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setSurfaceMenuOpen(false);
+      surfaceTriggerRef.current?.focus();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [surfaceMenuOpen]);
+
   const dropdownMarkup = menuOpen && (
-    <div className="more-dropdown animate-fade-in" aria-label={text.menu}>
+    <div className="more-dropdown animate-fade-in" aria-label={text.menu} id="central-mobile-navigation">
       <div className="dropdown-section">
-        <span className="dropdown-section-title">{language === "th" ? "เมนูหลัก" : language === "zh" ? "导航" : "Navigation"}</span>
+        <span className="dropdown-section-title">{text.menuMain}</span>
         <div className="dropdown-section-grid">
-          <button className={isActive(["home", "unit"]) ? "active" : ""} onClick={() => openRoute(onHome)}><i className="fas fa-house" /> {text.introNav}</button>
-          <button className={isActive(["about"]) ? "active" : ""} onClick={() => openRoute(onAbout)}><i className="fas fa-circle-info" /> {text.aboutNav}</button>
-          <button className={isActive(["report"]) ? "active" : ""} onClick={() => openRoute(onReport)}><i className="fas fa-file-invoice" /> {text.reportNav || "Report"}</button>
-          <button className={isActive(["settings"]) ? "active" : ""} onClick={() => openRoute(onSettings)}><i className="fas fa-sliders" /> {text.settings}</button>
+          <button className={isActive(["home", "unit"]) ? "active" : ""} onClick={() => openRoute(onHome)}><Icon paths={homeIcon} /> {text.introNav}</button>
+          <button className={isActive(["about"]) ? "active" : ""} onClick={() => openRoute(onAbout)}><Icon paths={circleInfoIcon} /> {text.aboutNav}</button>
+          <button className={isActive(["report"]) ? "active" : ""} onClick={() => openRoute(onReport)}><Icon paths={fileInvoiceIcon} /> {text.reportNav}</button>
+          <button className={isActive(["settings"]) ? "active" : ""} onClick={() => openRoute(onSettings)}><Icon paths={slidersIcon} /> {text.settings}</button>
         </div>
       </div>
     </div>
@@ -79,62 +109,72 @@ export default function Navbar({
           <button onClick={() => openRoute(onHome)} className="nav-brand" aria-label={text.homeLabel}>
             <span className="nav-logo"><img src={huayunLogo} width="128" height="128" alt="" decoding="async" /></span>
             <span className="text-left">
-              <span className="block font-serif text-lg font-bold leading-tight">华韵</span>
-              <span className="block text-xs tracking-widest text-muted">HUAYUN</span>
+              <span className="block font-serif text-lg font-bold leading-tight">{text.brandTitle}</span>
+              <span className="block text-xs tracking-widest text-muted">{text.brandSubtitle}</span>
             </span>
           </button>
-          <div className="main-nav-cluster" aria-label="Primary navigation">
+          <div className="main-nav-cluster" aria-label={text.navigationLabel}>
             
-            <div className="nav-dropdown-wrap">
-              <button className={`nav-primary-item ${isActive(["home", "unit"]) ? "active" : ""}`} onClick={() => openRoute(onHome)}>
-                <i className="fas fa-house" aria-hidden="true" />
+            <div
+              className="nav-dropdown-wrap"
+              data-disclosure-open={surfaceMenuOpen}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setSurfaceMenuOpen(false);
+              }}
+              ref={surfaceMenuRef}
+            >
+              <button
+                aria-controls="central-surface-switcher"
+                aria-expanded={surfaceMenuOpen}
+                aria-haspopup="menu"
+                className={`nav-primary-item ${isActive(["home", "unit"]) ? "active" : ""}`}
+                data-nav-key="home"
+                onClick={() => setSurfaceMenuOpen((current) => !current)}
+                ref={surfaceTriggerRef}
+              >
+                <Icon paths={homeIcon} />
                 {text.introNav}
-                <i className="fas fa-chevron-down ml-1 text-[10px] opacity-60" aria-hidden="true" />
+                <Icon paths={arrowDownIcon} className="ml-1 opacity-60" size="0.7rem" />
               </button>
-              <div className="nav-dropdown-menu">
-                <button className="dropdown-item" onClick={() => openRoute(onHome)}>
-                  <i className="fas fa-circle-nodes" /> {language === "th" ? "ศูนย์กลางการเรียนรู้ (Hub)" : language === "zh" ? "学习中心" : "Learning Hub"}
+              <div className="nav-dropdown-menu" id="central-surface-switcher">
+                <button className="dropdown-item" onClick={() => { setSurfaceMenuOpen(false); openRoute(onHome); }}>
+                  <Icon paths={circleNodesIcon} /> {text.hubLabel}
                 </button>
                 <div className="dropdown-divider" />
-                <a href={`/group1/?theme=${theme}`} className="dropdown-item">
-                  <i className="fas fa-comments" /> {language === "th" ? "กลุ่ม 1: ทักทาย & แนะนำตัว" : language === "zh" ? "第一组: 问候" : "Group 1: Greetings"}
-                </a>
-                <a href={`/group2/?theme=${theme}`} className="dropdown-item">
-                  <i className="fas fa-house-chimney" /> {language === "th" ? "กลุ่ม 2: ครอบครัว & กิจวัตร" : language === "zh" ? "第二组: 家庭" : "Group 2: Family"}
-                </a>
-                <a href={`/group3/?theme=${theme}`} className="dropdown-item">
-                  <i className="fas fa-basket-shopping" /> {language === "th" ? "กลุ่ม 3: ช้อปปิ้ง & อาหาร" : language === "zh" ? "第三组: 购物" : "Group 3: Shopping"}
-                </a>
-                <a href={`/group4/?theme=${theme}`} className="dropdown-item">
-                  <i className="fas fa-clock" /> {language === "th" ? "กลุ่ม 4: เวลา & นัดหมาย" : language === "zh" ? "第四组: 时间" : "Group 4: Time"}
-                </a>
-                <a href={`/group5/?theme=${theme}`} className="dropdown-item">
-                  <i className="fas fa-route" /> {language === "th" ? "กลุ่ม 5: เดินทาง & สถานที่" : language === "zh" ? "第五组: 出行" : "Group 5: Travel"}
-                </a>
+                {NAV_GROUPS.map((item, index) => (
+                  <a
+                    href={surfaceHref(item.id, "/home/", { sourceGroupId: "central", theme })}
+                    className="dropdown-item"
+                    key={item.id}
+                    onClick={() => setSurfaceMenuOpen(false)}
+                  >
+                    <Icon paths={item.icon} /> {text.groupLabels[index]}
+                  </a>
+                ))}
               </div>
             </div>
 
-            <button className={`nav-primary-item ${isActive(["about"]) ? "active" : ""}`} onClick={() => openRoute(onAbout)}><i className="fas fa-circle-info" aria-hidden="true" />{text.aboutNav}</button>
-            <button className={`nav-primary-item ${isActive(["report"]) ? "active" : ""}`} onClick={() => openRoute(onReport)}><i className="fas fa-file-invoice" aria-hidden="true" />{text.reportNav || "Report"}</button>
-            <button className={`nav-primary-item ${isActive(["settings"]) ? "active" : ""}`} onClick={() => openRoute(onSettings)}><i className="fas fa-sliders" aria-hidden="true" />{text.settings}</button>
+            <button className={`nav-primary-item ${isActive(["about"]) ? "active" : ""}`} data-nav-key="about" onClick={() => openRoute(onAbout)}><Icon paths={circleInfoIcon} />{text.aboutNav}</button>
+            <button className={`nav-primary-item ${isActive(["report"]) ? "active" : ""}`} data-nav-key="report" onClick={() => openRoute(onReport)}><Icon paths={fileInvoiceIcon} />{text.reportNav}</button>
+            <button className={`nav-primary-item ${isActive(["settings"]) ? "active" : ""}`} data-nav-key="settings" onClick={() => openRoute(onSettings)}><Icon paths={slidersIcon} />{text.settings}</button>
           </div>
         </div>
         <div className="nav-right">
-          <span className="open-access-badge"><i className="fas fa-door-open" aria-hidden="true" />{language === "th" ? "เข้าเรียนได้ทันที" : language === "zh" ? "无需登录" : "Open Access"}</span>
+          <span className="open-access-badge"><Icon paths={doorOpenIcon} />{text.openAccess}</span>
           
-          <button onClick={onToggleLanguage} className="theme-toggle language-toggle" aria-label="Change Language">
-            <i className="fas fa-language" aria-hidden="true" />
+          <button onClick={onToggleLanguage} className="theme-toggle language-toggle" aria-label={text.languageLabel}>
+            <Icon paths={languageIcon} />
             <span className="control-mini-label">
               {language === "th" ? "TH" : language === "zh" ? "中" : "EN"}
             </span>
           </button>
           
           <button onClick={onToggleTheme} className="theme-toggle" aria-label={theme === "dark" ? text.lightMode : text.darkMode}>
-            <i className={`fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`} aria-hidden="true" />
+            <Icon paths={theme === "dark" ? sunIcon : moonIcon} />
           </button>
           <div className="more-menu-wrap mobile-only">
-            <button className={`more-menu-trigger ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen((current) => !current)} aria-expanded={menuOpen} aria-label={text.menu}>
-              <i className={`fas ${menuOpen ? "fa-xmark" : "fa-ellipsis"}`} aria-hidden="true" />{text.menu}
+            <button aria-controls="central-mobile-navigation" className={`more-menu-trigger ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen((current) => !current)} aria-expanded={menuOpen} aria-label={text.menu}>
+              <Icon paths={menuOpen ? xmarkIcon : ellipsisIcon} />{text.menu}
             </button>
             {dropdownMarkup}
           </div>

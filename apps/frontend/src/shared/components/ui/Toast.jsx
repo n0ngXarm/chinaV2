@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import Icon from "./Icon.jsx";
+import { circleCheckIcon } from "./iconPaths.js";
 
 export default function Toast({ message, visible, onClose }) {
   useEffect(() => {
@@ -12,7 +14,7 @@ export default function Toast({ message, visible, onClose }) {
   return (
     <div className="toast-wrap">
       <div className="toast-content">
-        <i className="fas fa-circle-check" aria-hidden="true" />
+        <Icon paths={circleCheckIcon} />
         <span className="text-sm font-medium">{message}</span>
       </div>
     </div>

@@ -6,6 +6,14 @@ import {
   getUnitCopy,
   getMeaning,
 } from "../../../shared/data/constants.js";
+import Icon from "../../../shared/components/ui/Icon.jsx";
+import {
+  arrowRightIcon,
+  checkIcon,
+  redoIcon,
+  trophyIcon,
+  volumeUpIcon,
+} from "../../../shared/components/ui/iconPaths.js";
 import { shuffle, speakChinese } from "../central.utils.js";
 
 export function UnitCard({ unit, completed, onClick, language }) {
@@ -20,7 +28,7 @@ export function UnitCard({ unit, completed, onClick, language }) {
         </span>
         {completed && (
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-green-500/15">
-            <i className="fas fa-check text-xs text-green-400" aria-hidden="true" />
+            <Icon paths={checkIcon} className="text-xs text-green-400" />
           </span>
         )}
       </div>
@@ -38,7 +46,7 @@ export function UnitCard({ unit, completed, onClick, language }) {
         {unit.vocab.length > 4 && <span className="rounded-lg px-2.5 py-1 text-xs text-muted">+{unit.vocab.length - 4}</span>}
       </div>
       <span className="flex items-center gap-2 text-xs font-medium transition-all group-hover:gap-3" style={{ color: unit.color }}>
-        {text.start} <i className="fas fa-arrow-right text-[10px]" aria-hidden="true" />
+        {text.start} <Icon paths={arrowRightIcon} size="0.7rem" />
       </span>
     </button>
   );
@@ -97,7 +105,7 @@ export function VocabCard({ item, language }) {
             }}
             aria-label={text.playAudio}
           >
-            <i className="fas fa-volume-up text-lg text-muted" aria-hidden="true" />
+            <Icon paths={volumeUpIcon} className="text-lg text-muted" />
           </button>
           <span className="absolute bottom-3 text-[10px] text-muted/60">{text.tapFlip}</span>
         </div>
@@ -167,7 +175,7 @@ export function QuizSection({ unit, onComplete, language }) {
     return (
       <div className="animate-fade-up py-12 text-center">
         <div className={`mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full ${passed ? "bg-green-500/15" : "bg-vermillion/15"}`}>
-          <i className={`fas ${passed ? "fa-trophy text-green-400" : "fa-redo text-vermillion"} text-3xl`} aria-hidden="true" />
+          <Icon paths={passed ? trophyIcon : redoIcon} className={`${passed ? "text-green-400" : "text-vermillion"} text-3xl`} />
         </div>
         <h3 className="mb-2 font-serif text-2xl font-bold">{passed ? text.great : text.keepGoing}</h3>
         <p className="mb-1 text-lg text-gold">
@@ -202,7 +210,7 @@ export function QuizSection({ unit, onComplete, language }) {
         <div className="mb-3 font-serif text-6xl font-black">{question.char}</div>
         <div className="text-sm text-muted">{question.pinyin}</div>
         <button className="speak-btn mt-2 cursor-pointer text-vermillion" onClick={() => speakChinese(question.char)} aria-label={text.playAudio}>
-          <i className="fas fa-volume-up" aria-hidden="true" />
+          <Icon paths={volumeUpIcon} />
         </button>
       </div>
       <p className="mb-4 text-center text-xs text-muted">{text.chooseTranslation}</p>
@@ -235,5 +243,4 @@ export function QuizSection({ unit, onComplete, language }) {
 export function UnitDetail() {
   return null;
 }
-
 

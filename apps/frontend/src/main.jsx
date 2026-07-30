@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "./shared/styles/global.css";
-import "./shared/features/group-portal/group-portal.css";
+import "./shared/styles/runtime.css";
 import SurfaceLoader from "./app/SurfaceLoader.jsx";
 import { getBrowserAdaptiveThreePolicy } from "./shared/lib/adaptive-performance.js";
 

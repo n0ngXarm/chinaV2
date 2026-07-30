@@ -1,3 +1,19 @@
+import {
+  basketShoppingIcon,
+  clockIcon,
+  commentsIcon,
+  houseChimneyIcon,
+  routeIcon,
+} from "../../../components/ui/iconPaths.js";
+
+export const GROUP_MENU = Object.freeze([
+  { id: 1, icon: commentsIcon, label: { th: "กลุ่ม 1: การทักทาย", zh: "第一组: 问候", en: "Group 1: Greetings" } },
+  { id: 2, icon: houseChimneyIcon, label: { th: "กลุ่ม 2: ครอบครัว", zh: "第二组: 家庭", en: "Group 2: Family" } },
+  { id: 3, icon: basketShoppingIcon, label: { th: "กลุ่ม 3: ช้อปปิ้ง", zh: "第三组: 购物", en: "Group 3: Shopping" } },
+  { id: 4, icon: clockIcon, label: { th: "กลุ่ม 4: เวลา", zh: "第四组: 时间", en: "Group 4: Time" } },
+  { id: 5, icon: routeIcon, label: { th: "กลุ่ม 5: เดินทาง", zh: "第五组: 出行", en: "Group 5: Travel" } },
+]);
+
 export const GROUP_META = {
   1: { color: "#d85b47", glyph: "你", visual: "standard", labelTh: "การทักทายและแนะนำตัว", labelZh: "问候与自我介绍", labelEn: "Greetings and Introductions" },
   2: { color: "#c79646", glyph: "家", visual: "standard", labelTh: "ครอบครัวและชีวิตประจำวัน", labelZh: "家庭与日常生活", labelEn: "Family and Daily Life" },
@@ -27,6 +43,12 @@ export const HSK_BOOK_META = {
 
 export const GROUP_TEXT = {
   th: {
+    brandTitle: "华韵学堂",
+    brandSubtitle: "HUAYUN LEARNING HUB",
+    navigation: "การนำทางหลัก",
+    groupMenu: "เปิดเมนูเลือกกลุ่ม",
+    closeGroupMenu: "ปิดเมนูเลือกกลุ่ม",
+    hubLabel: "ศูนย์กลางการเรียนรู้ (Hub)",
     group: "กลุ่ม",
     groupHome: (id) => `กลับหน้าแรกกลุ่ม ${id}`,
     openNow: "เปิดเรียนทันที",
@@ -101,6 +123,12 @@ export const GROUP_TEXT = {
     educationalUnavailable: "ยังไม่มีคำแปลภาษาอังกฤษที่ตรวจสอบกับต้นฉบับแล้ว",
   },
   zh: {
+    brandTitle: "华韵学堂",
+    brandSubtitle: "HUAYUN LEARNING HUB",
+    navigation: "主导航",
+    groupMenu: "打开学习组菜单",
+    closeGroupMenu: "关闭学习组菜单",
+    hubLabel: "学习中心",
     group: "第",
     groupHome: (id) => `返回第 ${id} 组首页`,
     openNow: "立即开始学习",
@@ -175,6 +203,12 @@ export const GROUP_TEXT = {
     educationalUnavailable: "尚无经过原始教材核对的英文翻译",
   },
   en: {
+    brandTitle: "华韵学堂",
+    brandSubtitle: "HUAYUN LEARNING HUB",
+    navigation: "Primary navigation",
+    groupMenu: "Open group menu",
+    closeGroupMenu: "Close group menu",
+    hubLabel: "Learning Hub",
     group: "Group",
     groupHome: (id) => `Back to Group ${id} Home`,
     openNow: "Start Learning",

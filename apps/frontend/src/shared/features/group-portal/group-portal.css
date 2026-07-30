@@ -1,12 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 .group-shell {
   --group-ink: var(--fg);
   --group-muted: var(--muted);
   --group-panel: var(--card);
   --group-line: var(--border);
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
   color: var(--fg);
   background: transparent;
-  font-family: "Space Grotesk", "Noto Sans Thai", system-ui, sans-serif;
+  font-family: var(--font-reading);
   position: relative;
   z-index: 2;
   transition: color 220ms ease, background-color 220ms ease;
@@ -81,6 +87,8 @@
   grid-template-columns: auto minmax(12rem, 1fr) minmax(9rem, 13rem) auto;
   align-items: center;
   gap: 1rem;
+  width: 100%;
+  max-width: 100%;
   min-height: 72px;
   padding: 0.65rem clamp(1rem, 4vw, 4.5rem);
   border-bottom: 1px solid var(--border);
@@ -105,6 +113,7 @@
   align-items: center;
   gap: 0.75rem;
   text-align: left;
+  min-width: 0;
 }
 
 .group-brand-seal {
@@ -115,7 +124,7 @@
   border-radius: 0.5rem;
   color: var(--fg);
   background: var(--accent);
-  font-family: "Noto Serif SC", serif;
+  font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 900;
 }
@@ -130,7 +139,7 @@
 .group-brand strong {
   display: block;
   color: var(--fg);
-  font-family: "Noto Serif SC", "Noto Sans Thai", serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   line-height: 1.15;
 }
@@ -205,6 +214,7 @@
 
 .group-header-actions {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 0.5rem;
 }
@@ -247,6 +257,7 @@
 
 .group-home-button {
   display: flex;
+  min-width: 44px;
   align-items: center;
   gap: 0.45rem;
   padding: 0.55rem 0.9rem;
@@ -266,6 +277,28 @@
   color: var(--fg);
   background: var(--control-hover);
   transform: translateY(-1px);
+}
+
+.group-title-dropdown-wrap {
+  min-width: 0;
+}
+
+.group-title-trigger-btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.group-title-trigger-btn:focus-visible,
+.group-header-actions button:focus-visible,
+.group-title-dropdown-menu .dropdown-item:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--group-accent) 72%, var(--gold));
+  outline-offset: 3px;
+}
+
+.group-title-trigger-btn .ui-icon,
+.group-header-actions .ui-icon {
+  --ui-icon-size: 1rem;
 }
 
 .group-main {
@@ -314,7 +347,7 @@
   gap: 1rem;
   margin: 0;
   color: var(--fg);
-  font-family: "Noto Serif SC", "Noto Sans Thai", serif;
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 4.5rem);
   line-height: 1.08;
 }
@@ -2405,14 +2438,65 @@
 
 @media (max-width: 900px) {
   .group-header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) 44px auto;
     gap: 0.6rem;
   }
 
-  .group-header-title,
   .group-progress-compact,
   .group-access-note {
     display: none;
+  }
+
+  .group-brand {
+    grid-column: 1;
+    overflow: hidden;
+  }
+
+  .group-title-dropdown-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    width: 44px;
+  }
+
+  .group-title-trigger-btn {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--group-accent);
+    background: var(--control-bg);
+  }
+
+  .group-header-title {
+    width: 44px;
+    padding: 0;
+    border: 0;
+  }
+
+  .group-header-title strong {
+    display: none;
+  }
+
+  .group-number {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    place-items: center;
+    font-size: 0;
+  }
+
+  .group-number :is(i, .ui-icon) {
+    --ui-icon-size: 1rem;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .group-header-actions {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .group-hero {
@@ -2516,6 +2600,9 @@
   }
 
   .group-home-button {
+    width: 44px;
+    min-width: 44px;
+    justify-content: center;
     padding: 0.45rem 0.65rem;
     font-size: 0.7rem;
   }
@@ -3034,6 +3121,12 @@
   }
 }
 
+@media (max-width: 360px) {
+  .group-brand > span:last-child {
+    display: none;
+  }
+}
+
 @media (max-width: 350px) {
   .ready-lesson-action {
     font-size: 0;
@@ -3083,6 +3176,17 @@
 
 .group-access-note small {
   font-size: 0.7rem;
+}
+
+@media (max-width: 900px) {
+  .group-number {
+    font-size: 0;
+  }
+
+  .group-number > .ui-icon {
+    --ui-icon-size: 1rem;
+    margin: 0;
+  }
 }
 
 .group-hero-copy > p:not(.group-eyebrow) {
@@ -3711,4 +3815,18 @@
   .speech-practice-privacy > small {
     display: none;
   }
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
 }

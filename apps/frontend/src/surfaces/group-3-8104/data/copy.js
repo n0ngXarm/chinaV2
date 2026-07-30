@@ -1,5 +1,10 @@
 export const COPY = {
   th: {
+    navigation: "การควบคุมหน้า",
+    groupMenu: "เปิดเมนูเลือกกลุ่ม",
+    closeGroupMenu: "ปิดเมนูเลือกกลุ่ม",
+    hubLabel: "ศูนย์กลางการเรียนรู้ (Hub)",
+    routeLabels: { catalog: "สารบัญเรื่อง", preface: "ส่วนหน้าหนังสือ · I", contents: "สารบัญ · II", vocabulary: "คำศัพท์ใหม่ · III", home: "กลุ่ม 03" },
     brand: "โรงละครการอ่าน",
     group: "พื้นที่เฉพาะกลุ่ม 3",
     home: "หน้าเรื่อง",
@@ -102,6 +107,11 @@ export const COPY = {
     visualMemory: "ภาพช่วยจำ",
   },
   zh: {
+    navigation: "页面控制",
+    groupMenu: "打开学习组菜单",
+    closeGroupMenu: "关闭学习组菜单",
+    hubLabel: "学习中心",
+    routeLabels: { catalog: "故事索引", preface: "书前页 · I", contents: "目录 · II", vocabulary: "生词 · III", home: "第 03 组" },
     brand: "互动阅读剧场",
     group: "第 3 组专属空间",
     home: "故事首页",
@@ -204,6 +214,11 @@ export const COPY = {
     visualMemory: "视觉记忆",
   },
   en: {
+    navigation: "Page controls",
+    groupMenu: "Open group menu",
+    closeGroupMenu: "Close group menu",
+    hubLabel: "Learning Hub",
+    routeLabels: { catalog: "Story index", preface: "Front matter · I", contents: "Contents · II", vocabulary: "New words · III", home: "Group 03" },
     brand: "Reading Theatre",
     group: "Group 3 Workspace",
     home: "Story Home",

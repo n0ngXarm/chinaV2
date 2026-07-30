@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import Icon from "../ui/Icon.jsx";
+import { arrowRightIcon, bookOpenIcon, handPointerIcon } from "../ui/iconPaths.js";
 import { getBrowserAdaptiveThreePolicy } from "../../lib/adaptive-performance.js";
 
 function disposeMaterial(material) {
@@ -595,7 +597,7 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
           >
             <div ref={hostRef} className="three-shelf-canvas" />
             <div className="three-shelf-help" aria-hidden="true">
-              <i className="fas fa-hand-pointer" /> {language === "th" ? "แตะหน้าปกเพื่อหยิบหนังสือ" : "点击封面拿起书本"}
+              <Icon paths={handPointerIcon} /> {language === "th" ? "แตะหน้าปกเพื่อหยิบหนังสือ" : "点击封面拿起书本"}
             </div>
             {activeBook && (
               <div className="three-shelf-reading" aria-hidden="true" style={{ "--reading-color": activeBook.color }}>
@@ -648,9 +650,9 @@ export default function ThreeBookshelf({ books, activeId, onSelectBook, language
           <h4>{hoveredId.title}</h4>
           <p>{hoveredId.desc}</p>
           <button className="preview-cta">
-            <i className="fas fa-book-open" aria-hidden="true" />
+            <Icon paths={bookOpenIcon} />
             <span>{language==="th"?"เปิดอ่านเล่มนี้":"打开阅读"}</span>
-            <i className="fas fa-arrow-right" aria-hidden="true" />
+            <Icon paths={arrowRightIcon} />
           </button>
         </div>
       )}

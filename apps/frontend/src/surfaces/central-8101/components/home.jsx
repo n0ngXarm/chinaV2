@@ -8,10 +8,22 @@ import {
   getUnitCopy,
 } from "../../../shared/data/constants.js";
 
-import { ScrollReveal } from "../../../shared/components/ui/index.js";
+import { Icon, ScrollReveal } from "../../../shared/components/ui/index.js";
+import {
+  arrowDownIcon,
+  bookOpenIcon,
+  cubeIcon,
+  doorOpenIcon,
+  fontIcon,
+  graduationCapIcon,
+  layerGroupIcon,
+  thLargeIcon,
+  userGroupIcon,
+} from "../../../shared/components/ui/iconPaths.js";
 import BookGrid from "../../../shared/components/BookGrid.jsx";
 import BookReader from "../../../shared/components/BookReader.jsx";
 import { getBrowserAdaptiveThreePolicy } from "../../../shared/lib/adaptive-performance.js";
+import { surfaceHref } from "../../../shared/lib/surface-url.js";
 
 const ThreeBookshelf = lazy(() => import("../../../shared/components/three/ThreeBookshelf.jsx"));
 
@@ -42,10 +54,10 @@ export function HeroSection({ onStart, language }) {
 
       <div className="flex flex-col items-center gap-4 sm:flex-row">
         <button onClick={onStart} className="group cursor-pointer rounded-xl bg-vermillion px-8 py-3.5 text-sm font-semibold tracking-wide text-parchment shadow-red transition-all duration-300 hover:scale-105 active:scale-95">
-          {text.start} <i className="fas fa-arrow-down ml-2 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+          {text.start} <Icon paths={arrowDownIcon} className="ml-2 transition-transform group-hover:translate-y-0.5" />
         </button>
         <span className="hero-mini-stats">
-          <i className="fas fa-font" aria-hidden="true" />
+          <Icon paths={fontIcon} />
           {text.heroStats}
         </span>
       </div>
@@ -60,10 +72,10 @@ export function HeroSection({ onStart, language }) {
 
 export function FeatureCards({ language }) {
   const features = [
-    { icon: "fa-book-open", title: language === "th" ? "48 บทเรียน" : language === "zh" ? "48 课" : "48 Lessons", desc: language === "th" ? "ครบ HSK 1-3" : language === "zh" ? "覆盖 HSK 1-3" : "Covers HSK 1-3" },
-    { icon: "fa-layer-group", title: language === "th" ? "5 กลุ่ม" : language === "zh" ? "5 组" : "5 Groups", desc: language === "th" ? "ตามสถานการณ์จริง" : language === "zh" ? "按主题分组" : "Thematic groups" },
-    { icon: "fa-graduation-cap", title: "HSK 1—3", desc: language === "th" ? "คำศัพท์ ไวยากรณ์ บทสนทนา" : language === "zh" ? "词汇、语法、对话" : "Vocab, grammar, dialogues" },
-    { icon: "fa-door-open", title: language === "th" ? "เข้าเรียนฟรี" : language === "zh" ? "免费学习" : "Open Access", desc: language === "th" ? "ไม่ต้องสมัคร ไม่ต้องล็อกอิน" : language === "zh" ? "无需注册，无需登录" : "No sign-up, no login" },
+    { icon: bookOpenIcon, title: language === "th" ? "48 บทเรียน" : language === "zh" ? "48 课" : "48 Lessons", desc: language === "th" ? "ครบ HSK 1-3" : language === "zh" ? "覆盖 HSK 1-3" : "Covers HSK 1-3" },
+    { icon: layerGroupIcon, title: language === "th" ? "5 กลุ่ม" : language === "zh" ? "5 组" : "5 Groups", desc: language === "th" ? "ตามสถานการณ์จริง" : language === "zh" ? "按主题分组" : "Thematic groups" },
+    { icon: graduationCapIcon, title: "HSK 1—3", desc: language === "th" ? "คำศัพท์ ไวยากรณ์ บทสนทนา" : language === "zh" ? "词汇、语法、对话" : "Vocab, grammar, dialogues" },
+    { icon: doorOpenIcon, title: language === "th" ? "เข้าเรียนฟรี" : language === "zh" ? "免费学习" : "Open Access", desc: language === "th" ? "ไม่ต้องสมัคร ไม่ต้องล็อกอิน" : language === "zh" ? "无需注册，无需登录" : "No sign-up, no login" },
   ];
 
   return (
@@ -72,7 +84,7 @@ export function FeatureCards({ language }) {
         {features.map((f, i) => (
           <ScrollReveal key={f.title} animation="animate-fade-up" delay={i * 100}>
             <div className="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-6 text-center backdrop-blur-sm transition-all duration-300 hover:border-white/15 hover:bg-white/[0.06]">
-              <i className={`fas ${f.icon} mb-3 text-2xl text-vermillion`} aria-hidden="true" />
+              <Icon paths={f.icon} className="mb-3 text-2xl text-vermillion" />
               <div className="text-base font-bold">{f.title}</div>
               <div className="mt-1 text-xs leading-relaxed text-muted/80">{f.desc}</div>
             </div>
@@ -152,13 +164,16 @@ export function LearningBoard({ language, theme, dashboard, lessons, onSelectUni
         onStart: () => onSelectUnit(unit.id),
         onSelectLesson: (item) => {
           const groupIdNum = Number(item.groupId.replace("group-", ""));
-          const cleanPath = `/home/${item.bookId.toLowerCase()}/lesson-${item.lessonNumber}/?theme=${theme}`;
+          const cleanPath = `/home/${item.bookId.toLowerCase()}/lesson-${item.lessonNumber}/`;
           if (import.meta.env.DEV) {
             const targetPort = 8101 + groupIdNum;
             alert(`[Local Dev] ระบบจริงจะนำทางตรงเข้าสู่บทเรียน: HSK ${item.lessonNumber} ที่พอร์ต ${targetPort}\n(ในโหมดพัฒนา กรุณาสตาร์ท VITE_GROUP_ID=${groupIdNum} ใน Terminal)`);
             return;
           }
-          window.location.href = `/group${groupIdNum}${cleanPath}`;
+          window.location.href = surfaceHref(groupIdNum, cleanPath, {
+            sourceGroupId: "central",
+            theme,
+          });
         }
       };
     });
@@ -233,7 +248,7 @@ export function LearningBoard({ language, theme, dashboard, lessons, onSelectUni
               disabled={!threePolicy.allowDecorativeWebGL}
               title={language === "th" ? "มุมมอง 3D" : "3D 视图"}
             >
-              <i className="fas fa-cube" aria-hidden="true" />
+              <Icon paths={cubeIcon} />
             </button>
             <button
               type="button"
@@ -242,7 +257,7 @@ export function LearningBoard({ language, theme, dashboard, lessons, onSelectUni
               onClick={() => setViewMode("grid")}
               title={language === "th" ? "มุมมองกริด" : "网格视图"}
             >
-              <i className="fas fa-th-large" aria-hidden="true" />
+              <Icon paths={thLargeIcon} />
             </button>
           </div>
         </div>
@@ -308,10 +323,10 @@ export function StatsBar({ dashboard, projectGroups, language }) {
     ? projectGroups.reduce((sum, group) => sum + (group.lesson_count ?? 0), 0)
     : 48;
   const stats = [
-    { label: text.statUnits, value: summary.total_groups ?? 5, icon: "fa-layer-group", color: "var(--accent)", detail: language === "th" ? "กลุ่มการเรียนรู้" : language === "zh" ? "学习组" : "Learning groups" },
-    { label: text.statVocab, value: totalContent, icon: "fa-book-open", color: "var(--gold)", detail: language === "th" ? "บทเรียนทั้งหมด" : language === "zh" ? "总课程数" : "Total lessons" },
-    { label: "HSK", value: "1—3", icon: "fa-graduation-cap", color: "#5BA8C8", detail: language === "th" ? "ระดับภาษา" : language === "zh" ? "语言等级" : "Language levels" },
-    { label: text.statSpeech, value: memberTotal, icon: "fa-user-group", color: "#E8726C", detail: language === "th" ? "สมาชิกโครงการ" : language === "zh" ? "项目成员" : "Project members" },
+    { label: text.statUnits, value: summary.total_groups ?? 5, icon: layerGroupIcon, color: "var(--accent)", detail: language === "th" ? "กลุ่มการเรียนรู้" : language === "zh" ? "学习组" : "Learning groups" },
+    { label: text.statVocab, value: totalContent, icon: bookOpenIcon, color: "var(--gold)", detail: language === "th" ? "บทเรียนทั้งหมด" : language === "zh" ? "总课程数" : "Total lessons" },
+    { label: "HSK", value: "1—3", icon: graduationCapIcon, color: "#5BA8C8", detail: language === "th" ? "ระดับภาษา" : language === "zh" ? "语言等级" : "Language levels" },
+    { label: text.statSpeech, value: memberTotal, icon: userGroupIcon, color: "#E8726C", detail: language === "th" ? "สมาชิกโครงการ" : language === "zh" ? "项目成员" : "Project members" },
   ];
 
   return (
@@ -324,7 +339,7 @@ export function StatsBar({ dashboard, projectGroups, language }) {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="stat-card text-center">
-            <i className={`fas ${stat.icon} mb-2 text-lg`} style={{ color: stat.color }} aria-hidden="true" />
+            <Icon paths={stat.icon} className="mb-2 text-lg" style={{ color: stat.color }} />
             <div className="mb-1 font-serif text-2xl font-bold">{stat.value}</div>
             <div className="text-xs text-muted">{stat.label}</div>
             <div className="mt-1 text-[9px] leading-tight text-muted/60">{stat.detail}</div>

@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 
+import Icon from "../../../components/ui/Icon.jsx";
+import {
+  eyeSlashIcon,
+  microphoneIcon,
+  microphoneLinesIcon,
+  shieldHalvedIcon,
+  volumeHighIcon,
+  waveSquareIcon,
+} from "../../../components/ui/iconPaths.js";
 import { surfaceAssetPath } from "../../../lib/surface-url.js";
 import { SPEECH_BATTLE_COPY } from "../data/speech-battle-copy.js";
 import {
@@ -211,7 +220,7 @@ export function SpeechBattle({ lesson, language }) {
           <span>{text.kicker}</span>
           <h2 id="speech-practice-title">{text.introTitle}</h2>
         </div>
-        <p><i className="fas fa-shield-halved" aria-hidden="true" />{text.maxAttempts}</p>
+        <p><Icon paths={shieldHalvedIcon} />{text.maxAttempts}</p>
       </header>
 
       {state.phase === SPEECH_PHASE.INTRO && (
@@ -223,7 +232,7 @@ export function SpeechBattle({ lesson, language }) {
           <div className="speech-practice-intro-copy">
             <p>{text.introBody}</p>
             <aside>
-              <strong><i className="fas fa-microphone-lines" aria-hidden="true" />{text.privacy}</strong>
+              <strong><Icon paths={microphoneLinesIcon} />{text.privacy}</strong>
               <span>{text.privacyBody}</span>
             </aside>
             {!speechRecognitionAvailable && <p className="speech-practice-notice" role="status">{text.unsupported}</p>}
@@ -272,12 +281,12 @@ export function SpeechBattle({ lesson, language }) {
               <article>
                 <img src={assets.mentor} alt={text.mentor} width="1024" height="1024" loading="lazy" decoding="async" />
                 <div><span>{text.prompt}</span><strong>{challenge.prompt.hanzi}</strong><small>{challenge.prompt.pinyin}</small></div>
-                <button type="button" onClick={() => speak(challenge.prompt.hanzi)} aria-label={text.replay}><i className="fas fa-volume-high" aria-hidden="true" /></button>
+                <button type="button" onClick={() => speak(challenge.prompt.hanzi)} aria-label={text.replay}><Icon paths={volumeHighIcon} /></button>
               </article>
               <article className="is-learner">
                 <img src={assets.learner} alt={text.learner} width="1024" height="1024" loading="lazy" decoding="async" />
                 <div><span>{text.target}</span><strong>{challenge.target.hanzi}</strong><small>{challenge.target.pinyin}</small><p>{challenge.target.translation}</p></div>
-                <button type="button" onClick={() => speak(challenge.target.hanzi)} aria-label={text.replay}><i className="fas fa-volume-high" aria-hidden="true" /></button>
+                <button type="button" onClick={() => speak(challenge.target.hanzi)} aria-label={text.replay}><Icon paths={volumeHighIcon} /></button>
               </article>
             </div>
 
@@ -297,13 +306,13 @@ export function SpeechBattle({ lesson, language }) {
                   onClick={startListening}
                   disabled={!speechRecognitionAvailable}
                 >
-                  <i className="fas fa-microphone" aria-hidden="true" />
+                  <Icon paths={microphoneIcon} />
                   <span>{text.listen}<small>{state.attempts + 1} / {SPEECH_MAX_ATTEMPTS} {text.attempt}</small></span>
                 </button>
               )}
               {state.phase === SPEECH_PHASE.LISTENING && (
                 <div className="speech-listening" role="status">
-                  <i className="fas fa-wave-square" aria-hidden="true" />
+                  <Icon paths={waveSquareIcon} />
                   <strong>{text.listening}</strong>
                 </div>
               )}
@@ -337,7 +346,7 @@ export function SpeechBattle({ lesson, language }) {
       )}
 
       <footer className="speech-practice-privacy">
-        <i className="fas fa-eye-slash" aria-hidden="true" />
+        <Icon paths={eyeSlashIcon} />
         <span><strong>{text.privacy}</strong>{text.privacyBody}</span>
         {state.phase !== SPEECH_PHASE.DEMO && <small>{SPEECH_PASS_SCORE} / 100</small>}
       </footer>

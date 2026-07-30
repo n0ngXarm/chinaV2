@@ -1,0 +1,779 @@
+{
+  "北京": {
+    "pinyin": "Běijīng",
+    "translation": "ปักกิ่ง",
+    "locked": true
+  },
+  "上海": {
+    "pinyin": "Shànghǎi",
+    "translation": "เซี่ยงไฮ้",
+    "locked": true
+  },
+  "重庆": {
+    "pinyin": "Chóngqìng",
+    "translation": "ฉงชิ่ง",
+    "locked": true
+  },
+  "คำจีน": {
+    "pinyin": "พินอิน",
+    "translation": "คำแปล",
+    "locked": true
+  },
+  "爱心": {
+    "pinyin": "àixīn",
+    "translation": "\"ความรักความเมตตา",
+    "locked": true
+  },
+  "安排": {
+    "pinyin": "ānpái",
+    "translation": "\"จัดการ",
+    "locked": true
+  },
+  "安装": {
+    "pinyin": "ānzhuāng",
+    "translation": "\"ติดตั้ง\"",
+    "locked": true
+  },
+  "按": {
+    "pinyin": "àn",
+    "translation": "\"กด",
+    "locked": true
+  },
+  "按照": {
+    "pinyin": "ànzhào",
+    "translation": "\"ตามที่",
+    "locked": true
+  },
+  "把 (介)": {
+    "pinyin": "bǎ",
+    "translation": "\"(คำบุพบท) นำ",
+    "locked": true
+  },
+  "把 (量)": {
+    "pinyin": "bǎ",
+    "translation": "\"(ลักษณนาม) ด้าม",
+    "locked": true
+  },
+  "把握": {
+    "pinyin": "bǎwò",
+    "translation": "\"การจับ",
+    "locked": true
+  },
+  "白 (副)": {
+    "pinyin": "bái",
+    "translation": "\"(คำวิเศษณ์) เปล่าประโยชน์",
+    "locked": true
+  },
+  "白菜": {
+    "pinyin": "báicài",
+    "translation": "\"ผักกาดขาว\"",
+    "locked": true
+  },
+  "班级": {
+    "pinyin": "bānjí",
+    "translation": "\"ชั้นเรียน (กลุ่มนักเรียน)\"",
+    "locked": true
+  },
+  "搬": {
+    "pinyin": "bān",
+    "translation": "\"ย้าย",
+    "locked": true
+  },
+  "搬家": {
+    "pinyin": "bānjiā",
+    "translation": "\"ย้ายบ้าน\"",
+    "locked": true
+  },
+  "板": {
+    "pinyin": "bǎn",
+    "translation": "\"แผ่นกระดาน",
+    "locked": true
+  },
+  "办理": {
+    "pinyin": "bànlǐ",
+    "translation": "\"จัดการ",
+    "locked": true
+  },
+  "保": {
+    "pinyin": "bǎo",
+    "translation": "\"ปกป้อง",
+    "locked": true
+  },
+  "保安": {
+    "pinyin": "bǎo'ān",
+    "translation": "\"พนักงานรักษาความปลอดภัย",
+    "locked": true
+  },
+  "保持": {
+    "pinyin": "bǎochí",
+    "translation": "\"รักษา (ให้คงอยู่)",
+    "locked": true
+  },
+  "保存": {
+    "pinyin": "bǎocún",
+    "translation": "\"เก็บรักษา",
+    "locked": true
+  },
+  "保护": {
+    "pinyin": "bǎohù",
+    "translation": "\"ปกป้อง",
+    "locked": true
+  },
+  "保留": {
+    "pinyin": "bǎoliú",
+    "translation": "\"สงวนไว้",
+    "locked": true
+  },
+  "保险": {
+    "pinyin": "bǎoxiǎn",
+    "translation": "\"ประกันภัย",
+    "locked": true
+  },
+  "保证": {
+    "pinyin": "bǎozhèng",
+    "translation": "\"รับประกัน",
+    "locked": true
+  },
+  "报": {
+    "pinyin": "bào",
+    "translation": "\"รายงาน",
+    "locked": true
+  },
+  "报到": {
+    "pinyin": "bàodào",
+    "translation": "\"รายงานตัว",
+    "locked": true
+  },
+  "报道": {
+    "pinyin": "bàodào",
+    "translation": "\"รายงานข่าว",
+    "locked": true
+  },
+  "报告": {
+    "pinyin": "bàogào",
+    "translation": "\"รายงาน",
+    "locked": true
+  },
+  "背 (动)": {
+    "pinyin": "bèi",
+    "translation": "\"(คำกริยา) ท่องจำ",
+    "locked": true
+  },
+  "北部": {
+    "pinyin": "běibù",
+    "translation": "\"ภาคเหนือ",
+    "locked": true
+  },
+  "背 (名)": {
+    "pinyin": "bèi",
+    "translation": "\"(คำนาม) หลัง (ของร่างกาย)",
+    "locked": true
+  },
+  "背后": {
+    "pinyin": "bèihòu",
+    "translation": "\"ด้านหลัง",
+    "locked": true
+  },
+  "被": {
+    "pinyin": "bèi",
+    "translation": "\"ถูกกระทำ (โครงสร้าง passive)\"",
+    "locked": true
+  },
+  "被子": {
+    "pinyin": "bèizi",
+    "translation": "\"ผ้าห่ม",
+    "locked": true
+  },
+  "本来": {
+    "pinyin": "běnlái",
+    "translation": "\"เดิมที",
+    "locked": true
+  },
+  "本领": {
+    "pinyin": "běnlǐng",
+    "translation": "\"ความสามารถ",
+    "locked": true
+  },
+  "本事": {
+    "pinyin": "běnshi",
+    "translation": "\"ความสามารถ",
+    "locked": true
+  },
+  "比较": {
+    "pinyin": "bǐjiào",
+    "translation": "\"เปรียบเทียบ",
+    "locked": true
+  },
+  "比例": {
+    "pinyin": "bǐlì",
+    "translation": "\"สัดส่วน",
+    "locked": true
+  },
+  "比赛": {
+    "pinyin": "bǐsài",
+    "translation": "\"การแข่งขัน",
+    "locked": true
+  },
+  "必然": {
+    "pinyin": "bìrán",
+    "translation": "\"อย่างแน่นอน",
+    "locked": true
+  },
+  "必要": {
+    "pinyin": "bìyào",
+    "translation": "\"จำเป็น",
+    "locked": true
+  },
+  "变化": {
+    "pinyin": "biànhuà",
+    "translation": "\"การเปลี่ยนแปลง",
+    "locked": true
+  },
+  "变为": {
+    "pinyin": "biànwéi",
+    "translation": "\"กลายเป็น",
+    "locked": true
+  },
+  "标题": {
+    "pinyin": "biāotí",
+    "translation": "\"หัวข้อ",
+    "locked": true
+  },
+  "标准": {
+    "pinyin": "biāozhǔn",
+    "translation": "\"มาตรฐาน",
+    "locked": true
+  },
+  "表达": {
+    "pinyin": "biǎodá",
+    "translation": "\"แสดงออก (ความคิด",
+    "locked": true
+  },
+  "表格": {
+    "pinyin": "biǎogé",
+    "translation": "\"ตาราง",
+    "locked": true
+  },
+  "表面": {
+    "pinyin": "biǎomiàn",
+    "translation": "\"พื้นผิว",
+    "locked": true
+  },
+  "表明": {
+    "pinyin": "biǎomíng",
+    "translation": "\"แสดงให้เห็นชัด",
+    "locked": true
+  },
+  "表现": {
+    "pinyin": "biǎoxiàn",
+    "translation": "\"พฤติกรรม",
+    "locked": true
+  },
+  "表演": {
+    "pinyin": "biǎoyǎn",
+    "translation": "\"แสดง (ละคร",
+    "locked": true
+  },
+  "并": {
+    "pinyin": "bìng",
+    "translation": "\"และ",
+    "locked": true
+  },
+  "并且": {
+    "pinyin": "bìngqiě",
+    "translation": "\"อีกทั้ง",
+    "locked": true
+  },
+  "播出": {
+    "pinyin": "bōchū",
+    "translation": "\"ออกอากาศ (ทางทีวี",
+    "locked": true
+  },
+  "播放": {
+    "pinyin": "bōfàng",
+    "translation": "\"เปิด (เล่นวิดีโอ",
+    "locked": true
+  },
+  "不必": {
+    "pinyin": "búbì",
+    "translation": "\"ไม่จำเป็นต้อง\"",
+    "locked": true
+  },
+  "不断": {
+    "pinyin": "búduàn",
+    "translation": "\"อย่างต่อเนื่อง",
+    "locked": true
+  },
+  "不论": {
+    "pinyin": "búlùn",
+    "translation": "\"ไม่ว่า",
+    "locked": true
+  },
+  "补": {
+    "pinyin": "bǔ",
+    "translation": "\"เสริม",
+    "locked": true
+  },
+  "补充": {
+    "pinyin": "bǔchōng",
+    "translation": "\"เสริม",
+    "locked": true
+  },
+  "不安": {
+    "pinyin": "bù'ān",
+    "translation": "\"ไม่สบายใจ",
+    "locked": true
+  },
+  "不得不": {
+    "pinyin": "bùdébù",
+    "translation": "\"จำเป็นต้อง",
+    "locked": true
+  },
+  "不光": {
+    "pinyin": "bùguāng",
+    "translation": "\"ไม่เพียงแต่\"",
+    "locked": true
+  },
+  "不仅": {
+    "pinyin": "bùjǐn",
+    "translation": "\"ไม่เพียงแต่...เท่านั้น\"",
+    "locked": true
+  },
+  "布": {
+    "pinyin": "bù",
+    "translation": "\"ผ้า\"",
+    "locked": true
+  },
+  "步": {
+    "pinyin": "bù",
+    "translation": "\"ก้าว",
+    "locked": true
+  },
+  "部": {
+    "pinyin": "bù",
+    "translation": "\"แผนก",
+    "locked": true
+  },
+  "部门": {
+    "pinyin": "bùmén",
+    "translation": "\"แผนก",
+    "locked": true
+  },
+  "部长": {
+    "pinyin": "bùzhǎng",
+    "translation": "\"รัฐมนตรี",
+    "locked": true
+  },
+  "才能": {
+    "pinyin": "cáinéng",
+    "translation": "\"พรสวรรค์",
+    "locked": true
+  },
+  "采取": {
+    "pinyin": "cǎiqǔ",
+    "translation": "\"ใช้ (มาตรการ)",
+    "locked": true
+  },
+  "采用": {
+    "pinyin": "cǎiyòng",
+    "translation": "\"นำมาใช้",
+    "locked": true
+  },
+  "彩色": {
+    "pinyin": "cǎisè",
+    "translation": "\"สีสัน",
+    "locked": true
+  },
+  "曾经": {
+    "pinyin": "céngjīng",
+    "translation": "\"เคย\"",
+    "locked": true
+  },
+  "产生": {
+    "pinyin": "chǎnshēng",
+    "translation": "\"เกิดขึ้น",
+    "locked": true
+  },
+  "长城": {
+    "pinyin": "Chángchéng",
+    "translation": "\"กำแพงเมืองจีน\"",
+    "locked": true
+  },
+  "长处": {
+    "pinyin": "chángchù",
+    "translation": "\"จุดแข็ง",
+    "locked": true
+  },
+  "长期": {
+    "pinyin": "chángqī",
+    "translation": "\"ระยะยาว\"",
+    "locked": true
+  },
+  "厂": {
+    "pinyin": "chǎng",
+    "translation": "\"โรงงาน\"",
+    "locked": true
+  },
+  "场合": {
+    "pinyin": "chǎnghé",
+    "translation": "\"โอกาส",
+    "locked": true
+  },
+  "场所": {
+    "pinyin": "chǎngsuǒ",
+    "translation": "\"สถานที่",
+    "locked": true
+  },
+  "超级": {
+    "pinyin": "chāojí",
+    "translation": "\"สุดยอด",
+    "locked": true
+  },
+  "朝": {
+    "pinyin": "cháo",
+    "translation": "\"หันหน้าไปทาง",
+    "locked": true
+  },
+  "吵": {
+    "pinyin": "chǎo",
+    "translation": "\"เสียงดัง",
+    "locked": true
+  },
+  "吵架": {
+    "pinyin": "chǎojià",
+    "translation": "\"ทะเลาะกัน",
+    "locked": true
+  },
+  "衬衫": {
+    "pinyin": "chènshān",
+    "translation": "\"เสื้อเชิ้ต\"",
+    "locked": true
+  },
+  "衬衣": {
+    "pinyin": "chènyī",
+    "translation": "\"เสื้อเชิ้ต",
+    "locked": true
+  },
+  "称为": {
+    "pinyin": "chēngwéi",
+    "translation": "\"ถูกเรียกว่า",
+    "locked": true
+  },
+  "成功": {
+    "pinyin": "chénggōng",
+    "translation": "\"ความสำเร็จ",
+    "locked": true
+  },
+  "成果": {
+    "pinyin": "chéngguǒ",
+    "translation": "\"ผลสำเร็จ",
+    "locked": true
+  },
+  "成就": {
+    "pinyin": "chéngjiù",
+    "translation": "\"ความสำเร็จ",
+    "locked": true
+  },
+  "成立": {
+    "pinyin": "chénglì",
+    "translation": "\"ก่อตั้ง",
+    "locked": true
+  },
+  "成熟": {
+    "pinyin": "chéngshú",
+    "translation": "\"เติบโตเต็มที่",
+    "locked": true
+  },
+  "成员": {
+    "pinyin": "chéngyuán",
+    "translation": "\"สมาชิก\"",
+    "locked": true
+  },
+  "成长": {
+    "pinyin": "chéngzhǎng",
+    "translation": "\"เติบโต",
+    "locked": true
+  },
+  "城": {
+    "pinyin": "chéng",
+    "translation": "\"เมือง",
+    "locked": true
+  },
+  "城市": {
+    "pinyin": "chéngshì",
+    "translation": "\"เมือง",
+    "locked": true
+  },
+  "程度": {
+    "pinyin": "chéngdù",
+    "translation": "\"ระดับ",
+    "locked": true
+  },
+  "持续": {
+    "pinyin": "chíxù",
+    "translation": "\"ต่อเนื่อง",
+    "locked": true
+  },
+  "充满": {
+    "pinyin": "chōngmǎn",
+    "translation": "\"เต็มไปด้วย",
+    "locked": true
+  },
+  "重": {
+    "pinyin": "zhòng",
+    "translation": "\"หนัก",
+    "locked": true
+  },
+  "初": {
+    "pinyin": "chū",
+    "translation": "\"แรก",
+    "locked": true
+  },
+  "初(初一)": {
+    "pinyin": "chū (chūyī)",
+    "translation": "\"ชั้นปีแรก (เช่น ม.1)\"",
+    "locked": true
+  },
+  "初步": {
+    "pinyin": "chūbù",
+    "translation": "\"เบื้องต้น",
+    "locked": true
+  },
+  "初级": {
+    "pinyin": "chūjí",
+    "translation": "\"ระดับต้น",
+    "locked": true
+  },
+  "初中": {
+    "pinyin": "chūzhōng",
+    "translation": "\"โรงเรียนมัธยมต้น\"",
+    "locked": true
+  },
+  "除了": {
+    "pinyin": "chúle",
+    "translation": "\"นอกจาก\"",
+    "locked": true
+  },
+  "处理": {
+    "pinyin": "chǔlǐ",
+    "translation": "\"จัดการ",
+    "locked": true
+  },
+  "传": {
+    "pinyin": "chuán",
+    "translation": "\"ส่งต่อ",
+    "locked": true
+  },
+  "传播": {
+    "pinyin": "chuánbō",
+    "translation": "\"เผยแพร่",
+    "locked": true
+  },
+  "传来": {
+    "pinyin": "chuánlái",
+    "translation": "\"(เสียง) แว่วมา",
+    "locked": true
+  },
+  "传说": {
+    "pinyin": "chuánshuō",
+    "translation": "\"ตำนาน",
+    "locked": true
+  },
+  "创新": {
+    "pinyin": "chuàngxīn",
+    "translation": "\"นวัตกรรม",
+    "locked": true
+  },
+  "创业": {
+    "pinyin": "chuàngyè",
+    "translation": "\"การเป็นผู้ประกอบการ",
+    "locked": true
+  },
+  "创造": {
+    "pinyin": "chuàngzào",
+    "translation": "\"สร้างสรรค์",
+    "locked": true
+  },
+  "创作": {
+    "pinyin": "chuàngzuò",
+    "translation": "\"การสร้างสรรค์ผลงาน (ศิลปะ)",
+    "locked": true
+  },
+  "从来": {
+    "pinyin": "cónglái",
+    "translation": "\"แต่ไหนแต่ไร",
+    "locked": true
+  },
+  "从前": {
+    "pinyin": "cóngqián",
+    "translation": "\"เมื่อก่อน",
+    "locked": true
+  },
+  "从事": {
+    "pinyin": "cóngshì",
+    "translation": "\"ประกอบอาชีพ",
+    "locked": true
+  },
+  "村": {
+    "pinyin": "cūn",
+    "translation": "\"หมู่บ้าน\"",
+    "locked": true
+  },
+  "存": {
+    "pinyin": "cún",
+    "translation": "\"เก็บ",
+    "locked": true
+  },
+  "存在": {
+    "pinyin": "cúnzài",
+    "translation": "\"การมีอยู่",
+    "locked": true
+  },
+  "错误": {
+    "pinyin": "cuòwù",
+    "translation": "\"ข้อผิดพลาด",
+    "locked": true
+  },
+  "达到": {
+    "pinyin": "dádào",
+    "translation": "\"บรรลุ",
+    "locked": true
+  },
+  "打破": {
+    "pinyin": "dǎpò",
+    "translation": "\"ทำลาย",
+    "locked": true
+  },
+  "打听": {
+    "pinyin": "dǎting",
+    "translation": "\"สอบถาม",
+    "locked": true
+  },
+  "大概": {
+    "pinyin": "dàgài",
+    "translation": "\"ประมาณ",
+    "locked": true
+  },
+  "大使馆": {
+    "pinyin": "dàshǐguǎn",
+    "translation": "\"สถานทูต\"",
+    "locked": true
+  },
+  "大约": {
+    "pinyin": "dàyuē",
+    "translation": "\"ประมาณ",
+    "locked": true
+  },
+  "大夫": {
+    "pinyin": "dàifu",
+    "translation": "\"หมอ",
+    "locked": true
+  },
+  "代": {
+    "pinyin": "dài",
+    "translation": "\"แทน",
+    "locked": true
+  },
+  "代表": {
+    "pinyin": "dàibiǎo",
+    "translation": "\"ตัวแทน",
+    "locked": true
+  },
+  "代表团": {
+    "pinyin": "dàibiǎotuán",
+    "translation": "\"คณะผู้แทน\"",
+    "locked": true
+  },
+  "带动": {
+    "pinyin": "dàidòng",
+    "translation": "\"ขับเคลื่อน",
+    "locked": true
+  },
+  "带领": {
+    "pinyin": "dàilǐng",
+    "translation": "\"นำ",
+    "locked": true
+  },
+  "单元": {
+    "pinyin": "dānyuán",
+    "translation": "\"บทเรียน",
+    "locked": true
+  },
+  "当初": {
+    "pinyin": "dāngchū",
+    "translation": "\"ตอนแรก",
+    "locked": true
+  },
+  "当地": {
+    "pinyin": "dāngdì",
+    "translation": "\"ท้องถิ่น",
+    "locked": true
+  },
+  "当然": {
+    "pinyin": "dāngrán",
+    "translation": "\"แน่นอน\"",
+    "locked": true
+  },
+  "当中": {
+    "pinyin": "dāngzhōng",
+    "translation": "\"ท่ามกลาง",
+    "locked": true
+  },
+  "刀": {
+    "pinyin": "dāo",
+    "translation": "\"มีด\"",
+    "locked": true
+  },
+  "导演": {
+    "pinyin": "dǎoyǎn",
+    "translation": "\"ผู้กำกับ (ภาพยนตร์)\"",
+    "locked": true
+  },
+  "到达": {
+    "pinyin": "dàodá",
+    "translation": "\"เดินทางถึง",
+    "locked": true
+  },
+  "到底": {
+    "pinyin": "dàodǐ",
+    "translation": "\"ตกลงว่า...กันแน่",
+    "locked": true
+  },
+  "得分": {
+    "pinyin": "défēn",
+    "translation": "\"ได้คะแนน",
+    "locked": true
+  },
+  "等待": {
+    "pinyin": "děngdài",
+    "translation": "\"รอคอย\"",
+    "locked": true
+  },
+  "底下": {
+    "pinyin": "dǐxia",
+    "translation": "\"ข้างใต้",
+    "locked": true
+  },
+  "地区": {
+    "pinyin": "dìqū",
+    "translation": "\"พื้นที่",
+    "locked": true
+  },
+  "电视剧": {
+    "pinyin": "diànshìjù",
+    "translation": "\"ละครโทรทัศน์",
+    "locked": true
+  },
+  "电视台": {
+    "pinyin": "diànshìtái",
+    "translation": "\"สถานีโทรทัศน์\"",
+    "locked": true
+  },
+  "成都": {
+    "pinyin": "Chéngdū",
+    "translation": "เฉิงตู",
+    "category": "ชื่อเมือง",
+    "notes": "เมืองหลวงมณฑลเสฉวน",
+    "locked": true
+  }
+}
