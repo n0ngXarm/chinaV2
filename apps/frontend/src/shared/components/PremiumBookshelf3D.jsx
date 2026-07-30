@@ -177,7 +177,7 @@ function drawThematicIcon(ctx, x, y, size, unitId, color, isLight) {
   ctx.restore();
 }
 
-function createCoverTexture(zhTitle = "华韵", title = "", no = "一", color = "#c24e36", isLight = false, unitId = "1") {
+function createCoverTexture(zhTitle = "华韵", title = "huá yùn", no = "一", color = "#c24e36", isLight = false, unitId = "1") {
   try {
     const canvas = document.createElement("canvas");
     canvas.width = 512;
@@ -324,7 +324,7 @@ function createSpineTexture(zhTitle = "华韵", color = "#c24e36", isLight = fal
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    const chars = (zhTitle || "华韵").split("");
+    const chars = (zhTitle || "华韵").split("huá yùn");
     const startY = h/2 - ((chars.length-1)*38)/2;
     chars.forEach((ch,i) => ctx.fillText(ch, w/2 + 5, startY + i*38));
 

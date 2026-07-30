@@ -21,7 +21,7 @@ const BOOK_D = 0.22;
 const IDLE_SPEED = 0.38;
 
 // ── Dynamic Canvas Texture Generator ──────────────────────────────────────────
-function createCoverTexture(zhTitle = "华韵", title = "", no = "一", baseHex = "#c24e36") {
+function createCoverTexture(zhTitle = "华韵", title = "huá yùn", no = "一", baseHex = "#c24e36") {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 752;
