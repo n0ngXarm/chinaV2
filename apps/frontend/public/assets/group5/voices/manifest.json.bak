@@ -1,0 +1,163 @@
+{
+  "generator": "edge-tts 7.2.8",
+  "profiles": {
+    "白佳月": {
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "陈天中": {
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "王一飞": {
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "王一雪": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "刘明": {
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    },
+    "杨同乐": {
+      "voice": "zh-CN-YunyangNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz"
+    }
+  },
+  "files": [
+    {
+      "file": "hsk2-l13-01.mp3",
+      "speaker": "白佳月",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "时间过得真快啊！新年就要到了。",
+      "bytes": 24624
+    },
+    {
+      "file": "hsk2-l13-02.mp3",
+      "speaker": "陈天中",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这一年王老师教我们中文，每天工作都很累。",
+      "bytes": 29664
+    },
+    {
+      "file": "hsk2-l13-03.mp3",
+      "speaker": "白佳月",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "是啊。她教得很好。因为她，我们都非常爱上中文课。",
+      "bytes": 37872
+    },
+    {
+      "file": "hsk2-l13-04.mp3",
+      "speaker": "陈天中",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我们给她准备个新年礼物吧。你觉得送给她什么好呢？",
+      "bytes": 36576
+    },
+    {
+      "file": "hsk2-l13-05.mp3",
+      "speaker": "白佳月",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "王老师喜欢花，就送给她花吧。",
+      "bytes": 21744
+    },
+    {
+      "file": "hsk2-l13-06.mp3",
+      "speaker": "陈天中",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "那我们去花店看看，现在买花的人多，希望花店还有漂亮的花。",
+      "bytes": 38304
+    },
+    {
+      "file": "hsk2-l14-01.mp3",
+      "speaker": "王一飞",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "姐，今年春节你回学校吗？",
+      "bytes": 21312
+    },
+    {
+      "file": "hsk2-l14-02.mp3",
+      "speaker": "王一雪",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我不回去了。我想留在这里过年。",
+      "bytes": 22896
+    },
+    {
+      "file": "hsk2-l14-03.mp3",
+      "speaker": "王一飞",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "留在这儿？一个人过年多没意思啊！",
+      "bytes": 27648
+    },
+    {
+      "file": "hsk2-l14-04.mp3",
+      "speaker": "王一雪",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没关系，刘明和杨同乐也留在这里，我们决定一起过年。",
+      "bytes": 35712
+    },
+    {
+      "file": "hsk2-l14-05.mp3",
+      "speaker": "王一飞",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "太好了！那你们打算做什么？",
+      "bytes": 23760
+    },
+    {
+      "file": "hsk2-l14-06.mp3",
+      "speaker": "王一雪",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我们打算一起包饺子。你看，我买回来很多肉和白菜，桌子上也放着包饺子的工具呢。",
+      "bytes": 51120
+    },
+    {
+      "file": "hsk2-l15-01.mp3",
+      "speaker": "刘明",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "杨同乐，你以前去过中国吗？",
+      "bytes": 23616
+    },
+    {
+      "file": "hsk2-l15-02.mp3",
+      "speaker": "杨同乐",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "去过。去年我去过一次北京和上海。",
+      "bytes": 24768
+    },
+    {
+      "file": "hsk2-l15-03.mp3",
+      "speaker": "刘明",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你觉得那里怎么样？",
+      "bytes": 15984
+    },
+    {
+      "file": "hsk2-l15-04.mp3",
+      "speaker": "杨同乐",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "非常有意思！虽然时间很短，但我学到了很多。我想再去一次中国。",
+      "bytes": 42336
+    },
+    {
+      "file": "hsk2-l15-05.mp3",
+      "speaker": "刘明",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "听说西安的历史很有名，你打算去那里看看吗？",
+      "bytes": 29664
+    },
+    {
+      "file": "hsk2-l15-06.mp3",
+      "speaker": "杨同乐",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "是的。不过西安的冬天没有北京冷，我想秋天去，那里的门票也不贵。",
+      "bytes": 39312
+    }
+  ]
+}

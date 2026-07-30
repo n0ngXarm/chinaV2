@@ -155,7 +155,7 @@ async function main() {
           { speaker: 'A', hanzi: `你好，这个是${v1.hanzi}吗？`, pinyin: `Nǐ hǎo, zhège shì ${v1.pinyin} ma?`, thai: `สวัสดีครับ/ค่ะ อันนี้คือ ${v1.thai} ใช่ไหมครับ/ค่ะ?` },
           { speaker: 'B', hanzi: `是的，这就是${v1.hanzi}。`, pinyin: `Shì de, zhè jiùshì ${v1.pinyin}.`, thai: `ใช่แล้วครับ/ค่ะ นี่แหละคือ ${v1.thai}。` },
           { speaker: 'A', hanzi: `那${v2.hanzi}呢？`, pinyin: `Nà ${v2.pinyin} ne?`, thai: `แล้ว ${v2.thai} ล่ะครับ/ค่ะ?` },
-          { speaker: 'B', hanzi: `在那儿，请看。`, pinyin: `Zài nàr, qǐng kàn.`, thai: `อยู่ตรงโน้น เชิญดูได้ครับ/ค่ะ` }
+          { speaker: 'B', hanzi: `在那儿，请看。`, pinyin: `zài nà ér qǐng kàn`, thai: `อยู่ตรงโน้น เชิญดูได้ครับ/ค่ะ` }
         );
       }
 
