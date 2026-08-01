@@ -541,6 +541,29 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
         )}
       </section>
 
+      <aside className="g3-sentence-lens" aria-label={text.currentLine}>
+        <p>{text.currentLine}</p>
+        {currentLine ? (
+          <>
+            <strong>{currentLine.hanzi}</strong>
+            <em>{currentLine.reading}</em>
+            {showTranslation && (
+              <div className="g3-lens-translation">
+                <span>{text.thaiMeaning}</span>
+                <b>{{ th: currentLine.th, zh: currentLine.th, en: currentLine.en || text.educationalUnavailable }[language]}</b>
+              </div>
+            )}
+            <button type="button" onClick={() => queueManualPlayback(lineIndex, currentVoiceProfile)}>
+              <Icon paths={volumeHighIcon} />
+              <span>{text.speak}<small>{GROUP3_VOICE_PROFILES[currentVoiceProfile]?.label || "TTS"}</small></span>
+            </button>
+          </>
+        ) : (
+          <span>…</span>
+        )}
+        <small>{scene.source}</small>
+      </aside>
+
       {currentLine && !completed && (
         <StoryPlaybackDock
           canNext={!challenge}

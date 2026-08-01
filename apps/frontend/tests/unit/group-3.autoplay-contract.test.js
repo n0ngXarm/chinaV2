@@ -95,14 +95,14 @@ test("ReadingTheatre coordinates scrolling, transport, cleanup, and challenge re
   assert.match(theatre, /controlsDisabled=\{Boolean\(challenge\)\}/);
 });
 
-test("rendered reader source uses the playback dock instead of the retired side lens", async () => {
+test("rendered reader source keeps the side sentence lens alongside the playback dock", async () => {
   const [theatre, dock] = await Promise.all([
     source("ReadingTheatre.jsx"),
     source("components/StoryPlaybackDock.jsx"),
   ]);
 
-  assert.doesNotMatch(theatre, /className="g3-sentence-lens"/);
-  assert.doesNotMatch(theatre, /className="g3-reader-controls"/);
+  assert.match(theatre, /className="g3-sentence-lens"/);
+  assert.match(theatre, /queueManualPlayback\(lineIndex, currentVoiceProfile\)/);
   assert.match(dock, /className=\{`g3-playback-dock/);
   assert.match(dock, /role="progressbar"/);
   assert.match(dock, /aria-live="polite"/);
