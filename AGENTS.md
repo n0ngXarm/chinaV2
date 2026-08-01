@@ -35,6 +35,7 @@
 | Date | What happened | Prevention rule added |
 |---|---|---|
 | 2026-08-02 | Gemini/hanscan "automatic corrections" overwrote/locked codex work across surfaces (group-3 AboutModal, hero-market-v3, source-format rewrites, group-1 components dirs owned by other user) — recovery needed backup branch + deployed-image marker comparison | 1) ก่อนแก้ไฟล์ที่ร่วมกับ agent อื่น (Gemini/Codex): ดู `git status`/`.bak` ก่อนเสมอ; 2) ไฟล์ที่มี owner `add000` ห้ามแตะ/แก้ — ต้องให้ user รัน sudo; 3) เวลากู้ source ใช้ deployed image เป็น source of truth: `docker cp` assets ออกมาเทียบ marker string กับ bundle ที่ build ใหม่; 4) `git add -A` กวาด untracked ไฟล์ gemini (cont/, ui/, *.webp) เข้า commit ได้ — ตรวจ staged ก่อน commit ทุกครั้ง |
+| 2026-08-02 | หลังกู้ autoplay (550d616 css) กลับมา หน้าเว็บเห็นแค่ topbar เนื้อหาหาย — `#g3-main > .animate-fade-up` ชี้ animation ไปที่ `g3-root-fade-up` แต่ keyframes มีแค่ `transform:none` ไม่มี opacity → ScrollReveal (inline opacity:0) เนื้อหาจม opacity 0 ค้างทั้งหน้า (fix: commit `0976639`) | 1) หลัง deploy ต้อง verify ด้วย headless chromium + pixel analysis (PIL) ไม่ใช่แค่ curl 200/DOM; 2) ตอนกู้ไฟล์ยุคเก่า ตรวจ css keyframes ที่เกี่ยวกับ reveal/animation ด้วยว่าแตะ opacity จริง |
 
 ---
 
