@@ -1,3 +1,5 @@
+import { findLesson } from "./data/lessons.js";
+
 export function getInitialTheme() {
   const queryTheme = new URLSearchParams(window.location.search).get("theme");
   if (queryTheme === "light" || queryTheme === "dark") return queryTheme;
@@ -19,17 +21,57 @@ export function routeFromLocation(location = window.location) {
   if (parts[0] && /^group\d+$/i.test(parts[0])) {
     parts.shift();
   }
-  if (parts[0]?.toLowerCase() === "home" && parts[1]?.toLowerCase() === "hsk1" && /^lesson-10$/i.test(parts[2] || "")) {
+  
+  const home = parts[0]?.toLowerCase();
+  const level = parts[1]?.toLowerCase();
+  const slug = parts[2]?.toLowerCase();
+  
+  if (home === "home" && (level === "hsk1" || level === "hsk2" || level === "hsk3") && /^lesson-\d+$/i.test(slug || "")) {
+    const lesson = findLesson(level, slug);
+    if (!lesson) {
+      return { name: "catalog" };
+    }
     const leaf = parts[3]?.toLowerCase();
-    if (leaf === "preface") return { name: "preface" };
-    if (leaf === "contents") return { name: "contents" };
-    if (leaf === "vocabulary") return { name: "vocabulary" };
-    return { name: "reader", scene: normalizeSceneIndex(location.search) };
+    if (leaf === "preface") return { name: "preface", level, lessonSlug: slug };
+    if (leaf === "contents") return { name: "contents", level, lessonSlug: slug };
+    if (leaf === "vocabulary") return { name: "vocabulary", level, lessonSlug: slug };
+    
+    const sceneCount = lesson.scenes ? lesson.scenes.length : GROUP3_SCENE_COUNT;
+    return { 
+      name: "reader", 
+      level, 
+      lessonSlug: slug, 
+      scene: normalizeSceneIndex(location.search, sceneCount) 
+    };
   }
-  if (parts[0]?.toLowerCase() === "home" && parts[1]?.toLowerCase() === "hsk1") return { name: "catalog" };
+  
+  if (home === "home" && level === "hsk1") return { name: "catalog" };
   return { name: "home" };
 }
 
+export function locationForRoute(path, { hash = "", location = window.location, scene = null, theme = "" } = {}) {
+  const hasGroupPrefix = /^\/group3/i.test(location.pathname);
+  const prefix = hasGroupPrefix ? "/group3" : "";
+  
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  const targetPath = `${prefix}${cleanPath}`;
+  
+  const params = new URLSearchParams();
+  
+  const activeTheme = theme || new URLSearchParams(location.search).get("theme");
+  if (activeTheme === "light" || activeTheme === "dark") {
+    params.set("theme", activeTheme);
+  }
+  
+  if (scene !== null && scene !== undefined) {
+    params.set("scene", String(scene));
+  }
+  
+  const searchStr = params.toString() ? `?${params.toString()}` : "";
+  const hashStr = hash ? (hash.startsWith("#") ? hash : `#${hash}`) : "";
+  
+  return `${targetPath}${searchStr}${hashStr}`;
+}
 
 export const FRONT_MATTER_ROUTES = [
   { name: "preface", path: "/home/hsk1/lesson-10/preface/", number: "I" },

@@ -99,7 +99,7 @@ export function LearningBoard({ language, theme, dashboard, lessons, onSelectUni
   const text = TEXT[language];
   const threePolicy = useMemo(() => getBrowserAdaptiveThreePolicy(), []);
   const [activeId, setActiveId] = useState(null);
-  const [viewMode, setViewMode] = useState(threePolicy.allowDecorativeWebGL ? "3d" : "grid");
+  const [viewMode, setViewMode] = useState("grid");
   const [mountThreeBookshelf, setMountThreeBookshelf] = useState(false);
   const [readingBook, setReadingBook] = useState(null);
   const [category, setCategory] = useState("units");

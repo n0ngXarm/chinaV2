@@ -11,6 +11,7 @@ import { COPY } from "./data/copy.js";
 import { STORY_SCENES } from "./data/story.js";
 import { getInitialTheme, routeFromLocation } from "./group-3.routes.js";
 import { stopChineseVoice } from "./group-3.audio.js";
+import { findLesson, FEATURED_LESSON } from "./data/lessons.js";
 import {
   ContentsPage,
   PrefacePage,
@@ -30,6 +31,12 @@ export default function Group3App() {
     const policy = getBrowserAdaptiveThreePolicy();
     return policy.saveData || policy.lowEnd;
   }, []);
+  const lesson = useMemo(() => {
+    if (route.level && route.lessonSlug) {
+      return findLesson(route.level, route.lessonSlug);
+    }
+    return FEATURED_LESSON;
+  }, [route.level, route.lessonSlug]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -116,13 +123,13 @@ export default function Group3App() {
   };
 
   const content = useMemo(() => {
-    if (route.name === "reader") return <ReadingTheatre initialScene={route.scene} language={language} navigate={navigate} lowData={lowData} />;
+    if (route.name === "reader") return <ReadingTheatre initialScene={route.scene} language={language} lesson={lesson} navigate={navigate} lowData={lowData} />;
     if (route.name === "catalog") return <StoryCatalog language={language} navigate={navigate} lowData={lowData} />;
-    if (route.name === "preface") return <PrefacePage language={language} navigate={navigate} />;
-    if (route.name === "contents") return <ContentsPage language={language} navigate={navigate} />;
-    if (route.name === "vocabulary") return <VocabularyPage language={language} navigate={navigate} />;
+    if (route.name === "preface") return <PrefacePage language={language} lesson={lesson} navigate={navigate} />;
+    if (route.name === "contents") return <ContentsPage language={language} lesson={lesson} navigate={navigate} />;
+    if (route.name === "vocabulary") return <VocabularyPage language={language} lesson={lesson} navigate={navigate} />;
     return <StoryHome language={language} navigate={navigate} lowData={lowData} />;
-  }, [language, lowData, route, theme]);
+  }, [language, lowData, route, theme, lesson]);
 
   return (
     <div className="g3-story-shell">
@@ -131,6 +138,7 @@ export default function Group3App() {
         route={route}
         theme={theme}
         language={language}
+        lesson={lesson}
         onTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")}
         onLanguage={() => setLanguage((current) => {
           if (current === "th") return "zh";
@@ -141,7 +149,9 @@ export default function Group3App() {
         onCentral={centralHome}
       />
       <div id="g3-main" tabIndex="-1"><ScrollReveal animation="animate-fade-up">{content}</ScrollReveal></div>
-      {route.name !== "reader" && route.name !== "catalog" && <StoryFooter language={language} />}
+      {route.name !== "reader" && route.name !== "catalog" && (
+        <StoryFooter language={language} lesson={lesson} />
+      )}
     </div>
   );
 }

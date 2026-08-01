@@ -1,11 +1,9 @@
 import { canonicalSurfaceLocation } from "../../lib/surface-url.js";
 
 export function getInitialTheme() {
-  const queryTheme = new URLSearchParams(window.location.search).get("theme");
-  if (queryTheme === "light" || queryTheme === "dark") return queryTheme;
-  return "dark";
+  const params = new URLSearchParams(window.location.search);
+  return params.get("theme") === "light" ? "light" : "dark";
 }
-
 
 export function screenFromLocation(group) {
   const path = window.location.pathname
@@ -38,7 +36,7 @@ export function screenFromLocation(group) {
   return { name: "overview" };
 }
 
-export function locationForScreen(screen, groupId) {
+export function locationForScreen(screen, groupId, theme) {
   let targetPath = "/home/";
   if (screen.name === "level") targetPath = `/home/${screen.level.toLowerCase()}/`;
   if (screen.name === "lesson") {
@@ -47,7 +45,6 @@ export function locationForScreen(screen, groupId) {
 
   return canonicalSurfaceLocation(groupId, targetPath, {
     hash: window.location.hash,
-    theme: getInitialTheme(),
+    theme,
   });
 }
-

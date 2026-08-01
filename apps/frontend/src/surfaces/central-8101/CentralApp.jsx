@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { ScrollReveal, Toast } from "../../shared/components/index.js";
 import { Footer, Navbar } from "../../shared/components/layout/index.js";
+import { useTheme } from "../../shared/hooks/index.js";
 import { surfaceHref } from "../../shared/lib/surface-url.js";
 import { parseRoute } from "./central.routes.js";
 import {
@@ -25,11 +26,7 @@ function App() {
   const [view, setView] = useState(initialRoute.view);
   const [selectedUnit, setSelectedUnit] = useState(initialRoute.unitId);
   const [selectedSubUnit, setSelectedSubUnit] = useState(initialRoute.subUnitId);
-  const [theme, setTheme] = useState(() => {
-    const queryTheme = new URLSearchParams(window.location.search).get("theme");
-    if (queryTheme === "light" || queryTheme === "dark") return queryTheme;
-    return "dark";
-  });
+  const { theme, toggleTheme } = useTheme();
   const [language, setLanguage] = useState("th");
   const [toast, setToast] = useState({ visible: false, message: "" });
   const [dashboard, setDashboard] = useState(null);
@@ -65,15 +62,10 @@ function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  useEffect(() => {
     document.documentElement.lang = language === "th" ? "th" : language === "zh" ? "zh-CN" : "en";
   }, [language]);
 
   const closeToast = useCallback(() => setToast({ visible: false, message: "" }), []);
-  const toggleTheme = useCallback(() => setTheme((current) => (current === "dark" ? "light" : "dark")), []);
   const toggleLanguage = useCallback(() => setLanguage((current) => {
     if (current === "th") return "zh";
     if (current === "zh") return "en";

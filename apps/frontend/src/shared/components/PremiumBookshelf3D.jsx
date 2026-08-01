@@ -452,7 +452,7 @@ export default function PremiumBookshelf3D({
   activeId = null,
   onSelectBook,
   language = "th",
-  theme = "dark"
+  theme = "light"
 }) {
   const hostRef = useRef(null);
   const activeIdRef = useRef(activeId);

@@ -5,8 +5,9 @@ import { ScrollReveal } from "../../shared/components/ui/index.js";
 import { surfaceHref } from "../../shared/lib/surface-url.js";
 import { request } from "../../shared/features/group-portal/group.api.js";
 import { GROUP_META, GROUP_TEXT, LESSON_COVER_META } from "../../shared/features/group-portal/data/group-content.js";
-import { getInitialTheme, locationForScreen, screenFromLocation } from "../../shared/features/group-portal/group.routes.js";
+import { locationForScreen, screenFromLocation } from "../../shared/features/group-portal/group.routes.js";
 import { GroupHeader } from "../../shared/features/group-portal/components/index.js";
+import { useTheme } from "../../shared/hooks/useTheme.js";
 import { Group1LessonList } from "./components/Group1LessonList.jsx";
 import { Group1Overview } from "./components/Group1Overview.jsx";
 import { Group1LessonDetail } from "./components/Group1LessonDetail.jsx";
@@ -19,7 +20,7 @@ export function Group1App() {
   const [group, setGroup] = useState(null);
   const [screen, setScreen] = useState({ name: "overview" });
   const [error, setError] = useState("");
-  const [theme, setTheme] = useState(getInitialTheme);
+  const { theme, toggleTheme } = useTheme();
   const [language, setLanguage] = useState("th");
   const text = GROUP_TEXT[language];
 
@@ -29,10 +30,6 @@ export function Group1App() {
       theme,
     });
   };
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = { th: "th", zh: "zh-CN", en: "en" }[language];
@@ -58,11 +55,11 @@ export function Group1App() {
     history.replaceState(
       { ...(history.state || {}), huayunGroup: true, depth: currentDepth },
       "",
-      locationForScreen(initialScreen, groupId),
+      locationForScreen(initialScreen, groupId, theme),
     );
     window.addEventListener("popstate", syncScreen);
     return () => window.removeEventListener("popstate", syncScreen);
-  }, [group, groupId]);
+  }, [group, groupId, theme]);
 
   useEffect(() => {
     if (!group) return undefined;
@@ -123,7 +120,7 @@ export function Group1App() {
     history[replace ? "replaceState" : "pushState"](
       { ...(history.state || {}), huayunGroup: true, depth: nextDepth },
       "",
-      locationForScreen(nextScreen, groupId),
+      locationForScreen(nextScreen, groupId, theme),
     );
     setScreen(nextScreen);
   };
@@ -146,7 +143,7 @@ export function Group1App() {
         onGroupHome={() => navigateScreen({ name: "overview" }, { replace: screen.name === "overview" })}
         onCentralHome={centralHome}
         theme={theme}
-        onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+        onToggleTheme={toggleTheme}
         language={language}
         onToggleLanguage={() => setLanguage((current) => {
           if (current === "th") return "zh";

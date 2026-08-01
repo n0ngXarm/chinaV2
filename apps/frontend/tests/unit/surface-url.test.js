@@ -15,7 +15,8 @@ Test cases:
 2. Gateway paths retain their /central or /groupN mount.
 3. Direct group subdomains keep assets local and navigate across subdomains.
 4. Canonical locations preserve theme/scene/hash without retired learner state.
-5. Invalid group and asset inputs fail closed.
+5. Live themes replace stale path queries and retired learning params are stripped.
+6. Invalid group and asset inputs fail closed.
 */
 
 function location(overrides = {}) {
@@ -136,6 +137,37 @@ test("canonical locations and legacy cleanup omit retired learner-level state", 
   assert.equal(
     removeLegacyLearningParams(gateway),
     "/group3/home/?theme=light#dialogue",
+  );
+});
+
+test("live themes replace stale path queries while retired learning params are stripped", () => {
+  const directGroup2 = location({
+    hostname: "127.0.0.1",
+    pathname: "/home/",
+    port: "8103",
+  });
+  const gateway = location({
+    hostname: "www.nongmodels.com",
+    pathname: "/group2/home/",
+    protocol: "https:",
+  });
+
+  const dirtyPath = "/home/hsk2/?theme=light&learner=abc&level=2&lesson=4#vocab";
+  assert.equal(
+    surfaceHref(2, dirtyPath, {
+      location: directGroup2,
+      sourceGroupId: 2,
+      theme: "dark",
+    }),
+    "/home/hsk2/?theme=dark#vocab",
+  );
+  assert.equal(
+    surfaceHref(5, dirtyPath, {
+      location: gateway,
+      sourceGroupId: 2,
+      theme: "dark",
+    }),
+    "/group5/home/hsk2/?theme=dark#vocab",
   );
 });
 

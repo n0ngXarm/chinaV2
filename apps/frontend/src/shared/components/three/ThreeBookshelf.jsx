@@ -259,7 +259,7 @@ function createBook(book, width, height, depth, targets, theme) {
   return group;
 }
 
-export default function ThreeBookshelf({ books, activeId, onSelectBook, language, theme = "dark" }) {
+export default function ThreeBookshelf({ books, activeId, onSelectBook, language, theme = "light" }) {
   const hostRef = useRef(null);
   const activeIdRef = useRef(activeId);
   const selectRef = useRef(onSelectBook);

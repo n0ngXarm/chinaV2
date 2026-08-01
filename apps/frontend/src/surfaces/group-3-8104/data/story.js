@@ -131,11 +131,11 @@ export const STORY_SCENES = [
       { role: "B", profile: "wang", noteTh: "ลูกค้าที่เข้ามาถามหาแก้วและเลือกซื้อหนึ่งใบ", noteZh: "询问杯子并选择购买的顾客" },
     ],
     lines: [
-      { role: "B", speaker: "王一雪", pinyin: "qǐng wèn yǒu bēi zi ma", hanzi: "请问，有杯子吗？", reading: "Qǐngwèn, yǒu bēizi ma?", th: "ขอถามหน่อยค่ะ มีแก้วไหมคะ?", visual: { zh: "杯子", th: "แก้ว", focus: "42% center" } },
-      { role: "A", speaker: "售货员", pinyin: "yǒu bēi zi zài zhè biān", hanzi: "有，杯子在这边。", reading: "Yǒu, bēizi zài zhèbiān.", th: "มีค่ะ แก้วอยู่ทางนี้", visual: { zh: "这边", th: "ทางนี้", focus: "18% center" } },
-      { role: "B", speaker: "王一雪", pinyin: "duō shǎo qián yí gè", hanzi: "多少钱一个？", reading: "Duōshao qián yí ge?", th: "ใบละเท่าไหร่คะ?", visual: { zh: "多少钱", th: "ราคาเท่าไร", focus: "58% center" } },
-      { role: "A", speaker: "售货员", pinyin: "zhè xiē wǔ kuài qián yí gè nà xiē shí kuài qián yí gè", hanzi: "这些五块钱一个，那些十块钱一个。", reading: "Zhèxiē wǔ kuài qián yí ge, nàxiē shí kuài qián yí ge.", th: "พวกนี้ใบละห้าหยวน พวกนั้นใบละสิบหยวน", visual: { zh: "五块・十块", th: "5 และ 10 หยวน", focus: "78% center" } },
-      { role: "B", speaker: "王一雪", pinyin: "wǒ mǎi zhè ge ba", hanzi: "我买这个吧。", reading: "Wǒ mǎi zhège ba.", th: "ฉันซื้อใบนี้ค่ะ", visual: { zh: "这个", th: "ใบนี้", focus: "38% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "bēi zi", hanzi: "请问，有杯子吗？", reading: "Qǐngwèn, yǒu bēizi ma?", th: "ขอถามหน่อยค่ะ มีแก้วไหมคะ?", visual: { zh: "杯子", th: "แก้ว", focus: "42% center" } },
+      { role: "A", speaker: "售货员", pinyin: "zhè biān", hanzi: "有，杯子在这边。", reading: "Yǒu, bēizi zài zhèbiān.", th: "มีค่ะ แก้วอยู่ทางนี้", visual: { zh: "这边", th: "ทางนี้", focus: "18% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "duō shǎo qián", hanzi: "多少钱一个？", reading: "Duōshao qián yí ge?", th: "ใบละเท่าไหร่คะ?", visual: { zh: "多少钱", th: "ราคาเท่าไร", focus: "58% center" } },
+      { role: "A", speaker: "售货员", pinyin: "wǔ kuài shí kuài", hanzi: "这些五块钱一个，那些十块钱一个。", reading: "Zhèxiē wǔ kuài qián yí ge, nàxiē shí kuài qián yí ge.", th: "พวกนี้ใบละห้าหยวน พวกนั้นใบละสิบหยวน", visual: { zh: "五块・十块", th: "5 และ 10 หยวน", focus: "78% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "zhè ge", hanzi: "我买这个吧。", reading: "Wǒ mǎi zhège ba.", th: "ฉันซื้อใบนี้ค่ะ", visual: { zh: "这个", th: "ใบนี้", focus: "38% center" } },
     ],
     qte: {
       after: 4,
@@ -179,11 +179,11 @@ export const STORY_SCENES = [
       { role: "B", profile: "wang", noteTh: "ลูกค้าที่ต้องการซื้อแอปเปิลสองจิน", noteZh: "想买两斤苹果的顾客" },
     ],
     lines: [
-      { role: "B", speaker: "王一雪", pinyin: "zhè ér de shuǐ guǒ zhēn bù shǎo", hanzi: "这儿的水果真不少！", reading: "Zhèr de shuǐguǒ zhēn bù shǎo!", th: "ผลไม้ที่นี่มีเยอะจริง ๆ!", visual: { zh: "水果", th: "ผลไม้", focus: "50% center" } },
-      { role: "A", speaker: "售货员", pinyin: "nín xiǎng mǎi shén me", hanzi: "您想买什么？", reading: "Nín xiǎng mǎi shénme?", th: "คุณต้องการซื้ออะไรครับ?", visual: { zh: "买什么", th: "ต้องการซื้ออะไร", focus: "32% center" } },
-      { role: "B", speaker: "王一雪", pinyin: "wǒ xiǎng mǎi liǎng jīn píng guǒ", hanzi: "我想买两斤苹果。", reading: "Wǒ xiǎng mǎi liǎng jīn píngguǒ.", th: "ฉันอยากซื้อแอปเปิลสองจินค่ะ", visual: { zh: "两斤苹果", th: "แอปเปิล 2 จิน", focus: "68% center" } },
-      { role: "A", speaker: "售货员", pinyin: "píng guǒ sān kuài wǔ yī jīn zhè xiē qī kuài èr qī kuài qián ba", hanzi: "苹果三块五一斤。这些七块二，七块钱吧。", reading: "Píngguǒ sān kuài wǔ yì jīn. Zhèxiē qī kuài èr, qī kuài qián ba.", th: "แอปเปิลจินละสามหยวนห้า พวกนี้รวมเจ็ดหยวนสอง คิดเจ็ดหยวนแล้วกัน", visual: { zh: "三块五一斤", th: "จินละ 3.5 หยวน", focus: "78% center" } },
-      { role: "B", speaker: "王一雪", pinyin: "hǎo de zhè ér de píng guǒ zhēn pián yi", hanzi: "好的，这儿的苹果真便宜！", reading: "Hǎo de, zhèr de píngguǒ zhēn piányi!", th: "ตกลงค่ะ แอปเปิลที่นี่ถูกจริง ๆ!", visual: { zh: "真便宜", th: "ราคาถูกจริง ๆ", focus: "48% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "shuǐ guǒ", hanzi: "这儿的水果真不少！", reading: "Zhèr de shuǐguǒ zhēn bù shǎo!", th: "ผลไม้ที่นี่มีเยอะจริง ๆ!", visual: { zh: "水果", th: "ผลไม้", focus: "50% center" } },
+      { role: "A", speaker: "售货员", pinyin: "mǎi shén me", hanzi: "您想买什么？", reading: "Nín xiǎng mǎi shénme?", th: "คุณต้องการซื้ออะไรครับ?", visual: { zh: "买什么", th: "ต้องการซื้ออะไร", focus: "32% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "liǎng jīn píng guǒ", hanzi: "我想买两斤苹果。", reading: "Wǒ xiǎng mǎi liǎng jīn píngguǒ.", th: "ฉันอยากซื้อแอปเปิลสองจินค่ะ", visual: { zh: "两斤苹果", th: "แอปเปิล 2 จิน", focus: "68% center" } },
+      { role: "A", speaker: "售货员", pinyin: "sān kuài wǔ yī jīn", hanzi: "苹果三块五一斤。这些七块二，七块钱吧。", reading: "Píngguǒ sān kuài wǔ yì jīn. Zhèxiē qī kuài èr, qī kuài qián ba.", th: "แอปเปิลจินละสามหยวนห้า พวกนี้รวมเจ็ดหยวนสอง คิดเจ็ดหยวนแล้วกัน", visual: { zh: "三块五一斤", th: "จินละ 3.5 หยวน", focus: "78% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "zhēn pián yi", hanzi: "好的，这儿的苹果真便宜！", reading: "Hǎo de, zhèr de píngguǒ zhēn piányi!", th: "ตกลงค่ะ แอปเปิลที่นี่ถูกจริง ๆ!", visual: { zh: "真便宜", th: "ราคาถูกจริง ๆ", focus: "48% center" } },
     ],
     qte: {
       after: 2,
@@ -227,11 +227,11 @@ export const STORY_SCENES = [
       { role: "B", profile: "wang", noteTh: "กำลังเลือกเสื้อผ้าให้ลูกกับหลิวหมิง", noteZh: "和刘明一起给孩子买衣服" },
     ],
     lines: [
-      { role: "B", speaker: "王一雪", pinyin: "zhè jiā shāng diàn yī fu zhēn duō zhè jiàn yì bǎi yuán zěn me yàng", hanzi: "这家商店衣服真多！这件一百元，怎么样？", reading: "Zhè jiā shāngdiàn yīfu zhēn duō! Zhè jiàn yìbǎi yuán, zěnmeyàng?", th: "ร้านนี้มีเสื้อผ้าเยอะจริง ๆ! ตัวนี้หนึ่งร้อยหยวน เป็นอย่างไรบ้าง?", visual: { zh: "一百元", th: "100 หยวน", focus: "38% center" } },
-      { role: "A", speaker: "刘明", pinyin: "hǎo kàn yě bú guì", hanzi: "好看，也不贵。", reading: "Hǎokàn, yě bú guì.", th: "สวย และไม่แพงด้วย", visual: { zh: "好看・不贵", th: "สวยและไม่แพง", focus: "52% center" } },
-      { role: "B", speaker: "王一雪", pinyin: "xiǎo xuě néng chuān mǎi yí jiàn ba", hanzi: "小雪能穿，买一件吧。", reading: "Xiǎoxuě néng chuān, mǎi yí jiàn ba.", th: "เสี่ยวเสวี่ยใส่ได้ ซื้อหนึ่งตัวกันเถอะ", visual: { zh: "买一件", th: "ซื้อหนึ่งตัว", focus: "66% center" } },
-      { role: "A", speaker: "刘明", pinyin: "hǎo de xiǎo míng néng chuān ma", hanzi: "好的。小明能穿吗？", reading: "Hǎo de. Xiǎomíng néng chuān ma?", th: "ตกลง เสี่ยวหมิงใส่ได้ไหม?", visual: { zh: "能穿吗", th: "ใส่ได้ไหม", focus: "28% center" } },
-      { role: "B", speaker: "王一雪", pinyin: "bù néng zhè xiē shì nǚ hái zi chuān de yī fu nán hái zi de yī fu zài nà ér", hanzi: "不能。这些是女孩子穿的衣服，男孩子的衣服在那儿。", reading: "Bù néng. Zhèxiē shì nǚ háizi chuān de yīfu, nán háizi de yīfu zài nàr.", th: "ไม่ได้ พวกนี้เป็นเสื้อผ้าสำหรับเด็กผู้หญิง เสื้อผ้าเด็กผู้ชายอยู่ทางนั้น", visual: { zh: "女孩子・男孩子", th: "เด็กหญิง・เด็กชาย", focus: "82% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "yì bǎi yuán", hanzi: "这家商店衣服真多！这件一百元，怎么样？", reading: "Zhè jiā shāngdiàn yīfu zhēn duō! Zhè jiàn yìbǎi yuán, zěnmeyàng?", th: "ร้านนี้มีเสื้อผ้าเยอะจริง ๆ! ตัวนี้หนึ่งร้อยหยวน เป็นอย่างไรบ้าง?", visual: { zh: "一百元", th: "100 หยวน", focus: "38% center" } },
+      { role: "A", speaker: "刘明", pinyin: "hǎo kàn bú guì", hanzi: "好看，也不贵。", reading: "Hǎokàn, yě bú guì.", th: "สวย และไม่แพงด้วย", visual: { zh: "好看・不贵", th: "สวยและไม่แพง", focus: "52% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "mǎi yí jiàn", hanzi: "小雪能穿，买一件吧。", reading: "Xiǎoxuě néng chuān, mǎi yí jiàn ba.", th: "เสี่ยวเสวี่ยใส่ได้ ซื้อหนึ่งตัวกันเถอะ", visual: { zh: "买一件", th: "ซื้อหนึ่งตัว", focus: "66% center" } },
+      { role: "A", speaker: "刘明", pinyin: "néng chuān ma", hanzi: "好的。小明能穿吗？", reading: "Hǎo de. Xiǎomíng néng chuān ma?", th: "ตกลง เสี่ยวหมิงใส่ได้ไหม?", visual: { zh: "能穿吗", th: "ใส่ได้ไหม", focus: "28% center" } },
+      { role: "B", speaker: "王一雪", pinyin: "nǚ hái zi nán hái zi", hanzi: "不能。这些是女孩子穿的衣服，男孩子的衣服在那儿。", reading: "Bù néng. Zhèxiē shì nǚ háizi chuān de yīfu, nán háizi de yīfu zài nàr.", th: "ไม่ได้ พวกนี้เป็นเสื้อผ้าสำหรับเด็กผู้หญิง เสื้อผ้าเด็กผู้ชายอยู่ทางนั้น", visual: { zh: "女孩子・男孩子", th: "เด็กหญิง・เด็กชาย", focus: "82% center" } },
       { role: "A", speaker: "刘明", pinyin: "hǎo de", hanzi: "好的。", reading: "Hǎo de.", th: "ตกลง", visual: { zh: "好的", th: "ตกลง", focus: "45% center" } },
     ],
     qte: {
@@ -256,3 +256,31 @@ export const STORY_SCENES = [
     },
   },
 ];
+
+export const LESSON_10 = {
+  id: "hsk1-l10",
+  slug: "lesson-10",
+  level: "hsk1",
+  number: 10,
+  featured: false,
+  source: SOURCE,
+  sourceRef: SOURCE.sourceRef,
+  title: {
+    zh: "这儿的苹果真便宜！",
+    pinyin: "Zhèr de píngguǒ zhēn piányi!",
+    en: "The apples here are really cheap!",
+    thAid: "แอปเปิลที่นี่ถูกจริง ๆ!",
+  },
+  summary: {
+    zh: "跟随王一雪走进小店、菜市场和商场，练习购物与询价。",
+    en: "Follow Wang Yixue through a small shop, market, and mall to practise shopping and asking prices.",
+    thAid: "ติดตามหวังอี้เสวี่ยไปยังร้านเล็ก ตลาดสด และห้าง เพื่อฝึกซื้อของและถามราคา",
+  },
+  translationPolicy: { kind: "editorial-aid", labelTh: "คำแปลไทยเพื่อช่วยเรียน เรียบเรียงจากต้นฉบับ" },
+  objectives: LESSON_OBJECTIVES.map((item) => ({ ...item, thAid: item.th })),
+  contents: LESSON_CONTENTS,
+  vocabulary: LESSON_VOCABULARY.map((item) => ({ ...item, thAid: item.th })),
+  grammarFocus: [],
+  characters: CHARACTER_PROFILES,
+  scenes: STORY_SCENES,
+};

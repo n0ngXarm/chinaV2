@@ -34,10 +34,10 @@ function DeferredThreeBackdrop() {
   );
 }
 
-// Remove data left by the retired account/progress system. Nothing recreates
-// these values; theme and language now live only in the current page session.
+// Remove data left by the retired account/progress system. Theme persistence is
+// owned by the synchronous controller loaded from index.html before this module.
 try {
-  ["huayun_client_id", "huayun_learner", "huayun_p", "huayun_theme", "huayun_language"]
+  ["huayun_client_id", "huayun_learner", "huayun_p", "huayun_language"]
     .forEach((key) => localStorage.removeItem(key));
   const cleanUrl = new URL(window.location.href);
   const retiredParams = ["learner", "level", "lesson"];

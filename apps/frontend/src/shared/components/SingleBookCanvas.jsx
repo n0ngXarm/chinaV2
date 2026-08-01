@@ -246,7 +246,7 @@ function buildBook(hexColor, zhTitle, title, no) {
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function SingleBookCanvas({
   color = "#c24e36",
-  theme = "dark",
+  theme = "light",
   zhTitle = "华韵",
   title = "",
   no = "一"

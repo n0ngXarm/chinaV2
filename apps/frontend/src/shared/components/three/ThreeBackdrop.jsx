@@ -18,7 +18,7 @@ const BACKDROP_PALETTES = {
 };
 
 function activeBackdropTheme() {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function makeCharTexture(char, color, size = 256) {

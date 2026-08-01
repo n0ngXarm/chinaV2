@@ -40,6 +40,41 @@ export function HskBook({ level, lessons, onSelect, language }) {
   );
 }
 
+export function getRecentLessons(groupId) {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(`huayun_recent_lessons_g${groupId}`) || localStorage.getItem("huayun_recent_lessons");
+    return raw ? JSON.parse(raw) : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+export function recordRecentLesson(groupId, lesson) {
+  if (!lesson || typeof window === "undefined") return;
+  try {
+    const key = `huayun_recent_lessons_g${groupId}`;
+    const raw = localStorage.getItem(key);
+    const list = raw ? JSON.parse(raw) : [];
+    const filtered = list.filter((item) => String(item.id) !== String(lesson.id));
+    const updated = [
+      {
+        id: lesson.id,
+        book_id: lesson.book_id,
+        lesson_number: lesson.lesson_number,
+        title_zh: lesson.title_zh,
+        title_th: lesson.title_th,
+        openedAt: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }),
+      },
+      ...filtered,
+    ].slice(0, 5);
+    localStorage.setItem(key, JSON.stringify(updated));
+    localStorage.setItem("huayun_recent_lessons", JSON.stringify(updated));
+  } catch (_) {
+    // Storage best effort
+  }
+}
+
 export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLesson, language }) {
   const text = GROUP_TEXT[language];
   const levels = useMemo(() => {
@@ -51,6 +86,13 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
     return [...result.entries()];
   }, [group.lessons]);
   const available = (group.lessons || []).filter((lesson) => contentCount(lesson) > 0);
+  const recentLessons = useMemo(() => getRecentLessons(groupId), [groupId, group]);
+
+  const handleSelectLesson = (lesson) => {
+    recordRecentLesson(groupId, lesson);
+    onSelectLesson(lesson);
+  };
+
   const localizedGroupTitle = {
     th: group.theme || meta.labelTh,
     zh: meta.labelZh,
@@ -107,11 +149,74 @@ export function GroupOverview({ group, groupId, meta, onSelectLevel, onSelectLes
         </section>
 
         {available.length > 0 && (
-          <section className="group-section standard-ready-section" aria-labelledby="standard-ready-title">
-            <div className="group-section-heading"><div><p>READY TO LEARN · 可学习</p><h2 id="standard-ready-title">{text.readyTitle}</h2></div><span>{text.readyHint}</span></div>
+          <section className="group-section standard-ready-section" aria-labelledby="standard-recent-title">
+            <div className="group-section-heading">
+              <div>
+                <p>RECENTLY VIEWED · 最近学习</p>
+                <h2 id="standard-recent-title">
+                  {{ th: "ประวัติการเรียนล่าสุด", zh: "最近学习历史", en: "Recently Viewed Lessons" }[language]}
+                </h2>
+              </div>
+              <span>
+                {{ th: "บทเรียนที่คุณเคยเปิดศึกษาล่าสุดในกลุ่มนี้", zh: "最近在本项目中打开学习的课程", en: "Lessons you recently opened or studied in this group" }[language]}
+              </span>
+            </div>
+
+            {recentLessons.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 my-6">
+                {recentLessons.map((item) => {
+                  const fullLesson = (group.lessons || []).find((l) => String(l.id) === String(item.id)) || item;
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => handleSelectLesson(fullLesson)}
+                      className="group cursor-pointer rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-200 hover:border-[var(--gold)] hover:shadow-lg text-left space-y-3"
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="rounded-full bg-red-500/10 px-2.5 py-0.5 font-bold text-red-500 border border-red-500/20">
+                          {item.book_id || "HSK 1"} · บทที่ {item.lesson_number}
+                        </span>
+                        {item.openedAt && (
+                          <span className="text-[10px] text-[var(--muted)]">
+                            เปิดล่าสุด {item.openedAt}
+                          </span>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-[var(--fg)] group-hover:text-[var(--gold)] transition-colors">
+                          {item.title_zh}
+                        </h3>
+                        <p className="text-xs text-[var(--muted)] line-clamp-1">
+                          {item.title_th || "บทเรียนภาษาจีนเพื่อการใช้งานจริง"}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs font-bold text-[var(--gold)]">
+                        <span>เรียนต่อ →</span>
+                        <span className="text-[10px] text-[var(--muted)] font-normal">กดเพื่อเปิดอ่าน</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="my-6 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--control-bg)] text-[var(--gold)] border border-[var(--border)]">
+                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-sm font-bold text-[var(--fg)]">
+                  {{ th: "ยังไม่มีประวัติการเปิดเรียน", zh: "暂无学习历史记录", en: "No Recently Viewed Lessons" }[language]}
+                </h3>
+                <p className="text-xs text-[var(--muted)] max-w-md mx-auto leading-relaxed">
+                  {{ th: "เมื่อคุณเลือกเปิดอ่านบทเรียน HSK ด้านบน ประวัติบทเรียนที่คุณเรียนล่าสุดจะถูกบันทึกไว้ที่นี่เพื่อให้เข้าเรียนต่อได้ทันที", zh: "在上方选择并打开任意 HSK 课程后，您的学习历史将显示于此，方便快速复习。", en: "Once you open any HSK lesson above, your recently viewed lessons will appear here so you can easily resume." }[language]}
+                </p>
+              </div>
+            )}
+
             <div className="lesson-list standard-ready-list">
               {available.map((lesson) => (
-                <button type="button" key={lesson.id} onClick={() => onSelectLesson(lesson)}>
+                <button type="button" key={lesson.id} onClick={() => handleSelectLesson(lesson)}>
                   <span className="lesson-number">{String(lesson.lesson_number).padStart(2, "0")}</span>
                   <span className="lesson-name"><strong>{lesson.title_zh || text.lessonFallback(lesson.lesson_number)}</strong><small>{lessonSubtitle(lesson)}</small></span>
                   <span className="lesson-tags">
