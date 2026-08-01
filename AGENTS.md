@@ -34,7 +34,7 @@
 
 | Date | What happened | Prevention rule added |
 |---|---|---|
-| — | — | — |
+| 2026-08-02 | Gemini/hanscan "automatic corrections" overwrote/locked codex work across surfaces (group-3 AboutModal, hero-market-v3, source-format rewrites, group-1 components dirs owned by other user) — recovery needed backup branch + deployed-image marker comparison | 1) ก่อนแก้ไฟล์ที่ร่วมกับ agent อื่น (Gemini/Codex): ดู `git status`/`.bak` ก่อนเสมอ; 2) ไฟล์ที่มี owner `add000` ห้ามแตะ/แก้ — ต้องให้ user รัน sudo; 3) เวลากู้ source ใช้ deployed image เป็น source of truth: `docker cp` assets ออกมาเทียบ marker string กับ bundle ที่ build ใหม่; 4) `git add -A` กวาด untracked ไฟล์ gemini (cont/, ui/, *.webp) เข้า commit ได้ — ตรวจ staged ก่อน commit ทุกครั้ง |
 
 ---
 

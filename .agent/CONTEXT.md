@@ -41,9 +41,9 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 - [X] การเปลี่ยนโครงสร้าง Port หลัก (8101-8106, 5101) โดยไม่แจ้งทีม
 
 ## Current state snapshot
-**Last action:** พอร์ตดีไซน์เฉพาะตัวสำหรับกลุ่ม 1 (Port 8102) ประกอบด้วย 3D Hero Medallion, 3D Vocabulary Flip Cards, Pinyin & Tones Guide, และจัดโครงสร้าง Group1App.jsx สมบูรณ์และรัน Smoke Test ผ่าน 100%
-**Known issues:** Source hardening และ privacy remediation ยังรอ final TestAgent/ReviewAgent gates; production database เดิมยังไม่ได้รัน migration `007–009`; optional group subdomains ต้องตรวจ DNS จริงก่อนประกาศใช้งาน
-**Next recommended action:** ให้ผู้ใช้ตรวจสอบหน้าเว็บของกลุ่ม 1 ผ่านพอร์ต 8102 (หรือ 127.0.0.1:8101/group1/) เพื่อยืนยันว่าการแสดงผล Three.js และการตอบสนองทำงานได้ถูกต้องเรียบร้อยดี
+**Last action:** กู้คืนงาน codex หลังจาก gemini/hanscan corrections ไปทับ source (2026-08-02): rollback group3 live กลับ good image (`c9d6a4095345`/`index-YoEwMjkK.js`, tag `rollback-good-group3-20260802`); กู้ codex work จาก branch `backup/gemini-corrections-20260802` (lesson-13/lessons flow, lesson-aware components, autoplay dock, catalog tabs/particles, useTheme hook, theme-init.js, assets, tests) และลบงาน gemini ทิ้ง (AboutModal, hero-market-v3→v2, source "บทสนทนา X"→"Text X · หน้าเล่ม Y · PDF หน้า Z", StoryFooter condition, lesson props redundant) — commit `e2a3039` บน main. Tests 60/60 ผ่าน, build ผ่าน, marker sweep เทียบ deployed bundle ตรงหมด (ของ gemini = 0, ของ deployed ครบ, ของ codex-latest เกินตามที่ผู้ใช้เลือก)
+**Known issues:** ไฟล์ gemini ค้างใน working tree ลบไม่ได้ (owner `add000`): `apps/frontend/src/surfaces/group-1-8102/components/{cont,ui}/` + `public/assets/group3/hero-market-v3.webp` (1.1MB, unused) — ต้อง sudo ลบเอง; production database ยังไม่ได้รัน migration `007–009` (008 ยังไม่เคย apply — `canonical_group_lessons` ยังไม่มี, `hsk3-l17` อยู่ใน `lessons` แล้ว); `temp-group3/` เก็บอยู่ใน backup branch; ยังไม่ rebuild/deploy image ใหม่จาก source ที่กู้ (live = good image เดิม)
+**Next recommended action:** ผู้ใช้ตรวจ /group3 หน้าเว็บให้ครบ (home/reader/catalog/lesson-13 + theme ?theme=dark); รัน `sudo rm -rf` ไฟล์ gemini ที่ค้าง; เมื่อพร้อมค่อย build image ใหม่จาก source ที่กู้แล้ว deploy ผ่าน Docker Compose
 
 ## Design tokens
 
