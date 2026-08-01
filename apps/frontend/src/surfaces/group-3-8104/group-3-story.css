@@ -4127,7 +4127,11 @@
 }
 
 @keyframes g3-root-fade-up {
+  from {
+    opacity: 0;
+  }
   to {
+    opacity: 1;
     transform: none;
   }
 }
