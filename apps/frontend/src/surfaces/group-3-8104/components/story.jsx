@@ -70,10 +70,17 @@ export function StoryHome({ language, navigate, lowData = false }) {
           <p className="g3-privacy-note"><Icon paths={eyeSlashIcon} />{text.noStorage}</p>
         </div>
         <MarketIllustration language={language} lowData={lowData} />
+        <div className="g3-particles" aria-hidden="true">
+          {Array.from({length: 12}, (_, i) => <span key={i} className="g3-particle" style={{"--particle-i": i}} />)}
+        </div>
         <div className="g3-method-rail">
-          {methods.map(([number, title, body]) => <article key={number}><span>{number}</span><div><strong>{title}</strong><p>{body}</p></div></article>)}
+          {methods.map(([number, title, body]) => <article key={number} className="g3-glass-card"><span>{number}</span><div><strong>{title}</strong><p>{body}</p></div></article>)}
         </div>
       </section>
+
+      <div className="g3-section-divider" aria-hidden="true">
+        <span>❖</span>
+      </div>
 
       <section className="g3-book-path" aria-labelledby="g3-book-title">
         <div className="g3-section-heading"><p>{text.shelfKicker}</p><h2 id="g3-book-title">{text.shelfTitle}</h2></div>
@@ -236,7 +243,11 @@ export function SceneBriefing({ characters, scene, language, text, onBegin, lowD
             );
           })}
         </div>
-        <button className="g3-primary-action" type="button" onClick={() => onBegin("manual")}>{text.begin}<span aria-hidden="true">→</span></button>
+        <div className="g3-briefing-actions">
+          <button className="g3-primary-action" type="button" onClick={() => onBegin("autoplay")}>{text.autoplayBegin}<span aria-hidden="true">→</span></button>
+          <button className="g3-briefing-manual" type="button" onClick={() => onBegin("manual")}>{text.manualBegin}</button>
+          <small>{text.autoplayHint}</small>
+        </div>
       </div>
       {imageOpen && !lowData && (
         <div className="g3-image-lightbox" role="dialog" aria-modal="true" aria-label={text.enlargeImage} onClick={(event) => { if (event.target === event.currentTarget) closeImage(); }}>

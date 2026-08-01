@@ -4,9 +4,111 @@ import Icon from "../../../shared/components/ui/Icon.jsx";
 import { pauseIcon, playIcon } from "../../../shared/components/ui/iconPaths.js";
 import { COPY } from "../data/copy.js";
 
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "[tabindex]:not([tabindex='-1'])",
+].join(",");
+
+const QTE_FOCUS_FALLBACKS = Object.freeze([
+  "[data-g3-playback-primary]",
+  "#g3-scene-title",
+]);
+
+const BUILDER_FOCUS_FALLBACKS = Object.freeze([
+  "[data-g3-scene-complete-primary]",
+  ".g3-scene-complete button",
+  "#g3-scene-title",
+]);
+
+function isMeaningfulFocusTarget(element) {
+  return element instanceof HTMLElement
+    && element !== document.body
+    && element !== document.documentElement
+    && element.isConnected
+    && !element.matches(":disabled, [hidden]")
+    && !element.closest("[inert], [aria-hidden='true']")
+    && element.getClientRects().length > 0;
+}
+
+function useChallengeDialog(fallbackSelectors) {
+  const dialogRef = useRef(null);
+  const headingRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const heading = headingRef.current;
+    if (!dialog || !heading) return undefined;
+
+    const previousFocus = document.activeElement;
+    heading.focus();
+    const hiddenBackground = [];
+    let current = dialog;
+
+    while (current?.parentElement) {
+      const parent = current.parentElement;
+      [...parent.children].forEach((sibling) => {
+        if (sibling === current || hiddenBackground.some((entry) => entry.element === sibling)) return;
+        hiddenBackground.push({
+          element: sibling,
+          hadInert: sibling.hasAttribute("inert"),
+          ariaHidden: sibling.getAttribute("aria-hidden"),
+        });
+        sibling.setAttribute("inert", "");
+        sibling.setAttribute("aria-hidden", "true");
+      });
+      current = parent;
+      if (parent.classList.contains("g3-story-shell")) break;
+    }
+
+    const trapFocus = (event) => {
+      if (event.key !== "Tab") return;
+      const focusable = [...dialog.querySelectorAll(FOCUSABLE_SELECTOR)]
+        .filter((element) => element.getClientRects().length && element.getAttribute("aria-hidden") !== "true");
+      if (!focusable.length) {
+        event.preventDefault();
+        heading.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === heading)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    dialog.addEventListener("keydown", trapFocus);
+    return () => {
+      dialog.removeEventListener("keydown", trapFocus);
+      hiddenBackground.forEach(({ element, hadInert, ariaHidden }) => {
+        if (!hadInert) element.removeAttribute("inert");
+        if (ariaHidden === null) element.removeAttribute("aria-hidden");
+        else element.setAttribute("aria-hidden", ariaHidden);
+      });
+      window.requestAnimationFrame(() => {
+        if (dialog.isConnected) return;
+        const fallback = fallbackSelectors
+          .map((selector) => document.querySelector(selector))
+          .find(isMeaningfulFocusTarget);
+        const target = isMeaningfulFocusTarget(previousFocus) ? previousFocus : fallback;
+        target?.focus({ preventScroll: true });
+      });
+    };
+  }, [fallbackSelectors]);
+
+  return { dialogRef, headingRef };
+}
+
 export function QteChallenge({ challenge, language, timed, onResolve }) {
   const text = COPY[language];
-  const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: text.educationalUnavailable }[language];
+  const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: challenge.prompt.en || text.educationalUnavailable }[language];
   const duration = timed ? 15 : null;
   const deadlineRef = useRef(0);
   const intervalRef = useRef(null);
@@ -14,6 +116,7 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
   const [paused, setPaused] = useState(false);
   const [status, setStatus] = useState("active");
   const [choice, setChoice] = useState("");
+  const { dialogRef, headingRef } = useChallengeDialog(QTE_FOCUS_FALLBACKS);
 
   const armTimer = () => {
     window.clearInterval(intervalRef.current);
@@ -37,6 +140,16 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
     armTimer();
     return () => window.clearInterval(intervalRef.current);
   }, [challenge, duration]);
+
+  useEffect(() => {
+    const pauseWhenHidden = () => {
+      if (!document.hidden || !duration || status !== "active" || paused) return;
+      window.clearInterval(intervalRef.current);
+      setPaused(true);
+    };
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, [duration, paused, status]);
 
   const pick = (option) => {
     if (status !== "active") return;
@@ -65,10 +178,10 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
 
   const progress = duration ? Math.max(0, Math.min(100, (remaining / duration) * 100)) : 100;
   return (
-    <div className="g3-challenge-backdrop" role="dialog" aria-modal="true" aria-labelledby="g3-qte-title">
-      <section className={`g3-challenge g3-qte is-${status}`}>
+    <div className="g3-challenge-backdrop">
+      <section ref={dialogRef} className={`g3-challenge g3-qte is-${status}`} role="dialog" aria-modal="true" aria-labelledby="g3-qte-title">
         <header>
-          <div><span>{text.qte}</span><strong id="g3-qte-title">{prompt}</strong></div>
+          <div><span>{text.qte}</span><h2 ref={headingRef} id="g3-qte-title" tabIndex="-1">{prompt}</h2></div>
           <div className="g3-qte-clock" aria-label={timed ? `${Math.ceil(remaining)} ${text.seconds}` : text.timerOff}>
             <b>{timed ? Math.ceil(remaining) : "∞"}</b><small>{timed ? text.seconds : text.timerOff}</small>
           </div>
@@ -107,9 +220,10 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
 
 export function SentenceChallenge({ challenge, language, onResolve }) {
   const text = COPY[language];
-  const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: text.educationalUnavailable }[language];
+  const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: challenge.prompt.en || text.educationalUnavailable }[language];
   const [selected, setSelected] = useState([]);
   const [status, setStatus] = useState("active");
+  const { dialogRef, headingRef } = useChallengeDialog(BUILDER_FOCUS_FALLBACKS);
   const sentence = selected.map((index) => challenge.tiles[index]);
 
   useEffect(() => {
@@ -129,9 +243,9 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
   };
 
   return (
-    <div className="g3-challenge-backdrop" role="dialog" aria-modal="true" aria-labelledby="g3-builder-title">
-      <section className={`g3-challenge g3-builder is-${status}`}>
-        <header><div><span>{text.builder}</span><strong id="g3-builder-title">{prompt}</strong></div><i aria-hidden="true">句</i></header>
+    <div className="g3-challenge-backdrop">
+      <section ref={dialogRef} className={`g3-challenge g3-builder is-${status}`} role="dialog" aria-modal="true" aria-labelledby="g3-builder-title">
+        <header><div><span>{text.builder}</span><h2 ref={headingRef} id="g3-builder-title" tabIndex="-1">{prompt}</h2></div><i aria-hidden="true">句</i></header>
         <p className="g3-builder-hint">{text.builderHint}</p>
         <div className="g3-sentence-track" aria-live="polite">
           {sentence.length ? sentence.map((word, index) => (
@@ -159,7 +273,7 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
               {status === "correct" && {
                 th: <small>{challenge.translationTh}</small>,
                 zh: null,
-                en: <small>{text.educationalUnavailable}</small>,
+                en: <small>{challenge.translationEn || text.educationalUnavailable}</small>,
               }[language]}
             </p>
             {status === "correct" && <button className="is-primary" type="button" onClick={onResolve}>{text.continue} →</button>}
