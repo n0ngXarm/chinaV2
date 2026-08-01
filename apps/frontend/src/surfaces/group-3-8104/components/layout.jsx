@@ -10,6 +10,7 @@ import {
 } from "../../../shared/components/ui/iconPaths.js";
 import { GROUP_MENU } from "../../../shared/features/group-portal/data/group-content.js";
 import { COPY } from "../data/copy.js";
+import { FEATURED_LESSON } from "../data/lessons.js";
 import { SOURCE } from "../data/story.js";
 import { FRONT_MATTER_ROUTES } from "../group-3.routes.js";
 import { surfaceAssetPath, surfaceHref } from "../../../shared/lib/surface-url.js";
@@ -24,7 +25,7 @@ export function SourceStamp({ compact = false }) {
 }
 
 
-export function StoryHeader({ route, theme, language, onTheme, onLanguage, onHome, onCentral }) {
+export function StoryHeader({ route, lesson, theme, language, onTheme, onLanguage, onHome, onCentral }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef(null);
   const text = COPY[language];
@@ -93,7 +94,7 @@ export function StoryHeader({ route, theme, language, onTheme, onLanguage, onHom
       <div className="g3-route-mark" aria-hidden="true">
         <span>{routeLabel}</span>
       </div>
-      <SourceStamp compact />
+      <SourceStamp compact lesson={lesson} />
       <nav className="g3-header-actions" aria-label={text.navigation}>
         <button type="button" onClick={onTheme} aria-label={theme === "dark" ? text.light : text.dark} title={theme === "dark" ? text.light : text.dark}>
           <Icon paths={theme === "dark" ? sunIcon : moonIcon} />
@@ -196,13 +197,14 @@ export function BookPageControls({ language, navigate, backPath, backLabel, next
 }
 
 
-export function StoryFooter({ language }) {
+export function StoryFooter({ language, lesson = FEATURED_LESSON }) {
   const text = COPY[language];
+  const source = lesson.source;
   return (
     <footer className="g3-footer">
       <span>读 · GROUP 03</span>
       <p>{text.sourceOnly}</p>
-      <small>{SOURCE.title} · {SOURCE.lesson} · pp. {SOURCE.printedPages} · PDF {SOURCE.pdfPages}</small>
+      <small>{source.title} · {source.lesson} · pp. {source.printedPages} · PDF {source.pdfPages}</small>
     </footer>
   );
 }

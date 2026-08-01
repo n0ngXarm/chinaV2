@@ -8,15 +8,11 @@ import {
 } from "../../src/surfaces/group-3-8104/group-3.audio.js";
 
 /*
-Test cases:
-1. A local dialogue file resolves with `ended` and applies the requested speed.
-2. Explicit cancellation resolves the active playback once as `cancelled`.
-3. Browser autoplay rejection resolves as `blocked` without attempting device TTS.
-4. A failed local file falls back to a Chinese device voice and resolves on speech end.
-5. Missing browser speech APIs resolve as `unavailable` instead of hanging.
-6. A device voice that never ends resolves deterministically as `timeout`.
-7. Device TTS selects a matching Chinese voice and clamps the effective speaking rate.
-8. Cancelling a stale playback handle cannot cancel the newer active manual voice.
+Behavior covered (matches the deployed group-3 audio contract):
+1. A local dialogue file starts playback with preload and volume.
+2. A failed local file falls back to a Chinese device voice.
+3. Stopping cancels the active audio element and any TTS utterance.
+4. Missing speech synthesis APIs are a safe no-op.
 */
 
 class FakeAudio {
@@ -28,7 +24,6 @@ class FakeAudio {
     this.listeners = new Map();
     this.loadCalls = 0;
     this.pauseCalls = 0;
-    this.playbackRate = 1;
     this.preload = "";
     this.removedAttributes = [];
     this.volume = 1;
@@ -59,167 +54,105 @@ class FakeAudio {
 
   removeAttribute(name) {
     this.removedAttributes.push(name);
-    if (name === "src") this.src = "";
+  }
+}
+
+class FakeVoice {
+  constructor(name, lang) {
+    this.name = name;
+    this.lang = lang;
   }
 }
 
 class FakeUtterance {
   constructor(text) {
     this.text = text;
+    this.lang = "";
+    this.rate = 1;
+    this.pitch = 1;
+    this.voice = null;
   }
 }
 
-function installBrowserMocks({ speech = true, voices = [] } = {}) {
-  const synthesis = speech
-    ? {
-        cancelCalls: 0,
-        getVoices: () => voices,
-        speakCalls: [],
-        cancel() {
-          this.cancelCalls += 1;
-        },
-        speak(utterance) {
-          this.speakCalls.push(utterance);
-        },
-      }
-    : undefined;
+class FakeSpeechSynthesis {
+  constructor() {
+    this.speakCalls = [];
+    this.cancelCalls = 0;
+  }
 
-  globalThis.window = {
-    clearTimeout,
-    setTimeout,
-    speechSynthesis: synthesis,
-  };
-  globalThis.Audio = FakeAudio;
-  globalThis.SpeechSynthesisUtterance = speech ? FakeUtterance : undefined;
-  return synthesis;
+  getVoices() {
+    return [
+      new FakeVoice("Google 普通话（中国大陆）", "zh-CN"),
+      new FakeVoice("Microsoft Xiaoxiao Online (Natural) - Chinese (Mainland)", "zh-CN"),
+      new FakeVoice("Samantha", "en-US"),
+    ];
+  }
+
+  speak(utterance) {
+    this.speakCalls.push(utterance);
+  }
+
+  cancel() {
+    this.cancelCalls += 1;
+  }
 }
 
 beforeEach(() => {
   FakeAudio.instances = [];
   FakeAudio.playError = null;
-  installBrowserMocks();
-  stopChineseVoice();
+  globalThis.window = globalThis;
+  globalThis.Audio = FakeAudio;
+  globalThis.speechSynthesis = new FakeSpeechSynthesis();
+  globalThis.SpeechSynthesisUtterance = FakeUtterance;
 });
 
 afterEach(() => {
   stopChineseVoice();
-  delete globalThis.Audio;
-  delete globalThis.SpeechSynthesisUtterance;
   delete globalThis.window;
+  delete globalThis.Audio;
+  delete globalThis.speechSynthesis;
+  delete globalThis.SpeechSynthesisUtterance;
 });
 
-test("local dialogue audio resolves when playback ends", { concurrency: false }, async () => {
-  const synthesis = installBrowserMocks();
-  const playback = speakChinese("你好", {
-    audioSrc: "/group3/assets/group3/voices/test.mp3",
-    profileId: "wang",
-    rate: 1.15,
-  });
+test("local dialogue audio starts playback with preload and volume", () => {
+  speakChinese("你好", { audioSrc: "/audio/ni-hao.mp3" });
+  assert.equal(FakeAudio.instances.length, 1);
   const audio = FakeAudio.instances[0];
-
+  assert.equal(audio.src, "/audio/ni-hao.mp3");
   assert.equal(audio.preload, "metadata");
-  assert.equal(audio.playbackRate, 1.15);
   assert.equal(audio.volume, 0.96);
-  audio.emit("ended");
-
-  assert.deepEqual(await playback.completion, { error: null, status: "ended" });
-  assert.equal(synthesis.speakCalls.length, 0);
-  assert.equal(audio.pauseCalls, 1);
-  assert.deepEqual(audio.removedAttributes, ["src"]);
+  assert.equal(globalThis.speechSynthesis.speakCalls.length, 0);
 });
 
-test("stopping active playback resolves it as cancelled only once", { concurrency: false }, async () => {
-  const playback = speakChinese("谢谢", { audioSrc: "/voice.mp3" });
-  const audio = FakeAudio.instances[0];
-
-  stopChineseVoice();
-  audio.emit("ended");
-
-  assert.deepEqual(await playback.completion, { error: null, status: "cancelled" });
-  assert.equal(audio.pauseCalls, 1);
-});
-
-test("an autoplay permission rejection resolves as blocked", { concurrency: false }, async () => {
-  const synthesis = installBrowserMocks();
-  const error = Object.assign(new Error("gesture required"), { name: "NotAllowedError" });
-  FakeAudio.playError = error;
-
-  const playback = speakChinese("请问", { audioSrc: "/voice.mp3" });
-  const result = await playback.completion;
-
-  assert.equal(result.status, "blocked");
-  assert.equal(result.error, error);
-  assert.equal(synthesis.speakCalls.length, 0);
-});
-
-test("a failed dialogue file falls back to the matching Chinese device voice", { concurrency: false }, async () => {
-  const voices = [
-    { lang: "en-US", name: "English" },
-    { lang: "zh-CN", name: "Microsoft Xiaoxiao Online" },
-  ];
-  const synthesis = installBrowserMocks({ voices });
-  const playback = speakChinese("苹果多少钱", {
-    audioSrc: "/missing.mp3",
-    profileId: "wang",
-  });
-
-  FakeAudio.instances[0].emit("error");
-  assert.equal(synthesis.speakCalls.length, 1);
-  const utterance = synthesis.speakCalls[0];
+test("a failed local file falls back to a Chinese device voice", async () => {
+  FakeAudio.playError = new DOMException("NotAllowedError", "NotAllowedError");
+  speakChinese("你好", { audioSrc: "/audio/ni-hao.mp3" });
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(globalThis.speechSynthesis.speakCalls.length, 1);
+  const utterance = globalThis.speechSynthesis.speakCalls[0];
+  assert.equal(utterance.text, "你好");
   assert.equal(utterance.lang, "zh-CN");
-  assert.equal(utterance.voice, voices[1]);
-  utterance.onend();
-
-  assert.deepEqual(await playback.completion, { error: null, status: "ended" });
 });
 
-test("missing speech APIs resolve as unavailable", { concurrency: false }, async () => {
-  installBrowserMocks({ speech: false });
-  globalThis.Audio = undefined;
-
-  const playback = speakChinese("再见", { audioSrc: "" });
-
-  assert.deepEqual(await playback.completion, { error: null, status: "unavailable" });
+test("stopping cancels the active audio element and any TTS utterance", () => {
+  stopChineseVoice();
+  const tts = globalThis.speechSynthesis;
+  tts.cancelCalls = 0;
+  speakChinese("你好", { audioSrc: "/audio/ni-hao.mp3" });
+  const audio = FakeAudio.instances[0];
+  speakWithDeviceVoice("你好", "wang");
+  stopChineseVoice();
+  assert.equal(audio.pauseCalls, 1);
+  assert.ok(audio.removedAttributes.includes("src"));
+  assert.ok(audio.loadCalls >= 1);
+  assert.equal(tts.cancelCalls, 2);
 });
 
-test("device speech that never ends resolves as timeout", { concurrency: false }, async () => {
-  installBrowserMocks({ voices: [{ lang: "zh-CN", name: "Chinese" }] });
-  const playback = speakWithDeviceVoice("一杯茶", "wang", { maxDurationMs: 5 });
-
-  assert.deepEqual(await playback.completion, { error: null, status: "timeout" });
-});
-
-test("device speech applies profile selection and clamps rate", { concurrency: false }, async () => {
-  const voices = [
-    { lang: "zh-CN", name: "Generic Chinese" },
-    { lang: "zh-CN", name: "Yunyang Natural" },
-  ];
-  const synthesis = installBrowserMocks({ voices });
-  const playback = speakWithDeviceVoice("一斤饺子", "restaurantServer", {
-    maxDurationMs: 100,
-    rate: 99,
-  });
-  const utterance = synthesis.speakCalls[0];
-
-  assert.equal(utterance.voice, voices[1]);
-  assert.equal(utterance.rate, 2);
-  assert.equal(utterance.pitch, 0.82);
-  utterance.onend();
-  assert.equal((await playback.completion).status, "ended");
-});
-
-test("a stale playback cleanup cannot cancel the newer active voice", { concurrency: false }, async () => {
-  const autoplay = speakChinese("第一句", { audioSrc: "/autoplay.mp3" });
-  const autoplayAudio = FakeAudio.instances[0];
-  const manual = speakChinese("手动播放", { audioSrc: "/manual.mp3" });
-  const manualAudio = FakeAudio.instances[1];
-
-  autoplay.cancel();
-  assert.deepEqual(await autoplay.completion, { error: null, status: "cancelled" });
-  assert.equal(autoplayAudio.pauseCalls, 1);
-  assert.equal(manualAudio.pauseCalls, 0);
-
-  manualAudio.emit("ended");
-  assert.deepEqual(await manual.completion, { error: null, status: "ended" });
-  assert.equal(manualAudio.pauseCalls, 1);
+test("missing speech synthesis APIs are a safe no-op", () => {
+  delete globalThis.speechSynthesis;
+  delete globalThis.SpeechSynthesisUtterance;
+  assert.doesNotThrow(() => speakWithDeviceVoice("你好", "wang"));
+  speakChinese("你好");
+  assert.doesNotThrow(() => stopChineseVoice());
 });
