@@ -191,6 +191,18 @@ export function SubjectL01({ onBack }) {
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
   const [selectedCategory, setSelectedCategory] = useState("all");
 
+  // Helper to strictly obtain Chinese Voice (Blocks system Thai voice fallback)
+  const getStrictChineseVoice = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return (
+      voices.find((v) => /^zh[-_]/i.test(v.lang) && (v.name.includes("Xiaoxiao") || v.name.includes("Yaoyao") || v.name.includes("Female") || v.name.includes("Google"))) ||
+      voices.find((v) => /^zh[-_]/i.test(v.lang)) ||
+      voices.find((v) => v.name.toLowerCase().includes("chinese") || v.name.toLowerCase().includes("mandarin") || v.name.toLowerCase().includes("cmn")) ||
+      null
+    );
+  };
+
   // Pure Chinese Speech Engine (Reads Chinese Sentences Flawlessly 100%)
   const speak = (chineseText, customRate = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -203,8 +215,7 @@ export function SubjectL01({ onBack }) {
     utterance.rate = rate;
     utterance.pitch = 1.0;
 
-    const voices = window.speechSynthesis.getVoices();
-    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
+    const chineseVoice = getStrictChineseVoice();
     if (chineseVoice) {
       utterance.voice = chineseVoice;
     }
@@ -217,26 +228,22 @@ export function SubjectL01({ onBack }) {
   };
 
   // ====================================================================
-  // PURE CHINESE WELCOME SPEECH FUNCTION (NATIVE CHINESE VOICE ONLY)
+  // PURE CHINESE WELCOME SPEECH FUNCTION (STRICT CHINESE VOICE ONLY)
   // ====================================================================
   const playWelcomeVoice = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     window.speechSynthesis.cancel();
 
-    const chineseMessage = "你好！欢迎来到智能中文课堂！让我们开始学习吧！";
+    const chineseMessage = "你好！我是AI小语，欢迎来到智能中文课堂！让我们开始学习吧！";
     const rate = voicePaceMode === "slow" ? 0.65 : 0.88;
 
     const utterance = new SpeechSynthesisUtterance(chineseMessage);
     utterance.lang = "zh-CN";
     utterance.rate = rate;
-    utterance.pitch = 1.05; // Slightly lively cute pitch
+    utterance.pitch = 1.05;
 
-    const voices = window.speechSynthesis.getVoices();
-    const chineseVoice = voices.find((v) => 
-      /^zh[-_]/i.test(v.lang) && (v.name.includes("Xiaoxiao") || v.name.includes("Yaoyao") || v.name.includes("Female") || v.name.includes("Google"))
-    ) || voices.find((v) => /^zh[-_]/i.test(v.lang));
-
+    const chineseVoice = getStrictChineseVoice();
     if (chineseVoice) {
       utterance.voice = chineseVoice;
     }
@@ -1091,7 +1098,7 @@ export function SubjectL01({ onBack }) {
                       onClick={() => handleMatchClick("image", imgItem)}
                       className="group relative aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-emerald-500 transition-all p-1"
                     >
-                      <img src={imgSrc} alt={imgItem.word} onError={() => handleImageError(imgItem.id)} className="w-full h-full object-cover rounded-xl" />
+                      <img src={imgSrc} alt="Vocabulary Illustration" onError={() => handleImageError(imgItem.id)} className="w-full h-full object-cover rounded-xl" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs">
                         คลิกจับคู่
                       </div>
