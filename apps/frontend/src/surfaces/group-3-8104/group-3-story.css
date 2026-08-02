@@ -4529,6 +4529,14 @@
   inset: 0;
 }
 
+.g3-roleplay-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(125% 95% at 50% 42%, transparent 52%, rgba(8, 10, 14, 0.5) 100%);
+  pointer-events: none;
+}
+
 .g3-roleplay-stage canvas {
   display: block;
 }
@@ -4537,18 +4545,29 @@
   position: absolute;
   top: 0;
   left: 0;
-  max-width: min(20rem, 46vw);
-  padding: 0.85rem 1.15rem;
-  border-radius: 1rem 1rem 1rem 0.25rem;
-  background: color-mix(in srgb, #fff 92%, transparent);
+  max-width: min(21rem, 48vw);
+  padding: 0.85rem 1.2rem 0.9rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background: color-mix(in srgb, #fff 94%, transparent);
   color: #1c2027;
-  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0.9rem 2.2rem rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.18rem;
   opacity: 0;
   transition: opacity 160ms ease;
   pointer-events: none;
+}
+
+.g3-roleplay-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.4rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  transform: translateX(-50%) rotate(45deg);
+  background: color-mix(in srgb, #fff 94%, transparent);
 }
 
 .g3-roleplay-bubble strong {

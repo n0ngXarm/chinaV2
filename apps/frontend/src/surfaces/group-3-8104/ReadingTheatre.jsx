@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import Icon from "../../shared/components/ui/Icon.jsx";
 import {
@@ -608,8 +609,9 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
       {challenge?.type === "qte" && <QteChallenge challenge={challenge.data} language={language} timed={timed} onResolve={resolveChallenge} />}
       {challenge?.type === "builder" && <SentenceChallenge challenge={challenge.data} language={language} onResolve={resolveChallenge} />}
 
-      {roleplayActive && (
+      {roleplayActive && createPortal(
         <RoleplayView
+          characters={characterProfiles}
           language={language}
           lineIndex={lineIndex}
           lines={scene.lines}
@@ -619,7 +621,8 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
           scene={scene}
           status={roleplayStatus}
           text={text}
-        />
+        />,
+        document.body
       )}
 
       {rolePickerOpen && !completed && (

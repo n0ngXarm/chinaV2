@@ -12,74 +12,93 @@ const PROFILE_COLORS = {
   wang: 0xd5548a,
 };
 
-const SPEAK_PHASE = 0.14;
-
-function buildHumanoid(color, nameLabel) {
+function buildHumanoid(color) {
   const group = new THREE.Group();
-  const bodyMaterial = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.08 });
-  const darkMaterial = new THREE.MeshStandardMaterial({ color: 0x20242b, roughness: 0.7 });
-  const skinMaterial = new THREE.MeshStandardMaterial({ color: 0xd9a06a, roughness: 0.6 });
+  const bodyMaterial = new THREE.MeshLambertMaterial({ color, emissive: 0x000000, emissiveIntensity: 1 });
+  const darkMaterial = new THREE.MeshLambertMaterial({ color: 0x23262e });
+  const skinMaterial = new THREE.MeshLambertMaterial({ color: 0xd9a06a });
+  const eyeMaterial = new THREE.MeshLambertMaterial({ color: 0x1a1d22 });
 
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.3), bodyMaterial);
-  torso.position.y = 1.06;
+  const legGeo = new THREE.CapsuleGeometry(0.1, 0.46, 6, 12);
+  const footGeo = new THREE.BoxGeometry(0.24, 0.12, 0.34);
+  [-1, 1].forEach((side) => {
+    const leg = new THREE.Mesh(legGeo, darkMaterial);
+    leg.position.set(0.15 * side, 0.33, 0);
+    const foot = new THREE.Mesh(footGeo, darkMaterial);
+    foot.position.set(0.15 * side, 0.06, 0.05);
+    group.add(leg, foot);
+  });
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.34, 8, 14), bodyMaterial);
+  torso.position.y = 1.04;
   group.add(torso);
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 16), skinMaterial);
-  head.position.y = 1.62;
+  const shoulderGeo = new THREE.SphereGeometry(0.1, 12, 10);
+  const arms = [];
+  [-1, 1].forEach((side) => {
+    const shoulder = new THREE.Mesh(shoulderGeo, bodyMaterial);
+    shoulder.position.set(0.33 * side, 1.36, 0);
+    const arm = new THREE.Group();
+    arm.position.set(0.36 * side, 1.33, 0);
+    const armMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.38, 5, 10), bodyMaterial);
+    armMesh.position.y = -0.29;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), skinMaterial);
+    hand.position.y = -0.62;
+    arm.add(armMesh, hand);
+    group.add(shoulder, arm);
+    arms.push(arm);
+  });
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.14, 10), skinMaterial);
+  neck.position.y = 1.5;
+  group.add(neck);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 18), skinMaterial);
+  head.position.y = 1.68;
   group.add(head);
 
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.245, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), darkMaterial);
-  hair.position.y = 1.7;
+  const hair = new THREE.Mesh(
+    new THREE.SphereGeometry(0.235, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.55),
+    darkMaterial
+  );
+  hair.position.y = 1.75;
   group.add(hair);
 
-  const leftArm = new THREE.Group();
-  leftArm.position.set(-0.36, 1.34, 0);
-  const leftArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.62, 0.14), bodyMaterial);
-  leftArmMesh.position.y = -0.31;
-  leftArm.add(leftArmMesh);
-  group.add(leftArm);
-
-  const rightArm = new THREE.Group();
-  rightArm.position.set(0.36, 1.34, 0);
-  const rightArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.62, 0.14), bodyMaterial);
-  rightArmMesh.position.y = -0.31;
-  rightArm.add(rightArmMesh);
-  group.add(rightArm);
-
-  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.62, 0.17), darkMaterial);
-  leftLeg.position.set(-0.14, 0.31, 0);
-  group.add(leftLeg);
-  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.62, 0.17), darkMaterial);
-  rightLeg.position.set(0.14, 0.31, 0);
-  group.add(rightLeg);
+  const eyeMat = eyeMaterial;
+  const eyeGeo = new THREE.SphereGeometry(0.028, 10, 8);
+  [-1, 1].forEach((side) => {
+    const eye = new THREE.Mesh(eyeGeo, eyeMat);
+    eye.position.set(0.085 * side, 1.69, 0.225);
+    group.add(eye);
+  });
 
   const label = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, opacity: 0 }));
-  label.scale.set(1.8, 0.5, 1);
-  label.position.y = 2.05;
+  label.scale.set(1.7, 0.52, 1);
+  label.position.y = 2.16;
   group.add(label);
 
-  group.userData = { label, nameLabel, leftArm, rightArm, bodyMaterial };
+  group.userData = { label, arms, head, bodyMaterial };
   return group;
 }
 
-function makeLabelTexture(text, language) {
+function makeLabelTexture(main, sub) {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
-  canvas.height = 140;
+  canvas.height = 170;
   const context = canvas.getContext("2d");
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.font = "700 44px system-ui, sans-serif";
+  context.font = "700 46px system-ui, sans-serif";
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.fillStyle = "#ffffff";
-  context.shadowColor = "rgba(0,0,0,0.75)";
-  context.shadowBlur = 14;
-  context.fillText(text, 256, 70);
+  context.shadowColor = "rgba(0,0,0,0.85)";
+  context.shadowBlur = 16;
+  context.fillText(main || "", 256, 64);
   context.shadowBlur = 0;
-  if (language === "th") {
+  if (sub) {
     context.fillStyle = "rgba(255,255,255,0.72)";
-    context.font = "600 30px system-ui, sans-serif";
-    context.fillText("คุณ", 256, 120);
+    context.font = "600 26px system-ui, sans-serif";
+    context.fillText(sub, 256, 122);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -120,6 +139,7 @@ export function RolePicker({ characters = {}, language = "th", onCancel, onPick,
 }
 
 export function RoleplayView({
+  characters = {},
   language = "th",
   lineIndex = -1,
   lines = [],
@@ -134,21 +154,19 @@ export function RoleplayView({
   const bubbleRef = useRef(null);
   const statusRef = useRef({ lineIndex: -1, status });
   const sceneData = useMemo(() => {
-    if (!scene) return { background: null, roles: [], lines: [] };
-    const speakerProfiles = new Map();
-    (scene.roles || []).forEach((entry) => speakerProfiles.set(entry.role, entry.profile));
-    return { background: scene.image || null, roles: scene.roles || [], lines };
+    if (!scene) return { background: null, characters: [], lines: [] };
+    return { background: scene.image || null, characters: scene.characters || [], lines };
   }, [scene, lines]);
 
   const roleProfile = useMemo(() => {
-    const entry = (sceneData.roles || []).find((item) => item.role === role);
+    const entry = (sceneData.characters || []).find((item) => item.role === role);
     return entry ? entry.profile : "wang";
-  }, [sceneData.roles, role]);
+  }, [sceneData.characters, role]);
   const otherRole = role === "A" ? "B" : "A";
   const otherProfile = useMemo(() => {
-    const entry = (sceneData.roles || []).find((item) => item.role === otherRole);
+    const entry = (sceneData.characters || []).find((item) => item.role === otherRole);
     return entry ? entry.profile : "wang";
-  }, [sceneData.roles, otherRole]);
+  }, [sceneData.characters, otherRole]);
 
   const isPlaying = status === "playing";
 
@@ -169,16 +187,15 @@ export function RoleplayView({
     if (!mount || !bubble) return undefined;
 
     let disposed = false;
-    let yaw = role === "A" ? Math.PI : 0;
-    let pitch = 0.06;
+    let yaw = 1.0;
+    let pitch = 0.12;
     const orbit = { yaw, pitch };
     let pointerDown = null;
-    const touchYaw = { value: yaw };
 
     const scene3d = new THREE.Scene();
-    scene3d.background = new THREE.Color(0x0f1216);
+    scene3d.background = new THREE.Color(0x10141b);
 
-    const camera = new THREE.PerspectiveCamera(52, mount.clientWidth / mount.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(50, mount.clientWidth / mount.clientHeight, 0.1, 100);
     camera.position.set(0, 1.6, 6.4);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
@@ -187,48 +204,82 @@ export function RoleplayView({
     mount.appendChild(renderer.domElement);
     canvasRef.current = renderer.domElement;
 
-    scene3d.fog = new THREE.Fog(0x0f1216, 9, 22);
+    scene3d.fog = new THREE.Fog(0x10141b, 13, 34);
 
-    const hemi = new THREE.HemisphereLight(0xfff2e0, 0x2a2f3a, 0.85);
+    const hemi = new THREE.HemisphereLight(0xfff2e0, 0x2a2f3a, 1.0);
     scene3d.add(hemi);
-    const key = new THREE.DirectionalLight(0xfff0d8, 1.1);
+    const key = new THREE.DirectionalLight(0xfff0d8, 1.7);
     key.position.set(2.6, 4.4, 3.2);
     scene3d.add(key);
-    const fill = new THREE.DirectionalLight(0x7fa8ff, 0.28);
-    fill.position.set(-3, 2, -2.4);
+    const rim = new THREE.DirectionalLight(0x8fb8ff, 0.6);
+    rim.position.set(-3.4, 2.6, -3.4);
+    scene3d.add(rim);
+    const fill = new THREE.DirectionalLight(0xffc9a8, 0.35);
+    fill.position.set(0.4, 0.6, -2.8);
     scene3d.add(fill);
 
     const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(7, 48),
-      new THREE.MeshStandardMaterial({ color: 0x232833, roughness: 0.9 })
+      new THREE.CircleGeometry(9, 48),
+      new THREE.MeshStandardMaterial({ color: 0x1b212b, roughness: 0.92 })
     );
     floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
     scene3d.add(floor);
 
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(1.55, 1.62, 48),
-      new THREE.MeshBasicMaterial({ color: 0xd9b36a, transparent: true, opacity: 0.75 })
+      new THREE.RingGeometry(1.6, 1.68, 48),
+      new THREE.MeshBasicMaterial({ color: 0xd9b36a, transparent: true, opacity: 0.8 })
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.02;
     scene3d.add(ring);
 
-    const selfHumanoid = buildHumanoid(PROFILE_COLORS[roleProfile] || 0xffffff, roleProfile);
+    const glowDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(1.6, 48),
+      new THREE.MeshBasicMaterial({ color: 0xd9b36a, transparent: true, opacity: 0.05 })
+    );
+    glowDisc.rotation.x = -Math.PI / 2;
+    glowDisc.position.y = 0.015;
+    scene3d.add(glowDisc);
+
+    const blobShadowMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32 });
+    const blobShadowGeometry = new THREE.CircleGeometry(0.62, 24);
+    const makeBlobShadow = (x) => {
+      const shadow = new THREE.Mesh(blobShadowGeometry, blobShadowMaterial);
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.set(x, 0.02, 0);
+      scene3d.add(shadow);
+      return shadow;
+    };
+    const selfBlobShadow = makeBlobShadow(-1.15);
+    const otherBlobShadow = makeBlobShadow(1.15);
+
+    const selfHumanoid = buildHumanoid(PROFILE_COLORS[roleProfile] || 0xffffff);
     selfHumanoid.position.set(-1.15, 0, 0);
     selfHumanoid.rotation.y = Math.PI / 2;
     scene3d.add(selfHumanoid);
 
-    const otherHumanoid = buildHumanoid(PROFILE_COLORS[otherProfile] || 0xffffff, otherProfile);
+    const otherHumanoid = buildHumanoid(PROFILE_COLORS[otherProfile] || 0xffffff);
     otherHumanoid.position.set(1.15, 0, 0);
     otherHumanoid.rotation.y = -Math.PI / 2;
     scene3d.add(otherHumanoid);
 
-    const labelMaterial = new THREE.SpriteMaterial({
-      map: makeLabelTexture(text.youLabel || "คุณ", language),
+    const selfCharacter = characters[roleProfile] || {};
+    const otherCharacter = characters[otherProfile] || {};
+    const labelSub = (character, fallback) =>
+      language === "th" ? fallback : language === "zh" ? character.pinyin || "" : character.nameEn || character.pinyin || "";
+    const selfLabelMat = new THREE.SpriteMaterial({
+      map: makeLabelTexture(selfCharacter.hanzi || roleProfile, labelSub(selfCharacter, text.youLabel || "คุณ")),
       transparent: true,
       depthTest: false,
     });
-    selfHumanoid.userData.label.material = labelMaterial;
+    selfHumanoid.userData.label.material = selfLabelMat;
+    const otherLabelMat = new THREE.SpriteMaterial({
+      map: makeLabelTexture(otherCharacter.hanzi || otherProfile, labelSub(otherCharacter, otherCharacter.nameTh || "")),
+      transparent: true,
+      depthTest: false,
+    });
+    otherHumanoid.userData.label.material = otherLabelMat;
 
     let backgroundSprite = null;
     if (sceneData.background) {
@@ -239,11 +290,12 @@ export function RoleplayView({
         (tex) => {
           if (disposed) return;
           tex.colorSpace = THREE.SRGBColorSpace;
-          const scaleX = 14.4;
-          const scaleY = 5.2;
-          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, opacity: 0.9 }));
-          sprite.scale.set(scaleX, scaleY, 1);
-          sprite.position.set(0, 1.1, -6.5);
+          const imageAspect = tex.image ? tex.image.width / tex.image.height : 1.6;
+          const baseHeight = 11.2;
+          const scaleX = Math.max(baseHeight * imageAspect, 17.6);
+          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex }));
+          sprite.scale.set(scaleX, baseHeight, 1);
+          sprite.position.set(0, 1.35, -11.5);
           scene3d.add(sprite);
           backgroundSprite = sprite;
         },
@@ -252,6 +304,25 @@ export function RoleplayView({
       );
     }
 
+    const dustCount = 70;
+    const dustPositions = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i += 1) {
+      dustPositions[i * 3] = (Math.random() - 0.5) * 13;
+      dustPositions[i * 3 + 1] = 0.2 + Math.random() * 4.4;
+      dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 9;
+    }
+    const dustGeometry = new THREE.BufferGeometry();
+    dustGeometry.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
+    const dustMaterial = new THREE.PointsMaterial({
+      color: 0xffe9c8,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false,
+    });
+    const dust = new THREE.Points(dustGeometry, dustMaterial);
+    scene3d.add(dust);
+
     const bubbleBase = new THREE.Object3D();
     bubbleBase.position.set(1.15, 1.95, 0);
     scene3d.add(bubbleBase);
@@ -259,7 +330,10 @@ export function RoleplayView({
     const updateBubble = () => {
       const state = statusRef.current;
       const current = lines[state.lineIndex];
-      if (!current || !bubble) return;
+      if (!current || !bubble) {
+        bubble.style.opacity = "0";
+        return;
+      }
       const isSelf = current.role === role;
       bubbleBase.position.set(isSelf ? -1.15 : 1.15, 1.95, 0);
       const projected = bubbleBase.position.clone().project(camera);
@@ -267,13 +341,14 @@ export function RoleplayView({
         bubble.style.opacity = "0";
         return;
       }
-      const x = (projected.x * 0.5 + 0.5) * mount.clientWidth;
-      const y = (-projected.y * 0.5 + 0.5) * mount.clientHeight;
+      const bubbleWidth = bubble.offsetWidth || 240;
+      const bubbleHeight = bubble.offsetHeight || 84;
+      let x = (projected.x * 0.5 + 0.5) * mount.clientWidth;
+      let y = (-projected.y * 0.5 + 0.5) * mount.clientHeight - 16;
+      x = Math.max(bubbleWidth / 2 + 10, Math.min(mount.clientWidth - bubbleWidth / 2 - 10, x));
+      y = Math.max(bubbleHeight + 12, Math.min(mount.clientHeight - 16, y));
       bubble.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
       bubble.style.opacity = "1";
-      const cx = mount.clientWidth / 2;
-      const targetX = isSelf ? cx - x : cx - x;
-      bubble.style.visibility = Math.abs(targetX) > cx + 80 ? "hidden" : "visible";
     };
 
     const animate = () => {
@@ -287,25 +362,25 @@ export function RoleplayView({
 
       [selfHumanoid, otherHumanoid].forEach((humanoid, index) => {
         const speaking = index === 0 ? speakingSelf : speakingOther;
-        const arm = speaking ? humanoid.userData.rightArm : null;
-        if (arm) {
-          const wave = Math.sin(now * 0.006) * 0.5;
-          arm.rotation.z = -0.5 + (speaking ? wave : 0);
-        }
-        const bob = speaking ? Math.sin(now * 0.009) * 0.05 : 0;
+        const arm = humanoid.userData.arms[1];
+        const wave = Math.sin(now * 0.006) * 0.42;
+        arm.rotation.z = -0.35 + (speaking ? wave : 0);
+        humanoid.userData.arms[0].rotation.z = 0.08;
+        const bob = speaking ? Math.sin(now * 0.009) * 0.045 : 0;
         humanoid.position.y = bob;
-        const glow = speaking ? 0.92 : 0.32;
-        humanoid.userData.bodyMaterial.emissive = new THREE.Color(speaking ? (PROFILE_COLORS[index === 0 ? roleProfile : otherProfile] || 0xffffff) : 0x000000);
-        humanoid.userData.bodyMaterial.emissiveIntensity = speaking ? 0.24 : 0;
+        humanoid.userData.head.rotation.z = speaking ? Math.sin(now * 0.004) * 0.05 : 0;
+        const profileColor = PROFILE_COLORS[index === 0 ? roleProfile : otherProfile] || 0xffffff;
+        humanoid.userData.bodyMaterial.emissive = new THREE.Color(speaking ? profileColor : 0x000000);
+        humanoid.userData.bodyMaterial.emissiveIntensity = speaking ? 0.18 : 0.1;
         humanoid.userData.bodyMaterial.needsUpdate = true;
         if (humanoid.userData.label.material.map) {
-          humanoid.userData.label.material.opacity = index === 0 ? 0.95 : 0.6;
+          humanoid.userData.label.material.opacity = index === 0 ? 0.95 : 0.62;
           humanoid.userData.label.material.needsUpdate = true;
         }
       });
 
-      const target = new THREE.Vector3(0, 1.25, 0);
-      const radius = 5.6;
+      const target = new THREE.Vector3(0, 1.3, 0);
+      const radius = 5.3;
       const cosPitch = Math.cos(orbit.pitch);
       camera.position.set(
         target.x + radius * cosPitch * Math.sin(orbit.yaw),
@@ -327,13 +402,13 @@ export function RoleplayView({
       const dx = event.clientX - pointerDown.x;
       const dy = event.clientY - pointerDown.y;
       orbit.yaw = pointerDown.yaw - dx * 0.0055;
-      orbit.pitch = Math.max(-0.4, Math.min(1.1, pointerDown.pitch + dy * 0.004));
+      orbit.pitch = Math.max(-0.35, Math.min(1.05, pointerDown.pitch + dy * 0.004));
     };
     const onPointerUp = () => {
       pointerDown = null;
     };
     const onWheel = (event) => {
-      orbit.pitch = Math.max(-0.4, Math.min(1.1, orbit.pitch + event.deltaY * 0.001));
+      orbit.pitch = Math.max(-0.35, Math.min(1.05, orbit.pitch + event.deltaY * 0.001));
     };
 
     mount.addEventListener("pointerdown", onPointerDown);
@@ -369,12 +444,16 @@ export function RoleplayView({
           else material?.dispose();
         }
         if (object.isSprite) object.material?.dispose();
+        if (object.isPoints) {
+          object.geometry?.dispose();
+          object.material?.dispose();
+        }
       });
-      if (labelMaterial.map) labelMaterial.map.dispose();
+      [selfLabelMat, otherLabelMat].forEach((material) => material.map?.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
     };
-  }, [language, lines, otherProfile, role, roleProfile, sceneData.background, text.youLabel]);
+  }, [characters, language, lines, otherProfile, role, roleProfile, sceneData.background, text.youLabel]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
