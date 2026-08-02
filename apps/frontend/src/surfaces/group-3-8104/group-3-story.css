@@ -4394,3 +4394,103 @@
     .g3-reading-stage { overflow-y: auto; }
   }
 }
+
+/* button hover polish */
+.g3-primary-action:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--g3-gold) 45%, transparent), 0 1.2rem 3rem color-mix(in srgb, var(--g3-red) 30%, transparent);
+  transform: translateY(-3px) scale(1.02);
+}
+.g3-primary-action:active,
+.g3-text-action:active,
+.g3-header-actions button:active,
+.g3-stage-meta button:active,
+.g3-line-copy > button:active,
+.g3-briefing-image > button:active,
+.g3-briefing-manual:active,
+.g3-lesson-index button:active,
+.g3-catalog-tabs button:active,
+.g3-catalog-feature-copy > button:active,
+.g3-back-link:active,
+.g3-rail-scenes button:active,
+.g3-reader-controls button:active:not(:disabled),
+.g3-playback-dock button:active {
+  transform: translateY(0) scale(0.96);
+}
+.g3-text-action:hover { color: var(--g3-gold); }
+.g3-lesson-index button {
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+.g3-lesson-index button:hover {
+  color: var(--g3-ink);
+  background: color-mix(in srgb, var(--g3-gold) 8%, transparent);
+  transform: translateY(-2px);
+}
+.g3-lesson-index button:hover > span { color: var(--g3-gold); }
+.g3-back-link {
+  transition: color 180ms ease, transform 180ms ease;
+}
+.g3-back-link:hover { color: var(--g3-gold); transform: translateX(-0.25rem); }
+.g3-rail-scenes button {
+  transition: color 180ms ease, background 180ms ease;
+}
+.g3-rail-scenes button:hover {
+  color: var(--g3-gold);
+  background: color-mix(in srgb, var(--g3-gold) 6%, transparent);
+}
+.g3-rail-scenes button i { transition: transform 180ms ease; }
+.g3-rail-scenes button:hover i { transform: scale(1.12); }
+.g3-stage-meta button {
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.g3-stage-meta button:hover {
+  border-color: var(--g3-gold);
+  color: var(--g3-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 0.4rem 1rem color-mix(in srgb, var(--g3-gold) 16%, transparent);
+}
+.g3-briefing-image > button {
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+.g3-briefing-image > button:hover {
+  transform: scale(1.05);
+  background: rgba(8, 12, 12, 0.88);
+  box-shadow: 0 0.7rem 2.4rem rgba(0, 0, 0, 0.3);
+}
+.g3-briefing-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.g3-briefing-manual {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--g3-line);
+  border-radius: 99px;
+  color: var(--g3-ink);
+  background: transparent;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.g3-briefing-manual:hover {
+  border-color: var(--g3-gold);
+  color: var(--g3-gold);
+  background: color-mix(in srgb, var(--g3-gold) 7%, transparent);
+  transform: translateY(-2px);
+}
+.g3-reader-controls button {
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.g3-reader-controls button:hover:not(:disabled) {
+  color: var(--g3-gold);
+  background: color-mix(in srgb, var(--g3-gold) 9%, transparent);
+}
+.g3-playback-dock button {
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+.g3-playback-dock button:hover {
+  background: color-mix(in srgb, var(--g3-gold) 12%, transparent);
+  color: var(--g3-gold);
+  transform: scale(1.1);
+}
