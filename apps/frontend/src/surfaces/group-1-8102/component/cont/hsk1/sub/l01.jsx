@@ -11,9 +11,13 @@ import {
   RefreshCw
 } from "../../../ui/icon/index.jsx";
 
-// Assets path for Lesson 1
+// Assets path for Lesson 1 using Vite's dynamic asset URL resolution
 const getAssetPath = (filename) => {
-  return `/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/${filename}`;
+  try {
+    return new URL(`../../../../doc/HSK1/lesson-01/assets/vocabulary/${filename}`, import.meta.url).href;
+  } catch (e) {
+    return `/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/${filename}`;
+  }
 };
 
 // 20 Vocabulary List with Unsplash Fallbacks
