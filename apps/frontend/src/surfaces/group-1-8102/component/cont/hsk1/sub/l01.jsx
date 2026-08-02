@@ -81,6 +81,14 @@ function SkipPrev({ className = "h-4 w-4" }) {
   );
 }
 
+function Square({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M6 6h12v12H6z" />
+    </svg>
+  );
+}
+
 const getAssetPath = (filename) => {
   try {
     return new URL(`../../../../doc/HSK1/lesson-01/assets/vocabulary/${filename}`, import.meta.url).href;
@@ -199,6 +207,16 @@ export function SubjectL01({ onBack }) {
     u.onstart = () => setActiveSpeechText(msg); u.onend = () => setActiveSpeechText(null); u.onerror = () => setActiveSpeechText(null);
     window.speechSynthesis.speak(u);
   };
+
+  const stopSpeech = useCallback(() => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+    setActiveSpeechText(null);
+    setAutoPlayActive(false);
+    setAutoPlayIndex(-1);
+  }, []);
 
   // Image error handling & AI avatar
   const [imgErrors, setImgErrors] = useState({});
@@ -934,20 +952,38 @@ export function SubjectL01({ onBack }) {
         </div>
 
         {/* Transport Controls */}
-        <div className="flex items-center justify-between pt-1 border-t border-slate-800/80">
-          <button type="button" onClick={handlePrevAuto} disabled={!autoPlayActive || autoPlayIndex <= 0} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800">
+        <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 gap-1.5">
+          <button type="button" onClick={handlePrevAuto} disabled={!autoPlayActive || autoPlayIndex <= 0} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800" title="ประโยคก่อนหน้า">
             <SkipPrev className="h-4 w-4" />
           </button>
 
-          <button type="button" onClick={toggleAutoPlay} className={`px-5 py-2 rounded-xl font-black text-xs flex items-center gap-2 shadow-lg transition-all ${autoPlayActive ? "bg-amber-500 text-black ring-2 ring-amber-400" : "bg-red-600 text-white hover:bg-red-500"}`}>
-            {autoPlayActive ? <><Pause className="h-4 w-4" /> พักการเล่น</> : <><Play className="h-4 w-4" /> เล่นอัตโนมัติ</>}
+          <button type="button" onClick={toggleAutoPlay} className={`flex-1 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all ${autoPlayActive ? "bg-amber-500 text-black ring-2 ring-amber-400" : "bg-red-600 text-white hover:bg-red-500"}`}>
+            {autoPlayActive ? <><Pause className="h-4 w-4" /> พัก</> : <><Play className="h-4 w-4" /> เล่นอัตโนมัติ</>}
           </button>
 
-          <button type="button" onClick={handleNextAuto} disabled={!autoPlayActive || autoPlayIndex >= filteredPhrases.length - 1} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800">
+          <button type="button" onClick={stopSpeech} className="px-3 py-2 rounded-xl bg-red-950 text-red-300 hover:bg-red-600 hover:text-white border border-red-500/40 text-xs font-bold flex items-center gap-1 transition-colors" title="หยุดเสียงทั้งหมด">
+            <Square className="h-3.5 w-3.5" /> หยุด
+          </button>
+
+          <button type="button" onClick={handleNextAuto} disabled={!autoPlayActive || autoPlayIndex >= filteredPhrases.length - 1} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800" title="ประโยคถัดไป">
             <SkipNext className="h-4 w-4" />
           </button>
         </div>
       </div>
+
+      {/* Floating Stop Speech Pill (Visible whenever any speech is playing) */}
+      {activeSpeechText && (
+        <div className="fixed bottom-24 right-4 sm:right-6 z-50 animate-bounce">
+          <button
+            type="button"
+            onClick={stopSpeech}
+            className="px-4 py-2.5 rounded-full bg-red-600/95 text-white font-black text-xs border-2 border-amber-400 shadow-[0_0_20px_rgba(239,68,68,0.6)] flex items-center gap-2 hover:bg-red-500 transition-all backdrop-blur-md"
+          >
+            <Square className="h-4 w-4 fill-white" />
+            <span>🛑 หยุดเล่นเสียงทันที</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
