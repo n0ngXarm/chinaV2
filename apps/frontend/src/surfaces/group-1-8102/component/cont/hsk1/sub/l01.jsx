@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   BookOpen,
   ArrowLeft,
@@ -80,7 +80,7 @@ const playSuccessSound = () => {
     osc2.start(now + 0.1);
     osc2.stop(now + 0.5);
   } catch (e) {
-    // Audio synthesis fallback silent
+    // Audio synthesis fallback
   }
 };
 
@@ -103,7 +103,7 @@ const playErrorSound = () => {
     osc.start(now);
     osc.stop(now + 0.25);
   } catch (e) {
-    // Audio synthesis fallback silent
+    // Audio synthesis fallback
   }
 };
 
@@ -162,16 +162,46 @@ const MAIN_5_VOCAB = [
 ];
 
 export function SubjectL01({ onBack }) {
-  // Speech Synthesis Helper with rate control
-  const speak = (text, customRate = 0.85) => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "zh-CN";
-      u.rate = customRate;
-      window.speechSynthesis.speak(u);
+  // State for Currently Active Speech Audio
+  const [activeSpeechText, setActiveSpeechText] = useState(null);
+  const [voicePaceMode, setVoicePaceMode] = useState("normal"); // 'slow' (0.65x) or 'normal' (1.0x)
+
+  // Smart Speech Engine (Learned from Group 3's Audio Architecture)
+  const speak = (text, customRate = null) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+    // 1. Cancel previous ongoing speeches to avoid audio overlap
+    window.speechSynthesis.cancel();
+
+    // 2. Determine Speech Rate
+    const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.9);
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "zh-CN";
+    utterance.rate = rate;
+    utterance.pitch = 1.0;
+
+    // 3. Search and select best Chinese voice available on device
+    const voices = window.speechSynthesis.getVoices();
+    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
+    if (chineseVoice) {
+      utterance.voice = chineseVoice;
     }
+
+    // 4. Update UI visual wave status
+    utterance.onstart = () => setActiveSpeechText(text);
+    utterance.onend = () => setActiveSpeechText(null);
+    utterance.onerror = () => setActiveSpeechText(null);
+
+    window.speechSynthesis.speak(utterance);
   };
+
+  // Pre-load voices on component mount
+  useEffect(() => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+  }, []);
 
   // Image Fallback Handling
   const [imgErrors, setImgErrors] = useState({});
@@ -186,12 +216,10 @@ export function SubjectL01({ onBack }) {
   // ==========================================
   // PHASE 1: CYBER LEARNING STATES
   // ==========================================
-  // Part 1: Syllable Constructor Builder
   const [selectedInitial, setSelectedInitial] = useState("b");
   const [selectedFinal, setSelectedFinal] = useState("a");
   const [selectedToneNum, setSelectedToneNum] = useState("1");
 
-  // Combined Pinyin Map
   const tonePinyinMap = {
     ba1: "bā", ba2: "bá", ba3: "bǎ", ba4: "bà",
     pa1: "pā", pa2: "pá", pa3: "pǎ", pa4: "pà",
@@ -213,21 +241,15 @@ export function SubjectL01({ onBack }) {
   const constructedKey = `${selectedInitial}${selectedFinal}${selectedToneNum}`;
   const constructedPinyin = tonePinyinMap[constructedKey] || `${selectedInitial}${selectedFinal}`;
 
-  // Part 2: Tone Laboratory Speed & Pitch Control
   const [audioSpeed, setAudioSpeed] = useState(0.85);
-
-  // Part 3: Selected Vocab Card for AI Insights
   const [selectedVocabInsight, setSelectedVocabInsight] = useState(MAIN_5_VOCAB[0]);
-
-  // Part 4: Chat Toggle & AI Emotion State
   const [showPinyin, setShowPinyin] = useState(true);
   const [showTranslation, setShowTranslation] = useState(true);
-  const [aiEmotion, setAiEmotion] = useState("teaching"); // 'teaching', 'happy', 'thinking'
+  const [aiEmotion, setAiEmotion] = useState("teaching");
 
   // ==========================================
   // PHASE 2: THE PLAYGROUND MINI-GAMES STATES
   // ==========================================
-  // Game 1: Audio Word Ring (5 Questions)
   const [g1Answers, setG1Answers] = useState({});
   const g1Questions = [
     { id: 1, target: "bā", audioText: "bā", options: ["bā", "pá", "mǎ", "fà"] },
@@ -246,7 +268,6 @@ export function SubjectL01({ onBack }) {
     }
   };
 
-  // Game 2: Fill in the Blank (5 Questions)
   const [g2Answers, setG2Answers] = useState({});
   const g2Questions = [
     { id: 1, fullAudio: "bā", finalPart: "ā", targetInitial: "b", options: ["b", "p", "m", "f"] },
@@ -265,9 +286,8 @@ export function SubjectL01({ onBack }) {
     }
   };
 
-  // Game 3: Click to Match (5 Items)
   const [selectedWordMatch, setSelectedWordMatch] = useState(null);
-  const [g3Matches, setG3Matches] = useState({}); // { wordId: imageId }
+  const [g3Matches, setG3Matches] = useState({});
 
   const handleMatchClick = (type, item) => {
     if (type === "word") {
@@ -284,11 +304,10 @@ export function SubjectL01({ onBack }) {
     }
   };
 
-  // Calculate Cumulative Score from Playground Games
   const g1Score = g1Questions.filter(q => g1Answers[q.id] === q.target).length;
   const g2Score = g2Questions.filter(q => g2Answers[q.id] === q.targetInitial).length;
   const g3Score = Object.keys(g3Matches).filter(wordId => g3Matches[wordId] === wordId).length;
-  const totalPlaygroundScore = g1Score + g2Score + g3Score; // Max 15 points
+  const totalPlaygroundScore = g1Score + g2Score + g3Score;
 
   const resetPlayground = () => {
     setG1Answers({});
@@ -327,9 +346,24 @@ export function SubjectL01({ onBack }) {
               <Sparkles className="h-3.5 w-3.5" /> Interactive AI Learning Companion
             </span>
           </div>
-          <div className="flex items-center gap-2 bg-slate-950/80 px-4 py-1.5 rounded-2xl border border-red-500/30 text-xs font-bold text-amber-300 backdrop-blur-md">
-            <Flame className="h-4 w-4 text-red-400" />
-            Playground Total Score: <span className="text-base font-black text-amber-400">{totalPlaygroundScore} / 15</span>
+
+          {/* AI Voice Speed Toggle (Slow / Normal) */}
+          <div className="flex items-center gap-1 bg-slate-950/90 px-3 py-1 rounded-2xl border border-amber-500/30 text-xs font-bold text-amber-300">
+            <span className="text-[11px] text-slate-400 mr-1">สวิตช์ระดับเสียง AI:</span>
+            <button
+              type="button"
+              onClick={() => setVoicePaceMode("slow")}
+              className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode === "slow" ? "bg-amber-500 text-black font-black" : "text-slate-400 hover:text-white"}`}
+            >
+              🐢 ช้า (0.65x)
+            </button>
+            <button
+              type="button"
+              onClick={() => setVoicePaceMode("normal")}
+              className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode === "normal" ? "bg-amber-500 text-black font-black" : "text-slate-400 hover:text-white"}`}
+            >
+              ⚡️ ปกติ (1.0x)
+            </button>
           </div>
         </div>
 
@@ -344,6 +378,15 @@ export function SubjectL01({ onBack }) {
                 onError={() => setAiImgError(true)}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
+              {/* Visual Soundwave Bar overlay when speaking */}
+              {activeSpeechText && (
+                <div className="absolute bottom-0 inset-x-0 bg-slate-950/80 p-1 flex items-center justify-center gap-1">
+                  <span className="w-1 h-3 bg-amber-400 animate-bounce" />
+                  <span className="w-1 h-4 bg-red-400 animate-bounce delay-75" />
+                  <span className="w-1 h-2 bg-amber-400 animate-bounce delay-150" />
+                  <span className="text-[10px] font-bold text-amber-300 ml-1">กำลังพูด...</span>
+                </div>
+              )}
             </div>
             <span className="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-full bg-red-600 text-[10px] font-black text-white shadow-md border border-red-400 flex items-center gap-1">
               <Zap className="h-3 w-3" /> AI 小语
@@ -426,7 +469,7 @@ export function SubjectL01({ onBack }) {
                 <button
                   type="button"
                   onClick={() => speak(constructedPinyin)}
-                  className="p-3 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 text-white hover:brightness-110 transition-all shadow-lg border border-red-400/40 flex items-center gap-2 text-xs font-bold"
+                  className={`p-3 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 text-white hover:brightness-110 transition-all shadow-lg border border-red-400/40 flex items-center gap-2 text-xs font-bold ${activeSpeechText === constructedPinyin ? "ring-4 ring-amber-400/50" : ""}`}
                 >
                   <Volume2 className="h-5 w-5" /> ฟังเสียงพยางค์ 🔊
                 </button>
