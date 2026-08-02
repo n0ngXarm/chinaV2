@@ -190,35 +190,103 @@ export function SubjectL01({ onBack }) {
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [voiceStatus, setVoiceStatus] = useState("loading"); // "loading" | "ready" | "unavailable"
 
-  // Helper to strictly obtain Chinese Voice (Blocks system Thai voice fallback)
-  const getStrictChineseVoice = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
+  // Persistent ref to cache the resolved Chinese voice object
+  const chineseVoiceRef = React.useRef(null);
+
+  // ====================================================================
+  // VOICE RESOLUTION ENGINE — Waits for voiceschanged, caches Chinese voice
+  // ====================================================================
+  const resolveChineseVoice = React.useCallback(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      setVoiceStatus("unavailable");
+      return;
+    }
+
     const voices = window.speechSynthesis.getVoices();
-    return (
-      voices.find((v) => /^zh[-_]/i.test(v.lang) && (v.name.includes("Xiaoxiao") || v.name.includes("Yaoyao") || v.name.includes("Female") || v.name.includes("Google"))) ||
-      voices.find((v) => /^zh[-_]/i.test(v.lang)) ||
-      voices.find((v) => v.name.toLowerCase().includes("chinese") || v.name.toLowerCase().includes("mandarin") || v.name.toLowerCase().includes("cmn")) ||
-      null
-    );
-  };
 
-  // Pure Chinese Speech Engine (Reads Chinese Sentences Flawlessly 100%)
+    if (!voices || voices.length === 0) {
+      // Voices haven't loaded yet — keep waiting
+      return;
+    }
+
+    // Priority 1: Named female Chinese voices (Xiaoxiao, Yaoyao, Huihui, Lili, etc.)
+    const femaleChinese = voices.find((v) =>
+      /^zh[-_]/i.test(v.lang) &&
+      /xiaoxiao|yaoyao|huihui|lili|female|Google.*中文|Google.*Chinese|Google.*Mandarin/i.test(v.name)
+    );
+
+    // Priority 2: Any voice with zh lang
+    const anyChinese = voices.find((v) => /^zh[-_]/i.test(v.lang));
+
+    // Priority 3: Voice with chinese/mandarin/cmn in name
+    const namedChinese = voices.find((v) =>
+      /chinese|mandarin|cmn|zhongwen|putonghua/i.test(v.name)
+    );
+
+    const resolved = femaleChinese || anyChinese || namedChinese || null;
+
+    if (resolved) {
+      chineseVoiceRef.current = resolved;
+      setVoiceStatus("ready");
+      console.log("[AI Xiaoyu TTS] ✅ Chinese voice locked:", resolved.name, resolved.lang);
+    } else {
+      chineseVoiceRef.current = null;
+      setVoiceStatus("unavailable");
+      console.warn("[AI Xiaoyu TTS] ⚠️ No Chinese voice found. Available voices:", voices.map(v => `${v.name} (${v.lang})`));
+    }
+  }, []);
+
+  // Bootstrap: listen for voiceschanged (Chrome loads voices async)
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      setVoiceStatus("unavailable");
+      return;
+    }
+
+    // Try immediately (Firefox loads voices sync)
+    resolveChineseVoice();
+
+    // Also listen for async load (Chrome/Edge)
+    const synth = window.speechSynthesis;
+    synth.addEventListener("voiceschanged", resolveChineseVoice);
+
+    // Safety fallback: retry after 1s in case voiceschanged never fires
+    const fallbackTimer = setTimeout(() => {
+      if (!chineseVoiceRef.current) {
+        resolveChineseVoice();
+      }
+    }, 1000);
+
+    return () => {
+      synth.removeEventListener("voiceschanged", resolveChineseVoice);
+      clearTimeout(fallbackTimer);
+    };
+  }, [resolveChineseVoice]);
+
+  // ====================================================================
+  // SPEAK FUNCTION — REFUSES to speak if no Chinese voice is confirmed
+  // ====================================================================
   const speak = (chineseText, customRate = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+    // HARD BLOCK: If no Chinese voice is resolved, do NOT speak (prevents Thai fallback)
+    if (!chineseVoiceRef.current) {
+      console.warn("[AI Xiaoyu TTS] 🚫 Blocked: No Chinese voice available. Refusing to speak to prevent Thai fallback.");
+      setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีนในเบราว์เซอร์");
+      setTimeout(() => setActiveSpeechText(null), 2000);
+      return;
+    }
 
     window.speechSynthesis.cancel();
     const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
 
     const utterance = new SpeechSynthesisUtterance(chineseText);
-    utterance.lang = "zh-CN";
+    utterance.voice = chineseVoiceRef.current; // Force-assign cached Chinese voice
+    utterance.lang = chineseVoiceRef.current.lang; // Match lang to voice's actual lang
     utterance.rate = rate;
-    utterance.pitch = 1.0;
-
-    const chineseVoice = getStrictChineseVoice();
-    if (chineseVoice) {
-      utterance.voice = chineseVoice;
-    }
+    utterance.pitch = 1.12; // Slightly cute/bright pitch (Miku-like, natural range)
 
     utterance.onstart = () => setActiveSpeechText(chineseText);
     utterance.onend = () => setActiveSpeechText(null);
@@ -228,10 +296,17 @@ export function SubjectL01({ onBack }) {
   };
 
   // ====================================================================
-  // PURE CHINESE WELCOME SPEECH FUNCTION (STRICT CHINESE VOICE ONLY)
+  // WELCOME VOICE — Same strict Chinese-only engine with Miku-cute pitch
   // ====================================================================
   const playWelcomeVoice = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+    if (!chineseVoiceRef.current) {
+      console.warn("[AI Xiaoyu TTS] 🚫 Blocked welcome voice: No Chinese voice.");
+      setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน กรุณาใช้ Chrome");
+      setTimeout(() => setActiveSpeechText(null), 2500);
+      return;
+    }
 
     window.speechSynthesis.cancel();
 
@@ -239,14 +314,10 @@ export function SubjectL01({ onBack }) {
     const rate = voicePaceMode === "slow" ? 0.65 : 0.88;
 
     const utterance = new SpeechSynthesisUtterance(chineseMessage);
-    utterance.lang = "zh-CN";
+    utterance.voice = chineseVoiceRef.current; // Force-assign cached Chinese voice
+    utterance.lang = chineseVoiceRef.current.lang;
     utterance.rate = rate;
-    utterance.pitch = 1.05;
-
-    const chineseVoice = getStrictChineseVoice();
-    if (chineseVoice) {
-      utterance.voice = chineseVoice;
-    }
+    utterance.pitch = 1.15; // Cute Miku-like bright pitch
 
     utterance.onstart = () => setActiveSpeechText(chineseMessage);
     utterance.onend = () => setActiveSpeechText(null);
@@ -254,12 +325,6 @@ export function SubjectL01({ onBack }) {
 
     window.speechSynthesis.speak(utterance);
   };
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
-    }
-  }, []);
 
   const [imgErrors, setImgErrors] = useState({});
   const handleImageError = (id) => {
@@ -375,10 +440,24 @@ export function SubjectL01({ onBack }) {
         <div className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
 
         <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> AI System: Online
             </span>
+            {/* Voice Status Indicator */}
+            {voiceStatus === "ready" ? (
+              <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-[10px] font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Voice: 中文 Ready ✓
+              </span>
+            ) : voiceStatus === "loading" ? (
+              <span className="rounded-full bg-amber-500/20 px-3 py-1 text-[10px] font-bold text-amber-300 border border-amber-500/40 flex items-center gap-1.5 animate-pulse">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" /> Voice: Loading...
+              </span>
+            ) : (
+              <span className="rounded-full bg-red-500/20 px-3 py-1 text-[10px] font-bold text-red-300 border border-red-500/40 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-400" /> ⚠️ No Chinese Voice
+              </span>
+            )}
             <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-500/30 flex items-center gap-1">
               <Sparkles className="h-3.5 w-3.5" /> Interactive AI Learning Companion
             </span>
