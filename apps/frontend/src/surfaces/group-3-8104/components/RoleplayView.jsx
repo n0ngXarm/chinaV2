@@ -129,9 +129,92 @@ export function RolePicker({ characters = {}, language = "th", onCancel, onPick,
             );
           })}
         </div>
-        <p className="g3-role-picker-note">{text.rolePickerNote || "ลากเมาส์เพื่อหมุนมุมมอง · กด F เพื่อเล่น/หยุด"}</p>
+        <p className="g3-role-picker-note">{text.rolePickerNote || "เลือกบทบาท แล้วสลับโหมด 3D/2D ได้ที่ปุ่มบนจอ · กด F เพื่อเล่น/หยุด"}</p>
         <div className="g3-role-picker-cancel">
           <button type="button" onClick={onCancel}>{text.cancel || "ยกเลิก"}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Roleplay2D({
+  characters = {},
+  language = "th",
+  lineIndex = -1,
+  lines = [],
+  onTogglePlayback,
+  role = "A",
+  scene = null,
+  text = {},
+  isPlaying = false,
+  roleProfile = "wang",
+  otherProfile = "wang",
+}) {
+  const currentLine = lineIndex >= 0 ? lines[lineIndex] : null;
+  const profileName = (profile) => ({ th: profile.nameTh, zh: profile.hanzi, en: profile.nameEn || profile.pinyin }[language]);
+  const isSelf = Boolean(currentLine && currentLine.role === role);
+  const activeProfile = isSelf ? roleProfile : otherProfile;
+  const sceneTitle = { th: scene?.titleTh, zh: scene?.title, en: scene?.titleEn || scene?.title }[language];
+  const sceneContext = { th: scene?.contextTh, zh: scene?.context, en: scene?.contextEn || scene?.context }[language];
+  const avatarStyle = (profile) => {
+    const char = characters[profile] || {};
+    return char.imageFocus ? { objectPosition: char.imageFocus } : undefined;
+  };
+
+  return (
+    <div className="g3-roleplay-2d">
+      <div className="g3-roleplay-2d-scene">
+        {scene?.image && (
+          <img
+            className="g3-roleplay-2d-scene-img"
+            src={scene.image}
+            srcSet={scene.imageSrcSet}
+            alt=""
+            draggable="false"
+            decoding="async"
+            style={scene.imageFocus ? { objectPosition: scene.imageFocus } : undefined}
+          />
+        )}
+        <div className="g3-roleplay-2d-scene-shade" />
+        {sceneTitle && <strong className="g3-roleplay-2d-title">{sceneTitle}</strong>}
+        {sceneContext && <span className="g3-roleplay-2d-context">{sceneContext}</span>}
+      </div>
+      <div className="g3-roleplay-2d-panel">
+        <div className="g3-roleplay-2d-cast">
+          {[roleProfile, otherProfile].map((profile) => {
+            const char = characters[profile] || {};
+            const active = profile === activeProfile;
+            return (
+              <div key={profile} className={active ? "g3-roleplay-2d-cast-card is-active" : "g3-roleplay-2d-cast-card"}>
+                {char.image && (
+                  <img className="g3-roleplay-2d-avatar" src={char.image} alt="" width="96" height="96" decoding="async" style={avatarStyle(profile)} />
+                )}
+                <span className="g3-roleplay-2d-cast-name">
+                  <strong>{char.hanzi || profile}</strong>
+                  <em>{profileName(char)}</em>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="g3-roleplay-2d-line">
+          {currentLine ? (
+            <>
+              <strong>{currentLine.hanzi}</strong>
+              <em>{currentLine.pinyin}</em>
+              <small>{currentLine[language] || currentLine.th}</small>
+            </>
+          ) : (
+            <span className="g3-roleplay-2d-wait">{text.roleplayWait || "กดเล่นเพื่อเริ่ม"}</span>
+          )}
+        </div>
+        <div className="g3-roleplay-2d-bar">
+          <button type="button" className="g3-roleplay-play" onClick={onTogglePlayback} aria-label={isPlaying ? text.pausePlayback : text.resumePlayback}>
+            <Icon paths={isPlaying ? pauseIcon : playIcon} />
+          </button>
+          <span className="g3-roleplay-f">{text.pressF || "F"}</span>
+          <span className="g3-roleplay-2d-progress">{Math.min(lineIndex + 1, lines.length)} / {lines.length}</span>
         </div>
       </div>
     </div>
@@ -153,6 +236,7 @@ export function RoleplayView({
   const mountRef = useRef(null);
   const bubbleRef = useRef(null);
   const statusRef = useRef({ lineIndex: -1, status });
+  const [mode, setMode] = useState("3d");
   const sceneData = useMemo(() => {
     if (!scene) return { background: null, characters: [], lines: [] };
     return { background: scene.image || null, characters: scene.characters || [], lines };
@@ -453,7 +537,7 @@ export function RoleplayView({
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
     };
-  }, [characters, language, lines, otherProfile, role, roleProfile, sceneData.background, text.youLabel]);
+  }, [characters, language, lines, mode, otherProfile, role, roleProfile, sceneData.background, text.youLabel]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -467,20 +551,47 @@ export function RoleplayView({
   const currentLine = lineIndex >= 0 ? lines[lineIndex] : null;
 
   return (
-    <section className="g3-roleplay" aria-label={text.roleplayView || "Roleplay view"}>
-      <div className="g3-roleplay-stage" ref={mountRef} />
-      <div className="g3-roleplay-bubble" ref={bubbleRef} role="status" aria-live="polite">
-        {currentLine && (
-          <>
-            <strong>{currentLine.hanzi}</strong>
-            <em>{currentLine.pinyin}</em>
-            <small>{currentLine[language] || currentLine.th}</small>
-          </>
-        )}
-      </div>
+    <section className={mode === "2d" ? "g3-roleplay is-2d" : "g3-roleplay"} aria-label={text.roleplayView || "Roleplay view"}>
+      {mode === "3d" && (
+        <>
+          <div className="g3-roleplay-stage" ref={mountRef} />
+          <div className="g3-roleplay-bubble" ref={bubbleRef} role="status" aria-live="polite">
+            {currentLine && (
+              <>
+                <strong>{currentLine.hanzi}</strong>
+                <em>{currentLine.pinyin}</em>
+                <small>{currentLine[language] || currentLine.th}</small>
+              </>
+            )}
+          </div>
+        </>
+      )}
+      {mode === "2d" && (
+        <Roleplay2D
+          characters={characters}
+          language={language}
+          lineIndex={lineIndex}
+          lines={lines}
+          onTogglePlayback={onTogglePlayback}
+          role={role}
+          scene={scene}
+          text={text}
+          isPlaying={isPlaying}
+          roleProfile={roleProfile}
+          otherProfile={otherProfile}
+        />
+      )}
       <header className="g3-roleplay-top">
         <span className="g3-roleplay-role">{role}</span>
         <span className="g3-roleplay-hint">{text.dragToLook || "ลากเพื่อหมุนมุมมอง"}</span>
+        <div className="g3-roleplay-mode" role="group" aria-label={text.modeLabel || "โหมดแสดงผล"}>
+          <button type="button" className={mode === "3d" ? "is-active" : ""} onClick={() => setMode("3d")}>
+            {text.mode3d || "3D"}
+          </button>
+          <button type="button" className={mode === "2d" ? "is-active" : ""} onClick={() => setMode("2d")}>
+            {text.mode2d || "2D"}
+          </button>
+        </div>
         <button type="button" className="g3-roleplay-exit" onClick={onExit}>
           {text.exitRoleplay || "ออก"}
         </button>
