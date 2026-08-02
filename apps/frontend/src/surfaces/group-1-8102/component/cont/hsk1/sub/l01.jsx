@@ -361,19 +361,17 @@ export function SubjectL01({ onBack }) {
       {/* ========== STICKY STEPPER NAVIGATION BAR ========== */}
       <nav className="sticky top-3 z-40 rounded-2xl bg-slate-950/90 border border-red-500/30 p-2 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
         {[
-          { id: "phrases", label: "01 💬 20 ประโยค" },
-          { id: "tone-lab", label: "02 🎵 Tone Lab" },
-          { id: "vocab", label: "03 📘 คลังศัพท์ 20 คำ" },
-          { id: "pinyin-table", label: "04 🔤 พยัญชนะ/สระ" },
-          { id: "culture-tips", label: "05 💡 เกร็ดไวยากรณ์" },
-          { id: "chat-window", label: "06 🗣️ แชตโต้ตอบ" },
-          { id: "playground", label: "07 🎮 แบบฝึกหัด" }
+          { id: "tone-lab", label: "01 🎵 Tone Lab" },
+          { id: "vocab", label: "02 📘 คลังศัพท์ 20 คำ" },
+          { id: "culture-tips", label: "03 💡 เกร็ดไวยากรณ์" },
+          { id: "chat-window", label: "04 🗣️ แชตโต้ตอบ" },
+          { id: "playground", label: "05 🎮 แบบฝึกหัด" }
         ].map((step) => (
           <button
             key={step.id}
             type="button"
             onClick={() => scrollToSection(step.id)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all flex items-center gap-1 border ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all flex items-center gap-1.5 border ${
               activeSection === step.id
                 ? "bg-gradient-to-r from-red-600 to-amber-600 text-white border-amber-400/80 shadow-md scale-[1.02]"
                 : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700"
@@ -470,46 +468,12 @@ export function SubjectL01({ onBack }) {
           <h2 className="text-2xl font-black text-white">📘 ส่วนบทเรียน Interactive</h2>
         </div>
 
-        {/* S1: 20 Everyday Phrases */}
-        <section id="phrases" className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
-          <div className="flex items-center justify-between flex-wrap gap-3 border-b border-slate-800 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><BookOpen className="h-6 w-6" /></div>
-              <div>
-                <h3 className="text-lg font-black text-white">ส่วนที่ 1: 20 ประโยคสนทนาติดปาก</h3>
-                <p className="text-xs text-slate-400">ฝึกฟังและออกเสียง 20 ประโยคจีนที่ใช้บ่อยที่สุด</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-              {[{id:"all",l:"🌟 ทั้งหมด"},{id:"greeting",l:"👋 ทักทาย"},{id:"courtesy",l:"🙏 มารยาท"},{id:"intro",l:"🙋‍♂️ แนะนำตัว"},{id:"daily",l:"⚡️ ติดปาก"}].map(c => (
-                <button key={c.id} type="button" onClick={() => setSelectedCategory(c.id)} className={`px-2.5 py-1 rounded-lg font-bold transition-all ${selectedCategory===c.id?"bg-red-600 text-white shadow-md":"text-slate-400 hover:text-white"}`}>{c.l}</button>
-              ))}
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {filteredPhrases.map((p) => (
-              <div key={p.id} className={`rounded-2xl p-4 border transition-all flex flex-col justify-between space-y-2 ${activeSpeechText===p.zh?"bg-slate-950 border-amber-400 ring-2 ring-amber-400/50":"bg-slate-950/80 border-slate-800 hover:border-red-500/40"}`}>
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">#{p.id}</span>
-                    <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
-                  </div>
-                  <div className="text-2xl font-black text-red-400 pt-1">{p.zh}</div>
-                  {showPinyin && <div className="text-xs font-bold text-amber-300">{p.pinyin}</div>}
-                  {showThai && <div className="text-xs text-slate-200">{p.th}</div>}
-                </div>
-                <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">💡 {p.note}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* S2: Tone Lab */}
+        {/* S1: Tone Lab */}
         <section id="tone-lab" className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Flame className="h-6 w-6" /></div>
             <div>
-              <h3 className="text-lg font-black text-white">ส่วนที่ 2: ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
+              <h3 className="text-lg font-black text-white">ส่วนที่ 1: ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
               <p className="text-xs text-slate-400">ทดลองฟังเสียงวรรณยุกต์ 4 เสียง พร้อมปรับความเร็ว</p>
             </div>
           </div>
@@ -540,12 +504,12 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* S3: 20 Vocabulary Gallery */}
+        {/* S2: 20 Vocabulary Gallery */}
         <section id="vocab" className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><BookOpen className="h-6 w-6" /></div>
             <div>
-              <h3 className="text-lg font-black text-white">ส่วนที่ 3: คลังคำศัพท์ 20 คำ (Vocabulary Gallery)</h3>
+              <h3 className="text-lg font-black text-white">ส่วนที่ 2: คลังคำศัพท์ 20 คำ (Vocabulary Gallery)</h3>
               <p className="text-xs text-slate-400">คำศัพท์ HSK1 บทที่ 1 ครบ 20 คำ พร้อมป้ายกำกับประเภทคำ (Part of Speech)</p>
             </div>
           </div>
@@ -554,53 +518,12 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* S4: Initials & Finals Reference */}
-        <section id="pinyin-table" className="rounded-3xl border border-cyan-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
-          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-            <div className="p-3 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"><BookOpen className="h-6 w-6" /></div>
-            <div>
-              <h3 className="text-lg font-black text-white">ส่วนที่ 4: ตารางพยัญชนะต้น & สระ (Initials & Finals)</h3>
-              <p className="text-xs text-slate-400">ตารางอ้างอิง 11 พยัญชนะต้น (声母) + 15 สระ (韵母) พร้อมตัวอย่าง</p>
-            </div>
-          </div>
-          <div className="space-y-3">
-            <h4 className="text-sm font-black text-cyan-300">🔤 พยัญชนะต้น (声母 Initials) — 11 ตัว</h4>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
-              {INITIALS_DATA.map((d,i) => (
-                <div key={i} className="rounded-xl bg-slate-950 p-3 border border-slate-800 hover:border-cyan-500/40 transition-all text-center space-y-1">
-                  <div className="text-2xl font-black text-cyan-400">{d.initial}</div>
-                  <div className="text-xs text-slate-400">{d.example} {showPinyin && `(${d.pinyin})`}</div>
-                  {showThai && <div className="text-[10px] text-slate-500">{d.th}</div>}
-                  <button type="button" onClick={() => speak(d.example)} className="mt-1 px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[10px] font-bold hover:bg-cyan-500/30 transition-colors flex items-center gap-1 mx-auto">
-                    <Volume2 className="h-3 w-3" /> ฟัง
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="space-y-3">
-            <h4 className="text-sm font-black text-cyan-300">🔡 สระ (韵母 Finals) — 15 ตัว</h4>
-            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-5 gap-2">
-              {FINALS_DATA.map((d,i) => (
-                <div key={i} className="rounded-xl bg-slate-950 p-3 border border-slate-800 hover:border-cyan-500/40 transition-all text-center space-y-1">
-                  <div className="text-xl font-black text-amber-400">{d.final}</div>
-                  <div className="text-xs text-slate-400">{d.example} {showPinyin && `(${d.pinyin})`}</div>
-                  {showThai && <div className="text-[10px] text-slate-500">{d.th}</div>}
-                  <button type="button" onClick={() => speak(d.example)} className="mt-1 px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-bold hover:bg-amber-500/30 transition-colors flex items-center gap-1 mx-auto">
-                    <Volume2 className="h-3 w-3" /> ฟัง
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* S5: Culture & Grammar Note Cards */}
+        {/* S3: Culture & Grammar Note Cards */}
         <section id="culture-tips" className="rounded-3xl border border-purple-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20"><Sparkles className="h-6 w-6" /></div>
             <div>
-              <h3 className="text-lg font-black text-white">ส่วนที่ 5: เกร็ดไวยากรณ์ & วัฒนธรรมน่ารู้ (Culture & Grammar Notes)</h3>
+              <h3 className="text-lg font-black text-white">ส่วนที่ 3: เกร็ดไวยากรณ์ & วัฒนธรรมน่ารู้ (Culture & Grammar Notes)</h3>
               <p className="text-xs text-slate-400">เกร็ดความรู้สำคัญในการใช้ภาษาจีนให้ถูกต้องและสุภาพในชีวิตจริง</p>
             </div>
           </div>
@@ -623,7 +546,7 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* S6: Extended AI Chat Window with Multiple Scenarios & Distinct Voices */}
+        {/* S4: Extended AI Chat Window with Multiple Scenarios & Distinct Voices */}
         <section id="chat-window" className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
             <div className="flex items-center gap-3">
@@ -632,7 +555,7 @@ export function SubjectL01({ onBack }) {
               </div>
               <div>
                 <h3 className="text-xl font-black text-white">
-                  ส่วนที่ 6: ห้องสนทนาโต้ตอบหลากสถานการณ์ (Extended AI Chat Window)
+                  ส่วนที่ 4: ห้องสนทนาโต้ตอบหลากสถานการณ์ (Extended AI Chat Window)
                 </h3>
                 <p className="text-xs text-slate-400">
                   แชตโต้ตอบยาวและมีมิติ พร้อมเสียงพูดที่แตกต่างกันอย่างชัดเจนระหว่างผู้เรียนกับ AI เสี่ยวอวี่
