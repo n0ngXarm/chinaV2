@@ -9,6 +9,7 @@ import {
 } from "../../shared/components/ui/iconPaths.js";
 import { QteChallenge, SentenceChallenge } from "./components/challenges.jsx";
 import { SourceStamp } from "./components/layout.jsx";
+import { RolePicker, RoleplayView } from "./components/RoleplayView.jsx";
 import { SceneBriefing } from "./components/story.jsx";
 import { StoryPlaybackDock } from "./components/StoryPlaybackDock.jsx";
 import { GROUP3_PLAYBACK_CONFIG } from "./config.js";
@@ -71,6 +72,8 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   const [soundBlocked, setSoundBlocked] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [manualPlaybackIntent, setManualPlaybackIntent] = useState(null);
+  const [rolePickerOpen, setRolePickerOpen] = useState(false);
+  const [roleplayRole, setRoleplayRole] = useState(null);
   const scene = scenes[sceneIndex];
   const visibleLines = lineIndex < 0 ? [] : scene.lines.slice(0, lineIndex + 1);
   const currentLine = lineIndex >= 0 ? scene.lines[lineIndex] : null;
@@ -321,10 +324,32 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   const beginReading = (mode) => {
     unlockChineseAudio();
     setManualPlaybackIntent(null);
+    if (mode === "autoplay") {
+      setRolePickerOpen(true);
+      return;
+    }
     setPlaybackMode(mode);
     setPlaybackStatus(mode === "autoplay" ? "playing" : "paused");
     setSoundBlocked(false);
     setLineIndex(0);
+  };
+
+  const startRoleplay = (role) => {
+    unlockChineseAudio();
+    setRolePickerOpen(false);
+    setRoleplayRole(role);
+    setManualPlaybackIntent(null);
+    setPlaybackMode("autoplay");
+    setPlaybackStatus("playing");
+    setSoundBlocked(false);
+    setLineIndex(0);
+  };
+
+  const exitRoleplay = () => {
+    stopChineseVoice();
+    cancelAutoScroll();
+    setRoleplayRole(null);
+    setPlaybackStatus((status) => (status === "playing" ? "paused" : status));
   };
 
   const resolveChallenge = () => {
@@ -422,6 +447,8 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   const selectScene = (nextIndex) => {
     stopChineseVoice();
     cancelAutoScroll();
+    setRoleplayRole(null);
+    setRolePickerOpen(false);
     const url = new URL(window.location.href);
     url.searchParams.set("scene", String(nextIndex + 1));
     history.replaceState({ g3: true }, "", `${url.pathname}${url.search}`);
@@ -431,6 +458,8 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   const restartScene = () => {
     stopChineseVoice();
     cancelAutoScroll();
+    setRoleplayRole(null);
+    setRolePickerOpen(false);
     setLineIndex(-1);
     setResolved([]);
     setChallenge(null);
@@ -441,8 +470,11 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
     setManualPlaybackIntent(null);
   };
 
+  const roleplayActive = Boolean(roleplayRole) && !challenge && !completed && lineIndex >= 0;
+  const roleplayStatus = soundBlocked ? "blocked" : playbackStatus === "briefing" ? "paused" : playbackStatus;
+
   return (
-    <main className="g3-reader" data-status={playbackStatus}>
+    <main className={`g3-reader${roleplayActive ? " is-roleplay" : ""}`} data-status={playbackStatus}>
       <aside className="g3-reader-rail" aria-label={text.catalogTitle}>
         <button className="g3-reader-exit" type="button" onClick={() => navigate("/home/hsk1/")} aria-label={text.exitReader}>←<span>{text.exitReader}</span></button>
         <div className="g3-rail-scenes">
@@ -575,6 +607,31 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
 
       {challenge?.type === "qte" && <QteChallenge challenge={challenge.data} language={language} timed={timed} onResolve={resolveChallenge} />}
       {challenge?.type === "builder" && <SentenceChallenge challenge={challenge.data} language={language} onResolve={resolveChallenge} />}
+
+      {roleplayActive && (
+        <RoleplayView
+          language={language}
+          lineIndex={lineIndex}
+          lines={scene.lines}
+          onExit={exitRoleplay}
+          onTogglePlayback={togglePlayback}
+          role={roleplayRole}
+          scene={scene}
+          status={roleplayStatus}
+          text={text}
+        />
+      )}
+
+      {rolePickerOpen && !completed && (
+        <RolePicker
+          characters={characterProfiles}
+          language={language}
+          onCancel={() => setRolePickerOpen(false)}
+          onPick={startRoleplay}
+          scene={scene}
+          text={text}
+        />
+      )}
     </main>
   );
 }
