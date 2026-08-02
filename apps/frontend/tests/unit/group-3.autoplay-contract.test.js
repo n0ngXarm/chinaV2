@@ -95,14 +95,14 @@ test("ReadingTheatre coordinates scrolling, transport, cleanup, and challenge re
   assert.match(theatre, /controlsDisabled=\{Boolean\(challenge\)\}/);
 });
 
-test("rendered reader source keeps the side sentence lens alongside the playback dock", async () => {
+test("rendered reader source uses the playback dock instead of the retired side lens", async () => {
   const [theatre, dock] = await Promise.all([
     source("ReadingTheatre.jsx"),
     source("components/StoryPlaybackDock.jsx"),
   ]);
 
-  assert.match(theatre, /className="g3-sentence-lens"/);
-  assert.match(theatre, /queueManualPlayback\(lineIndex, currentVoiceProfile\)/);
+  assert.doesNotMatch(theatre, /className="g3-sentence-lens"/);
+  assert.doesNotMatch(theatre, /className="g3-reader-controls"/);
   assert.match(dock, /className=\{`g3-playback-dock/);
   assert.match(dock, /role="progressbar"/);
   assert.match(dock, /aria-live="polite"/);
@@ -121,7 +121,10 @@ test("responsive dock CSS protects touch size, safe areas, and reduced motion", 
   assert.match(dockCss, /min-width:\s*44px/);
   assert.match(dockCss, /min-height:\s*44px/);
   assert.match(dockCss, /env\(safe-area-inset-bottom\)/);
-  assert.match(dockCss, /@media \(max-width: 1180px\)[\s\S]*position: fixed/);
+  assert.match(dockCss, /\.g3-playback-dock\s*\{[\s\S]*position: fixed/);
+  assert.match(dockCss, /\.g3-playback-dock\s*\{[\s\S]*bottom: calc\(1rem \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(dockCss, /\.g3-playback-dock-details\s*\{\s*display: none/);
+  assert.match(dockCss, /\.g3-playback-dock\.is-details-open \.g3-playback-dock-details\s*\{/);
   assert.match(dockCss, /@media \(max-width: 700px\)[\s\S]*left: 0/);
   assert.match(dockCss, /@media \(max-width: 340px\)[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(dockCss, /@media \(prefers-reduced-motion: reduce\)[\s\S]*transition: none/);
