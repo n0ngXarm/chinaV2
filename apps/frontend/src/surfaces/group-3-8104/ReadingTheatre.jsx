@@ -471,6 +471,18 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
     setManualPlaybackIntent(null);
   };
 
+  const restartRoleplay = () => {
+    stopChineseVoice();
+    cancelAutoScroll();
+    setResolved([]);
+    setChallenge(null);
+    setManualPlaybackIntent(null);
+    setLineIndex(0);
+    setPlaybackMode("autoplay");
+    setPlaybackStatus("playing");
+    setPlaybackRevision((value) => value + 1);
+  };
+
   const roleplayActive = Boolean(roleplayRole) && !challenge && !completed && lineIndex >= 0;
   const roleplayStatus = soundBlocked ? "blocked" : playbackStatus === "briefing" ? "paused" : playbackStatus;
 
@@ -606,7 +618,15 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
         />
       )}
 
-      {challenge?.type === "qte" && <QteChallenge challenge={challenge.data} language={language} timed={timed} onResolve={resolveChallenge} />}
+      {challenge?.type === "qte" && (
+        <QteChallenge
+          challenge={challenge.data}
+          language={language}
+          timed={timed}
+          onResolve={resolveChallenge}
+          onRestart={roleplayRole ? restartRoleplay : undefined}
+        />
+      )}
       {challenge?.type === "builder" && <SentenceChallenge challenge={challenge.data} language={language} onResolve={resolveChallenge} />}
 
       {roleplayActive && createPortal(

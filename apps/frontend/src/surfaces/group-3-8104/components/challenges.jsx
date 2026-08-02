@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import Icon from "../../../shared/components/ui/Icon.jsx";
-import { pauseIcon, playIcon } from "../../../shared/components/ui/iconPaths.js";
+import { pauseIcon, playIcon, rotateLeftIcon } from "../../../shared/components/ui/iconPaths.js";
 import { COPY } from "../data/copy.js";
 
 const FOCUSABLE_SELECTOR = [
@@ -106,7 +106,7 @@ function useChallengeDialog(fallbackSelectors) {
   return { dialogRef, headingRef };
 }
 
-export function QteChallenge({ challenge, language, timed, onResolve }) {
+export function QteChallenge({ challenge, language, timed, onResolve, onRestart }) {
   const text = COPY[language];
   const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: challenge.prompt.en || text.educationalUnavailable }[language];
   const duration = timed ? 15 : null;
@@ -212,6 +212,14 @@ export function QteChallenge({ challenge, language, timed, onResolve }) {
               {status === "correct" && <button className="is-primary" type="button" onClick={onResolve}>{text.continue} →</button>}
             </div>
           </div>
+        )}
+        {onRestart && (
+          <footer className="g3-qte-restart">
+            <button type="button" onClick={onRestart}>
+              <Icon paths={rotateLeftIcon} />
+              {text.qteRestart || "เริ่มเล่นใหม่"}
+            </button>
+          </footer>
         )}
       </section>
     </div>

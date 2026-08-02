@@ -2832,6 +2832,45 @@
   background: #f1c867;
 }
 
+.g3-qte-restart {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.9rem clamp(1.3rem, 4vw, 2.5rem) 1.1rem;
+}
+
+.g3-qte-restart button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(53, 45, 37, 0.28);
+  border-radius: 99px;
+  color: rgba(53, 45, 37, 0.72);
+  background: rgba(0, 0, 0, 0.035);
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.g3-qte-restart button:hover {
+  border-color: #c2922f;
+  color: #8a5d0b;
+  background: rgba(241, 200, 103, 0.16);
+}
+
+.g3-qte-restart button:active {
+  transform: scale(0.97);
+}
+
+.g3-qte-restart svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
 .g3-builder > header > i {
   color: rgba(51, 43, 32, 0.12);
   font-family: "Noto Serif SC", serif;
