@@ -108,7 +108,7 @@ const playErrorSound = () => {
 };
 
 // ====================================================================
-// COMPREHENSIVE 100% COVERAGE CHINESE HANZI MAPPING DICTIONARY
+// NATURAL CHINESE HANZI PHONETIC MAPPING DICTIONARY (ZERO DISTORTION)
 // ====================================================================
 const PINYIN_TO_HANZI_MAP = {
   // 1. 23 Initials (Phonetic Sound Basis)
@@ -133,7 +133,7 @@ const PINYIN_TO_HANZI_MAP = {
   "ū": "乌", "ú": "无", "ǔ": "五", "ù": "物",
   "ǖ": "迂", "ǘ": "驴", "ǚ": "女", "ǜ": "律",
 
-  // 4. Comprehensive Tone 1-4 Mapping Matrix for all 23 Initials + Vowels
+  // 4. Syllable Tone Matrix (Natural Chinese Hanzi Inflection)
   "bā": "八", "bá": "拔", "bǎ": "把", "bà": "爸",
   "pā": "趴", "pá": "爬", "pǎ": "趴", "pà": "怕",
   "mā": "妈", "má": "麻", "mǎ": "马", "mà": "骂",
@@ -198,12 +198,10 @@ const PINYIN_TO_HANZI_MAP = {
 
 // Fallback Pinyin Tone to Character Converter
 const getHanziFallback = (pinyinStr, toneNum) => {
-  // Check exact lookup first
   if (PINYIN_TO_HANZI_MAP[pinyinStr]) {
     return PINYIN_TO_HANZI_MAP[pinyinStr];
   }
 
-  // Universal Fallback Hanzi Grid by Tone (Ensures 100% Hanzi translation for all combinations)
   const tone1Hanzi = ["八", "搭", "哥", "妈", "趴", "拉", "吧", "发", "科", "喝", "包", "家"];
   const tone2Hanzi = ["拔", "答", "革", "麻", "爬", "来", "拔", "罚", "壳", "和", "宝", "夹"];
   const tone3Hanzi = ["把", "打", "合", "马", "趴", "喇", "靶", "法", "可", "合", "保", "假"];
@@ -292,13 +290,12 @@ export function SubjectL01({ onBack }) {
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
 
-  // Guaranteed Tone Modulation Speech Engine
+  // Smooth & Natural Chinese Speech Engine (Natural Pitch Pitch=1.0 Zero Distortion)
   const speak = (text, customRate = null, toneNum = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     window.speechSynthesis.cancel();
     
-    // Detect tone number from Pinyin marks or toneNum argument
     let activeTone = toneNum;
     if (!activeTone) {
       if (/[āēīōūǖ1]/.test(text)) activeTone = 1;
@@ -308,31 +305,19 @@ export function SubjectL01({ onBack }) {
       else activeTone = 1;
     }
 
-    // Convert Pinyin to 100% Hanzi Character (Guarantees Chinese Voice Engine Pitch Control)
+    // Translate Pinyin to Hanzi so Chinese Voice Engine reads natural tone inflections
     const textToSpeak = getHanziFallback(text, activeTone);
 
-    let baseRate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.9);
-    let pitch = 1.0;
-
-    // Dynamic Tone Pitch Contour Modulation (55, 35, 214, 51)
-    if (activeTone === 1) {
-      pitch = 1.35; // Tone 1: High flat pitch (55)
-      baseRate = baseRate * 0.85;
-    } else if (activeTone === 2) {
-      pitch = 1.15; // Tone 2: Rising pitch (35)
-      baseRate = baseRate * 0.95;
-    } else if (activeTone === 3) {
-      pitch = 0.65; // Tone 3: Deep low dipping pitch (214) - noticeably lower voice!
-      baseRate = baseRate * 0.58;
-    } else if (activeTone === 4) {
-      pitch = 1.48; // Tone 4: Sharp falling pitch (51) - punchy drop!
-      baseRate = baseRate * 1.15;
+    // Natural Speech Rate (No pitch warping, keeping pitch=1.0 for 100% clean human voice)
+    let baseRate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
+    if (activeTone === 3) {
+      baseRate = baseRate * 0.85; // Slight pace adjustment for dipping tone
     }
 
     const utterance = new SpeechSynthesisUtterance(textToSpeak);
     utterance.lang = "zh-CN";
     utterance.rate = baseRate;
-    utterance.pitch = pitch;
+    utterance.pitch = 1.0; // Fixed 1.0 eliminates robotic vibrating distortions!
 
     const voices = window.speechSynthesis.getVoices();
     const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
@@ -603,7 +588,7 @@ export function SubjectL01({ onBack }) {
                 ส่วนที่ 1: เครื่องผสมพยางค์ภาษาจีน (Syllable Constructor - 23 พยัญชนะ)
               </h3>
               <p className="text-xs text-slate-400">
-                เลือกพยัญชนะต้นจาก 23 ตัว + สระ + วรรณยุกต์ (ผัน Pitch เสียงสูง-ต่ำ 4 เสียงตามธรรมชาติ 100%)
+                เลือกพยัญชนะต้นจาก 23 ตัว + สระ + วรรณยุกต์ (ออกเสียงเป็นธรรมชาติ เสียงใส ไม่เพี้ยน)
               </p>
             </div>
           </div>
