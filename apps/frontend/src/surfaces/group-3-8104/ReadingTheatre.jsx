@@ -83,6 +83,14 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
     : null;
   const currentVoiceProfile = currentCharacter?.profile || "wang";
   const currentProfile = currentCharacter ? characterProfiles[currentCharacter.profile] : null;
+  const firstLineRole = scene?.lines?.[0]?.role || "A";
+  const leftRole = roleplayRole || firstLineRole;
+  const sortedCharacters = useMemo(() => {
+    if (!scene?.characters) return [];
+    const left = scene.characters.find((c) => c.role === leftRole);
+    const others = scene.characters.filter((c) => c.role !== leftRole);
+    return left ? [left, ...others] : scene.characters;
+  }, [scene?.characters, leftRole]);
 
   const cancelAutoScroll = useCallback(() => {
     window.scrollTo({ behavior: "auto", left: window.scrollX, top: window.scrollY });
@@ -526,7 +534,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
 
             <div className="g3-role-map" aria-label={text.roleMap}>
               <span>{text.roleMap}</span>
-              {scene.characters.map((character, index) => {
+              {sortedCharacters.map((character, index) => {
                 const profile = characterProfiles[character.profile];
                 const voice = GROUP3_VOICE_PROFILES[character.profile];
                 return (
@@ -546,13 +554,14 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
                 const profile = character ? characterProfiles[character.profile] : null;
                 const voiceProfile = character?.profile || "wang";
                 const voice = GROUP3_VOICE_PROFILES[voiceProfile];
+                const isLeft = line.role === leftRole;
                 return (
                   <article
                     aria-current={index === lineIndex ? "step" : undefined}
                     aria-live={index === lineIndex ? "polite" : undefined}
                     key={`${scene.id}-${index}`}
                     ref={(node) => { lineRefs.current[index] = node; }}
-                    className={`g3-dialogue-line role-${line.role.toLowerCase()}${index === lineIndex ? " is-current" : ""}`}
+                    className={`g3-dialogue-line ${isLeft ? "is-left" : "is-right"} role-${line.role.toLowerCase()}${index === lineIndex ? " is-current" : ""}`}
                   >
                     <div className="g3-speaker-mark">
                       {profile && !lowData && <img src={profile.image} srcSet={profile.imageSrcSet} alt="" width="640" height="640" loading="lazy" decoding="async" style={{ objectPosition: profile.imageFocus }} />}
