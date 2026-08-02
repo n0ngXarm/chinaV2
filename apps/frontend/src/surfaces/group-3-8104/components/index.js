@@ -1,4 +1,5 @@
 export {
+  AboutModal,
   BookPageControls,
   FrontMatterIndex,
   MarketIllustration,

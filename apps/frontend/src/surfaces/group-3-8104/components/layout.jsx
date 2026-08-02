@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "../../../shared/components/ui/Icon.jsx";
 import {
   arrowDownIcon,
+  circleInfoIcon,
   circleNodesIcon,
   homeIcon,
   moonIcon,
@@ -25,7 +26,7 @@ export function SourceStamp({ compact = false }) {
 }
 
 
-export function StoryHeader({ route, lesson, theme, language, onTheme, onLanguage, onHome, onCentral }) {
+export function StoryHeader({ route, lesson, theme, language, onTheme, onLanguage, onHome, onCentral, onAbout }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef(null);
   const text = COPY[language];
@@ -104,6 +105,11 @@ export function StoryHeader({ route, lesson, theme, language, onTheme, onLanguag
           <span className={language === "zh" ? "is-active" : ""}>中</span>
           <span className={language === "en" ? "is-active" : ""}>EN</span>
         </button>
+        {onAbout && (
+          <button type="button" onClick={onAbout} aria-label={text.about} title={text.about}>
+            <Icon paths={circleInfoIcon} />
+          </button>
+        )}
         <button type="button" onClick={onCentral} aria-label={text.central} title={text.central}>
           <Icon paths={homeIcon} />
         </button>
@@ -206,5 +212,30 @@ export function StoryFooter({ language, lesson = FEATURED_LESSON }) {
       <p>{text.sourceOnly}</p>
       <small>{source.title} · {source.lesson} · pp. {source.printedPages} · PDF {source.pdfPages}</small>
     </footer>
+  );
+}
+
+export function AboutModal({ isOpen, onClose, language }) {
+  const text = COPY[language];
+  if (!isOpen) return null;
+  return (
+    <div className="g3-about-modal-backdrop" onClick={onClose}>
+      <div className="g3-about-modal" onClick={(e) => e.stopPropagation()}>
+        <header className="g3-about-modal-header">
+          <h2>{text.footerMembersTitle}</h2>
+          <button className="g3-about-modal-close" type="button" onClick={onClose} aria-label={text.aboutClose}>×</button>
+        </header>
+        <div className="g3-about-modal-body">
+          <p className="g3-about-title">{text.footerTitle}</p>
+          <p className="g3-about-desc">{text.footerGroupInfo}</p>
+          <div className="g3-about-members-list">
+            <span>{text.footerMember1}</span>
+            <span>{text.footerMember2}</span>
+            <span>{text.footerMember3}</span>
+          </div>
+          <small className="g3-about-course">{text.footerCourse}</small>
+        </div>
+      </div>
+    </div>
   );
 }

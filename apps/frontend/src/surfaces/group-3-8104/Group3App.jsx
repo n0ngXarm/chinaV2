@@ -13,6 +13,7 @@ import { getInitialTheme, routeFromLocation } from "./group-3.routes.js";
 import { stopChineseVoice } from "./group-3.audio.js";
 import { findLesson, FEATURED_LESSON } from "./data/lessons.js";
 import {
+  AboutModal,
   ContentsPage,
   PrefacePage,
   ReadingTheatre,
@@ -27,6 +28,7 @@ export default function Group3App() {
   const [route, setRoute] = useState(routeFromLocation);
   const [theme, setTheme] = useState(getInitialTheme);
   const [language, setLanguage] = useState("th");
+  const [aboutOpen, setAboutOpen] = useState(false);
   const lowData = useMemo(() => {
     const policy = getBrowserAdaptiveThreePolicy();
     return policy.saveData || policy.lowEnd;
@@ -176,11 +178,13 @@ export default function Group3App() {
         })}
         onHome={() => navigate("/home/")}
         onCentral={centralHome}
+        onAbout={() => setAboutOpen(true)}
       />
       <div id="g3-main" tabIndex="-1"><ScrollReveal animation="animate-fade-up">{content}</ScrollReveal></div>
       {route.name !== "reader" && route.name !== "catalog" && (
         <StoryFooter language={language} lesson={lesson} />
       )}
+      <AboutModal isOpen={aboutOpen} onClose={() => setAboutOpen(false)} language={language} />
     </div>
   );
 }
