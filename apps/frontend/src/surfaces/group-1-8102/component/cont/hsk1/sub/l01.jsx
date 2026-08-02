@@ -138,9 +138,8 @@ export function SubjectL01({ onBack }) {
   const [showEnglish, setShowEnglish] = useState(false);
   const [lowDataMode, setLowDataMode] = useState(false);
 
-  // Chat Scenarios & AI Emotion States
+  // Chat Scenarios State
   const [activeChatScenarioId, setActiveChatScenarioId] = useState("intro");
-  const [aiEmotion, setAiEmotion] = useState("teaching");
 
   // Auto-Play Dock States
   const [autoPlayActive, setAutoPlayActive] = useState(false);
@@ -153,17 +152,33 @@ export function SubjectL01({ onBack }) {
   const [activeDialogueId, setActiveDialogueId] = useState(1);
   const [roleplayTurn, setRoleplayTurn] = useState("A");
 
-  // Voice Resolution Engine
+  // Dual Voice Refs (Female for AI Xiaoyu, Male/Deeper Pitch for User)
+  const femaleChineseVoiceRef = useRef(null);
+  const maleChineseVoiceRef = useRef(null);
+
+  // Voice Resolution Engine with Dual Speaker Profile Matching
   const resolveChineseVoice = useCallback(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) { setVoiceStatus("unavailable"); return; }
     const voices = window.speechSynthesis.getVoices();
     if (!voices || voices.length === 0) return;
-    const femaleChinese = voices.find(v => /^zh[-_]/i.test(v.lang) && /xiaoxiao|yaoyao|huihui|lili|female|Google.*中文|Google.*Chinese|Google.*Mandarin/i.test(v.name));
-    const anyChinese = voices.find(v => /^zh[-_]/i.test(v.lang));
-    const namedChinese = voices.find(v => /chinese|mandarin|cmn|zhongwen|putonghua/i.test(v.name));
-    const resolved = femaleChinese || anyChinese || namedChinese || null;
-    if (resolved) { chineseVoiceRef.current = resolved; setVoiceStatus("ready"); }
-    else { chineseVoiceRef.current = null; setVoiceStatus("unavailable"); }
+
+    const female = voices.find(v => /^zh[-_]/i.test(v.lang) && /xiaoxiao|yaoyao|huihui|lili|female|Google.*中文|Google.*Chinese|Google.*Mandarin/i.test(v.name))
+      || voices.find(v => /^zh[-_]/i.test(v.lang));
+
+    const male = voices.find(v => /^zh[-_]/i.test(v.lang) && /yunyang|yunxi|kangkang|yun|male|boy/i.test(v.name))
+      || voices.find(v => /^zh[-_]/i.test(v.lang) && v !== female)
+      || female;
+
+    const resolved = female || male || null;
+    if (resolved) {
+      femaleChineseVoiceRef.current = female || resolved;
+      maleChineseVoiceRef.current = male || resolved;
+      chineseVoiceRef.current = resolved;
+      setVoiceStatus("ready");
+    } else {
+      chineseVoiceRef.current = null;
+      setVoiceStatus("unavailable");
+    }
   }, []);
 
   useEffect(() => {
@@ -185,10 +200,10 @@ export function SubjectL01({ onBack }) {
     window.speechSynthesis.cancel();
     const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
     const u = new SpeechSynthesisUtterance(chineseText);
-    u.voice = chineseVoiceRef.current;
-    u.lang = chineseVoiceRef.current.lang;
+    u.voice = femaleChineseVoiceRef.current || chineseVoiceRef.current;
+    u.lang = u.voice.lang;
     u.rate = rate;
-    u.pitch = 1.12;
+    u.pitch = 1.15;
     u.onstart = () => setActiveSpeechText(chineseText);
     u.onend = () => {
       setActiveSpeechText(null);
@@ -201,13 +216,42 @@ export function SubjectL01({ onBack }) {
     window.speechSynthesis.speak(u);
   }, [voicePaceMode]);
 
+  // Distinct Speaker Voice Engine (AI Xiaoyu vs User)
+  const speakAs = useCallback((chineseText, isAI = true, customRate = null) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (!chineseVoiceRef.current) {
+      setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน");
+      setTimeout(() => setActiveSpeechText(null), 2000);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
+    const u = new SpeechSynthesisUtterance(chineseText);
+
+    if (isAI) {
+      u.voice = femaleChineseVoiceRef.current || chineseVoiceRef.current;
+      u.pitch = 1.22; // Cute female pitch (Miku style)
+    } else {
+      u.voice = maleChineseVoiceRef.current || chineseVoiceRef.current;
+      u.pitch = 0.86; // Distinct deeper pitch for User/Speaker A
+    }
+
+    u.lang = u.voice.lang;
+    u.rate = rate;
+    u.onstart = () => setActiveSpeechText(chineseText);
+    u.onend = () => setActiveSpeechText(null);
+    u.onerror = () => setActiveSpeechText(null);
+    window.speechSynthesis.speak(u);
+  }, [voicePaceMode]);
+
   const playWelcomeVoice = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2500); return; }
     window.speechSynthesis.cancel();
     const msg = "你好！我是AI小语，欢迎来到智能中文课堂！让我们开始学习吧！";
     const u = new SpeechSynthesisUtterance(msg);
-    u.voice = chineseVoiceRef.current; u.lang = chineseVoiceRef.current.lang; u.rate = voicePaceMode === "slow" ? 0.65 : 0.88; u.pitch = 1.15;
+    u.voice = femaleChineseVoiceRef.current || chineseVoiceRef.current;
+    u.lang = u.voice.lang; u.rate = voicePaceMode === "slow" ? 0.65 : 0.88; u.pitch = 1.20;
     u.onstart = () => setActiveSpeechText(msg); u.onend = () => setActiveSpeechText(null); u.onerror = () => setActiveSpeechText(null);
     window.speechSynthesis.speak(u);
   };
@@ -222,15 +266,36 @@ export function SubjectL01({ onBack }) {
     setAutoPlayIndex(-1);
   }, []);
 
-  // Speak dialogue scenario messages in sequence
+  // Speak dialogue scenario messages in sequence with distinct speaker voices!
   const speakDialogue = (messages) => {
     if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2000); return; }
     window.speechSynthesis.cancel();
-    const allText = messages.map(l => l.zh).join("。");
-    const u = new SpeechSynthesisUtterance(allText);
-    u.voice = chineseVoiceRef.current; u.lang = chineseVoiceRef.current.lang; u.rate = voicePaceMode === "slow" ? 0.55 : 0.78; u.pitch = 1.12;
-    u.onstart = () => setActiveSpeechText(allText); u.onend = () => setActiveSpeechText(null); u.onerror = () => setActiveSpeechText(null);
-    window.speechSynthesis.speak(u);
+
+    let i = 0;
+    const speakNextLine = () => {
+      if (i >= messages.length) {
+        setActiveSpeechText(null);
+        return;
+      }
+      const line = messages[i];
+      i++;
+      const u = new SpeechSynthesisUtterance(line.zh);
+      if (line.isAI) {
+        u.voice = femaleChineseVoiceRef.current || chineseVoiceRef.current;
+        u.pitch = 1.22;
+      } else {
+        u.voice = maleChineseVoiceRef.current || chineseVoiceRef.current;
+        u.pitch = 0.86;
+      }
+      u.lang = u.voice.lang;
+      u.rate = voicePaceMode === "slow" ? 0.65 : 0.85;
+      u.onstart = () => setActiveSpeechText(line.zh);
+      u.onend = () => setTimeout(speakNextLine, 350);
+      u.onerror = () => setTimeout(speakNextLine, 350);
+      window.speechSynthesis.speak(u);
+    };
+
+    speakNextLine();
   };
 
   // Image error handling & AI avatar
@@ -589,7 +654,7 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* S5: Extended AI Chat Window with Multiple Scenarios & Emotion Switcher */}
+        {/* S5: Extended AI Chat Window with Multiple Scenarios & Distinct Voices */}
         <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
             <div className="flex items-center gap-3">
@@ -601,32 +666,9 @@ export function SubjectL01({ onBack }) {
                   ส่วนที่ 5: ห้องสนทนาโต้ตอบหลากสถานการณ์ (Extended AI Chat Window)
                 </h3>
                 <p className="text-xs text-slate-400">
-                  แชตโต้ตอบยาวและมีมิติกับ AI เสี่ยวอวี่ ครบ 6 สถานการณ์สมมติ
+                  แชตโต้ตอบยาวและมีมิติ พร้อมเสียงพูดที่แตกต่างกันอย่างชัดเจนระหว่างผู้เรียนกับ AI เสี่ยวอวี่
                 </p>
               </div>
-            </div>
-
-            {/* AI Emotion Status Switcher */}
-            <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs">
-              <span className="text-[11px] font-bold text-slate-400 px-2">อารมณ์ AI:</span>
-              {[
-                { id: "teaching", label: "⚡️ Teaching" },
-                { id: "happy", label: "😊 Happy" },
-                { id: "thinking", label: "🧠 Thinking" }
-              ].map((emo) => (
-                <button
-                  key={emo.id}
-                  type="button"
-                  onClick={() => setAiEmotion(emo.id)}
-                  className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
-                    aiEmotion === emo.id
-                      ? "bg-red-600 text-white shadow-sm"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  {emo.label}
-                </button>
-              ))}
             </div>
           </div>
 
@@ -666,7 +708,7 @@ export function SubjectL01({ onBack }) {
                     onClick={() => speakDialogue(currentScenario.messages)}
                     className="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-2 hover:bg-red-500 transition-colors shadow-md"
                   >
-                    <Volume2 className="h-4 w-4" /> 🔊 เล่นเสียงบทสนทนานี้ทั้งหมด
+                    <Volume2 className="h-4 w-4" /> 🔊 เล่นเสียงบทสนทนานี้ทั้งหมด (เสียงโต้ตอบ 2 ตัวละคร)
                   </button>
                 </div>
 
@@ -698,9 +740,9 @@ export function SubjectL01({ onBack }) {
                           <span className="text-base font-black text-white">{d.zh}</span>
                           <button
                             type="button"
-                            onClick={() => speak(d.zh)}
+                            onClick={() => speakAs(d.zh, d.isAI)}
                             className="p-1.5 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors"
-                            title="ฟังเสียง AI"
+                            title={d.isAI ? "ฟังเสียง AI เสี่ยวอวี่" : "ฟังเสียงผู้เรียน"}
                           >
                             <Volume2 className="h-3.5 w-3.5" />
                           </button>
