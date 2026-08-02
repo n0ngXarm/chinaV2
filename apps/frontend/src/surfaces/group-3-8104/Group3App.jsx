@@ -93,6 +93,35 @@ export default function Group3App() {
   }, []);
 
   useEffect(() => {
+    const header = document.querySelector(".g3-header");
+    if (!header) return undefined;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const progress = Math.min(window.scrollY / 160, 1);
+      const opacity = 1 - progress;
+      header.style.opacity = String(opacity);
+      header.style.transform = `translateY(${-14 * progress}px)`;
+      header.style.pointerEvents = opacity < 0.05 ? "none" : "";
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      header.style.opacity = "";
+      header.style.transform = "";
+      header.style.pointerEvents = "";
+    };
+  }, []);
+
+  useEffect(() => {
     const text = COPY[language];
     const sceneTitle = {
       th: STORY_SCENES[route.scene]?.titleTh,
