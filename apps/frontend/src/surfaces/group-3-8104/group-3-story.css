@@ -4749,12 +4749,19 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  animation: g3-2d-kb 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes g3-2d-kb {
+  from { transform: scale(1.02) translateX(0); }
+  to { transform: scale(1.1) translateX(-1.4%); }
 }
 
 .g3-roleplay-2d-scene-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 13, 18, 0.55) 0%, rgba(10, 13, 18, 0) 34%, rgba(10, 13, 18, 0.3) 78%, rgba(10, 13, 18, 0.66) 100%);
+  background: linear-gradient(180deg, rgba(10, 13, 18, 0.55) 0%, rgba(10, 13, 18, 0) 34%, rgba(10, 13, 18, 0.28) 78%, rgba(10, 13, 18, 0.6) 100%);
 }
 
 .g3-roleplay-2d-title {
@@ -4779,85 +4786,12 @@
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
 }
 
-.g3-roleplay-2d-fig {
-  position: absolute;
-  bottom: 0;
-  width: 30%;
-  height: 72%;
-  margin: 0;
-  border-radius: 1rem 1rem 0 0;
-  overflow: hidden;
-  box-shadow: 0 -0.6rem 2.5rem rgba(0, 0, 0, 0.35);
-  border-top: 2px solid rgba(255, 255, 255, 0.22);
-  transition: transform 300ms cubic-bezier(0.2, 0.9, 0.3, 1.1), filter 300ms ease, border-color 300ms ease, opacity 300ms ease;
-}
-
-.g3-roleplay-2d-fig.is-self {
-  left: 3.5%;
-  transform-origin: 60% 100%;
-}
-
-.g3-roleplay-2d-fig.is-other {
-  right: 3.5%;
-  transform-origin: 40% 100%;
-}
-
-.g3-roleplay-2d-fig-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.g3-roleplay-2d-fig.is-active {
-  border-color: color-mix(in srgb, var(--g3-red) 75%, transparent);
-  transform: translateY(-0.9rem) scale(1.02);
-  filter: brightness(1.06) saturate(1.06);
-  box-shadow: 0 -0.8rem 3rem rgba(0, 0, 0, 0.45), 0 0 0 3px color-mix(in srgb, var(--g3-red) 45%, transparent);
-  z-index: 2;
-}
-
-.g3-roleplay-2d-fig:not(.is-active) {
-  filter: brightness(0.72) saturate(0.7);
-  opacity: 0.92;
-}
-
-.g3-roleplay-2d-fig figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.65rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.05rem;
-  padding: 0.5rem 0.6rem;
-  background: linear-gradient(180deg, rgba(8, 10, 14, 0) 0%, rgba(8, 10, 14, 0.78) 100%);
-}
-
-.g3-roleplay-2d-fig figcaption strong {
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 900;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-}
-
-.g3-roleplay-2d-fig figcaption em {
-  font-style: normal;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
-}
-
 .g3-roleplay-2d-panel {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: 0.7rem 0.9rem 0.75rem;
+  padding: 0.75rem 0.9rem 0.75rem;
   border-radius: 1.2rem;
   background: rgba(20, 24, 31, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -4866,21 +4800,136 @@
   -webkit-backdrop-filter: blur(14px);
 }
 
+.g3-roleplay-2d-cast {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.g3-roleplay-2d-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.g3-roleplay-2d-card:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.g3-roleplay-2d-card:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.g3-roleplay-2d-card.is-active {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--g3-red) 55%, transparent);
+  background: color-mix(in srgb, var(--g3-red) 9%, transparent);
+  box-shadow: 0 0.5rem 1.6rem color-mix(in srgb, var(--g3-red) 20%, transparent);
+  animation: g3-2d-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes g3-2d-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.g3-roleplay-2d-avatar {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  flex: 0 0 auto;
+}
+
+.g3-roleplay-2d-card.is-active .g3-roleplay-2d-avatar {
+  border-color: var(--g3-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--g3-red) 40%, transparent), 0 0 1.2rem color-mix(in srgb, var(--g3-red) 45%, transparent);
+  animation: g3-2d-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35);
+}
+
+@keyframes g3-2d-pop {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
+}
+
+.g3-roleplay-2d-card-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.g3-roleplay-2d-card-name strong {
+  color: #fff;
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g3-roleplay-2d-card-name em {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g3-roleplay-2d-card-dot {
+  margin-left: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--g3-red);
+  flex: 0 0 auto;
+  animation: g3-2d-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes g3-2d-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
 .g3-roleplay-2d-line {
   display: flex;
   flex-direction: column;
-  gap: 0.18rem;
-  padding: 0.55rem 1rem 0.65rem;
-  border-radius: 0.95rem;
-  background: rgba(255, 255, 255, 0.06);
+  gap: 0.2rem;
+  padding: 0.7rem 1.1rem 0.8rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--g3-red);
+  animation: g3-2d-linein 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+@keyframes g3-2d-linein {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
 
 .g3-roleplay-2d-who {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.1rem;
 }
 
 .g3-roleplay-2d-who i {
@@ -4890,11 +4939,12 @@
   background: var(--g3-red);
   box-shadow: 0 0 0.6rem color-mix(in srgb, var(--g3-red) 70%, transparent);
   flex: 0 0 auto;
+  animation: g3-2d-blink 1.4s ease-in-out infinite;
 }
 
 .g3-roleplay-2d-who strong {
   color: var(--g3-red);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 900;
 }
 
@@ -4907,22 +4957,24 @@
 
 .g3-roleplay-2d-text {
   color: #fff;
-  font-size: 1.6rem;
+  font-size: 1.85rem;
   font-weight: 900;
-  line-height: 1.25;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
 }
 
 .g3-roleplay-2d-pinyin {
   font-style: normal;
   color: rgba(255, 255, 255, 0.62);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
 }
 
 .g3-roleplay-2d-thai {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   font-weight: 600;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
 }
 
 .g3-roleplay-2d-wait {
@@ -4951,6 +5003,19 @@
   letter-spacing: 0.05em;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .g3-roleplay-2d-scene-img,
+  .g3-roleplay-2d-card.is-active,
+  .g3-roleplay-2d-card.is-active .g3-roleplay-2d-avatar,
+  .g3-roleplay-2d-card-dot,
+  .g3-roleplay-2d-who i {
+    animation: none;
+  }
+  .g3-roleplay-2d-line {
+    animation: none;
+  }
+}
+
 @media (max-width: 700px) {
   .g3-roleplay-hint {
     display: none;
@@ -4962,28 +5027,20 @@
     padding: 3.9rem 0.7rem 0.7rem;
     gap: 0.7rem;
   }
-  .g3-roleplay-2d-fig {
-    width: 36%;
-    height: 62%;
-  }
-  .g3-roleplay-2d-fig.is-self {
-    left: 1%;
-  }
-  .g3-roleplay-2d-fig.is-other {
-    right: 1%;
-  }
-  .g3-roleplay-2d-fig figcaption strong {
-    font-size: 0.8rem;
-  }
-  .g3-roleplay-2d-fig figcaption em {
-    font-size: 0.6rem;
-  }
   .g3-roleplay-2d-panel {
-    padding: 0.55rem 0.7rem 0.6rem;
+    padding: 0.6rem 0.7rem 0.6rem;
     gap: 0.5rem;
   }
+  .g3-roleplay-2d-card {
+    gap: 0.55rem;
+    padding: 0.5rem 0.6rem;
+  }
+  .g3-roleplay-2d-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
   .g3-roleplay-2d-text {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
   }
   .g3-roleplay-2d-title {
     font-size: 0.9rem;

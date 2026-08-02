@@ -154,16 +154,14 @@ function Roleplay2D({
   const currentLine = lineIndex >= 0 ? lines[lineIndex] : null;
   const profileName = (profile) => ({ th: profile.nameTh, zh: profile.hanzi, en: profile.nameEn || profile.pinyin }[language]);
   const isSelf = Boolean(currentLine && currentLine.role === role);
-  const activeProfile = isSelf ? roleProfile : otherProfile;
-  const speakerName = characters[activeProfile] || {};
+  const activeProfile = currentLine ? (isSelf ? roleProfile : otherProfile) : null;
+  const speakerName = activeProfile ? characters[activeProfile] || {} : {};
   const sceneTitle = { th: scene?.titleTh, zh: scene?.title, en: scene?.titleEn || scene?.title }[language];
   const sceneContext = { th: scene?.contextTh, zh: scene?.context, en: scene?.contextEn || scene?.context }[language];
   const imgStyle = (profile) => {
     const char = characters[profile] || {};
     return char.imageFocus ? { objectPosition: char.imageFocus } : undefined;
   };
-  const speakerLabel = speakerName.hanzi || activeProfile;
-  const speakerSub = profileName(speakerName);
 
   return (
     <div className="g3-roleplay-2d">
@@ -182,30 +180,49 @@ function Roleplay2D({
         <div className="g3-roleplay-2d-scene-shade" />
         {sceneTitle && <strong className="g3-roleplay-2d-title">{sceneTitle}</strong>}
         {sceneContext && <span className="g3-roleplay-2d-context">{sceneContext}</span>}
-        {[roleProfile, otherProfile].map((profile) => {
-          const char = characters[profile] || {};
-          const active = profile === activeProfile;
-          const side = profile === roleProfile ? "self" : "other";
-          if (!char.image) return null;
-          return (
-            <figure key={profile} className={active ? `g3-roleplay-2d-fig is-${side} is-active` : `g3-roleplay-2d-fig is-${side}`}>
-              <img className="g3-roleplay-2d-fig-img" src={char.image} srcSet={char.imageSrcSet} alt="" draggable="false" decoding="async" style={imgStyle(profile)} />
-              <figcaption>
-                <strong>{char.hanzi || profile}</strong>
-                <em>{profileName(char)}</em>
-              </figcaption>
-            </figure>
-          );
-        })}
       </div>
       <div className="g3-roleplay-2d-panel">
-        <div className="g3-roleplay-2d-line">
+        <div className="g3-roleplay-2d-cast">
+          {[roleProfile, otherProfile].map((profile) => {
+            const char = characters[profile] || {};
+            const active = profile === activeProfile;
+            return (
+              <button
+                type="button"
+                key={profile}
+                className={active ? "g3-roleplay-2d-card is-active" : "g3-roleplay-2d-card"}
+                onClick={onTogglePlayback}
+                aria-label={char.hanzi || profile}
+              >
+                {char.image && (
+                  <img
+                    className="g3-roleplay-2d-avatar"
+                    key={active ? `line-${lineIndex}` : "idle"}
+                    src={char.image}
+                    srcSet={char.imageSrcSet}
+                    alt=""
+                    width="96"
+                    height="96"
+                    decoding="async"
+                    style={imgStyle(profile)}
+                  />
+                )}
+                <span className="g3-roleplay-2d-card-name">
+                  <strong>{char.hanzi || profile}</strong>
+                  <em>{profileName(char)}</em>
+                </span>
+                {active && <i className="g3-roleplay-2d-card-dot" />}
+              </button>
+            );
+          })}
+        </div>
+        <div key={lineIndex} className="g3-roleplay-2d-line">
           {currentLine ? (
             <>
               <span className="g3-roleplay-2d-who">
                 <i />
-                <strong>{speakerLabel}</strong>
-                <em>{speakerSub}</em>
+                <strong>{speakerName.hanzi || activeProfile}</strong>
+                <em>{profileName(speakerName)}</em>
               </span>
               <strong className="g3-roleplay-2d-text">{currentLine.hanzi}</strong>
               <em className="g3-roleplay-2d-pinyin">{currentLine.pinyin}</em>
