@@ -2603,9 +2603,10 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding: 2rem 0;
+  gap: 1.6rem;
+  width: min(100%, 46rem);
+  margin: 2rem auto 0;
+  padding: 2.4rem 0;
   border-top: 1px solid var(--g3-line);
   border-bottom: 1px solid var(--g3-line);
   animation: g3-line-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -2614,17 +2615,27 @@
 .g3-scene-complete > span {
   color: var(--g3-jade);
   font-family: "Noto Serif SC", serif;
-  font-size: 4rem;
+  font-size: 4.2rem;
+  line-height: 1;
 }
 
 .g3-scene-complete p,
 .g3-scene-complete h2 { margin: 0; }
 .g3-scene-complete p { color: var(--g3-red); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.15em; }
-.g3-scene-complete h2 { margin-top: 0.3rem; font-family: "Noto Serif SC", "Noto Sans Thai", serif; font-size: 1.8rem; }
-.g3-scene-complete strong { display: block; margin-top: 0.3rem; color: var(--g3-muted); font-size: 0.92rem; font-weight: 500; }
-.g3-scene-complete > div:last-child { display: flex; gap: 0.5rem; }
-.g3-scene-complete button { min-height: 44px; padding: 0.55rem 0.8rem; border: 1px solid var(--g3-line); border-radius: 99px; background: transparent; cursor: pointer; }
-.g3-scene-complete button.is-primary { border-color: var(--g3-red); color: #fff; background: var(--g3-red); }
+.g3-scene-complete h2 { margin-top: 0.3rem; font-family: "Noto Serif SC", "Noto Sans Thai", serif; font-size: 1.9rem; }
+.g3-scene-complete strong { display: block; margin-top: 0.3rem; color: var(--g3-muted); font-size: 0.95rem; font-weight: 500; }
+.g3-scene-complete > div:last-child { display: flex; align-items: center; gap: 0.7rem; }
+.g3-scene-complete button { min-height: 48px; padding: 0.65rem 1.3rem; border: 1px solid var(--g3-line); border-radius: 99px; background: transparent; cursor: pointer; font-weight: 800; transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease; }
+.g3-scene-complete button:hover { transform: translateY(-2px); }
+.g3-scene-complete button:active { transform: translateY(0) scale(0.98); }
+.g3-scene-complete button.is-primary { border-color: var(--g3-red); color: #fff; background: var(--g3-red); box-shadow: 0 0.5rem 1.4rem color-mix(in srgb, var(--g3-red) 32%, transparent); }
+.g3-scene-complete button.is-primary:hover { box-shadow: 0 0.7rem 1.8rem color-mix(in srgb, var(--g3-red) 42%, transparent); }
+
+@media (max-width: 900px) {
+  .g3-scene-complete { gap: 1.2rem; padding: 2rem 0; }
+  .g3-scene-complete > span { font-size: 3.4rem; }
+  .g3-scene-complete h2 { font-size: 1.55rem; }
+}
 
 /* Quick-time and sentence challenges */
 .g3-challenge-backdrop {
@@ -3513,12 +3524,19 @@
   }
 
   .g3-scene-complete {
-    grid-template-columns: auto 1fr;
-    gap: 0.8rem;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 0.9rem;
+    width: 100%;
+    margin-top: 1.4rem;
+    padding: 1.8rem 0.4rem;
   }
 
-  .g3-scene-complete > span { font-size: 2.8rem; }
-  .g3-scene-complete > div:last-child { grid-column: 1 / -1; flex-direction: column; }
+  .g3-scene-complete > span { font-size: 3rem; }
+  .g3-scene-complete h2 { font-size: 1.45rem; }
+  .g3-scene-complete > div:last-child { grid-column: auto; width: 100%; flex-direction: column; gap: 0.6rem; }
+  .g3-scene-complete button { width: 100%; min-height: 46px; }
 
   .g3-challenge-backdrop {
     align-items: end;
