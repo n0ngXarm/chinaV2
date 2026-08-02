@@ -216,6 +216,55 @@ export function SubjectL01({ onBack }) {
     window.speechSynthesis.speak(utterance);
   };
 
+  // ====================================================================
+  // BILINGUAL WELCOME SPEECH QUEUE FUNCTION (PLAY WELCOME VOICE THAI -> CHINESE)
+  // ====================================================================
+  const playWelcomeVoice = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+    // Stop any currently playing audio
+    window.speechSynthesis.cancel();
+
+    const voices = window.speechSynthesis.getVoices();
+    const thaiVoice = voices.find((v) => /^th[-_]/i.test(v.lang));
+    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
+
+    const thaiMessage = "สวัสดีค่ะ ยินดีต้อนรับเข้าสู่บทเรียนไซเบอร์คลาสรูมกับเสี่ยวอวี่นะคะ มาร่วมสนุกกับการเรียนภาษาจีนกันเลย!";
+    const chineseMessage = "欢迎来到智能中文课堂！让我们开始学习吧！";
+
+    const rate = voicePaceMode === "slow" ? 0.65 : 0.9;
+
+    // Queue 1: Thai Speech
+    const utteranceTh = new SpeechSynthesisUtterance(thaiMessage);
+    utteranceTh.lang = "th-TH";
+    utteranceTh.rate = 0.95;
+    utteranceTh.pitch = 1.0;
+    if (thaiVoice) utteranceTh.voice = thaiVoice;
+
+    // Queue 2: Chinese Speech
+    const utteranceZh = new SpeechSynthesisUtterance(chineseMessage);
+    utteranceZh.lang = "zh-CN";
+    utteranceZh.rate = rate;
+    utteranceZh.pitch = 1.0;
+    if (chineseVoice) utteranceZh.voice = chineseVoice;
+
+    // State Visual Soundwave Linkage
+    utteranceTh.onstart = () => setActiveSpeechText(thaiMessage);
+    utteranceTh.onerror = () => setActiveSpeechText(null);
+
+    // Queue chaining: Play Chinese immediately after Thai finishes
+    utteranceTh.onend = () => {
+      setActiveSpeechText(chineseMessage);
+      window.speechSynthesis.speak(utteranceZh);
+    };
+
+    utteranceZh.onend = () => setActiveSpeechText(null);
+    utteranceZh.onerror = () => setActiveSpeechText(null);
+
+    // Start Queue 1
+    window.speechSynthesis.speak(utteranceTh);
+  };
+
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
@@ -366,22 +415,32 @@ export function SubjectL01({ onBack }) {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-6 relative z-10 pt-2">
-          {/* AI Xiaoyu Character Avatar */}
-          <div className="relative group">
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-red-500 to-amber-500 opacity-70 blur group-hover:opacity-100 transition duration-500" />
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 border-2 border-red-500/40 shrink-0 shadow-2xl">
+          {/* Interactive AI Xiaoyu Avatar with Clickable Bilingual Speech */}
+          <div className="relative group cursor-pointer" onClick={playWelcomeVoice} title="คลิกเพื่อให้เสี่ยวอวี่ออกเสียงต้อนรับ 2 ภาษา!">
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-red-500 via-amber-400 to-red-500 opacity-75 blur group-hover:opacity-100 transition duration-500 animate-pulse" />
+            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 border-2 border-amber-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-300">
               <img
                 src={aiAvatarSrc}
                 alt="AI เสี่ยวอวี่ (AI Xiaoyu)"
                 onError={() => setAiImgError(true)}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover"
               />
+              
+              {/* Overlay Play Indicator on Hover */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <div className="p-3 rounded-full bg-red-600/90 text-amber-300 border border-amber-400 shadow-lg scale-90 group-hover:scale-100 transition-transform">
+                  <Volume2 className="h-6 w-6 animate-pulse" />
+                </div>
+              </div>
+
+              {/* Visual Soundwave Bar when activeSpeechText is present */}
               {activeSpeechText && (
-                <div className="absolute bottom-0 inset-x-0 bg-slate-950/80 p-1 flex items-center justify-center gap-1">
-                  <span className="w-1 h-3 bg-amber-400 animate-bounce" />
-                  <span className="w-1 h-4 bg-red-400 animate-bounce delay-75" />
-                  <span className="w-1 h-2 bg-amber-400 animate-bounce delay-150" />
-                  <span className="text-[10px] font-bold text-amber-300 ml-1">กำลังพูด...</span>
+                <div className="absolute bottom-0 inset-x-0 bg-slate-950/90 p-1 flex items-center justify-center gap-1 border-t border-amber-500/40">
+                  <span className="w-1.5 h-3 bg-amber-400 animate-bounce" />
+                  <span className="w-1.5 h-5 bg-red-500 animate-bounce delay-75" />
+                  <span className="w-1.5 h-2 bg-amber-300 animate-bounce delay-150" />
+                  <span className="w-1.5 h-4 bg-emerald-400 animate-bounce delay-100" />
+                  <span className="text-[10px] font-black text-amber-300 ml-1">กำลังพูด...</span>
                 </div>
               )}
             </div>
@@ -390,7 +449,7 @@ export function SubjectL01({ onBack }) {
             </span>
           </div>
 
-          <div className="space-y-2 text-center sm:text-left flex-1">
+          <div className="space-y-3 text-center sm:text-left flex-1">
             <div className="inline-block px-3 py-1 rounded-xl bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-300 mb-1">
               🤖 HSK 1 Lesson 01 Cyber-Classroom
             </div>
@@ -400,9 +459,18 @@ export function SubjectL01({ onBack }) {
             <p className="text-sm sm:text-base font-bold text-amber-300">
               AI Xiǎoyǔ, nǐ hǎo! (สวัสดี! ฉันคือ AI เสี่ยวอวี่ ผู้ช่วยการเรียนรู้ภาษาจีนของคุณ)
             </p>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-              ร่วมสัมผัสประสบการณ์เรียนรู้ 2 เฟส: 📘 <strong>เฟสที่ 1</strong> คลัง 20 ประโยคสนทนาประจำวัน วรรณยุกต์ และแชตกับ AI ➔ 🎮 <strong>เฟสที่ 2</strong> ปลดล็อก The Playground มินิเกมประลองทักษะพร้อมเสียงเอฟเฟกต์ทันที!
-            </p>
+            
+            {/* Interactive Bilingual Welcome Speech Button */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={playWelcomeVoice}
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-red-600 via-amber-600 to-red-600 text-white font-black text-xs shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:brightness-110 hover:scale-105 transition-all border border-amber-400/60"
+              >
+                <Volume2 className="h-4.5 w-4.5 text-amber-300 animate-pulse" />
+                <span>🎧 คลิกฟังเสียงต้อนรับจากเสี่ยวอวี่ (ไทย ➔ จีน)</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -466,7 +534,7 @@ export function SubjectL01({ onBack }) {
 
           {/* AI Intro Story */}
           <div className="flex items-start gap-4 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs sm:text-sm">
-            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-amber-400">
+            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-amber-400 cursor-pointer" onClick={playWelcomeVoice} title="ฟังเสียงต้อนรับ">
               <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
             </div>
             <div className="space-y-1">
@@ -548,7 +616,7 @@ export function SubjectL01({ onBack }) {
 
           {/* Pitch Instability Warning Story */}
           <div className="flex items-start gap-4 p-4 rounded-2xl bg-red-950/40 border border-red-500/40 text-red-200 text-xs sm:text-sm">
-            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400">
+            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400 cursor-pointer" onClick={playWelcomeVoice} title="ฟังเสียงต้อนรับ">
               <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
             </div>
             <div className="space-y-1">
@@ -681,7 +749,7 @@ export function SubjectL01({ onBack }) {
             <div className="rounded-2xl border border-red-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/50 p-5 space-y-4 shadow-xl flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
-                  <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400">
+                  <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400 cursor-pointer" onClick={playWelcomeVoice} title="ฟังเสียงต้อนรับ">
                     <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
                   </div>
                   <div>
@@ -770,7 +838,7 @@ export function SubjectL01({ onBack }) {
               <div key={idx} className={`flex items-start gap-3 ${d.isAI ? "flex-row" : "flex-row-reverse"}`}>
                 <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-700 shadow-md">
                   {d.isAI ? (
-                    <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+                    <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover cursor-pointer" onClick={playWelcomeVoice} title="ฟังเสียงต้อนรับ" />
                   ) : (
                     <div className="w-full h-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-black text-xs">
                       คุณ
@@ -1076,7 +1144,7 @@ export function SubjectL01({ onBack }) {
           {/* AI Xiaoyu Final Feedback */}
           <div className="max-w-xl mx-auto p-5 rounded-2xl bg-slate-950/80 border border-red-500/30 text-left space-y-3 shadow-lg">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400">
+              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400 cursor-pointer" onClick={playWelcomeVoice} title="ฟังเสียงต้อนรับ">
                 <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
               </div>
               <div>
