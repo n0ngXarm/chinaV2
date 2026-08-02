@@ -8,11 +8,33 @@ import {
   Sparkles,
   Flame,
   Award,
-  RefreshCw,
-  Globe,
-  Shield,
-  Users
+  RefreshCw
 } from "../../../ui/icon/index.jsx";
+
+// Inline Custom Icons
+function Sliders({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+    </svg>
+  );
+}
+
+function Gamepad2({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 5M9 5m6 0a3 3 0 013 3v8a3 3 0 01-3 3H9a3 3 0 01-3-3V8a3 3 0 013-3h6zM6 11h4m-2-2v4m7-2h.01M17 13h.01" />
+    </svg>
+  );
+}
+
+function Zap({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+    </svg>
+  );
+}
 
 // Assets path for Lesson 1 using Vite's dynamic asset URL resolution
 const getAssetPath = (filename) => {
@@ -26,38 +48,127 @@ const getAssetPath = (filename) => {
 // AI Xiaoyu Fallback Image URL (Cyberpunk Tech AI Girl)
 const AI_XIAOYU_FALLBACK = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80";
 
-// 20 Vocabulary List with Unsplash Fallbacks
-const VOCABULARY_DATA = [
-  { id: "cha", word: "茶", pinyin: "chá", th: "ชา", en: "Tea", file: "cha.png", fallback: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&auto=format&fit=crop&q=80" },
-  { id: "gou", word: "狗", pinyin: "gǒu", th: "สุนัข", en: "Dog", file: "gou.png", fallback: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&auto=format&fit=crop&q=80" },
-  { id: "mao", word: "猫", pinyin: "māo", th: "แมว", en: "Cat", file: "mao.png", fallback: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&auto=format&fit=crop&q=80" },
-  { id: "cai", word: "菜", pinyin: "cài", th: "ผัก / อาหาร", en: "Dish / Vegetable", file: "cai.png", fallback: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&auto=format&fit=crop&q=80" },
-  { id: "beizi", word: "杯子", pinyin: "bēizi", th: "แก้วน้ำ", en: "Cup / Glass", file: "beizi.png", fallback: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&auto=format&fit=crop&q=80" },
-  { id: "xuesheng", word: "学生", pinyin: "xuéshēng", th: "นักเรียน", en: "Student", file: "xuesheng.png", fallback: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&auto=format&fit=crop&q=80" },
-  { id: "laoshi", word: "老师", pinyin: "lǎoshī", th: "ครู", en: "Teacher", file: "laoshi.png", fallback: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&auto=format&fit=crop&q=80" },
-  { id: "jidan", word: "鸡蛋", pinyin: "jīdàn", th: "ไข่ไก่", en: "Egg", file: "jidan.png", fallback: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&auto=format&fit=crop&q=80" },
-  { id: "kou", word: "口", pinyin: "kǒu", th: "ปาก", en: "Mouth", file: "kou.png", fallback: "https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?w=400&auto=format&fit=crop&q=80" },
-  { id: "fan", word: "饭", pinyin: "fàn", th: "ข้าว / อาหาร", en: "Rice / Meal", file: "fan.png", fallback: "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=400&auto=format&fit=crop&q=80" },
-  { id: "he", word: "喝", pinyin: "hē", th: "ดื่ม", en: "Drink", file: "he.png", fallback: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&auto=format&fit=crop&q=80" },
-  { id: "er", word: "二", pinyin: "èr", th: "สอง (2)", en: "Two", file: "er.png", fallback: "https://images.unsplash.com/photo-1595878715977-2e8f8df18ea8?w=400&auto=format&fit=crop&q=80" },
-  { id: "ni_hao", word: "你好", pinyin: "nǐ hǎo", th: "สวัสดี", en: "Hello", file: "ni_hao.png", fallback: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&auto=format&fit=crop&q=80" },
-  { id: "pengyou", word: "朋友", pinyin: "péngyou", th: "เพื่อน", en: "Friend", file: "pengyou.png", fallback: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&auto=format&fit=crop&q=80" },
-  { id: "mianbao", word: "面包", pinyin: "miànbāo", th: "ขนมปัง", en: "Bread", file: "mianbao.png", fallback: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80" },
-  { id: "meimei", word: "妹妹", pinyin: "mèimei", th: "น้องสาว", en: "Younger Sister", file: "meimei.png", fallback: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80" },
-  { id: "fangjian", word: "房间", pinyin: "fángjiān", th: "ห้อง", en: "Room", file: "fangjian.png", fallback: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&auto=format&fit=crop&q=80" },
-  { id: "baitian", word: "白天", pinyin: "báitiān", th: "กลางวัน", en: "Daytime", file: "baitian.png", fallback: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&auto=format&fit=crop&q=80" },
-  { id: "fandian", word: "饭店", pinyin: "fàndiàn", th: "ร้านอาหาร / โรงแรม", en: "Restaurant", file: "fandian.png", fallback: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&auto=format&fit=crop&q=80" },
-  { id: "diannao", word: "电脑", pinyin: "diànnǎo", th: "คอมพิวเตอร์", en: "Computer", file: "diannao.png", fallback: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&auto=format&fit=crop&q=80" }
+// Web Audio API Sound Effects Synthesizer (No external mp3 required)
+const playSuccessSound = () => {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    
+    // Chime 1 (C5 - 523.25Hz)
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(523.25, now);
+    gain1.gain.setValueAtTime(0.15, now);
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    osc1.connect(gain1);
+    gain1.connect(ctx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.3);
+
+    // Chime 2 (E5 - 659.25Hz)
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(659.25, now + 0.1);
+    gain2.gain.setValueAtTime(0.2, now + 0.1);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    osc2.start(now + 0.1);
+    osc2.stop(now + 0.5);
+  } catch (e) {
+    // Audio synthesis fallback silent
+  }
+};
+
+const playErrorSound = () => {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(150, now);
+    osc.frequency.linearRampToValueAtTime(100, now + 0.25);
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.25);
+  } catch (e) {
+    // Audio synthesis fallback silent
+  }
+};
+
+// 5 Main Generated Vocabulary Data
+const MAIN_5_VOCAB = [
+  {
+    id: "cha",
+    word: "茶",
+    pinyin: "chá",
+    th: "ชา",
+    en: "Tea",
+    file: "cha.png",
+    fallback: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&auto=format&fit=crop&q=80",
+    insight: "💡 เกร็ดความรู้จาก AI เสี่ยวอวี่: คำว่า '茶' (chá) ในภาษาจีนโบราณ เป็นที่มาของคำว่า 'Chai' และ 'Tea' ในภาษาต่างๆ ทั่วโลกเลยค่ะ!"
+  },
+  {
+    id: "gou",
+    word: "狗",
+    pinyin: "gǒu",
+    th: "สุนัข",
+    en: "Dog",
+    file: "gou.png",
+    fallback: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&auto=format&fit=crop&q=80",
+    insight: "💡 เกร็ดความรู้จาก AI เสี่ยวอวี่: ออกเสียงวรรณยุกต์เสียง 3 กดต่ำ (gǒu) จำง่ายๆ เหมือนน้องหมากำลังก้มหัวกวักหางค่ะ 🐶"
+  },
+  {
+    id: "mao",
+    word: "猫",
+    pinyin: "māo",
+    th: "แมว",
+    en: "Cat",
+    file: "mao.png",
+    fallback: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&auto=format&fit=crop&q=80",
+    insight: "💡 เกร็ดความรู้จาก AI เสี่ยวอวี่: เสียงพินอิน 'māo' (เสียง 1 สูงราบ) ลอกเลียนเสียงร้อง 'เหมียว' ของน้องแมวนั่นเองค่ะ 🐱"
+  },
+  {
+    id: "beizi",
+    word: "杯子",
+    pinyin: "bēizi",
+    th: "แก้วน้ำ",
+    en: "Cup / Glass",
+    file: "beizi.png",
+    fallback: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&auto=format&fit=crop&q=80",
+    insight: "💡 เกร็ดความรู้จาก AI เสี่ยวอวี่: คำว่า '子' (zi) ต่อท้ายคำนาม ทำหน้าที่เป็นพยางค์เบา (Neutral Tone) ออกเสียงสั้นและเบาค่ะ"
+  },
+  {
+    id: "xuesheng",
+    word: "学生",
+    pinyin: "xuéshēng",
+    th: "นักเรียน",
+    en: "Student",
+    file: "xuesheng.png",
+    fallback: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&auto=format&fit=crop&q=80",
+    insight: "💡 เกร็ดความรู้จาก AI เสี่ยวอวี่: '学' (xué - เรียน) + '生' (shēng - เกิด) รวมกันหมายถึง ผู้ที่เกิดมารับการศึกษาเรียนรู้นั่นเอง!"
+  }
 ];
 
 export function SubjectL01({ onBack }) {
-  // Speech Synthesis Helper
-  const speak = (text) => {
+  // Speech Synthesis Helper with rate control
+  const speak = (text, customRate = 0.85) => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "zh-CN";
-      u.rate = 0.85;
+      u.rate = customRate;
       window.speechSynthesis.speak(u);
     }
   };
@@ -72,45 +183,128 @@ export function SubjectL01({ onBack }) {
   const [aiImgError, setAiImgError] = useState(false);
   const aiAvatarSrc = aiImgError ? AI_XIAOYU_FALLBACK : getAssetPath("ai_xiaoyu.png");
 
-  // State for Flip Cards
-  const [flippedCards, setFlippedCards] = useState({});
-  const toggleFlip = (id) => {
-    setFlippedCards((prev) => ({ ...prev, [id]: !prev[id] }));
+  // ==========================================
+  // PHASE 1: CYBER LEARNING STATES
+  // ==========================================
+  // Part 1: Syllable Constructor Builder
+  const [selectedInitial, setSelectedInitial] = useState("b");
+  const [selectedFinal, setSelectedFinal] = useState("a");
+  const [selectedToneNum, setSelectedToneNum] = useState("1");
+
+  // Combined Pinyin Map
+  const tonePinyinMap = {
+    ba1: "bā", ba2: "bá", ba3: "bǎ", ba4: "bà",
+    pa1: "pā", pa2: "pá", pa3: "pǎ", pa4: "pà",
+    ma1: "mā", ma2: "má", ma3: "mǎ", ma4: "mà",
+    fa1: "fā", fa2: "fá", fa3: "fǎ", fa4: "fà",
+    da1: "dā", da2: "dá", da3: "dǎ", da4: "dà",
+    ta1: "tā", ta2: "tá", ta3: "tǎ", ta4: "tà",
+    na1: "nā", na2: "ná", na3: "nǎ", na4: "nà",
+    la1: "lā", la2: "lá", la3: "lǎ", la4: "là",
+    ga1: "gā", ga2: "gá", ga3: "gǎ", ga4: "gà",
+    ka1: "kā", ka2: "ká", ka3: "kǎ", ka4: "kà",
+    ha1: "hā", ha2: "há", ha3: "hǎ", ha4: "hà",
+    bo1: "bō", bo2: "bó", bo3: "bǒ", bo4: "bò",
+    po1: "pō", po2: "pó", po3: "pǒ", po4: "pò",
+    mo1: "mō", mo2: "mó", mo3: "mǒ", mo4: "mò",
+    fo1: "fō", fo2: "fó", fo3: "fǒ", fo4: "fò"
   };
 
-  // State for Dialogues Toggle
+  const constructedKey = `${selectedInitial}${selectedFinal}${selectedToneNum}`;
+  const constructedPinyin = tonePinyinMap[constructedKey] || `${selectedInitial}${selectedFinal}`;
+
+  // Part 2: Tone Laboratory Speed & Pitch Control
+  const [audioSpeed, setAudioSpeed] = useState(0.85);
+
+  // Part 3: Selected Vocab Card for AI Insights
+  const [selectedVocabInsight, setSelectedVocabInsight] = useState(MAIN_5_VOCAB[0]);
+
+  // Part 4: Chat Toggle & AI Emotion State
   const [showPinyin, setShowPinyin] = useState(true);
   const [showTranslation, setShowTranslation] = useState(true);
+  const [aiEmotion, setAiEmotion] = useState("teaching"); // 'teaching', 'happy', 'thinking'
 
-  // States for Interactive Exercises Scores
-  const [ex1Answer, setEx1Answer] = useState(null); // Syllable concept check
-  const [ex2TargetTone] = useState("kě"); // Tone ear training
-  const [ex2Answer, setEx2Answer] = useState(null);
-  const [ex3Choice, setEx3Choice] = useState(null); // Vocab Data Sorting
-  const [ex4Answer, setEx4Answer] = useState(null); // Dialogue situation check
+  // ==========================================
+  // PHASE 2: THE PLAYGROUND MINI-GAMES STATES
+  // ==========================================
+  // Game 1: Audio Word Ring (5 Questions)
+  const [g1Answers, setG1Answers] = useState({});
+  const g1Questions = [
+    { id: 1, target: "bā", audioText: "bā", options: ["bā", "pá", "mǎ", "fà"] },
+    { id: 2, target: "máo", audioText: "máo", options: ["mā", "máo", "mǎo", "mào"] },
+    { id: 3, target: "gǒu", audioText: "gǒu", options: ["gōu", "góu", "gǒu", "gòu"] },
+    { id: 4, target: "chá", audioText: "chá", options: ["chā", "chá", "chǎ", "chà"] },
+    { id: 5, target: "xué", audioText: "xué", options: ["xiē", "xué", "xǔe", "xuè"] }
+  ];
 
-  // Calculate Total Score
-  const totalScore =
-    (ex1Answer === true ? 1 : 0) +
-    (ex2Answer === true ? 1 : 0) +
-    (ex3Choice === true ? 1 : 0) +
-    (ex4Answer === true ? 1 : 0);
+  const handleG1Answer = (qId, option, isCorrect) => {
+    setG1Answers(prev => ({ ...prev, [qId]: option }));
+    if (isCorrect) {
+      playSuccessSound();
+    } else {
+      playErrorSound();
+    }
+  };
 
-  const resetAllExercises = () => {
-    setEx1Answer(null);
-    setEx2Answer(null);
-    setEx3Choice(null);
-    setEx4Answer(null);
+  // Game 2: Fill in the Blank (5 Questions)
+  const [g2Answers, setG2Answers] = useState({});
+  const g2Questions = [
+    { id: 1, fullAudio: "bā", finalPart: "ā", targetInitial: "b", options: ["b", "p", "m", "f"] },
+    { id: 2, fullAudio: "tā", finalPart: "ā", targetInitial: "t", options: ["d", "t", "n", "l"] },
+    { id: 3, fullAudio: "gǒu", finalPart: "ǒu", targetInitial: "g", options: ["g", "k", "h", "j"] },
+    { id: 4, fullAudio: "chá", finalPart: "á", targetInitial: "ch", options: ["zh", "ch", "sh", "r"] },
+    { id: 5, fullAudio: "hē", finalPart: "ē", targetInitial: "h", options: ["g", "k", "h", "f"] }
+  ];
+
+  const handleG2Answer = (qId, initial, isCorrect) => {
+    setG2Answers(prev => ({ ...prev, [qId]: initial }));
+    if (isCorrect) {
+      playSuccessSound();
+    } else {
+      playErrorSound();
+    }
+  };
+
+  // Game 3: Click to Match (5 Items)
+  const [selectedWordMatch, setSelectedWordMatch] = useState(null);
+  const [g3Matches, setG3Matches] = useState({}); // { wordId: imageId }
+
+  const handleMatchClick = (type, item) => {
+    if (type === "word") {
+      setSelectedWordMatch(item);
+    } else if (type === "image" && selectedWordMatch) {
+      const isCorrect = selectedWordMatch.id === item.id;
+      setG3Matches(prev => ({ ...prev, [selectedWordMatch.id]: item.id }));
+      if (isCorrect) {
+        playSuccessSound();
+      } else {
+        playErrorSound();
+      }
+      setSelectedWordMatch(null);
+    }
+  };
+
+  // Calculate Cumulative Score from Playground Games
+  const g1Score = g1Questions.filter(q => g1Answers[q.id] === q.target).length;
+  const g2Score = g2Questions.filter(q => g2Answers[q.id] === q.targetInitial).length;
+  const g3Score = Object.keys(g3Matches).filter(wordId => g3Matches[wordId] === wordId).length;
+  const totalPlaygroundScore = g1Score + g2Score + g3Score; // Max 15 points
+
+  const resetPlayground = () => {
+    setG1Answers({});
+    setG2Answers({});
+    setG3Matches({});
+    setSelectedWordMatch(null);
   };
 
   return (
-    <div className="space-y-10 animate-fade-in max-w-4xl mx-auto pb-16 px-2 sm:px-4">
+    <div className="space-y-12 animate-fade-in max-w-5xl mx-auto pb-20 px-2 sm:px-4 text-slate-100">
       {/* Navigation Header */}
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-[var(--card)] px-4 py-2.5 text-xs font-bold text-[var(--gold)] hover:bg-red-500/10 hover:border-red-500/50 transition-all shadow-md backdrop-blur-md"
+          className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-red-500/20 transition-all shadow-md backdrop-blur-md"
         >
           <ArrowLeft className="h-4 w-4" />
           กลับสู่รายการบทเรียน HSK 1
@@ -118,33 +312,31 @@ export function SubjectL01({ onBack }) {
       )}
 
       {/* ==========================================
-          WELCOME SCREEN: AI Cyber-Classroom Hero Banner
+          WELCOME HERO: Cyber-Classroom AI Companion
           ========================================== */}
-      <header className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-gradient-to-br from-red-950/80 via-slate-900/90 to-red-950/60 p-6 sm:p-10 backdrop-blur-xl shadow-[0_0_30px_rgba(239,68,68,0.15)] space-y-6">
-        {/* Glow ambient circle */}
-        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-red-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
+      <header className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-gradient-to-br from-red-950/90 via-slate-900/95 to-slate-950 p-6 sm:p-10 backdrop-blur-xl shadow-[0_0_40px_rgba(239,68,68,0.18)] space-y-6">
+        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-red-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
 
         <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-red-500/20 px-3.5 py-1 text-xs font-black text-red-400 border border-red-500/40 shadow-sm flex items-center gap-1.5">
+            <span className="rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> AI System: Online
             </span>
             <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-500/30 flex items-center gap-1">
-              <Sparkles className="h-3.5 w-3.5" /> Cyber-Classroom HSK 1
+              <Sparkles className="h-3.5 w-3.5" /> Interactive AI Learning Companion
             </span>
           </div>
-          <div className="flex items-center gap-2 bg-red-950/60 px-4 py-1.5 rounded-2xl border border-red-500/30 text-xs font-bold text-amber-300 backdrop-blur-md">
+          <div className="flex items-center gap-2 bg-slate-950/80 px-4 py-1.5 rounded-2xl border border-red-500/30 text-xs font-bold text-amber-300 backdrop-blur-md">
             <Flame className="h-4 w-4 text-red-400" />
-            AI Diagnostic Score: <span className="text-base font-black text-amber-400">{totalScore}/4</span>
+            Playground Total Score: <span className="text-base font-black text-amber-400">{totalPlaygroundScore} / 15</span>
           </div>
         </div>
 
-        {/* AI Xiaoyu Hero Integration */}
         <div className="flex flex-col sm:flex-row items-center gap-6 relative z-10 pt-2">
-          {/* Avatar Container with glowing border */}
+          {/* AI Xiaoyu Character Avatar */}
           <div className="relative group">
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-red-500 to-amber-500 opacity-60 blur group-hover:opacity-100 transition duration-500" />
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-red-500 to-amber-500 opacity-70 blur group-hover:opacity-100 transition duration-500" />
             <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 border-2 border-red-500/40 shrink-0 shadow-2xl">
               <img
                 src={aiAvatarSrc}
@@ -153,608 +345,765 @@ export function SubjectL01({ onBack }) {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <span className="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-full bg-red-600 text-[10px] font-black text-white shadow-md border border-red-400">
-              AI 小语
+            <span className="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-full bg-red-600 text-[10px] font-black text-white shadow-md border border-red-400 flex items-center gap-1">
+              <Zap className="h-3 w-3" /> AI 小语
             </span>
           </div>
 
           <div className="space-y-2 text-center sm:text-left flex-1">
-            <div className="inline-block px-3 py-1 rounded-xl bg-red-500/10 border border-red-500/20 text-xs font-bold text-red-400 mb-1">
-              ✨ Welcome to Cyber-Classroom Lesson 01
+            <div className="inline-block px-3 py-1 rounded-xl bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-300 mb-1">
+              🤖 HSK 1 Lesson 01 Cyber-Classroom
             </div>
             <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
               AI 小语，你好！
             </h1>
             <p className="text-sm sm:text-base font-bold text-amber-300">
-              AI Xiǎoyǔ, nǐ hǎo! (สวัสดี! ฉันคือ AI เสี่ยวอวี่ ยินดีต้อนรับสู่ห้องเรียนปัญญาประดิษฐ์)
+              AI Xiǎoyǔ, nǐ hǎo! (สวัสดี! ฉันคือ AI เสี่ยวอวี่ ผู้ช่วยการเรียนรู้ภาษาจีนของคุณ)
             </p>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-              ในบทเรียนนี้ AI เสี่ยวอวี่ จะพาทุกคนเรียนรู้โครงสร้างพยางค์ (Syllables), วรรณยุกต์ 4 เสียง, คลังคำศัพท์ 20 คำ และบทสนทนาโต้ตอบพร้อมระบบ AI Evaluation ทันที!
+              ร่วมสัมผัสประสบการณ์เรียนรู้ 2 เฟส: 📘 <strong>เฟสที่ 1</strong> ฝึกผสมพยางค์ ออกเสียงวรรณยุกต์ และแชตกับ AI ➔ 🎮 <strong>เฟสที่ 2</strong> ปลดล็อก The Playground มินิเกมประลองทักษะพร้อมเสียงเอฟเฟกต์ทันที!
             </p>
           </div>
         </div>
       </header>
 
-      {/* ==========================================
-          ส่วนที่ 1: เกริ่นนำและพยางค์ (Syllables Intro)
-          ========================================== */}
-      <section className="rounded-3xl border border-red-500/20 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-          <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
-            <BookOpen className="h-6 w-6" />
-          </div>
-          <div>
-            <h2 className="text-xl font-black text-white flex items-center gap-2">
-              ส่วนที่ 1: โครงสร้างพยางค์ภาษาจีน (Syllable Architecture)
-            </h2>
-            <p className="text-xs text-slate-400">
-              อักษรจีน 1 ตัว ออกเสียงเป็น 1 พยางค์ ประกอบด้วย 3 องค์ประกอบหลัก
-            </p>
-          </div>
+      {/* ====================================================================
+          📘 PHASE 1: CYBER LEARNING PHASE (ส่วนบทเรียนไซเบอร์)
+          ==================================================================== */}
+      <div className="space-y-10">
+        <div className="flex items-center gap-3 border-b border-red-500/30 pb-3">
+          <span className="px-3.5 py-1 rounded-xl bg-red-600 text-white font-black text-xs uppercase tracking-wider shadow-md">
+            Phase 1
+          </span>
+          <h2 className="text-2xl font-black text-white flex items-center gap-2">
+            📘 ส่วนบทเรียนสไตล์ Interactive AI Companion
+          </h2>
         </div>
 
-        {/* AI Xiaoyu Message Box */}
-        <div className="flex items-start gap-4 p-4 rounded-2xl bg-red-950/40 border border-red-500/30">
-          <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400/50">
-            <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
-          </div>
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-red-400 flex items-center gap-1.5">
-              🤖 AI เสี่ยวอวี่ บรรยายสรุป:
-            </span>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              "สวัสดีค่ะผู้เรียน! ในภาษาจีน ตัวอักษรจีน 1 ตัว เช่น <strong>爸 (bà - พ่อ)</strong> จะเกิดจากการผสมกันของ <strong>พยัญชนะ (b)</strong> + <strong>สระ (a)</strong> + <strong>วรรณยุกต์เสียง 4 (ˋ)</strong> รวมกันเป็นพยางค์ค่ะ!"
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-2xl bg-slate-950/60 p-4 border border-red-500/20 space-y-1">
-            <span className="text-xs font-bold text-red-400">1. 声母 (Initials)</span>
-            <h3 className="text-lg font-black text-white">พยัญชนะต้น</h3>
-            <p className="text-xs text-slate-400">เช่น b, p, m, f, d, t, n, l, g, k, h</p>
-          </div>
-          <div className="rounded-2xl bg-slate-950/60 p-4 border border-amber-500/20 space-y-1">
-            <span className="text-xs font-bold text-amber-400">2. 韵母 (Finals)</span>
-            <h3 className="text-lg font-black text-white">สระ</h3>
-            <p className="text-xs text-slate-400">เช่น a, o, e, i, u, er, ai, ei, ao</p>
-          </div>
-          <div className="rounded-2xl bg-slate-950/60 p-4 border border-emerald-500/20 space-y-1">
-            <span className="text-xs font-bold text-emerald-400">3. 声调 (Tones)</span>
-            <h3 className="text-lg font-black text-white">วรรณยุกต์</h3>
-            <p className="text-xs text-slate-400">เสียง 1 (ˉ), 2 (ˊ), 3 (ˇ), 4 (ˋ)</p>
-          </div>
-        </div>
-
-        {/* Syllable Example Table */}
-        <div className="overflow-x-auto rounded-2xl border border-slate-800">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-red-950/40 text-amber-300 font-bold border-b border-slate-800">
-              <tr>
-                <th className="p-3">พยัญชนะ</th>
-                <th className="p-3">สระ</th>
-                <th className="p-3">วรรณยุกต์</th>
-                <th className="p-3">พินอิน</th>
-                <th className="p-3">ตัวอักษร</th>
-                <th className="p-3">ความหมาย</th>
-                <th className="p-3">ฟังเสียง AI</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800 text-slate-200">
-              {[
-                { initial: "b", final: "a", tone: "1 (ˉ)", pinyin: "bā", zh: "八", th: "แปด (Eight)" },
-                { initial: "b", final: "a", tone: "2 (ˊ)", pinyin: "bá", zh: "拔", th: "ถอน (Pull up)" },
-                { initial: "b", final: "a", tone: "3 (ˇ)", pinyin: "bǎ", zh: "把", th: "จับ / ถือ (Hold)" },
-                { initial: "b", final: "a", tone: "4 (ˋ)", pinyin: "bà", zh: "爸", th: "พ่อ (Dad)" }
-              ].map((row, idx) => (
-                <tr key={idx} className="hover:bg-slate-800/50 transition-colors">
-                  <td className="p-3 font-semibold text-red-400">{row.initial}</td>
-                  <td className="p-3 font-semibold text-amber-400">{row.final}</td>
-                  <td className="p-3 text-slate-400">{row.tone}</td>
-                  <td className="p-3 font-bold text-amber-300">{row.pinyin}</td>
-                  <td className="p-3 text-base font-black text-red-400">{row.zh}</td>
-                  <td className="p-3 text-slate-300">{row.th}</td>
-                  <td className="p-3">
-                    <button
-                      type="button"
-                      onClick={() => speak(row.pinyin)}
-                      className="p-1.5 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors border border-red-500/30"
-                      title="ฟังเสียง AI"
-                    >
-                      <Volume2 className="h-4 w-4" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* ✨ AI Check 1: Concept Verification */}
-        <div className="rounded-2xl border border-red-500/30 bg-gradient-to-r from-slate-950 via-slate-900 to-red-950/40 p-5 space-y-4 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-black text-red-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="h-4 w-4 text-amber-400" /> AI Check 1: Sync Core Concept
-            </span>
-            {ex1Answer !== null && (
-              <span className={`text-xs font-bold px-3 py-1 rounded-full ${ex1Answer ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-red-500/20 text-red-400 border border-red-500/40"}`}>
-                {ex1Answer ? "✓ Verified (+1 Score)" : "✗ Data Mismatch - Retry!"}
-              </span>
-            )}
-          </div>
-          <p className="text-sm font-bold text-white">
-            คำถาม: พยางค์ในภาษาจีน (Pinyin) โดยทั่วไปประกอบด้วยองค์ประกอบใดบ้าง?
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              { text: "ก) พยัญชนะต้น + สระ + วรรณยุกต์", correct: true },
-              { text: "ข) พยัญชนะต้น + คำแปล + รูปภาพ", correct: false },
-              { text: "ค) ตัวอักษรจีน + วรรณยุกต์ 5 เสียง", correct: false },
-              { text: "ง) สระเดี่ยว + คำราชาศัพท์", correct: false }
-            ].map((opt, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setEx1Answer(opt.correct)}
-                className={`p-3 rounded-xl border text-left text-xs font-bold transition-all ${
-                  ex1Answer !== null && opt.correct
-                    ? "bg-emerald-500/20 border-emerald-500/60 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                    : ex1Answer === false && !opt.correct
-                    ? "bg-slate-950/80 border-slate-800 text-slate-500"
-                    : "bg-slate-950/80 border-slate-800 text-slate-200 hover:border-red-500/40"
-                }`}
-              >
-                {opt.text}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ==========================================
-          ส่วนที่ 2: วรรณยุกต์ 4 เสียง (Tones Laboratory)
-          ========================================== */}
-      <section className="rounded-3xl border border-amber-500/20 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-          <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-            <Flame className="h-6 w-6" />
-          </div>
-          <div>
-            <h2 className="text-xl font-black text-white">
-              ส่วนที่ 2: ห้องปฏิบัติการวรรณยุกต์ (Tone Audio Analysis)
-            </h2>
-            <p className="text-xs text-slate-400">
-              ฝึกจำแนกและฟังระดับเสียงวรรณยุกต์ 4 เสียงกับระบบจำลอง AI
-            </p>
-          </div>
-        </div>
-
-        {/* 4 Tones Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { tone: "一声 (เสียง 1)", mark: "ā", desc: "เสียงสูงราบสม่ำเสมอ (55)", sample: "mā (妈 - แม่)" },
-            { tone: "二声 (เสียง 2)", mark: "á", desc: "เสียงขึ้นสูงจากกลาง (35)", sample: "má (麻 - ป่าน)" },
-            { tone: "三声 (เสียง 3)", mark: "ǎ", desc: "เสียงกดต่ำแล้วยกขึ้น (214)", sample: "mǎ (马 - ม้า)" },
-            { tone: "四声 (เสียง 4)", mark: "à", desc: "เสียงตกลงมาจากสูง (51)", sample: "mà (骂 - ด่า)" }
-          ].map((t, idx) => (
-            <div key={idx} className="rounded-2xl bg-slate-950/60 p-4 border border-amber-500/20 space-y-3 flex flex-col justify-between hover:border-amber-500/40 transition-all">
-              <div>
-                <span className="text-xs font-bold text-amber-400">{t.tone}</span>
-                <div className="text-3xl font-black text-red-500 my-1 drop-shadow-sm">{t.mark}</div>
-                <p className="text-xs text-slate-400">{t.desc}</p>
-                <div className="text-xs font-semibold text-amber-300 mt-2">ตัวอย่าง: {t.sample}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => speak(t.mark)}
-                className="w-full py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-500/30 transition-colors"
-              >
-                <Volume2 className="h-4 w-4" /> ทดลองฟังเสียง AI
-              </button>
+        {/* --------------------------------------------------
+            1. Syllables Constructor & Sound Signal Story
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
+              <BookOpen className="h-6 w-6" />
             </div>
-          ))}
-        </div>
+            <div>
+              <h3 className="text-xl font-black text-white">
+                ส่วนที่ 1: เครื่องผสมพยางค์ภาษาจีน (Syllable Constructor)
+              </h3>
+              <p className="text-xs text-slate-400">
+                ผสมพยัญชนะต้น สระ และวรรณยุกต์ เพื่อสร้างพยางค์พินอินเสมือนจริง
+              </p>
+            </div>
+          </div>
 
-        {/* ✨ AI Check 2: Tone Ear-Training */}
-        <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/40 p-5 space-y-4 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="h-4 w-4 text-amber-400" /> AI Check 2: Tone Audio Analysis
-            </span>
-            {ex2Answer !== null && (
-              <span className={`text-xs font-bold px-3 py-1 rounded-full ${ex2Answer ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-red-500/20 text-red-400 border border-red-500/40"}`}>
-                {ex2Answer ? "✓ Correct Signal (+1 Score)" : "✗ Audio Mismatch - Re-analyze!"}
+          {/* AI Alert Warning Story */}
+          <div className="flex items-start gap-4 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs sm:text-sm">
+            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-amber-400">
+              <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+            </div>
+            <div className="space-y-1">
+              <span className="font-bold text-amber-300 flex items-center gap-1.5">
+                ⚠️ AI เสี่ยวอวี่ แจ้งเตือนด่วน:
               </span>
-            )}
+              <p className="leading-relaxed">
+                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ ใช้เครื่องผสมพยางค์ (Syllable Builder) ด้านล่าง จิ้มเลือกพยัญชนะ + สระ + วรรณยุกต์ เพื่อกู้คืนระบบเสียงพยางค์กันนะคะ!"
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => speak(ex2TargetTone)}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-red-500 text-black font-black text-xs flex items-center gap-2 shadow-lg hover:brightness-110 transition-all"
-            >
-              <Volume2 className="h-4 w-4" /> กดเพื่อฟังเสียงจาก AI เสี่ยวอวี่ 🔊
-            </button>
-            <span className="text-xs text-slate-300">ฟังเสียงจำลองคำว่า <strong>"kě"</strong> แล้วกดเลือกวรรณยุกต์ที่ถูกต้อง</span>
+          {/* Syllable Builder UI */}
+          <div className="rounded-2xl border border-red-500/30 bg-slate-950/90 p-5 space-y-6 shadow-inner">
+            <div className="text-center space-y-2">
+              <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+                ⚙️ Live Syllable Builder Output
+              </span>
+              <div className="flex items-center justify-center gap-4">
+                <div className="text-4xl sm:text-6xl font-black text-amber-400 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">
+                  {constructedPinyin}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => speak(constructedPinyin)}
+                  className="p-3 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 text-white hover:brightness-110 transition-all shadow-lg border border-red-400/40 flex items-center gap-2 text-xs font-bold"
+                >
+                  <Volume2 className="h-5 w-5" /> ฟังเสียงพยางค์ 🔊
+                </button>
+              </div>
+            </div>
+
+            {/* Selector Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              {/* Initials Selector */}
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-red-400 block">1. เลือกพยัญชนะต้น (Initials):</label>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {["b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h"].map((init) => (
+                    <button
+                      key={init}
+                      type="button"
+                      onClick={() => setSelectedInitial(init)}
+                      className={`py-2 rounded-xl border text-xs font-bold transition-all ${
+                        selectedInitial === init
+                          ? "bg-red-600 border-red-400 text-white shadow-md"
+                          : "bg-slate-900 border-slate-800 text-slate-300 hover:border-red-500/40"
+                      }`}
+                    >
+                      {init}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Finals Selector */}
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-amber-400 block">2. เลือกสระ (Finals):</label>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {["a", "o", "e", "i", "u"].map((fin) => (
+                    <button
+                      key={fin}
+                      type="button"
+                      onClick={() => setSelectedFinal(fin)}
+                      className={`py-2 rounded-xl border text-xs font-bold transition-all ${
+                        selectedFinal === fin
+                          ? "bg-amber-600 border-amber-400 text-black font-black shadow-md"
+                          : "bg-slate-900 border-slate-800 text-slate-300 hover:border-amber-500/40"
+                      }`}
+                    >
+                      {fin}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Tone Selector */}
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-emerald-400 block">3. เลือกวรรณยุกต์ (Tones):</label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { num: "1", label: "เสียง 1 (ˉ)" },
+                    { num: "2", label: "เสียง 2 (ˊ)" },
+                    { num: "3", label: "เสียง 3 (ˇ)" },
+                    { num: "4", label: "เสียง 4 (ˋ)" }
+                  ].map((t) => (
+                    <button
+                      key={t.num}
+                      type="button"
+                      onClick={() => setSelectedToneNum(t.num)}
+                      className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all ${
+                        selectedToneNum === t.num
+                          ? "bg-emerald-600 border-emerald-400 text-white shadow-md"
+                          : "bg-slate-900 border-slate-800 text-slate-300 hover:border-emerald-500/40"
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* --------------------------------------------------
+            2. Tone Laboratory & Pitch Frequency Story
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <Flame className="h-6 w-6" />
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-white">
+                ส่วนที่ 2: ห้องปฏิบัติการวรรณยุกต์ (Tone Pitch Laboratory)
+              </h3>
+              <p className="text-xs text-slate-400">
+                วิเคราะห์และทดลองปรับแต่งระดับความเร็ว/ Pitch การออกเสียงวรรณยุกต์ 4 เสียง
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {/* Pitch Instability Warning Story */}
+          <div className="flex items-start gap-4 p-4 rounded-2xl bg-red-950/40 border border-red-500/40 text-red-200 text-xs sm:text-sm">
+            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400">
+              <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+            </div>
+            <div className="space-y-1">
+              <span className="font-bold text-red-400 flex items-center gap-1.5">
+                ⚠️ ระดับเสียง Pitch ในระบบกำลังแปรปรวน!
+              </span>
+              <p className="leading-relaxed">
+                "ระดับเสียงดนตรี 4 เสียง (55, 35, 214, 51) สูญเสียเสถียรภาพค่ะ! ปรับแถบ Slider ความเร็วการเล่นเสียงด้านล่าง แล้วคลิกฟังเสียงบนการ์ดแต่ละเสียงเพื่อช่วยปรับแต่งนะ!"
+              </p>
+            </div>
+          </div>
+
+          {/* Speed / Pitch Control Slider */}
+          <div className="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
+              <Sliders className="h-4 w-4 text-amber-400" />
+              <span>ความเร็วเสียงอ่าน AI (Playback Rate): {audioSpeed}x</span>
+            </div>
+            <input
+              type="range"
+              min="0.5"
+              max="1.5"
+              step="0.1"
+              value={audioSpeed}
+              onChange={(e) => setAudioSpeed(parseFloat(e.target.value))}
+              className="w-full sm:w-64 accent-amber-500 cursor-pointer"
+            />
+          </div>
+
+          {/* 4 Tone Cards with Pitch Indicators */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { label: "kē (เสียง 1)", isCorrect: false },
-              { label: "ké (เสียง 2)", isCorrect: false },
-              { label: "kě (เสียง 3)", isCorrect: true },
-              { label: "kè (เสียง 4)", isCorrect: false }
-            ].map((opt, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setEx2Answer(opt.isCorrect)}
-                className={`py-3 rounded-xl border text-center font-bold text-xs transition-all ${
-                  ex2Answer !== null && opt.isCorrect
-                    ? "bg-emerald-500/20 border-emerald-500/60 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                    : ex2Answer === false && !opt.isCorrect
-                    ? "bg-slate-950/80 border-slate-800 text-slate-500"
-                    : "bg-slate-950/80 border-slate-800 text-slate-200 hover:border-amber-500/40"
-                }`}
-              >
-                {opt.label}
-              </button>
+              { tone: "一声 (เสียง 1)", mark: "ā", pitch: "55", desc: "เสียงสูงราบสม่ำเสมอ", sample: "mā (妈 - แม่)" },
+              { tone: "二声 (เสียง 2)", mark: "á", pitch: "35", desc: "เสียงขึ้นสูงจากกลาง", sample: "má (麻 - ป่าน)" },
+              { tone: "三声 (เสียง 3)", mark: "ǎ", pitch: "214", desc: "เสียงกดต่ำแล้วยกขึ้น", sample: "mǎ (马 - ม้า)" },
+              { tone: "四声 (เสียง 4)", mark: "à", pitch: "51", desc: "เสียงตกลงมาจากสูง", sample: "mà (骂 - ด่า)" }
+            ].map((t, idx) => (
+              <div key={idx} className="rounded-2xl bg-slate-950/90 p-4 border border-amber-500/20 space-y-3 flex flex-col justify-between hover:border-amber-500/50 transition-all">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-amber-400">{t.tone}</span>
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      Pitch {t.pitch}
+                    </span>
+                  </div>
+                  <div className="text-4xl font-black text-red-400 my-2 drop-shadow-md">{t.mark}</div>
+                  <p className="text-xs text-slate-400">{t.desc}</p>
+                  <div className="text-xs font-semibold text-amber-300 mt-2">ตัวอย่าง: {t.sample}</div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => speak(t.mark, audioSpeed)}
+                  className="w-full py-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-500/30 transition-colors"
+                >
+                  <Volume2 className="h-4 w-4" /> ฟังเสียง Pitch {t.pitch}
+                </button>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ==========================================
-          ส่วนที่ 3: คลังคำศัพท์ประกอบภาพ (Vocabulary Gallery)
-          ========================================== */}
-      <section className="rounded-3xl border border-emerald-500/20 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-2">
-          <div className="flex items-center gap-3">
+        {/* --------------------------------------------------
+            3. Vocab Gallery (5 Main Images) + AI Word Insights
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <BookOpen className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-white">
-                ส่วนที่ 3: คลังคำศัพท์ประกอบภาพ (Vocabulary Matrix)
-              </h2>
+              <h3 className="text-xl font-black text-white">
+                ส่วนที่ 3: คลังคำศัพท์หลัก 5 คำ (Main Vocab Gallery & AI Insights)
+              </h3>
               <p className="text-xs text-slate-400">
-                20 คำศัพท์พื้นฐานบทที่ 1 (คลิกที่การ์ดเพื่อพลิกดูคำแปลภาษาอังกฤษ/ไทย)
+                คลิกเลือกการ์ดคำศัพท์เพื่อเปิดอ่านเกร็ดความรู้และเทคนิคการจำจาก AI เสี่ยวอวี่
               </p>
             </div>
           </div>
-        </div>
 
-        {/* 20 Vocab Grid Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
-          {VOCABULARY_DATA.map((item) => {
-            const isFlipped = flippedCards[item.id];
-            const hasError = imgErrors[item.id];
-            const imgSrc = hasError ? item.fallback : getAssetPath(item.file);
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* 5 Main Vocab Grid */}
+            <div className="lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {MAIN_5_VOCAB.map((item) => {
+                const isSelected = selectedVocabInsight?.id === item.id;
+                const hasError = imgErrors[item.id];
+                const imgSrc = hasError ? item.fallback : getAssetPath(item.file);
 
-            return (
-              <div
-                key={item.id}
-                onClick={() => toggleFlip(item.id)}
-                className="cursor-pointer group relative rounded-2xl bg-slate-950/80 border border-slate-800 p-3 hover:border-red-500/50 transition-all duration-300 shadow-md flex flex-col justify-between"
-              >
-                {/* Image Container */}
-                <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-800 mb-2">
-                  <img
-                    src={imgSrc}
-                    alt={item.word}
-                    onError={() => handleImageError(item.id)}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      speak(item.word);
-                    }}
-                    className="absolute top-1.5 right-1.5 p-1.5 rounded-lg bg-slate-950/80 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30"
-                    title="ฟังเสียง AI"
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => setSelectedVocabInsight(item)}
+                    className={`cursor-pointer rounded-2xl p-3 border transition-all duration-300 flex flex-col justify-between ${
+                      isSelected
+                        ? "bg-slate-950 border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.25)] ring-2 ring-red-500/50"
+                        : "bg-slate-950/70 border-slate-800 hover:border-red-500/40"
+                    }`}
                   >
-                    <Volume2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                    <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-800 mb-2">
+                      <img
+                        src={imgSrc}
+                        alt={item.word}
+                        onError={() => handleImageError(item.id)}
+                        className="w-full h-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          speak(item.word);
+                        }}
+                        className="absolute top-1.5 right-1.5 p-1.5 rounded-lg bg-slate-950/80 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30"
+                        title="ฟังเสียง"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
 
-                {/* Card Content */}
-                <div className="text-center space-y-0.5">
-                  <div className="text-xl font-black text-red-400">{item.word}</div>
-                  <div className="text-xs font-bold text-amber-300">{item.pinyin}</div>
-                  <div className="text-[11px] text-slate-300 truncate">
-                    {isFlipped ? item.en : item.th}
+                    <div className="text-center space-y-0.5">
+                      <div className="text-xl font-black text-red-400">{item.word}</div>
+                      <div className="text-xs font-bold text-amber-300">{item.pinyin}</div>
+                      <div className="text-[11px] text-slate-300">{item.th}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* AI Word Insights Side Card */}
+            <div className="rounded-2xl border border-red-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/50 p-5 space-y-4 shadow-xl flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 border-b border-slate-800 pb-3">
+                  <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400">
+                    <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold text-red-400 block">AI Word Insights</span>
+                    <span className="text-sm font-black text-white">เทคนิคจำคำว่า "{selectedVocabInsight?.word}"</span>
                   </div>
                 </div>
 
-                <span className="mt-2 text-[10px] text-center text-slate-500 opacity-60 group-hover:opacity-100">
-                  {isFlipped ? "🔄 ภาษาอังกฤษ" : "🔄 คลิกเพื่อพลิกภาษา"}
-                </span>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl font-black text-red-400">{selectedVocabInsight?.word}</span>
+                    <span className="text-sm font-bold text-amber-300">({selectedVocabInsight?.pinyin})</span>
+                  </div>
+                  <p className="text-xs text-slate-200 leading-relaxed italic bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                    {selectedVocabInsight?.insight}
+                  </p>
+                </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* ✨ AI Check 3: Vocabulary Data Sorting */}
-        <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950/40 p-5 space-y-5 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="h-4 w-4 text-emerald-400" /> AI Check 3: Vocab Data Sorting Matrix (เกมจับคู่คำศัพท์ AI)
-            </span>
-            {ex3Choice !== null && (
-              <span className={`text-xs font-bold px-3 py-1 rounded-full ${ex3Choice ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-red-500/20 text-red-400 border border-red-500/40"}`}>
-                {ex3Choice ? "✓ Matched (+1 Score)" : "✗ Sorting Error - Retry!"}
-              </span>
-            )}
+              <button
+                type="button"
+                onClick={() => speak(selectedVocabInsight?.word)}
+                className="w-full py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-red-500 transition-colors shadow-md"
+              >
+                <Volume2 className="h-4 w-4" /> ออกเสียงคำนี้อีกครั้ง
+              </button>
+            </div>
           </div>
+        </section>
 
-          {/* Target Card 1: ชา (cha.png) */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-4 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
-              <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-950 border border-emerald-500/30 shrink-0">
-                <img
-                  src={imgErrors["cha"] ? VOCABULARY_DATA[0].fallback : getAssetPath("cha.png")}
-                  alt="ชา"
-                  onError={() => handleImageError("cha")}
-                  className="w-full h-full object-cover"
-                />
+        {/* --------------------------------------------------
+            4. Extended AI Chat Window & Character Emotion
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
+                <MessageSquare className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">
-                  โจทย์ที่ 1: รูปภาพชา (Tea) ตรงกับข้อมูลคำศัพท์ใด?
+                <h3 className="text-xl font-black text-white">
+                  ส่วนที่ 4: ห้องสนทนาขยายเวลา (Extended AI Chat Window)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  แชตโต้ตอบยาวและมีมิติกับ AI เสี่ยวอวี่ พร้อมเปลี่ยนสถานะอารมณ์สดๆ
                 </p>
-                <p className="text-xs text-slate-400">ภาพ: 🍵 (ชา)</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {/* AI Emotion Status Switcher */}
+            <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs">
+              <span className="text-[11px] font-bold text-slate-400 px-2">อารมณ์ AI:</span>
               {[
-                { word: "茶 (chá)", correct: true },
-                { word: "猫 (māo)", correct: false },
-                { word: "狗 (gǒu)", correct: false },
-                { word: "杯子 (bēizi)", correct: false }
-              ].map((opt, idx) => (
+                { id: "teaching", label: "⚡️ Teaching" },
+                { id: "happy", label: "😊 Happy" },
+                { id: "thinking", label: "🧠 Thinking" }
+              ].map((emo) => (
                 <button
-                  key={idx}
+                  key={emo.id}
                   type="button"
-                  onClick={() => setEx3Choice(opt.correct)}
-                  className={`py-2.5 rounded-xl border text-center font-bold text-xs transition-all ${
-                    ex3Choice !== null && opt.correct
-                      ? "bg-emerald-500/20 border-emerald-500/60 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                      : ex3Choice === false && !opt.correct
-                      ? "bg-slate-950/80 border-slate-800 text-slate-500"
-                      : "bg-slate-950/80 border-slate-800 text-slate-200 hover:border-emerald-500/40"
+                  onClick={() => setAiEmotion(emo.id)}
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
+                    aiEmotion === emo.id
+                      ? "bg-red-600 text-white shadow-sm"
+                      : "text-slate-400 hover:text-white"
                   }`}
                 >
-                  {opt.word}
+                  {emo.label}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Mini Gallery Showcase of Generated Images */}
-          <div className="pt-2 border-t border-slate-800">
-            <span className="text-[11px] font-bold text-amber-300 mb-2 block">
-              🖼️ ภาพตัวอย่างในโหมดประเมินผล AI (Generated Assets Preview):
-            </span>
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-              {[
-                { label: "茶 (ชา)", file: "cha.png", key: "cha" },
-                { label: "狗 (สุนัข)", file: "gou.png", key: "gou" },
-                { label: "猫 (แมว)", file: "mao.png", key: "mao" },
-                { label: "杯子 (แก้ว)", file: "beizi.png", key: "beizi" },
-                { label: "学生 (นักเรียน)", file: "xuesheng.png", key: "xuesheng" }
-              ].map((img, idx) => (
-                <div key={idx} className="bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-center space-y-1">
-                  <div className="w-full aspect-square rounded-lg overflow-hidden bg-slate-900">
-                    <img
-                      src={imgErrors[img.key] ? VOCABULARY_DATA.find(v => v.id === img.key)?.fallback : getAssetPath(img.file)}
-                      alt={img.label}
-                      onError={() => handleImageError(img.key)}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <span className="text-[10px] font-semibold text-slate-300 block truncate">{img.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==========================================
-          ส่วนที่ 4: บทสนทนาและการทักทาย (AI Chatbot Window)
-          ========================================== */}
-      <section className="rounded-3xl border border-red-500/20 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
-          <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
-              <MessageSquare className="h-6 w-6" />
-            </div>
-            <div>
-              <h2 className="text-xl font-black text-white">
-                ส่วนที่ 4: บทสนทนาและโต้ตอบ (AI Chatbot Window)
-              </h2>
-              <p className="text-xs text-slate-400">
-                ฝึกบทสนทนาทักทายและตอบรับขอบคุณกับ AI เสี่ยวอวี่
-              </p>
-            </div>
-          </div>
-
-          {/* Toggle Pinyin & Translation Buttons */}
-          <div className="flex items-center gap-2 text-xs">
-            <button
-              type="button"
-              onClick={() => setShowPinyin(!showPinyin)}
-              className={`px-3 py-1.5 rounded-xl font-bold border transition-all ${
-                showPinyin
-                  ? "bg-red-500/20 border-red-500/40 text-red-300"
-                  : "bg-slate-950/80 border-slate-800 text-slate-500"
-              }`}
-            >
-              {showPinyin ? "✓ แสดง Pinyin" : "ซ่อน Pinyin"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowTranslation(!showTranslation)}
-              className={`px-3 py-1.5 rounded-xl font-bold border transition-all ${
-                showTranslation
-                  ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
-                  : "bg-slate-950/80 border-slate-800 text-slate-500"
-              }`}
-            >
-              {showTranslation ? "✓ แสดงคำแปลไทย" : "ซ่อนคำแปลไทย"}
-            </button>
-          </div>
-        </div>
-
-        {/* Chat Bubbles Container */}
-        <div className="space-y-4 bg-slate-950/80 p-4 sm:p-6 rounded-2xl border border-slate-800">
-          {[
-            { sender: "ผู้เรียน", isAI: false, zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดีครับ/ค่ะ!" },
-            { sender: "AI 小语", isAI: true, zh: "你好！我是AI小语，很高兴认识你。", pinyin: "Nǐ hǎo! Wǒ shì AI Xiǎoyǔ, hěn gāoxìng rènshi nǐ.", th: "สวัสดีค่ะ! ฉันคือ AI เสี่ยวอวี่ ยินดีที่ได้รู้จักนะคะ" },
-            { sender: "ผู้เรียน", isAI: false, zh: "谢谢！", pinyin: "Xièxie!", th: "ขอบคุณครับ/ค่ะ!" },
-            { sender: "AI 小语", isAI: true, zh: "不客气！", pinyin: "Bú kèqi!", th: "ไม่ต้องเกรงใจค่ะ / ยินดีค่ะ" }
-          ].map((d, idx) => (
-            <div key={idx} className={`flex items-start gap-3 ${d.isAI ? "flex-row" : "flex-row-reverse"}`}>
-              {/* Avatar Icon */}
-              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-700 shadow-md">
-                {d.isAI ? (
-                  <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-black text-xs">
-                    คุณ
-                  </div>
-                )}
-              </div>
-
-              {/* Message Bubble */}
-              <div className={`max-w-[80%] rounded-2xl p-4 border space-y-1.5 shadow-md ${d.isAI ? "bg-slate-900 border-red-500/30 rounded-tl-none text-left" : "bg-amber-950/40 border-amber-500/30 rounded-tr-none text-right"}`}>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-base font-black text-white">{d.zh}</span>
-                  <button
-                    type="button"
-                    onClick={() => speak(d.zh)}
-                    className="p-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40"
-                    title="ฟังเสียง AI"
-                  >
-                    <Volume2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                {showPinyin && (
-                  <div className="text-xs font-semibold text-amber-300">{d.pinyin}</div>
-                )}
-                {showTranslation && (
-                  <div className="text-xs text-slate-300">{d.th}</div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* ✨ AI Check 4: AI Conversation Verification */}
-        <div className="rounded-2xl border border-red-500/30 bg-gradient-to-r from-slate-950 via-slate-900 to-red-950/40 p-5 space-y-4 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-black text-red-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="h-4 w-4 text-amber-400" /> AI Check 4: AI Conversation Verification
-            </span>
-            {ex4Answer !== null && (
-              <span className={`text-xs font-bold px-3 py-1 rounded-full ${ex4Answer ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-red-500/20 text-red-400 border border-red-500/40"}`}>
-                {ex4Answer ? "✓ Valid Response (+1 Score)" : "✗ Incorrect Response - Retry!"}
-              </span>
-            )}
-          </div>
-
-          <p className="text-sm font-bold text-white">
-            สถานการณ์: เมื่อ AI เสี่ยวอวี่ พูดกับคุณว่า <strong>"谢谢！" (Xièxie! / ขอบคุณ)</strong> คุณควรเลือกตอบประโยคใด?
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {/* Extended Chat Bubbles */}
+          <div className="space-y-4 bg-slate-950/90 p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-inner">
             {[
-              { text: "不客气！ (Bú kèqi! - ไม่ต้องเกรงใจ)", correct: true },
-              { text: "你好！ (Nǐ hǎo! - สวัสดี)", correct: false },
-              { text: "再见！ (Zàijiàn! - ลาก่อน)", correct: false }
-            ].map((opt, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setEx4Answer(opt.correct)}
-                className={`p-3 rounded-xl border text-left font-bold text-xs transition-all ${
-                  ex4Answer !== null && opt.correct
-                    ? "bg-emerald-500/20 border-emerald-500/60 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                    : ex4Answer === false && !opt.correct
-                    ? "bg-slate-950/80 border-slate-800 text-slate-500"
-                    : "bg-slate-950/80 border-slate-800 text-slate-200 hover:border-red-500/40"
-                }`}
-              >
-                {opt.text}
-              </button>
+              { sender: "ผู้เรียน", isAI: false, zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดีครับ/ค่ะ!" },
+              { sender: "AI 小语", isAI: true, zh: "你好！我是AI小语，很高兴认识你。", pinyin: "Nǐ hǎo! Wǒ shì AI Xiǎoyǔ, hěn gāoxìng rènshi nǐ.", th: "สวัสดีค่ะ! ฉันคือ AI เสี่ยวอวี่ ยินดีที่ได้รู้จักนะคะ" },
+              { sender: "ผู้เรียน", isAI: false, zh: "你叫什么名字？", pinyin: "Nǐ jiào shénme míngzi?", th: "คุณชื่ออะไรเหรอครับ/ค่ะ?" },
+              { sender: "AI 小语", isAI: true, zh: "我叫AI小语，是你的中文学习助手。", pinyin: "Wǒ jiào AI Xiǎoyǔ, shì nǐ de Zhōngwén xuéxí zhùshǒu.", th: "ฉันชื่อ AI เสี่ยวอวี่ เป็นผู้ช่วยเรียนภาษาจีนของคุณค่ะ" },
+              { sender: "ผู้เรียน", isAI: false, zh: "你好吗？", pinyin: "Nǐ hǎo ma?", th: "คุณสบายดีไหมครับ/ค่ะ?" },
+              { sender: "AI 小语", isAI: true, zh: "我很好，谢谢你！你今天想喝茶还是喝水？", pinyin: "Wǒ hěn hǎo, xièxie nǐ! Nǐ jīntiān xiǎng hē chá háishì hē shuǐ?", th: "ฉันสบายดีมากค่ะ ขอบคุณนะคะ! วันนี้คุณอยากดื่มชาหรือดื่มน้ำคะ?" },
+              { sender: "ผู้เรียน", isAI: false, zh: "谢谢你，AI小语！", pinyin: "Xièxie nǐ, AI Xiǎoyǔ!", th: "ขอบคุณนะ AI เสี่ยวอวี่!" },
+              { sender: "AI 小语", isAI: true, zh: "不客气！加油！", pinyin: "Bú kèqi! Jiāyóu!", th: "ไม่ต้องเกรงใจค่ะ! สู้ๆ นะคะ!" }
+            ].map((d, idx) => (
+              <div key={idx} className={`flex items-start gap-3 ${d.isAI ? "flex-row" : "flex-row-reverse"}`}>
+                <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-700 shadow-md">
+                  {d.isAI ? (
+                    <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-black text-xs">
+                      คุณ
+                    </div>
+                  )}
+                </div>
+
+                <div className={`max-w-[80%] rounded-2xl p-4 border space-y-1.5 shadow-md ${d.isAI ? "bg-slate-900 border-red-500/30 rounded-tl-none text-left" : "bg-amber-950/40 border-amber-500/30 rounded-tr-none text-right"}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-base font-black text-white">{d.zh}</span>
+                    <button
+                      type="button"
+                      onClick={() => speak(d.zh)}
+                      className="p-1.5 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors"
+                      title="ฟังเสียง AI"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  {showPinyin && <div className="text-xs font-semibold text-amber-300">{d.pinyin}</div>}
+                  {showTranslation && <div className="text-xs text-slate-300">{d.th}</div>}
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* ==========================================
-          PROGRESS SUMMARY: AI Evaluation Report
-          ========================================== */}
-      <section className="rounded-3xl border border-amber-500/40 bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/60 p-6 sm:p-10 text-center space-y-6 shadow-2xl relative overflow-hidden backdrop-blur-xl">
-        <div className="inline-flex p-4 rounded-full bg-gradient-to-br from-amber-500/20 to-red-500/20 text-amber-300 border border-amber-500/40 shadow-inner mb-1">
-          <Award className="h-10 w-10" />
-        </div>
-
-        <div>
-          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-            📊 AI Evaluation Diagnostic Report
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            รายงานวิเคราะห์และประเมินผลการเรียนรู้รายบุคคลจาก AI เสี่ยวอวี่
-          </p>
-        </div>
-
-        {/* Dynamic AI Diagnostic Message Box */}
-        <div className="max-w-xl mx-auto p-5 rounded-2xl bg-slate-950/80 border border-red-500/30 text-left space-y-3">
+      {/* ====================================================================
+          🎮 PHASE 2: THE PLAYGROUND (ส่วนมินิเกมจุดขาย)
+          ==================================================================== */}
+      <div className="space-y-10 pt-6">
+        <div className="flex items-center justify-between border-b border-amber-500/40 pb-3 flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400">
-              <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+            <span className="px-3.5 py-1 rounded-xl bg-amber-500 text-black font-black text-xs uppercase tracking-wider shadow-md">
+              Phase 2
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
+              🎮 ส่วนมินิเกมจุดขาย (The Playground)
+            </h2>
+          </div>
+          <div className="text-xs font-bold text-amber-300 bg-amber-950/60 px-4 py-1.5 rounded-xl border border-amber-500/30">
+            คะแนนสะสมมินิเกม: {totalPlaygroundScore} / 15
+          </div>
+        </div>
+
+        {/* --------------------------------------------------
+            GAME 1: Audio Word Ring (วงกลมคำจากเสียง)
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <Gamepad2 className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-white">
+                  เกมที่ 1: วงกลมคำจากเสียงที่ได้ยิน (Audio Word Ring - 5 ข้อ)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  กดฟังเสียงแล้วคลิกเลือกพยางค์ที่ถูกต้อง (วงกลมสีเขียว = ตอบถูก / สีแดง = ตอบผิด)
+                </p>
+              </div>
             </div>
-            <div>
-              <div className="text-xs font-bold text-red-400">AI เสี่ยวอวี่ (AI System Diagnostic)</div>
-              <div className="text-xs text-amber-300 font-semibold">
-                {totalScore === 4
-                  ? "Status: 100% Perfect Alignment 🚀"
-                  : totalScore >= 2
-                  ? "Status: Good Data Sync ⚡️"
-                  : "Status: System Calibrating 🔄"}
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              {g1Score} / 5 ข้อ
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {g1Questions.map((q) => {
+              const userAns = g1Answers[q.id];
+              return (
+                <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-400">ข้อที่ {q.id}</span>
+                    <button
+                      type="button"
+                      onClick={() => speak(q.audioText)}
+                      className="px-3 py-1.5 rounded-xl bg-amber-500 text-black font-black text-xs flex items-center gap-1.5 shadow-md hover:bg-amber-400 transition-colors"
+                    >
+                      <Volume2 className="h-4 w-4" /> กดฟังเสียง 🔊
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-2">
+                    {q.options.map((opt) => {
+                      const isSelected = userAns === opt;
+                      const isCorrectOpt = opt === q.target;
+                      
+                      let ringStyle = "bg-slate-900 border-slate-800 text-slate-200 hover:border-amber-500/40";
+                      if (isSelected) {
+                        if (isCorrectOpt) {
+                          ringStyle = "bg-emerald-500/20 border-emerald-500 text-emerald-300 ring-4 ring-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.4)] font-black scale-105";
+                        } else {
+                          ringStyle = "bg-red-500/20 border-red-500 text-red-300 ring-4 ring-red-500/40 shadow-[0_0_15px_rgba(239,68,68,0.4)] font-black";
+                        }
+                      }
+
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => handleG1Answer(q.id, opt, isCorrectOpt)}
+                          className={`py-3 rounded-2xl border text-center font-bold text-sm transition-all duration-300 ${ringStyle}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* --------------------------------------------------
+            GAME 2: Fill in the Blank (เติมพยัญชนะจากเสียง)
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
+                <Gamepad2 className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-white">
+                  เกมที่ 2: เติมพยัญชนะจากเสียงที่ได้ยิน (Fill in the Blank - 5 ข้อ)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  ฟังเสียงเต็มของพยางค์ แล้วคลิกเลือกพยัญชนะต้นมาเติมในช่องว่าง
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">
+              {g2Score} / 5 ข้อ
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {g2Questions.map((q) => {
+              const userAns = g2Answers[q.id];
+              return (
+                <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-slate-400">ข้อที่ {q.id}:</span>
+                      <div className="text-xl font-black text-amber-400 flex items-center gap-1 bg-slate-900 px-3 py-1 rounded-xl border border-slate-800">
+                        <span className="text-red-400 underline decoration-wavy underline-offset-4 font-extrabold">
+                          {userAns || "_"}
+                        </span>
+                        <span>{q.finalPart}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => speak(q.fullAudio)}
+                      className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-red-500 transition-colors"
+                    >
+                      <Volume2 className="h-4 w-4" /> ฟังเสียงเต็ม 🔊
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-2">
+                    {q.options.map((init) => {
+                      const isSelected = userAns === init;
+                      const isCorrect = init === q.targetInitial;
+
+                      let btnStyle = "bg-slate-900 border-slate-800 text-slate-200 hover:border-red-500/40";
+                      if (isSelected) {
+                        if (isCorrect) {
+                          btnStyle = "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black shadow-[0_0_15px_rgba(16,185,129,0.3)]";
+                        } else {
+                          btnStyle = "bg-red-500/20 border-red-500 text-red-300 font-black";
+                        }
+                      }
+
+                      return (
+                        <button
+                          key={init}
+                          type="button"
+                          onClick={() => handleG2Answer(q.id, init, isCorrect)}
+                          className={`py-2.5 rounded-xl border text-center font-bold text-sm transition-all ${btnStyle}`}
+                        >
+                          {init}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* --------------------------------------------------
+            GAME 3: Click to Match (ลากเส้น/คลิกจับคู่ 5 รูป)
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <Gamepad2 className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-white">
+                  เกมที่ 3: จับคู่คำศัพท์กับรูปภาพ (Click to Match - 5 ข้อ)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  1. คลิกเลือกคำศัพท์ฝั่งซ้าย ➔ 2. คลิกเลือกรูปภาพฝั่งขวาที่ถูกต้อง
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              {g3Score} / 5 ข้อ
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Left Column: Words */}
+            <div className="space-y-2.5">
+              <span className="text-xs font-bold text-amber-400 block mb-2">ฝั่งที่ 1: คลิกเลือกคำศัพท์จีน</span>
+              {MAIN_5_VOCAB.map((v) => {
+                const isSelected = selectedWordMatch?.id === v.id;
+                const matchedImgId = g3Matches[v.id];
+                const isMatchedCorrectly = matchedImgId === v.id;
+
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => handleMatchClick("word", v)}
+                    className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                      isMatchedCorrectly
+                        ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black shadow-md"
+                        : isSelected
+                        ? "bg-amber-500/20 border-amber-500 text-amber-300 font-bold ring-2 ring-amber-500/50"
+                        : "bg-slate-950 border-slate-800 text-slate-200 hover:border-emerald-500/40"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="text-lg font-black text-red-400">{v.word}</span>
+                      <span className="text-xs font-bold text-amber-300">({v.pinyin})</span>
+                    </div>
+                    {isMatchedCorrectly && <CheckCircle2 className="h-5 w-5 text-emerald-400" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Images */}
+            <div className="space-y-2.5">
+              <span className="text-xs font-bold text-emerald-400 block mb-2">ฝั่งที่ 2: คลิกจับคู่กับรูปภาพ</span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {[
+                  MAIN_5_VOCAB[2], // mao
+                  MAIN_5_VOCAB[0], // cha
+                  MAIN_5_VOCAB[4], // xuesheng
+                  MAIN_5_VOCAB[1], // gou
+                  MAIN_5_VOCAB[3]  // beizi
+                ].map((imgItem) => {
+                  const hasError = imgErrors[imgItem.id];
+                  const imgSrc = hasError ? imgItem.fallback : getAssetPath(imgItem.file);
+
+                  return (
+                    <button
+                      key={imgItem.id}
+                      type="button"
+                      onClick={() => handleMatchClick("image", imgItem)}
+                      className="group relative aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-emerald-500 transition-all p-1"
+                    >
+                      <img src={imgSrc} alt={imgItem.word} onError={() => handleImageError(imgItem.id)} className="w-full h-full object-cover rounded-xl" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs">
+                        คลิกจับคู่
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
+        </section>
 
-          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
-            {totalScore === 4
-              ? `"สุดยอดมากค่ะ! คุณผ่านการประเมินระดับสูงสุด 4/4 จากระบบ AI เสี่ยวอวี่! คุณเข้าใจทั้งโครงสร้างพยางค์ วรรณยุกต์ และการตอบรับบทสนทนาได้อย่างสมบูรณ์แบบค่ะ!"`
-              : totalScore >= 2
-              ? `"เก่งมากค่ะ! คุณได้คะแนน ${totalScore}/4 อยู่ในระดับดีเยี่ยม AI เสี่ยวอวี่พร้อมลุยบทเรียนถัดไปกับคุณแล้วค่ะ!"`
-              : `"ไม่ต้องกังวลนะคะ! ลองกด Re-Sync เพื่อทบทวนการออกเสียงและวรรณยุกต์กับ AI เสี่ยวอวี่อีกครั้งได้เลยค่ะ!"`}
-          </p>
-        </div>
+        {/* --------------------------------------------------
+            AI DIAGNOSTIC CENTER (สรุปผลคะแนนรวม)
+            -------------------------------------------------- */}
+        <section className="rounded-3xl border border-amber-500/40 bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/70 p-6 sm:p-10 text-center space-y-6 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+          <div className="inline-flex p-4 rounded-full bg-gradient-to-br from-amber-500/20 to-red-500/20 text-amber-300 border border-amber-500/40 shadow-inner mb-1">
+            <Award className="h-10 w-10" />
+          </div>
 
-        <div className="inline-flex items-center justify-center gap-3 bg-slate-950/90 px-6 py-3 rounded-2xl border border-slate-800 text-sm font-bold text-white shadow-md">
-          <span>คะแนนประเมินรวม (Total Diagnostic Score):</span>
-          <span className="text-2xl font-black text-amber-400">{totalScore} / 4</span>
-        </div>
+          <div>
+            <h3 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              📊 AI Diagnostic Center (สรุปผลประเมินขั้นสูง)
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              รายงานวิเคราะห์ทักษะและคะแนนจากมินิเกม Playground ทั้ง 3 เกม
+            </p>
+          </div>
 
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={resetAllExercises}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white text-xs font-black shadow-xl hover:brightness-110 transition-all border border-red-400/40"
-          >
-            <RefreshCw className="h-4 w-4" /> รีเซ็ตและเริ่มทำการประเมินใหม่ (Re-Sync System)
-          </button>
-        </div>
-      </section>
+          {/* AI Xiaoyu Final Feedback */}
+          <div className="max-w-xl mx-auto p-5 rounded-2xl bg-slate-950/80 border border-red-500/30 text-left space-y-3 shadow-lg">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400">
+                <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-red-400">AI เสี่ยวอวี่ (AI Diagnostic Report)</div>
+                <div className="text-xs text-amber-300 font-semibold">
+                  {totalPlaygroundScore >= 12
+                    ? "Status: Mastered 🚀"
+                    : totalPlaygroundScore >= 7
+                    ? "Status: Intermediate ⚡️"
+                    : "Status: Need Practice 🔄"}
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
+              {totalPlaygroundScore >= 12
+                ? `"ยอดเยี่ยมที่สุดเลยค่ะ! คุณทำคะแนนได้ ${totalPlaygroundScore}/15 ในระดับเหรียญทองคำ! คุณเข้าใจการออกเสียงพยางค์ วรรณยุกต์ และคำศัพท์ได้อย่างแม่นยำที่สุด!"`
+                : totalPlaygroundScore >= 7
+                ? `"ทำได้ดีมากค่ะ! ได้คะแนน ${totalPlaygroundScore}/15 ลองกลับไปทบทวนในเฟสที่ 1 แล้วกดเล่นใหม่อีกครั้งเพื่อเก็บให้ครบ 15 คะแนนนะคะ!"`
+                : `"ไม่ต้องกังวลนะคะ! ค่อยๆ ฝึกฟังเสียงในเฟสที่ 1 แล้วกลับมาลองกดเล่นใน Playground ใหม่ได้ไม่จำกัดค่ะ!"`}
+            </p>
+          </div>
+
+          <div className="inline-flex items-center justify-center gap-4 bg-slate-950/90 px-8 py-4 rounded-2xl border border-slate-800 shadow-md flex-wrap">
+            <div className="text-xs text-slate-400 font-bold">
+              เกม 1: <span className="text-amber-400">{g1Score}/5</span>
+            </div>
+            <div className="text-xs text-slate-400 font-bold">
+              เกม 2: <span className="text-red-400">{g2Score}/5</span>
+            </div>
+            <div className="text-xs text-slate-400 font-bold">
+              เกม 3: <span className="text-emerald-400">{g3Score}/5</span>
+            </div>
+            <div className="text-sm font-black text-white border-l border-slate-700 pl-4">
+              รวม: <span className="text-2xl font-black text-amber-400">{totalPlaygroundScore} / 15</span>
+            </div>
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={resetPlayground}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white text-xs font-black shadow-xl hover:brightness-110 transition-all border border-red-400/40"
+            >
+              <RefreshCw className="h-4 w-4" /> รีเซ็ตคะแนนและเริ่มเล่น Playground ใหม่ (Re-Sync)
+            </button>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
