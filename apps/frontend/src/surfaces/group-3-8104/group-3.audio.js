@@ -3,7 +3,11 @@ import { GROUP3_VOICE_PROFILES } from "./data/voices.js";
 let activeVoiceAudio = null;
 let activeVoiceUtterance = null;
 let activeVoicePlayback = null;
+let activeBufferSource = null;
 let voiceSession = 0;
+
+let audioContext = null;
+const audioBufferCache = new Map();
 
 function createPlayback(session) {
   let resolveCompletion;
@@ -12,6 +16,7 @@ function createPlayback(session) {
   });
   const playback = {
     audio: null,
+    bufferSource: null,
     completion,
     done: false,
     session,
@@ -42,6 +47,22 @@ function clearPlaybackMedia(playback) {
     audio.removeAttribute("src");
     audio.load();
   }
+  if (playback.bufferSource) {
+    const source = playback.bufferSource;
+    playback.bufferSource = null;
+    if (activeBufferSource === source) activeBufferSource = null;
+    source.onended = null;
+    try {
+      source.stop();
+    } catch (error) {
+      // already stopped
+    }
+    try {
+      source.disconnect();
+    } catch (error) {
+      // already disconnected
+    }
+  }
   if (playback.utterance) {
     const utterance = playback.utterance;
     playback.utterance = null;
@@ -66,7 +87,49 @@ export function stopChineseVoice() {
   playback?.settle("cancelled");
   activeVoiceAudio = null;
   activeVoiceUtterance = null;
+  activeBufferSource = null;
   window.speechSynthesis?.cancel();
+}
+
+export function unlockChineseAudio() {
+  const Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor) return;
+  if (!audioContext) audioContext = new Ctor();
+  if (audioContext.state === "suspended") {
+    audioContext.resume().catch(() => {});
+  }
+}
+
+export function resetChineseAudioForTests() {
+  stopChineseVoice();
+  audioContext = null;
+  audioBufferCache.clear();
+  voiceSession = 0;
+}
+
+function createUtterance(text, profileId, playback, maxDurationMs, rate) {
+  const profile = GROUP3_VOICE_PROFILES[profileId] || GROUP3_VOICE_PROFILES.wang;
+  const voices = window.speechSynthesis.getVoices();
+  const chineseVoices = voices.filter((voice) => /^zh[-_]/i.test(voice.lang));
+  const hintedVoice = chineseVoices.find((voice) => profile.browserHints.some((hint) => voice.name.toLowerCase().includes(hint)));
+  const profileIndex = Object.keys(GROUP3_VOICE_PROFILES).indexOf(profileId);
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "zh-CN";
+  utterance.voice = hintedVoice || chineseVoices[Math.max(0, profileIndex) % Math.max(1, chineseVoices.length)] || null;
+  utterance.rate = Math.max(0.5, Math.min(2, profile.fallbackRate * rate));
+  utterance.pitch = profile.fallbackPitch;
+  utterance.onend = () => {
+    if (playback.session === voiceSession) finishPlayback(playback, "ended");
+  };
+  utterance.onerror = (event) => {
+    if (playback.session === voiceSession) finishPlayback(playback, "unavailable", event.error || null);
+  };
+  playback.utterance = utterance;
+  activeVoiceUtterance = utterance;
+  playback.timeoutId = window.setTimeout(() => {
+    if (playback.session === voiceSession) finishPlayback(playback, "timeout");
+  }, maxDurationMs);
+  return utterance;
 }
 
 export function speakWithDeviceVoice(text, profileId, {
@@ -80,27 +143,7 @@ export function speakWithDeviceVoice(text, profileId, {
     finishPlayback(controller, "unavailable");
     return controller;
   }
-  const profile = GROUP3_VOICE_PROFILES[profileId] || GROUP3_VOICE_PROFILES.wang;
-  const voices = window.speechSynthesis.getVoices();
-  const chineseVoices = voices.filter((voice) => /^zh[-_]/i.test(voice.lang));
-  const hintedVoice = chineseVoices.find((voice) => profile.browserHints.some((hint) => voice.name.toLowerCase().includes(hint)));
-  const profileIndex = Object.keys(GROUP3_VOICE_PROFILES).indexOf(profileId);
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "zh-CN";
-  utterance.voice = hintedVoice || chineseVoices[Math.max(0, profileIndex) % Math.max(1, chineseVoices.length)] || null;
-  utterance.rate = Math.max(0.5, Math.min(2, profile.fallbackRate * rate));
-  utterance.pitch = profile.fallbackPitch;
-  utterance.onend = () => {
-    if (controller.session === voiceSession) finishPlayback(controller, "ended");
-  };
-  utterance.onerror = (event) => {
-    if (controller.session === voiceSession) finishPlayback(controller, "unavailable", event.error || null);
-  };
-  controller.utterance = utterance;
-  activeVoiceUtterance = utterance;
-  controller.timeoutId = window.setTimeout(() => {
-    if (controller.session === voiceSession) finishPlayback(controller, "timeout");
-  }, maxDurationMs);
+  const utterance = createUtterance(text, profileId, controller, maxDurationMs, rate);
   try {
     window.speechSynthesis.speak(utterance);
   } catch (error) {
@@ -109,20 +152,69 @@ export function speakWithDeviceVoice(text, profileId, {
   return controller;
 }
 
-export function speakChinese(text, {
-  audioSrc = "",
-  maxDurationMs = 14000,
-  profileId = "wang",
-  rate = 1,
-} = {}) {
-  stopChineseVoice();
-  const session = voiceSession;
-  const playback = createPlayback(session);
-  activeVoicePlayback = playback;
-  if (!audioSrc || typeof Audio === "undefined") {
-    return speakWithDeviceVoice(text, profileId, { maxDurationMs, playback, rate });
-  }
+async function fetchAudioBuffer(src) {
+  if (audioBufferCache.has(src)) return audioBufferCache.get(src);
+  const response = await fetch(src);
+  if (!response.ok) throw new Error(`audio fetch ${response.status}`);
+  const arrayBuffer = await response.arrayBuffer();
+  const buffer = await audioContext.decodeAudioData(arrayBuffer);
+  audioBufferCache.set(src, buffer);
+  return buffer;
+}
 
+function playViaWebAudio(playback, audioSrc, maxDurationMs, session, text, profileId, rate) {
+  const Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor || !window.fetch) return null;
+  if (!audioContext) audioContext = new Ctor();
+
+  let settled = false;
+  const settle = (status, error = null) => {
+    if (settled || playback.done) return;
+    settled = true;
+    clearPlaybackMedia(playback);
+    playback.settle(status, error);
+  };
+  const startFromBuffer = (buffer) => {
+    if (playback.session !== session || playback.done) return;
+    if (audioContext.state === "suspended") {
+      audioContext.resume().catch(() => settle("blocked")).then(() => {
+        if (!settled && audioContext.state !== "suspended") startFromBuffer(buffer);
+        else if (!settled) settle("blocked");
+      });
+      return;
+    }
+    const source = audioContext.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = Math.max(0.5, Math.min(2, rate));
+    source.connect(audioContext.destination);
+    source.onended = () => {
+      if (activeBufferSource === source) activeBufferSource = null;
+      settle("ended");
+    };
+    playback.bufferSource = source;
+    activeBufferSource = source;
+    playback.timeoutId = window.setTimeout(() => settle("timeout"), maxDurationMs / Math.max(0.5, rate));
+    try {
+      source.start();
+    } catch (error) {
+      settle("unavailable", error);
+    }
+  };
+
+  fetchAudioBuffer(audioSrc)
+    .then((buffer) => {
+      if (playback.session === session && !playback.done) startFromBuffer(buffer);
+    })
+    .catch(() => {
+      if (playback.session === session && !playback.done) {
+        if (audioContext.state === "suspended") settle("blocked");
+        else speakWithDeviceVoice(text, profileId, { maxDurationMs, playback, rate });
+      }
+    });
+  return playback;
+}
+
+function playViaElement(playback, audioSrc, maxDurationMs, session, text, profileId, rate) {
   const audio = new Audio(audioSrc);
   let fallbackStarted = false;
   const fallback = (error = null) => {
@@ -155,4 +247,20 @@ export function speakChinese(text, {
   }, maxDurationMs);
   audio.play().catch(fallback);
   return playback;
+}
+
+export function speakChinese(text, {
+  audioSrc = "",
+  maxDurationMs = 14000,
+  profileId = "wang",
+  rate = 1,
+} = {}) {
+  stopChineseVoice();
+  const session = voiceSession;
+  const playback = createPlayback(session);
+  activeVoicePlayback = playback;
+  if (!audioSrc || typeof Audio === "undefined") {
+    return speakWithDeviceVoice(text, profileId, { maxDurationMs, playback, rate });
+  }
+  return playViaWebAudio(playback, audioSrc, maxDurationMs, session, text, profileId, rate);
 }

@@ -14,7 +14,7 @@ import { StoryPlaybackDock } from "./components/StoryPlaybackDock.jsx";
 import { GROUP3_PLAYBACK_CONFIG } from "./config.js";
 import { COPY } from "./data/copy.js";
 import { GROUP3_VOICE_PROFILES, dialogueVoicePath } from "./data/voices.js";
-import { speakChinese, stopChineseVoice } from "./group-3.audio.js";
+import { speakChinese, stopChineseVoice, unlockChineseAudio } from "./group-3.audio.js";
 
 const SOUND_FAILURE_STATES = new Set(["blocked", "timeout", "unavailable"]);
 
@@ -151,6 +151,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   const queueManualPlayback = useCallback((index, profileId) => {
     const line = scene.lines[index];
     if (!line) return;
+    unlockChineseAudio();
     manualPlaybackSequenceRef.current += 1;
     setLineIndex(index);
     setPlaybackMode("manual");
@@ -318,6 +319,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   }, [cancelAutoScroll]);
 
   const beginReading = (mode) => {
+    unlockChineseAudio();
     setManualPlaybackIntent(null);
     setPlaybackMode(mode);
     setPlaybackStatus(mode === "autoplay" ? "playing" : "paused");
@@ -377,6 +379,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
 
   const replayCurrentLine = () => {
     if (!currentLine) return;
+    unlockChineseAudio();
     queueManualPlayback(lineIndex, currentVoiceProfile);
   };
 
@@ -396,6 +399,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
       setPlaybackStatus("paused");
       return;
     }
+    unlockChineseAudio();
     setPlaybackMode("autoplay");
     setPlaybackStatus("playing");
     setPlaybackRevision((value) => value + 1);
@@ -404,6 +408,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   const toggleSound = () => {
     stopChineseVoice();
     if (soundBlocked || !soundEnabled) {
+      unlockChineseAudio();
       setSoundBlocked(false);
       setSoundEnabled(true);
       if (playbackStatus === "playing") setPlaybackRevision((value) => value + 1);

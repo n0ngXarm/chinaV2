@@ -33,6 +33,38 @@
       "pitch": "+3Hz",
       "character": "刘明",
       "personality": "sunny conversational voice"
+    },
+    "teacherWang": {
+      "name": "Teacher Wang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-6%",
+      "pitch": "-5Hz",
+      "character": "王老师",
+      "personality": "lively teaching voice"
+    },
+    "bai": {
+      "name": "Bai Jie",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-12%",
+      "pitch": "+10Hz",
+      "character": "白洁",
+      "personality": "warm learner voice"
+    },
+    "cafeServer": {
+      "name": "Cafe Server",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-6%",
+      "pitch": "-5Hz",
+      "character": "服务员（咖啡店）",
+      "personality": "lively service voice"
+    },
+    "restaurantServer": {
+      "name": "Restaurant Server",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": "-8%",
+      "pitch": "-10Hz",
+      "character": "服务员（饺子店）",
+      "personality": "professional vendor voice"
     }
   },
   "files": [
@@ -147,6 +179,104 @@
       "voice": "zh-CN-YunxiNeural",
       "text": "好的。",
       "bytes": 10224
+    },
+    {
+      "file": "l13-classroom-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "王老师，我可以再问您一个问题吗？",
+      "bytes": 21888
+    },
+    {
+      "file": "l13-classroom-02.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "可以。你有什么问题？",
+      "bytes": 19296
+    },
+    {
+      "file": "l13-classroom-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那个小店卖不卖手机？",
+      "bytes": 16272
+    },
+    {
+      "file": "l13-classroom-04.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我不知道。你可以打电话问一下。",
+      "bytes": 22608
+    },
+    {
+      "file": "l13-cafe-01.mp3",
+      "profile": "cafeServer",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "女士，请坐！您喝什么？",
+      "bytes": 21456
+    },
+    {
+      "file": "l13-cafe-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我看一下。请给我一杯牛奶。",
+      "bytes": 23472
+    },
+    {
+      "file": "l13-cafe-03.mp3",
+      "profile": "cafeServer",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "好的。您还要什么？",
+      "bytes": 17856
+    },
+    {
+      "file": "l13-cafe-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我还没吃早饭，再要这个面包和鸡蛋吧。",
+      "bytes": 26496
+    },
+    {
+      "file": "l13-dumplings-01.mp3",
+      "profile": "restaurantServer",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "先生，请坐！您要什么？",
+      "bytes": 19152
+    },
+    {
+      "file": "l13-dumplings-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我要一斤饺子。",
+      "bytes": 12816
+    },
+    {
+      "file": "l13-dumplings-03.mp3",
+      "profile": "restaurantServer",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "好的。一斤饺子40个。",
+      "bytes": 20160
+    },
+    {
+      "file": "l13-dumplings-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "40个太多了，我要一半吧。",
+      "bytes": 20880
+    },
+    {
+      "file": "l13-dumplings-05.mp3",
+      "profile": "restaurantServer",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "半斤20个。您想喝什么？",
+      "bytes": 20592
+    },
+    {
+      "file": "l13-dumplings-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "请给我一杯茶吧。",
+      "bytes": 13680
     }
   ]
 }

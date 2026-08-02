@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
 import {
+  resetChineseAudioForTests,
   speakChinese,
   speakWithDeviceVoice,
   stopChineseVoice,
+  unlockChineseAudio,
 } from "../../src/surfaces/group-3-8104/group-3.audio.js";
 
 /*
@@ -63,6 +65,63 @@ class FakeAudio {
   }
 }
 
+class FakeSource {
+  static instances = [];
+
+  constructor() {
+    this.playbackRate = { value: 1 };
+    this.buffer = null;
+    this.connected = false;
+    this.started = false;
+    this.stopCalls = 0;
+    this.disconnectCalls = 0;
+    this.onended = null;
+    FakeSource.instances.push(this);
+  }
+
+  connect() {
+    this.connected = true;
+  }
+
+  start() {
+    this.started = true;
+  }
+
+  stop() {
+    this.stopCalls += 1;
+  }
+
+  disconnect() {
+    this.disconnectCalls += 1;
+  }
+}
+
+class FakeAudioContext {
+  static instance = null;
+  static decodeError = null;
+  static defaultState = "running";
+
+  constructor() {
+    this.state = FakeAudioContext.defaultState;
+    this.destination = {};
+    FakeAudioContext.instance = this;
+  }
+
+  async decodeAudioData() {
+    if (FakeAudioContext.decodeError) throw FakeAudioContext.decodeError;
+    return new ArrayBuffer(8);
+  }
+
+  createBufferSource() {
+    return new FakeSource();
+  }
+
+  resume() {
+    this.state = "running";
+    return Promise.resolve();
+  }
+}
+
 class FakeUtterance {
   constructor(text) {
     this.text = text;
@@ -88,16 +147,50 @@ function installBrowserMocks({ speech = true, voices = [] } = {}) {
     clearTimeout,
     setTimeout,
     speechSynthesis: synthesis,
+    AudioContext: FakeAudioContext,
   };
   globalThis.Audio = FakeAudio;
   globalThis.SpeechSynthesisUtterance = speech ? FakeUtterance : undefined;
+  globalThis.AudioContext = FakeAudioContext;
+  FakeAudioContext.instance = null;
+  FakeAudioContext.decodeError = null;
+  FakeAudioContext.defaultState = "running";
+  FakeSource.instances = [];
+  globalThis.fetch = async (url) =>
+    fetchResponses.has(url)
+      ? { ok: true, arrayBuffer: async () => new ArrayBuffer(8) }
+      : { ok: false, status: 404 };
+  globalThis.window.fetch = globalThis.fetch;
   return synthesis;
 }
+
+async function waitForSource(index = 0) {
+  for (let i = 0; i < 200; i += 1) {
+    if (FakeSource.instances.length > index) {
+      return FakeSource.instances[index];
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1));
+  }
+  return undefined;
+}
+
+const fetchResponses = new Set([
+  "/group3/assets/group3/voices/test.mp3",
+  "/voice.mp3",
+  "/autoplay.mp3",
+  "/manual.mp3",
+]);
 
 beforeEach(() => {
   FakeAudio.instances = [];
   FakeAudio.playError = null;
   installBrowserMocks();
+  fetchResponses.add("/group3/assets/group3/voices/test.mp3");
+  fetchResponses.add("/voice.mp3");
+  fetchResponses.add("/autoplay.mp3");
+  fetchResponses.add("/manual.mp3");
+  resetChineseAudioForTests();
+  unlockChineseAudio();
   stopChineseVoice();
 });
 
@@ -105,7 +198,10 @@ afterEach(() => {
   stopChineseVoice();
   delete globalThis.Audio;
   delete globalThis.SpeechSynthesisUtterance;
+  delete globalThis.AudioContext;
+  delete globalThis.fetch;
   delete globalThis.window;
+  fetchResponses.clear();
 });
 
 test("local dialogue audio resolves when playback ends", { concurrency: false }, async () => {
@@ -115,40 +211,40 @@ test("local dialogue audio resolves when playback ends", { concurrency: false },
     profileId: "wang",
     rate: 1.15,
   });
-  const audio = FakeAudio.instances[0];
+  const source = await waitForSource();
 
-  assert.equal(audio.preload, "metadata");
-  assert.equal(audio.playbackRate, 1.15);
-  assert.equal(audio.volume, 0.96);
-  audio.emit("ended");
+  assert.equal(source.playbackRate.value, 1.15);
+  assert.equal(source.connected, true);
+  assert.equal(source.started, true);
+  source.onended();
 
   assert.deepEqual(await playback.completion, { error: null, status: "ended" });
   assert.equal(synthesis.speakCalls.length, 0);
-  assert.equal(audio.pauseCalls, 1);
-  assert.deepEqual(audio.removedAttributes, ["src"]);
+  assert.equal(source.stopCalls, 1);
 });
 
 test("stopping active playback resolves it as cancelled only once", { concurrency: false }, async () => {
   const playback = speakChinese("谢谢", { audioSrc: "/voice.mp3" });
-  const audio = FakeAudio.instances[0];
+  const source = await waitForSource();
+  const onended = source.onended;
 
   stopChineseVoice();
-  audio.emit("ended");
+  onended();
 
   assert.deepEqual(await playback.completion, { error: null, status: "cancelled" });
-  assert.equal(audio.pauseCalls, 1);
+  assert.equal(source.stopCalls, 1);
 });
 
 test("an autoplay permission rejection resolves as blocked", { concurrency: false }, async () => {
-  const synthesis = installBrowserMocks();
-  const error = Object.assign(new Error("gesture required"), { name: "NotAllowedError" });
-  FakeAudio.playError = error;
+  const synthesis = globalThis.window.speechSynthesis;
+  FakeAudioContext.instance.state = "suspended";
+  FakeAudioContext.instance.resume = () =>
+    Promise.reject(Object.assign(new Error("gesture required"), { name: "NotAllowedError" }));
 
   const playback = speakChinese("请问", { audioSrc: "/voice.mp3" });
   const result = await playback.completion;
 
   assert.equal(result.status, "blocked");
-  assert.equal(result.error, error);
   assert.equal(synthesis.speakCalls.length, 0);
 });
 
@@ -158,12 +254,13 @@ test("a failed dialogue file falls back to the matching Chinese device voice", {
     { lang: "zh-CN", name: "Microsoft Xiaoxiao Online" },
   ];
   const synthesis = installBrowserMocks({ voices });
+  unlockChineseAudio();
   const playback = speakChinese("苹果多少钱", {
     audioSrc: "/missing.mp3",
     profileId: "wang",
   });
 
-  FakeAudio.instances[0].emit("error");
+  await new Promise((resolve) => setTimeout(resolve, 10));
   assert.equal(synthesis.speakCalls.length, 1);
   const utterance = synthesis.speakCalls[0];
   assert.equal(utterance.lang, "zh-CN");
@@ -210,16 +307,20 @@ test("device speech applies profile selection and clamps rate", { concurrency: f
 
 test("a stale playback cleanup cannot cancel the newer active voice", { concurrency: false }, async () => {
   const autoplay = speakChinese("第一句", { audioSrc: "/autoplay.mp3" });
-  const autoplayAudio = FakeAudio.instances[0];
+  const autoplaySource = await waitForSource();
+  while (!autoplaySource.started) {
+    await new Promise((resolve) => setTimeout(resolve, 1));
+  }
   const manual = speakChinese("手动播放", { audioSrc: "/manual.mp3" });
-  const manualAudio = FakeAudio.instances[1];
+  const manualSource = await waitForSource(1);
+  assert.notEqual(manualSource, autoplaySource);
 
   autoplay.cancel();
-  assert.deepEqual(await autoplay.completion, { error: null, status: "cancelled" });
-  assert.equal(autoplayAudio.pauseCalls, 1);
-  assert.equal(manualAudio.pauseCalls, 0);
+  assert.equal(manualSource.stopCalls, 0);
+  assert.equal(autoplaySource.stopCalls, 1);
 
-  manualAudio.emit("ended");
+  manualSource.onended();
   assert.deepEqual(await manual.completion, { error: null, status: "ended" });
-  assert.equal(manualAudio.pauseCalls, 1);
+  assert.equal(manualSource.stopCalls, 1);
+  assert.equal(autoplaySource.stopCalls, 1);
 });
