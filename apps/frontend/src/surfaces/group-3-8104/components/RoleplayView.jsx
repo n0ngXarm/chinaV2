@@ -155,16 +155,19 @@ function Roleplay2D({
   const profileName = (profile) => ({ th: profile.nameTh, zh: profile.hanzi, en: profile.nameEn || profile.pinyin }[language]);
   const isSelf = Boolean(currentLine && currentLine.role === role);
   const activeProfile = isSelf ? roleProfile : otherProfile;
+  const speakerName = characters[activeProfile] || {};
   const sceneTitle = { th: scene?.titleTh, zh: scene?.title, en: scene?.titleEn || scene?.title }[language];
   const sceneContext = { th: scene?.contextTh, zh: scene?.context, en: scene?.contextEn || scene?.context }[language];
-  const avatarStyle = (profile) => {
+  const imgStyle = (profile) => {
     const char = characters[profile] || {};
     return char.imageFocus ? { objectPosition: char.imageFocus } : undefined;
   };
+  const speakerLabel = speakerName.hanzi || activeProfile;
+  const speakerSub = profileName(speakerName);
 
   return (
     <div className="g3-roleplay-2d">
-      <div className="g3-roleplay-2d-scene">
+      <div className="g3-roleplay-2d-stage">
         {scene?.image && (
           <img
             className="g3-roleplay-2d-scene-img"
@@ -179,31 +182,34 @@ function Roleplay2D({
         <div className="g3-roleplay-2d-scene-shade" />
         {sceneTitle && <strong className="g3-roleplay-2d-title">{sceneTitle}</strong>}
         {sceneContext && <span className="g3-roleplay-2d-context">{sceneContext}</span>}
+        {[roleProfile, otherProfile].map((profile) => {
+          const char = characters[profile] || {};
+          const active = profile === activeProfile;
+          const side = profile === roleProfile ? "self" : "other";
+          if (!char.image) return null;
+          return (
+            <figure key={profile} className={active ? `g3-roleplay-2d-fig is-${side} is-active` : `g3-roleplay-2d-fig is-${side}`}>
+              <img className="g3-roleplay-2d-fig-img" src={char.image} srcSet={char.imageSrcSet} alt="" draggable="false" decoding="async" style={imgStyle(profile)} />
+              <figcaption>
+                <strong>{char.hanzi || profile}</strong>
+                <em>{profileName(char)}</em>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
       <div className="g3-roleplay-2d-panel">
-        <div className="g3-roleplay-2d-cast">
-          {[roleProfile, otherProfile].map((profile) => {
-            const char = characters[profile] || {};
-            const active = profile === activeProfile;
-            return (
-              <div key={profile} className={active ? "g3-roleplay-2d-cast-card is-active" : "g3-roleplay-2d-cast-card"}>
-                {char.image && (
-                  <img className="g3-roleplay-2d-avatar" src={char.image} alt="" width="96" height="96" decoding="async" style={avatarStyle(profile)} />
-                )}
-                <span className="g3-roleplay-2d-cast-name">
-                  <strong>{char.hanzi || profile}</strong>
-                  <em>{profileName(char)}</em>
-                </span>
-              </div>
-            );
-          })}
-        </div>
         <div className="g3-roleplay-2d-line">
           {currentLine ? (
             <>
-              <strong>{currentLine.hanzi}</strong>
-              <em>{currentLine.pinyin}</em>
-              <small>{currentLine[language] || currentLine.th}</small>
+              <span className="g3-roleplay-2d-who">
+                <i />
+                <strong>{speakerLabel}</strong>
+                <em>{speakerSub}</em>
+              </span>
+              <strong className="g3-roleplay-2d-text">{currentLine.hanzi}</strong>
+              <em className="g3-roleplay-2d-pinyin">{currentLine.pinyin}</em>
+              <small className="g3-roleplay-2d-thai">{currentLine[language] || currentLine.th}</small>
             </>
           ) : (
             <span className="g3-roleplay-2d-wait">{text.roleplayWait || "กดเล่นเพื่อเริ่ม"}</span>
@@ -236,7 +242,7 @@ export function RoleplayView({
   const mountRef = useRef(null);
   const bubbleRef = useRef(null);
   const statusRef = useRef({ lineIndex: -1, status });
-  const [mode, setMode] = useState("3d");
+  const [mode, setMode] = useState("2d");
   const sceneData = useMemo(() => {
     if (!scene) return { background: null, characters: [], lines: [] };
     return { background: scene.image || null, characters: scene.characters || [], lines };
