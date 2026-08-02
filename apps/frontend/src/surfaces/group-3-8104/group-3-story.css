@@ -5283,6 +5283,34 @@ body:has(.g3-roleplay) {
   .g3-roleplay-hint { display: none; }
 }
 
+@media (max-height: 720px) {
+  .g3-role-picker { padding: 1rem; }
+  .g3-role-picker > header { margin-bottom: 0.1rem; }
+  .g3-role-picker > header h2 { font-size: 1rem; }
+  .g3-role-picker > p { font-size: 0.78rem; margin: 0 0 0.6rem; }
+  .g3-role-picker-grid { gap: 0.55rem; }
+  .g3-role-picker-card { padding: 0.65rem 0.8rem 0.8rem; gap: 0.3rem; }
+  .g3-role-picker-avatar { width: 2.5rem; height: 2.5rem; }
+  .g3-role-picker-card strong { font-size: 0.95rem; }
+  .g3-role-picker-card em { font-size: 0.75rem; }
+  .g3-role-picker-card small { font-size: 0.72rem; line-height: 1.4; }
+  .g3-role-picker-note { margin-top: 0.5rem; font-size: 0.7rem; }
+  .g3-role-picker-cancel { margin-top: 0; }
+}
+
+@media (max-height: 600px) {
+  .g3-role-picker { padding: 0.75rem; }
+  .g3-role-picker > header h2 { font-size: 0.92rem; }
+  .g3-role-picker > p { font-size: 0.72rem; margin: 0 0 0.45rem; }
+  .g3-role-picker-grid { gap: 0.4rem; }
+  .g3-role-picker-card { padding: 0.5rem 0.6rem 0.6rem; gap: 0.2rem; }
+  .g3-role-picker-avatar { width: 2rem; height: 2rem; }
+  .g3-role-picker-card strong { font-size: 0.88rem; }
+  .g3-role-picker-card em { font-size: 0.7rem; }
+  .g3-role-picker-card small { font-size: 0.68rem; }
+  .g3-role-picker-note { margin-top: 0.4rem; font-size: 0.66rem; }
+}
+
 .g3-role-picker-cancel {
   display: flex;
   justify-content: center;
@@ -5306,4 +5334,16 @@ body:has(.g3-roleplay) {
 .g3-reader.is-roleplay .g3-reading-stage,
 .g3-reader.is-roleplay .g3-playback-dock {
   visibility: hidden;
+}
+
+@media (max-height: 640px) {
+  .g3-challenge > header { padding: 0.8rem 1rem 0.6rem; gap: 1rem; }
+  .g3-challenge > header strong { font-size: 1.2rem; line-height: 1.25; margin-top: 0.3rem; }
+  .g3-qte-clock { flex-basis: 3.6rem; min-height: 3.6rem; }
+  .g3-qte-clock b { font-size: 1.3rem; }
+  .g3-pause-time { min-height: 36px; margin-top: 0.4rem; }
+  .g3-qte-options { padding: 0.6rem 1rem 1rem; }
+  .g3-qte-options button { min-height: 3.4rem; grid-template-columns: 2.2rem 1fr; }
+  .g3-qte-options button strong { font-size: 1.15rem; }
+  .g3-qte-option-copy small { font-size: 0.76rem; }
 }
