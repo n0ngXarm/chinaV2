@@ -4373,6 +4373,23 @@
   .g3-character-intros p { font-size: 0.78rem; }
   .g3-briefing-copy .g3-primary-action,
   .g3-briefing-copy .g3-briefing-manual { min-height: 40px; padding: 0.45rem 1.1rem; }
+  .g3-lesson-index button { min-width: min(14rem, 40vw); min-height: 3.2rem; }
+  .g3-lesson-index button > span { font-size: 2.2rem; }
+  .g3-lesson-index button > strong { font-size: 0.78rem; }
+  .g3-catalog { height: calc(100svh - 91px); }
+  .g3-catalog-browser { grid-template-rows: auto auto minmax(0, 1fr); }
+  .g3-catalog-tabs { min-height: 3.7rem; }
+  .g3-catalog-tabs button { padding: 0.4rem clamp(0.55rem, 1.2vw, 0.95rem); }
+  .g3-catalog-tabs i { font-size: clamp(1.3rem, 2vw, 1.8rem); }
+  .g3-catalog-tabs span { font-size: 0.62rem; }
+  .g3-catalog-tabs strong { font-size: clamp(0.68rem, 1vw, 0.84rem); }
+  .g3-catalog-feature-copy { padding: clamp(1rem, 2.6vw, 2.4rem); }
+  .g3-catalog-feature-copy h2 { font-size: clamp(1.6rem, 3.4vw, 3.2rem); }
+  .g3-catalog-feature-copy blockquote { font-size: clamp(0.86rem, 1.1vw, 1rem); }
+  .g3-catalog-cast { gap: 0.55rem; margin-top: 0.7rem; }
+  .g3-catalog-cast > span { grid-template-columns: 2rem auto; }
+  .g3-catalog-cast img { width: 2rem; height: 2rem; }
+  .g3-catalog-feature-copy > button { min-height: 40px; }
   @media (max-height: 680px) {
     .g3-reading-stage { overflow-y: auto; }
   }
