@@ -108,128 +108,89 @@ const playErrorSound = () => {
 };
 
 // ====================================================================
-// CONTEXT WORD PADDING MAP (CONTEXT PADDING FOR PERFECT NATURAL TONES)
+// CONTEXT WORD PADDING MAP FOR ALL 23 INITIALS & COMPLETE FINALS
 // ====================================================================
 const PINYIN_TO_HANZI_MAP = {
-  // Single Tones with Context Word Padding (Forces Browser TTS Pitch Contour 55, 35, 214, 51)
-  "ā": "阿拉伯",
-  "á": "什么",
-  "ǎ": "苹果",
-  "à": "再见",
-  "ē": "俄罗斯",
-  "é": "白鹅",
-  "ě": "恶心",
-  "è": "饥饿",
-  "ī": "衣服",
-  "í": "移动",
-  "ǐ": "椅子",
-  "ì": "意思",
-  "ō": "喔哦",
-  "ó": "噢耶",
-  "ǒ": "偶然",
-  "ò": "卧铺",
-  "ū": "乌鸦",
-  "ú": "无数",
-  "ǔ": "五个",
-  "ù": "物理",
+  // Single Tones
+  "ā": "阿拉伯", "á": "什么", "ǎ": "苹果", "à": "再见",
+  "ē": "俄罗斯", "é": "白鹅", "ě": "恶心", "è": "饥饿",
+  "ī": "衣服", "í": "移动", "ǐ": "椅子", "ì": "意思",
+  "ō": "喔哦", "ó": "噢耶", "ǒ": "偶然", "ò": "卧铺",
+  "ū": "乌鸦", "ú": "无数", "ǔ": "五个", "ù": "物理",
+  "ǖ": "迂回", "ǘ": "毛驴", "ǚ": "女人", "ǜ": "法律",
 
-  // Syllables Builder & Table with Context Word Padding
-  "bā": "数字八",
-  "bá": "拔牙",
-  "bǎ": "一把",
-  "bà": "爸爸",
-  "pā": "趴下",
-  "pá": "爬山",
-  "pǎ": "趴趴",
-  "pà": "害怕",
-  "mā": "妈妈",
-  "má": "芝麻",
-  "mǎ": "小马",
-  "mà": "骂人",
-  "fā": "发现",
-  "fá": "罚款",
-  "fǎ": "法律",
-  "fà": "头发",
-  "dā": "搭积木",
-  "dá": "回答",
-  "dǎ": "打球",
-  "dà": "大小",
-  "tā": "他们",
-  "tá": "塌陷",
-  "tǎ": "宝塔",
-  "tà": "踏步",
-  "nā": "纳凉",
-  "ná": "拿走",
-  "nǎ": "哪里",
-  "nà": "那个",
-  "lā": "拉手",
-  "lá": "来吧",
-  "lǎ": "喇叭",
-  "là": "辣椒",
-  "gā": "咖啡",
-  "gá": "嘎嘎",
-  "gǎ": "嘎子",
-  "gà": "尴尬",
-  "kā": "咔嚓",
-  "ká": "咖啡",
-  "kǎ": "卡片",
-  "kà": "看书",
-  "hā": "哈哈",
-  "há": "蛤蟆",
-  "hǎ": "哈欠",
-  "hà": "哈尔滨",
+  // Syllables Builder & Table (Lips b, p, m, f)
+  "bā": "数字八", "bá": "拔牙", "bǎ": "一把", "bà": "爸爸",
+  "pā": "趴下", "pá": "爬山", "pǎ": "趴趴", "pà": "害怕",
+  "mā": "妈妈", "má": "芝麻", "mǎ": "小马", "mà": "骂人",
+  "fā": "发现", "fá": "罚款", "fǎ": "法律", "fà": "头发",
 
-  "bō": "菠萝",
-  "bó": "伯伯",
-  "bǒ": "簸箕",
-  "bò": "薄荷",
-  "pō": "泼水",
-  "pó": "婆婆",
-  "pǒ": "叵测",
-  "pò": "破坏",
-  "mō": "抚摸",
-  "mó": "魔术",
-  "mǒ": "抹布",
-  "mò": "墨水",
-  "fō": "佛法",
-  "fó": "佛祖",
-  "fǒ": "否定",
-  "fò": "佛门",
+  // Tip of tongue (d, t, n, l)
+  "dā": "搭积木", "dá": "回答", "dǎ": "打球", "dà": "大小",
+  "tā": "他们", "tá": "塌陷", "tǎ": "宝塔", "tà": "踏步",
+  "nā": "纳凉", "ná": "拿走", "nǎ": "哪里", "nà": "那个",
+  "lā": "拉手", "lá": "来吧", "lǎ": "喇叭", "là": "辣椒",
+  "lū": "粗鲁", "lú": "芦苇", "lǔ": "鲁国", "lù": "马路",
+  "nǚ": "女人", "lǘ": "毛驴", "lǜ": "绿色",
 
-  "kē": "科学",
-  "ké": "咳嗽",
-  "kě": "可以",
-  "kè": "上课",
-  "chā": "插花",
-  "chá": "绿茶",
-  "chǎ": "碴儿",
-  "chà": "差别",
-  "māo": "小猫",
-  "máo": "毛笔",
-  "mǎo": "卯时",
-  "mào": "帽子",
-  "gōu": "钩子",
-  "góu": "小狗",
-  "gǒu": "小狗",
-  "gòu": "足够",
+  // Velar (g, k, h)
+  "gā": "咖啡", "gá": "嘎嘎", "gǎ": "嘎子", "gà": "尴尬",
+  "kā": "咔嚓", "ká": "咖啡", "kǎ": "卡片", "kà": "看书",
+  "hā": "哈哈", "há": "蛤蟆", "hǎ": "哈欠", "hà": "哈尔滨",
+  "kē": "科学", "ké": "咳嗽", "kě": "สามารถ", "kè": "上课",
 
-  "bēizi": "杯子",
-  "xuéshēng": "学生",
-  "xué": "学习",
-  "hē": "喝水",
-  "cài": "饭菜",
-  "jīdàn": "鸡蛋",
-  "kǒu": "人口",
-  "fàn": "吃饭",
-  "èr": "第二",
-  "péngyou": "好朋友",
-  "miànbāo": "面包",
-  "mèimei": "妹妹",
-  "fángjiān": "房间",
-  "báitiān": "白天",
-  "fàndiàn": "饭店",
-  "diànnǎo": "电脑"
+  // Series J, Q, X
+  "jī": "机场", "jí": "急忙", "jǐ": "几个人", "jì": "记住",
+  "qī": "数字七", "qí": "骑车", "qǐ": "起来", "qì": "汽车",
+  "xī": "西瓜", "xí": "学习", "xǐ": "喜欢", "xì": "关系",
+  "jū": "居住", "jú": "菊花", "jǔ": "举行", "jù": "句子",
+  "qū": "区分", "qú": "渠道", "qǔ": "取得", "qù": "去玩",
+  "xū": "需要", "xú": "徐徐", "xǔ": "许多", "xù": "继续",
+
+  // Series ZH, CH, SH, R (Retroflex)
+  "zhī": "知道", "zhí": "直接", "zhǐ": "纸张", "zhì": "智慧",
+  "chī": "吃饭", "chí": "迟到", "chǐ": "尺子", "chì": "翅膀",
+  "shī": "老师", "shí": "时间", "shǐ": "历史", "shì": "事情",
+  "rī": "日历", "rí": "日头", "rǐ": "日本", "rì": "生日",
+  "chā": "插花", "chá": "绿茶", "chǎ": "碴儿", "chà": "差别",
+
+  // Series Z, C, S (Dental)
+  "zī": "姿势", "zǐ": "自己", "zì": "汉字",
+  "cī": "瑕疵", "cí": "词语", "cǐ": "此人", "cì": "一次",
+  "sī": "思考", "sí": "丝瓜", "sǐ": "死亡", "sì": "数字四",
+
+  // Semi-vowels Y, W
+  "yī": "衣服", "yí": "移动", "yǐ": "椅子", "yì": "意思",
+  "wū": "屋子", "wú": "无数", "wǔ": "五个", "wù": "物理",
+  "yū": "迂回", "yú": "小鱼", "yǔ": "下雨", "yù": "玉米",
+
+  "bō": "菠萝", "bó": "伯伯", "bǒ": "簸箕", "bò": "薄荷",
+  "pō": "泼水", "pó": "婆婆", "pǒ": "叵测", "pò": "破坏",
+  "mō": "抚摸", "mó": "魔术", "mǒ": "抹布", "mò": "墨水",
+  "fō": "佛法", "fó": "佛祖", "fǒ": "否定", "fò": "佛门",
+
+  "māo": "小猫", "máo": "毛笔", "mǎo": "卯时", "mào": "帽子",
+  "gōu": "钩子", "góu": "小狗", "gǒu": "小狗", "gòu": "足够",
+
+  "bēizi": "杯子", "xuéshēng": "学生", "xué": "学习", "hē": "喝水",
+  "cài": "饭菜", "jīdàn": "鸡蛋", "kǒu": "人口", "fàn": "吃饭",
+  "èr": "第二", "péngyou": "好朋友", "miànbāo": "面包", "mèimei": "妹妹",
+  "fángjiān": "房间", "báitiān": "白天", "fàndiàn": "饭店", "diànnǎo": "电脑"
 };
+
+// 23 Initials Categorized by Sound Basis
+const INITIALS_GROUPS = [
+  { groupName: "ริมฝีปาก (Lips)", list: ["b", "p", "m", "f"] },
+  { groupName: "ปลายลิ้นแตะปุ่มเหงือก (Alveolar)", list: ["d", "t", "n", "l"] },
+  { groupName: "โคนลิ้น (Velar)", list: ["g", "k", "h"] },
+  { groupName: "หน้าลิ้นซีรีส์ (J/Q/X)", list: ["j", "q", "x"] },
+  { groupName: "ปลายลิ้นม้วน (ZH/CH/SH/R)", list: ["zh", "ch", "sh", "r"] },
+  { groupName: "ปลายลิ้นแตะฟัน (Z/C/S)", list: ["z", "c", "s"] },
+  { groupName: "กึ่งสระ (Semi-vowels)", list: ["y", "w"] }
+];
+
+// Finals Categorized by Single & Compound
+const FINALS_LIST = ["a", "o", "e", "i", "u", "ü", "er", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "ong"];
 
 // 5 Main Generated Vocabulary Data
 const MAIN_5_VOCAB = [
@@ -288,19 +249,14 @@ const MAIN_5_VOCAB = [
 export function SubjectL01({ onBack }) {
   // State for Currently Active Speech Audio
   const [activeSpeechText, setActiveSpeechText] = useState(null);
-  const [voicePaceMode, setVoicePaceMode] = useState("normal"); // 'slow' (0.65x) or 'normal' (1.0x)
+  const [voicePaceMode, setVoicePaceMode] = useState("normal");
 
-  // Smart Context-Padded Speech Engine
+  // Smart Speech Engine
   const speak = (text, customRate = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
-    // 1. Cancel previous ongoing speeches to avoid audio overlap
     window.speechSynthesis.cancel();
-
-    // 2. Apply Context Word Padding Strategy: Convert Pinyin / Single Hanzi to compound word context
     const paddedTextToSpeak = PINYIN_TO_HANZI_MAP[text] || text;
-
-    // 3. Determine Speech Rate
     const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.9);
 
     const utterance = new SpeechSynthesisUtterance(paddedTextToSpeak);
@@ -308,14 +264,12 @@ export function SubjectL01({ onBack }) {
     utterance.rate = rate;
     utterance.pitch = 1.0;
 
-    // 4. Search and select best Chinese voice available on device
     const voices = window.speechSynthesis.getVoices();
     const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
     if (chineseVoice) {
       utterance.voice = chineseVoice;
     }
 
-    // 5. Update UI visual wave status
     utterance.onstart = () => setActiveSpeechText(text);
     utterance.onend = () => setActiveSpeechText(null);
     utterance.onerror = () => setActiveSpeechText(null);
@@ -323,20 +277,17 @@ export function SubjectL01({ onBack }) {
     window.speechSynthesis.speak(utterance);
   };
 
-  // Pre-load voices on component mount
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
     }
   }, []);
 
-  // Image Fallback Handling
   const [imgErrors, setImgErrors] = useState({});
   const handleImageError = (id) => {
     setImgErrors((prev) => ({ ...prev, [id]: true }));
   };
 
-  // AI Xiaoyu Avatar Image Error State
   const [aiImgError, setAiImgError] = useState(false);
   const aiAvatarSrc = aiImgError ? AI_XIAOYU_FALLBACK : getAssetPath("ai_xiaoyu.png");
 
@@ -347,26 +298,33 @@ export function SubjectL01({ onBack }) {
   const [selectedFinal, setSelectedFinal] = useState("a");
   const [selectedToneNum, setSelectedToneNum] = useState("1");
 
-  const tonePinyinMap = {
-    ba1: "bā", ba2: "bá", ba3: "bǎ", ba4: "bà",
-    pa1: "pā", pa2: "pá", pa3: "pǎ", pa4: "pà",
-    ma1: "mā", ma2: "má", ma3: "mǎ", ma4: "mà",
-    fa1: "fā", fa2: "fá", fa3: "fǎ", fa4: "fà",
-    da1: "dā", da2: "dá", da3: "dǎ", da4: "dà",
-    ta1: "tā", ta2: "tá", ta3: "tǎ", ta4: "tà",
-    na1: "nā", na2: "ná", na3: "nǎ", na4: "nà",
-    la1: "lā", la2: "lá", la3: "lǎ", la4: "là",
-    ga1: "gā", ga2: "gá", ga3: "gǎ", ga4: "gà",
-    ka1: "kā", ka2: "ká", ka3: "kǎ", ka4: "kà",
-    ha1: "hā", ha2: "há", ha3: "hǎ", ha4: "hà",
-    bo1: "bō", bo2: "bó", bo3: "bǒ", bo4: "bò",
-    po1: "pō", po2: "pó", po3: "pǒ", po4: "pò",
-    mo1: "mō", mo2: "mó", mo3: "mǒ", mo4: "mò",
-    fo1: "fō", fo2: "fó", fo3: "fǒ", fo4: "fò"
+  // Special Pinyin Orthography Rule Handler (e.g., j/q/x + ü -> ju/qu/xu without dots)
+  const getConstructedPinyin = (initial, final, toneNum) => {
+    let pinyinFinal = final;
+    // J/Q/X/Y + ü rule: remove dots -> ju, qu, xu, yu
+    if (["j", "q", "x", "y"].includes(initial) && final === "ü") {
+      pinyinFinal = "u";
+    }
+
+    // Tone mark overlays
+    const toneOverlayMap = {
+      a: ["a", "ā", "á", "ǎ", "à"],
+      o: ["o", "ō", "ó", "ǒ", "ò"],
+      e: ["e", "ē", "é", "ě", "è"],
+      i: ["i", "ī", "í", "ǐ", "ì"],
+      u: ["u", "ū", "ú", "ǔ", "ù"],
+      ü: ["ü", "ǖ", "ǘ", "ǚ", "ǜ"]
+    };
+
+    const tIdx = parseInt(toneNum, 10);
+    const mainVowel = pinyinFinal.charAt(0);
+    const tonedVowel = toneOverlayMap[mainVowel] ? toneOverlayMap[mainVowel][tIdx] : mainVowel;
+    const tonedFinal = pinyinFinal.replace(mainVowel, tonedVowel);
+
+    return `${initial}${tonedFinal}`;
   };
 
-  const constructedKey = `${selectedInitial}${selectedFinal}${selectedToneNum}`;
-  const constructedPinyin = tonePinyinMap[constructedKey] || `${selectedInitial}${selectedFinal}`;
+  const constructedPinyin = getConstructedPinyin(selectedInitial, selectedFinal, selectedToneNum);
 
   const [audioSpeed, setAudioSpeed] = useState(0.85);
   const [selectedVocabInsight, setSelectedVocabInsight] = useState(MAIN_5_VOCAB[0]);
@@ -474,7 +432,7 @@ export function SubjectL01({ onBack }) {
             </span>
           </div>
 
-          {/* AI Voice Speed Toggle (Slow / Normal) */}
+          {/* AI Voice Speed Toggle */}
           <div className="flex items-center gap-1 bg-slate-950/90 px-3 py-1 rounded-2xl border border-amber-500/30 text-xs font-bold text-amber-300">
             <span className="text-[11px] text-slate-400 mr-1">สวิตช์ระดับเสียง AI:</span>
             <button
@@ -505,7 +463,6 @@ export function SubjectL01({ onBack }) {
                 onError={() => setAiImgError(true)}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              {/* Visual Soundwave Bar overlay when speaking */}
               {activeSpeechText && (
                 <div className="absolute bottom-0 inset-x-0 bg-slate-950/80 p-1 flex items-center justify-center gap-1">
                   <span className="w-1 h-3 bg-amber-400 animate-bounce" />
@@ -531,7 +488,7 @@ export function SubjectL01({ onBack }) {
               AI Xiǎoyǔ, nǐ hǎo! (สวัสดี! ฉันคือ AI เสี่ยวอวี่ ผู้ช่วยการเรียนรู้ภาษาจีนของคุณ)
             </p>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-              ร่วมสัมผัสประสบการณ์เรียนรู้ 2 เฟส: 📘 <strong>เฟสที่ 1</strong> ฝึกผสมพยางค์ ออกเสียงวรรณยุกต์ และแชตกับ AI ➔ 🎮 <strong>เฟสที่ 2</strong> ปลดล็อก The Playground มินิเกมประลองทักษะพร้อมเสียงเอฟเฟกต์ทันที!
+              ร่วมสัมผัสประสบการณ์เรียนรู้ 2 เฟส: 📘 <strong>เฟสที่ 1</strong> ฝึกผสมพยางค์ 23 พยัญชนะ สระ และแชตกับ AI ➔ 🎮 <strong>เฟสที่ 2</strong> ปลดล็อก The Playground มินิเกมประลองทักษะพร้อมเสียงเอฟเฟกต์ทันที!
             </p>
           </div>
         </div>
@@ -551,7 +508,7 @@ export function SubjectL01({ onBack }) {
         </div>
 
         {/* --------------------------------------------------
-            1. Syllables Constructor & Sound Signal Story
+            1. Syllables Constructor (23 Initials + Complete Finals)
             -------------------------------------------------- */}
         <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
@@ -560,10 +517,10 @@ export function SubjectL01({ onBack }) {
             </div>
             <div>
               <h3 className="text-xl font-black text-white">
-                ส่วนที่ 1: เครื่องผสมพยางค์ภาษาจีน (Syllable Constructor)
+                ส่วนที่ 1: เครื่องผสมพยางค์ภาษาจีน (Syllable Constructor - 23 พยัญชนะ)
               </h3>
               <p className="text-xs text-slate-400">
-                ผสมพยัญชนะต้น สระ และวรรณยุกต์ เพื่อสร้างพยางค์พินอินเสมือนจริง
+                เลือกพยัญชนะต้นจาก 23 ตัว (แบ่งตามกลุ่มฐานเสียง) + สระหลัก เพื่อผสมพยางค์เสมือนจริง
               </p>
             </div>
           </div>
@@ -578,12 +535,12 @@ export function SubjectL01({ onBack }) {
                 ⚠️ AI เสี่ยวอวี่ แจ้งเตือนด่วน:
               </span>
               <p className="leading-relaxed">
-                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ ใช้เครื่องผสมพยางค์ (Syllable Builder) ด้านล่าง จิ้มเลือกพยัญชนะ + สระ + วรรณยุกต์ เพื่อกู้คืนระบบเสียงพยางค์กันนะคะ!"
+                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ จิ้มเลือกพยัญชนะต้นครบ 23 ตัว + สระหลัก + วรรณยุกต์ เพื่อทดลองฟังเสียงที่สมบูรณ์กันนะคะ!"
               </p>
             </div>
           </div>
 
-          {/* Syllable Builder UI */}
+          {/* Syllable Builder Output */}
           <div className="rounded-2xl border border-red-500/30 bg-slate-950/90 p-5 space-y-6 shadow-inner">
             <div className="text-center space-y-2">
               <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
@@ -603,42 +560,50 @@ export function SubjectL01({ onBack }) {
               </div>
             </div>
 
-            {/* Selector Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              {/* Initials Selector */}
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-red-400 block">1. เลือกพยัญชนะต้น (Initials):</label>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {["b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h"].map((init) => (
-                    <button
-                      key={init}
-                      type="button"
-                      onClick={() => setSelectedInitial(init)}
-                      className={`py-2 rounded-xl border text-xs font-bold transition-all ${
-                        selectedInitial === init
-                          ? "bg-red-600 border-red-400 text-white shadow-md"
-                          : "bg-slate-900 border-slate-800 text-slate-300 hover:border-red-500/40"
-                      }`}
-                    >
-                      {init}
-                    </button>
-                  ))}
-                </div>
+            {/* Categorized 23 Initials Grid Selector */}
+            <div className="space-y-4 pt-2">
+              <label className="text-xs font-bold text-red-400 block border-b border-slate-800 pb-1">
+                1. เลือกพยัญชนะต้น (23 Initials Categorized by Sound Basis):
+              </label>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {INITIALS_GROUPS.map((group, idx) => (
+                  <div key={idx} className="bg-slate-900/60 p-3 rounded-xl border border-slate-800 space-y-1.5">
+                    <span className="text-[11px] font-bold text-amber-300 block">{group.groupName}</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.list.map((init) => (
+                        <button
+                          key={init}
+                          type="button"
+                          onClick={() => setSelectedInitial(init)}
+                          className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all ${
+                            selectedInitial === init
+                              ? "bg-red-600 border-red-400 text-white shadow-md font-extrabold scale-105"
+                              : "bg-slate-950 border-slate-800 text-slate-300 hover:border-red-500/40"
+                          }`}
+                        >
+                          {init}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* Finals Selector */}
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-amber-400 block">2. เลือกสระ (Finals):</label>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {["a", "o", "e", "i", "u"].map((fin) => (
+              {/* Finals Grid Selector */}
+              <div className="space-y-2 pt-2">
+                <label className="text-xs font-bold text-amber-400 block border-b border-slate-800 pb-1">
+                  2. เลือกสระ (Finals):
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {FINALS_LIST.map((fin) => (
                     <button
                       key={fin}
                       type="button"
                       onClick={() => setSelectedFinal(fin)}
-                      className={`py-2 rounded-xl border text-xs font-bold transition-all ${
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all ${
                         selectedFinal === fin
-                          ? "bg-amber-600 border-amber-400 text-black font-black shadow-md"
-                          : "bg-slate-900 border-slate-800 text-slate-300 hover:border-amber-500/40"
+                          ? "bg-amber-600 border-amber-400 text-black font-black shadow-md scale-105"
+                          : "bg-slate-950 border-slate-800 text-slate-300 hover:border-amber-500/40"
                       }`}
                     >
                       {fin}
@@ -647,10 +612,12 @@ export function SubjectL01({ onBack }) {
                 </div>
               </div>
 
-              {/* Tone Selector */}
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-emerald-400 block">3. เลือกวรรณยุกต์ (Tones):</label>
-                <div className="grid grid-cols-2 gap-2">
+              {/* Tones Selector */}
+              <div className="space-y-2 pt-2">
+                <label className="text-xs font-bold text-emerald-400 block border-b border-slate-800 pb-1">
+                  3. เลือกวรรณยุกต์ (Tones):
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
                     { num: "1", label: "เสียง 1 (ˉ)" },
                     { num: "2", label: "เสียง 2 (ˊ)" },
@@ -664,7 +631,7 @@ export function SubjectL01({ onBack }) {
                       className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all ${
                         selectedToneNum === t.num
                           ? "bg-emerald-600 border-emerald-400 text-white shadow-md"
-                          : "bg-slate-900 border-slate-800 text-slate-300 hover:border-emerald-500/40"
+                          : "bg-slate-950 border-slate-800 text-slate-300 hover:border-emerald-500/40"
                       }`}
                     >
                       {t.label}
