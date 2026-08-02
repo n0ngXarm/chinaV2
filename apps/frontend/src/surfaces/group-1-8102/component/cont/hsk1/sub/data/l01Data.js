@@ -153,20 +153,72 @@ export const FINALS_DATA = [
   { final: "ong", example: "东", pinyin: "dōng", th: "ตะวันออก" }
 ];
 
+// Tone drill with distinct Chinese characters for crystal clear 4 tones
 export const TONE_DRILL = [
-  { id: 1, tones: ["ā", "á", "ǎ", "à"], chars: ["阿", "啊", "啊", "啊"] },
+  { id: 1, tones: ["bā", "bá", "bǎ", "bà"], chars: ["八", "拔", "把", "爸"] },
   { id: 2, tones: ["ē", "é", "ě", "è"], chars: ["鹅", "额", "恶", "饿"] },
   { id: 3, tones: ["dā", "dá", "dǎ", "dà"], chars: ["搭", "答", "打", "大"] },
   { id: 4, tones: ["kē", "ké", "kě", "kè"], chars: ["科", "壳", "可", "课"] },
   { id: 5, tones: ["ér", "ěr", "èr"], chars: ["儿", "耳", "二"] }
 ];
 
+// Translation quiz with Pinyin annotations for each option
 export const TRANSLATION_QUIZ = [
-  { id: 1, th: "ชา", answer: "茶", options: ["茶", "菜", "饭", "喝"] },
-  { id: 2, th: "ครู", answer: "老师", options: ["学生", "老师", "朋友", "妹妹"] },
-  { id: 3, th: "คอมพิวเตอร์", answer: "电脑", options: ["电脑", "房间", "饭店", "面包"] },
-  { id: 4, th: "สวัสดี", answer: "你好", options: ["再见", "谢谢", "你好", "对不起"] },
-  { id: 5, th: "เพื่อน", answer: "朋友", options: ["妹妹", "老师", "学生", "朋友"] }
+  {
+    id: 1,
+    th: "ชา",
+    answer: "茶",
+    options: [
+      { zh: "茶", pinyin: "chá" },
+      { zh: "菜", pinyin: "cài" },
+      { zh: "饭", pinyin: "fàn" },
+      { zh: "喝", pinyin: "hē" }
+    ]
+  },
+  {
+    id: 2,
+    th: "ครู",
+    answer: "老师",
+    options: [
+      { zh: "学生", pinyin: "xuéshēng" },
+      { zh: "老师", pinyin: "lǎoshī" },
+      { zh: "朋友", pinyin: "péngyou" },
+      { zh: "妹妹", pinyin: "mèimei" }
+    ]
+  },
+  {
+    id: 3,
+    th: "คอมพิวเตอร์",
+    answer: "电脑",
+    options: [
+      { zh: "电脑", pinyin: "diànnǎo" },
+      { zh: "房间", pinyin: "fángjiān" },
+      { zh: "饭店", pinyin: "fàndiàn" },
+      { zh: "面包", pinyin: "miànbāo" }
+    ]
+  },
+  {
+    id: 4,
+    th: "สวัสดี",
+    answer: "你好",
+    options: [
+      { zh: "再见", pinyin: "zàijiàn" },
+      { zh: "谢谢", pinyin: "xièxie" },
+      { zh: "你好", pinyin: "nǐ hǎo" },
+      { zh: "对不起", pinyin: "duìbuqǐ" }
+    ]
+  },
+  {
+    id: 5,
+    th: "เพื่อน",
+    answer: "朋友",
+    options: [
+      { zh: "妹妹", pinyin: "mèimei" },
+      { zh: "老师", pinyin: "lǎoshī" },
+      { zh: "学生", pinyin: "xuéshēng" },
+      { zh: "朋友", pinyin: "péngyou" }
+    ]
+  }
 ];
 
 export const DIALOGUE_MATCH = [

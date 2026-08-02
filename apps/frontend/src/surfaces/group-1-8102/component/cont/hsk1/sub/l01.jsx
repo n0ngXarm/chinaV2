@@ -878,7 +878,7 @@ export function SubjectL01({ onBack }) {
               <div className="p-3 rounded-2xl bg-pink-500/10 text-pink-400 border border-pink-500/20"><MessageSquare className="h-6 w-6" /></div>
               <div>
                 <h3 className="text-lg font-black text-white">แบบฝึกหัด 2: จับคู่บทสนทนา (5 ข้อ)</h3>
-                <p className="text-xs text-slate-400">คลิกคำถามซ้าย → คลิกคำตอบขวาที่ถูกต้อง</p>
+                <p className="text-xs text-slate-400">คลิกคำถามซ้าย → คลิกคำตอบขวาที่ถูกต้อง (กด 🔊 เพื่อฟังเสียงได้)</p>
               </div>
             </div>
             <span className="text-xs font-bold px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">{dlgScore}/5</span>
@@ -890,7 +890,12 @@ export function SubjectL01({ onBack }) {
                 const matched = dlgMatch[q.id] === q.a;
                 return <button key={q.id} type="button" onClick={() => setSelDlgQ(q)}
                   className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all ${matched?"bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black":selDlgQ?.id===q.id?"bg-pink-500/20 border-pink-500 text-pink-300 ring-2 ring-pink-500/50":"bg-slate-950 border-slate-800 text-slate-200 hover:border-pink-500/40"}`}>
-                  <div><span className="text-sm font-black text-white">{q.q}</span><span className="text-[10px] text-slate-400 ml-2">{q.qTh}</span></div>
+                  <div className="flex items-center gap-2">
+                    <button type="button" onClick={(e) => { e.stopPropagation(); speak(q.q); }} className="p-1.5 rounded-lg bg-pink-500/20 text-pink-300 hover:bg-pink-500/40 transition-colors" title="ฟังเสียงคำถาม">
+                      <Volume2 className="h-3.5 w-3.5" />
+                    </button>
+                    <div><span className="text-sm font-black text-white">{q.q}</span><span className="text-[10px] text-slate-400 ml-2">{q.qTh}</span></div>
+                  </div>
                   {matched && <CheckCircle2 className="h-5 w-5 text-emerald-400" />}
                 </button>;
               })}
@@ -899,8 +904,13 @@ export function SubjectL01({ onBack }) {
               <span className="text-xs font-bold text-emerald-400 block mb-2">คำตอบ (จับคู่)</span>
               {SHUFFLED_ANSWERS.map(a => (
                 <button key={a.id} type="button" onClick={() => { if(selDlgQ){setDlgMatch(p=>({...p,[selDlgQ.id]:a.a})); selDlgQ.a===a.a?playSuccessSound():playErrorSound(); setSelDlgQ(null);} }}
-                  className="w-full p-3 rounded-2xl border border-slate-800 bg-slate-950 text-left hover:border-emerald-500/40 transition-all">
-                  <span className="text-sm font-black text-white">{a.a}</span><span className="text-[10px] text-slate-400 ml-2">{a.aTh}</span>
+                  className="w-full p-3 rounded-2xl border border-slate-800 bg-slate-950 text-left hover:border-emerald-500/40 transition-all flex items-center justify-between">
+                  <div>
+                    <span className="text-sm font-black text-white">{a.a}</span><span className="text-[10px] text-slate-400 ml-2">{a.aTh}</span>
+                  </div>
+                  <button type="button" onClick={(e) => { e.stopPropagation(); speak(a.a); }} className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/40 transition-colors" title="ฟังเสียงคำตอบ">
+                    <Volume2 className="h-3.5 w-3.5" />
+                  </button>
                 </button>
               ))}
             </div>
@@ -914,7 +924,7 @@ export function SubjectL01({ onBack }) {
               <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-400 border border-orange-500/20"><Gamepad2 className="h-6 w-6" /></div>
               <div>
                 <h3 className="text-lg font-black text-white">แบบฝึกหัด 3: แปลคำศัพท์ ไทย → จีน (5 ข้อ)</h3>
-                <p className="text-xs text-slate-400">เห็นคำไทย → เลือกคำจีนที่ตรง</p>
+                <p className="text-xs text-slate-400">เห็นคำไทย → เลือกคำจีนที่ตรง (มีพินอินกำกับใต้ตัวจีน)</p>
               </div>
             </div>
             <span className="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">{transScore}/5</span>
@@ -928,9 +938,12 @@ export function SubjectL01({ onBack }) {
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {q.options.map(o => {
-                    const sel = transAns[q.id]===o, cor = o===q.answer;
-                    return <button key={o} type="button" onClick={() => { setTransAns(p=>({...p,[q.id]:o})); cor?playSuccessSound():playErrorSound(); }}
-                      className={`py-3 rounded-xl border text-center font-bold text-sm transition-all ${sel?(cor?"bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black shadow-md":"bg-red-500/20 border-red-500 text-red-300 font-black"):"bg-slate-900 border-slate-800 text-slate-200 hover:border-orange-500/40"}`}>{o}</button>;
+                    const sel = transAns[q.id]===o.zh, cor = o.zh===q.answer;
+                    return <button key={o.zh} type="button" onClick={() => { setTransAns(p=>({...p,[q.id]:o.zh})); cor?playSuccessSound():playErrorSound(); }}
+                      className={`py-2 px-1 rounded-xl border text-center font-bold transition-all flex flex-col items-center justify-center ${sel?(cor?"bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black shadow-md":"bg-red-500/20 border-red-500 text-red-300 font-black"):"bg-slate-900 border-slate-800 text-slate-200 hover:border-orange-500/40"}`}>
+                      <span className="text-base font-black text-white">{o.zh}</span>
+                      <span className="text-[10px] text-amber-300 font-normal">{o.pinyin}</span>
+                    </button>;
                   })}
                 </div>
               </div>
