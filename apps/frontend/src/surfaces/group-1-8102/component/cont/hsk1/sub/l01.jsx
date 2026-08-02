@@ -108,73 +108,81 @@ const playErrorSound = () => {
 };
 
 // ====================================================================
-// CONTEXT WORD PADDING MAP FOR ALL 23 INITIALS & COMPLETE FINALS
+// EXACT 1-TO-1 PINYIN PHONETIC MAP (NO EXTRA WORDS & NO ENGLISH READING)
 // ====================================================================
 const PINYIN_TO_HANZI_MAP = {
-  // Single Tones
-  "ā": "阿拉伯", "á": "什么", "ǎ": "苹果", "à": "再见",
-  "ē": "俄罗斯", "é": "白鹅", "ě": "恶心", "è": "饥饿",
-  "ī": "衣服", "í": "移动", "ǐ": "椅子", "ì": "意思",
-  "ō": "喔哦", "ó": "噢耶", "ǒ": "偶然", "ò": "卧铺",
-  "ū": "乌鸦", "ú": "无数", "ǔ": "五个", "ù": "物理",
-  "ǖ": "迂回", "ǘ": "毛驴", "ǚ": "女人", "ǜ": "法律",
+  // 1. 23 Initials (Pronounced with standard Chinese Pinyin sound basis)
+  "b": "玻", "p": "坡", "m": "摸", "f": "佛",
+  "d": "得", "t": "特", "n": "呐", "l": "勒",
+  "g": "哥", "k": "科", "h": "喝",
+  "j": "鸡", "q": "七", "x": "西",
+  "zh": "知", "ch": "吃", "sh": "师", "r": "日",
+  "z": "资", "c": "雌", "s": "思",
+  "y": "衣", "w": "乌",
 
-  // Syllables Builder & Table (Lips b, p, m, f)
-  "bā": "数字八", "bá": "拔牙", "bǎ": "一把", "bà": "爸爸",
-  "pā": "趴下", "pá": "爬山", "pǎ": "趴趴", "pà": "害怕",
-  "mā": "妈妈", "má": "芝麻", "mǎ": "小马", "mà": "骂人",
-  "fā": "发现", "fá": "罚款", "fǎ": "法律", "fà": "头发",
+  // 2. Core Finals (Single & Compound Vowels)
+  "a": "阿", "o": "喔", "e": "鹅", "i": "衣", "u": "乌", "ü": "迂",
+  "er": "二", "ai": "爱", "ei": "诶", "ao": "奥", "ou": "欧",
+  "an": "安", "en": "恩", "ang": "昂", "eng": "鞥", "ong": "轰",
 
-  // Tip of tongue (d, t, n, l)
-  "dā": "搭积木", "dá": "回答", "dǎ": "打球", "dà": "大小",
-  "tā": "他们", "tá": "塌陷", "tǎ": "宝塔", "tà": "踏步",
-  "nā": "纳凉", "ná": "拿走", "nǎ": "哪里", "nà": "那个",
-  "lā": "拉手", "lá": "来吧", "lǎ": "喇叭", "là": "辣椒",
-  "lū": "粗鲁", "lú": "芦苇", "lǔ": "鲁国", "lù": "马路",
-  "nǚ": "女人", "lǘ": "毛驴", "lǜ": "绿色",
+  // 3. Single Tones (1 Syllables Exactly - No extra words!)
+  "ā": "阿", "á": "啊", "ǎ": "矮", "à": "爱",
+  "ē": "俄", "é": "鹅", "ě": "恶", "è": "饿",
+  "ī": "衣", "í": "移", "ǐ": "椅", "ì": "意",
+  "ō": "喔", "ó": "噢", "ǒ": "偶", "ò": "卧",
+  "ū": "乌", "ú": "无", "ǔ": "五", "ù": "物",
+  "ǖ": "迂", "ǘ": "驴", "ǚ": "女", "ǜ": "律",
 
-  // Velar (g, k, h)
-  "gā": "咖啡", "gá": "嘎嘎", "gǎ": "嘎子", "gà": "尴尬",
-  "kā": "咔嚓", "ká": "咖啡", "kǎ": "卡片", "kà": "看书",
-  "hā": "哈哈", "há": "蛤蟆", "hǎ": "哈欠", "hà": "哈尔滨",
-  "kē": "科学", "ké": "咳嗽", "kě": "สามารถ", "kè": "上课",
+  // 4. Exact Syllables (1 Hanzi = 1 Syllables Output)
+  "bā": "八", "bá": "拔", "bǎ": "把", "bà": "爸",
+  "pā": "趴", "pá": "爬", "pǎ": "趴", "pà": "怕",
+  "mā": "妈", "má": "麻", "mǎ": "马", "mà": "骂",
+  "fā": "发", "fá": "罚", "fǎ": "法", "fà": "发",
 
-  // Series J, Q, X
-  "jī": "机场", "jí": "急忙", "jǐ": "几个人", "jì": "记住",
-  "qī": "数字七", "qí": "骑车", "qǐ": "起来", "qì": "汽车",
-  "xī": "西瓜", "xí": "学习", "xǐ": "喜欢", "xì": "关系",
-  "jū": "居住", "jú": "菊花", "jǔ": "举行", "jù": "句子",
-  "qū": "区分", "qú": "渠道", "qǔ": "取得", "qù": "去玩",
-  "xū": "需要", "xú": "徐徐", "xǔ": "许多", "xù": "继续",
+  "dā": "搭", "dá": "答", "dǎ": "打", "dà": "大",
+  "tā": "他", "tá": "踏", "tǎ": "塔", "tà": "踏",
+  "nā": "纳", "ná": "拿", "nǎ": "哪", "nà": "那",
+  "lā": "拉", "lá": "来", "lǎ": "喇", "là": "辣",
+  "lū": "噜", "lú": "炉", "lǔ": "鲁", "lù": "路",
+  "nǚ": "女", "lǘ": "驴", "lǜ": "绿",
 
-  // Series ZH, CH, SH, R (Retroflex)
-  "zhī": "知道", "zhí": "直接", "zhǐ": "纸张", "zhì": "智慧",
-  "chī": "吃饭", "chí": "迟到", "chǐ": "尺子", "chì": "翅膀",
-  "shī": "老师", "shí": "时间", "shǐ": "历史", "shì": "事情",
-  "rī": "日历", "rí": "日头", "rǐ": "日本", "rì": "生日",
-  "chā": "插花", "chá": "绿茶", "chǎ": "碴儿", "chà": "差别",
+  "gā": "咖", "gá": "嘎", "gǎ": "嘎", "gà": "尬",
+  "kā": "咔", "ká": "咖", "kǎ": "卡", "kà": "看",
+  "hā": "哈", "há": "蛤", "hǎ": "哈", "hà": "哈",
+  "kē": "科", "ké": "壳", "kě": "可", "kè": "课",
 
-  // Series Z, C, S (Dental)
-  "zī": "姿势", "zǐ": "自己", "zì": "汉字",
-  "cī": "瑕疵", "cí": "词语", "cǐ": "此人", "cì": "一次",
-  "sī": "思考", "sí": "丝瓜", "sǐ": "死亡", "sì": "数字四",
+  "jī": "鸡", "jí": "急", "jǐ": "几", "jì": "记",
+  "qī": "七", "qí": "骑", "qǐ": "起", "qì": "汽",
+  "xī": "西", "xí": "习", "xǐ": "喜", "xì": "细",
+  "jū": "居", "jú": "菊", "jǔ": "举", "jù": "句",
+  "qū": "区", "qú": "渠", "qǔ": "取", "qù": "去",
+  "xū": "需", "xú": "徐", "xǔ": "许", "xù": "续",
 
-  // Semi-vowels Y, W
-  "yī": "衣服", "yí": "移动", "yǐ": "椅子", "yì": "意思",
-  "wū": "屋子", "wú": "无数", "wǔ": "五个", "wù": "物理",
-  "yū": "迂回", "yú": "小鱼", "yǔ": "下雨", "yù": "玉米",
+  "zhī": "知", "zhí": "直", "zhǐ": "纸", "zhì": "智",
+  "chī": "吃", "chí": "迟", "chǐ": "尺", "chì": "翅",
+  "shī": "师", "shí": "时", "shǐ": "史", "shì": "事",
+  "rī": "日", "rí": "日", "rǐ": "日", "rì": "日",
+  "chā": "插", "chá": "茶", "chǎ": "碴", "chà": "差",
 
-  "bō": "菠萝", "bó": "伯伯", "bǒ": "簸箕", "bò": "薄荷",
-  "pō": "泼水", "pó": "婆婆", "pǒ": "叵测", "pò": "破坏",
-  "mō": "抚摸", "mó": "魔术", "mǒ": "抹布", "mò": "墨水",
-  "fō": "佛法", "fó": "佛祖", "fǒ": "否定", "fò": "佛门",
+  "zī": "资", "zǐ": "子", "zì": "字",
+  "cī": "瑕", "cí": "词", "cǐ": "此", "cì": "次",
+  "sī": "思", "sí": "丝", "sǐ": "死", "sì": "四",
 
-  "māo": "小猫", "máo": "毛笔", "mǎo": "卯时", "mào": "帽子",
-  "gōu": "钩子", "góu": "小狗", "gǒu": "小狗", "gòu": "足够",
+  "yī": "衣", "yí": "移", "yǐ": "椅", "yì": "意",
+  "wū": "屋", "wú": "无", "wǔ": "五", "wù": "物",
+  "yū": "迂", "yú": "鱼", "yǔ": "雨", "yù": "玉",
 
-  "bēizi": "杯子", "xuéshēng": "学生", "xué": "学习", "hē": "喝水",
-  "cài": "饭菜", "jīdàn": "鸡蛋", "kǒu": "人口", "fàn": "吃饭",
-  "èr": "第二", "péngyou": "好朋友", "miànbāo": "面包", "mèimei": "妹妹",
+  "bō": "波", "bó": "伯", "bǒ": "簸", "bò": "播",
+  "pō": "坡", "pó": "婆", "pǒ": "叵", "pò": "破",
+  "mō": "摸", "mó": "摩", "mǒ": "抹", "mò": "墨",
+  "fō": "佛", "fó": "佛", "fǒ": "否", "fò": "佛",
+
+  "māo": "猫", "máo": "毛", "mǎo": "卯", "mào": "帽",
+  "gōu": "钩", "góu": "狗", "gǒu": "狗", "gòu": "够",
+
+  "bēizi": "杯子", "xuéshēng": "学生", "xué": "学", "hē": "喝",
+  "cài": "菜", "jīdàn": "鸡蛋", "kǒu": "口", "fàn": "饭",
+  "èr": "二", "péngyou": "朋友", "miànbāo": "面包", "mèimei": "妹妹",
   "fángjiān": "房间", "báitiān": "白天", "fàndiàn": "饭店", "diànnǎo": "电脑"
 };
 
@@ -251,15 +259,15 @@ export function SubjectL01({ onBack }) {
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
 
-  // Smart Speech Engine
+  // Precision Pinyin Speech Engine
   const speak = (text, customRate = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     window.speechSynthesis.cancel();
-    const paddedTextToSpeak = PINYIN_TO_HANZI_MAP[text] || text;
+    const textToSpeak = PINYIN_TO_HANZI_MAP[text] || text;
     const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.9);
 
-    const utterance = new SpeechSynthesisUtterance(paddedTextToSpeak);
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
     utterance.lang = "zh-CN";
     utterance.rate = rate;
     utterance.pitch = 1.0;
@@ -301,12 +309,10 @@ export function SubjectL01({ onBack }) {
   // Special Pinyin Orthography Rule Handler (e.g., j/q/x + ü -> ju/qu/xu without dots)
   const getConstructedPinyin = (initial, final, toneNum) => {
     let pinyinFinal = final;
-    // J/Q/X/Y + ü rule: remove dots -> ju, qu, xu, yu
     if (["j", "q", "x", "y"].includes(initial) && final === "ü") {
       pinyinFinal = "u";
     }
 
-    // Tone mark overlays
     const toneOverlayMap = {
       a: ["a", "ā", "á", "ǎ", "à"],
       o: ["o", "ō", "ó", "ǒ", "ò"],
@@ -520,7 +526,7 @@ export function SubjectL01({ onBack }) {
                 ส่วนที่ 1: เครื่องผสมพยางค์ภาษาจีน (Syllable Constructor - 23 พยัญชนะ)
               </h3>
               <p className="text-xs text-slate-400">
-                เลือกพยัญชนะต้นจาก 23 ตัว (แบ่งตามกลุ่มฐานเสียง) + สระหลัก เพื่อผสมพยางค์เสมือนจริง
+                เลือกพยัญชนะต้นจาก 23 ตัว (คลิกฟังเสียงพยัญชนะแต่ละตัวได้เป๊ะ 100%) + สระ + วรรณยุกต์
               </p>
             </div>
           </div>
@@ -535,7 +541,7 @@ export function SubjectL01({ onBack }) {
                 ⚠️ AI เสี่ยวอวี่ แจ้งเตือนด่วน:
               </span>
               <p className="leading-relaxed">
-                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ จิ้มเลือกพยัญชนะต้นครบ 23 ตัว + สระหลัก + วรรณยุกต์ เพื่อทดลองฟังเสียงที่สมบูรณ์กันนะคะ!"
+                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ จิ้มเลือกพยัญชนะต้นครบ 23 ตัว (กดฟังเสียงได้ทีละตัว) + สระ + วรรณยุกต์ เพื่อทดลองฟังเสียงที่สมบูรณ์กันนะคะ!"
               </p>
             </div>
           </div>
@@ -563,7 +569,7 @@ export function SubjectL01({ onBack }) {
             {/* Categorized 23 Initials Grid Selector */}
             <div className="space-y-4 pt-2">
               <label className="text-xs font-bold text-red-400 block border-b border-slate-800 pb-1">
-                1. เลือกพยัญชนะต้น (23 Initials Categorized by Sound Basis):
+                1. เลือกพยัญชนะต้น (23 Initials Categorized by Sound Basis - คลิกเลือกและฟังเสียงจีนเป๊ะ):
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {INITIALS_GROUPS.map((group, idx) => (
@@ -574,14 +580,18 @@ export function SubjectL01({ onBack }) {
                         <button
                           key={init}
                           type="button"
-                          onClick={() => setSelectedInitial(init)}
-                          className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all ${
+                          onClick={() => {
+                            setSelectedInitial(init);
+                            speak(init); // Reads Chinese phonetic initial (e.g., b -> 玻 bō, j -> 鸡 jī)
+                          }}
+                          className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
                             selectedInitial === init
                               ? "bg-red-600 border-red-400 text-white shadow-md font-extrabold scale-105"
                               : "bg-slate-950 border-slate-800 text-slate-300 hover:border-red-500/40"
                           }`}
                         >
-                          {init}
+                          <span>{init}</span>
+                          <Volume2 className="h-3 w-3 text-amber-400 opacity-70" />
                         </button>
                       ))}
                     </div>
@@ -592,21 +602,25 @@ export function SubjectL01({ onBack }) {
               {/* Finals Grid Selector */}
               <div className="space-y-2 pt-2">
                 <label className="text-xs font-bold text-amber-400 block border-b border-slate-800 pb-1">
-                  2. เลือกสระ (Finals):
+                  2. เลือกสระ (Finals - คลิกเลือกและฟังเสียงสระจีน):
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {FINALS_LIST.map((fin) => (
                     <button
                       key={fin}
                       type="button"
-                      onClick={() => setSelectedFinal(fin)}
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all ${
+                      onClick={() => {
+                        setSelectedFinal(fin);
+                        speak(fin); // Reads Chinese phonetic vowel
+                      }}
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
                         selectedFinal === fin
                           ? "bg-amber-600 border-amber-400 text-black font-black shadow-md scale-105"
                           : "bg-slate-950 border-slate-800 text-slate-300 hover:border-amber-500/40"
                       }`}
                     >
-                      {fin}
+                      <span>{fin}</span>
+                      <Volume2 className="h-3 w-3 text-slate-400 opacity-70" />
                     </button>
                   ))}
                 </div>
