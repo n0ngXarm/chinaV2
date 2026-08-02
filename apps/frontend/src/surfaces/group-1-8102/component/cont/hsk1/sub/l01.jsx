@@ -918,62 +918,9 @@ export function SubjectL01({ onBack }) {
         </section>
       </div>
 
-      {/* ====================================================================
-          ▶️ FLOATING AUTO-PLAY DOCK (Inspired by Group 3 Playback Dock)
-          ==================================================================== */}
-      <div className="fixed bottom-4 inset-x-2 sm:inset-x-auto sm:right-6 sm:w-96 z-50 rounded-2xl bg-slate-950/95 border border-amber-500/40 p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.8)] backdrop-blur-xl flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-            <span className="text-xs font-black text-amber-300 uppercase tracking-wider">Lesson Reader Dock</span>
-          </div>
-          <span className="text-[10px] font-bold text-slate-400">
-            {autoPlayIndex >= 0 ? `${autoPlayIndex + 1} / ${filteredPhrases.length}` : "Ready"}
-          </span>
-        </div>
-
-        {/* Progress Bar */}
-        <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-          <div
-            className="h-full bg-gradient-to-r from-red-500 to-amber-400 transition-all duration-300"
-            style={{ width: `${autoPlayIndex >= 0 ? ((autoPlayIndex + 1) / filteredPhrases.length) * 100 : 0}%` }}
-          />
-        </div>
-
-        {/* Current Playing Phrase Text */}
-        <div className="text-center py-0.5 truncate">
-          {autoPlayIndex >= 0 ? (
-            <span className="text-sm font-black text-white animate-pulse">
-              {filteredPhrases[autoPlayIndex]?.zh} <span className="text-xs font-normal text-amber-300">({filteredPhrases[autoPlayIndex]?.pinyin})</span>
-            </span>
-          ) : (
-            <span className="text-xs text-slate-400 italic">กด ▶️ เพื่อเล่นเสียง 20 ประโยคต่อเนื่องอัตโนมัติ</span>
-          )}
-        </div>
-
-        {/* Transport Controls */}
-        <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 gap-1.5">
-          <button type="button" onClick={handlePrevAuto} disabled={!autoPlayActive || autoPlayIndex <= 0} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800" title="ประโยคก่อนหน้า">
-            <SkipPrev className="h-4 w-4" />
-          </button>
-
-          <button type="button" onClick={toggleAutoPlay} className={`flex-1 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all ${autoPlayActive ? "bg-amber-500 text-black ring-2 ring-amber-400" : "bg-red-600 text-white hover:bg-red-500"}`}>
-            {autoPlayActive ? <><Pause className="h-4 w-4" /> พัก</> : <><Play className="h-4 w-4" /> เล่นอัตโนมัติ</>}
-          </button>
-
-          <button type="button" onClick={stopSpeech} className="px-3 py-2 rounded-xl bg-red-950 text-red-300 hover:bg-red-600 hover:text-white border border-red-500/40 text-xs font-bold flex items-center gap-1 transition-colors" title="หยุดเสียงทั้งหมด">
-            <Square className="h-3.5 w-3.5" /> หยุด
-          </button>
-
-          <button type="button" onClick={handleNextAuto} disabled={!autoPlayActive || autoPlayIndex >= filteredPhrases.length - 1} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800" title="ประโยคถัดไป">
-            <SkipNext className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-
       {/* Floating Stop Speech Pill (Visible whenever any speech is playing) */}
       {activeSpeechText && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 animate-bounce">
+        <div className="fixed bottom-6 right-4 sm:right-6 z-50 animate-bounce">
           <button
             type="button"
             onClick={stopSpeech}
