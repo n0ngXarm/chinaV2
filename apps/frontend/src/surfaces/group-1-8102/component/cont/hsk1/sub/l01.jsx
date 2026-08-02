@@ -108,50 +108,127 @@ const playErrorSound = () => {
 };
 
 // ====================================================================
-// GLOBAL HANZI MAP FOR PERFECT PINYIN TONE INFLECTION IN BROWSER TTS
+// CONTEXT WORD PADDING MAP (CONTEXT PADDING FOR PERFECT NATURAL TONES)
 // ====================================================================
 const PINYIN_TO_HANZI_MAP = {
-  // Single Tones
-  "ā": "阿", "á": "啊", "ǎ": "矮", "à": "爱",
-  "ē": "俄", "é": "鹅", "ě": "恶", "è": "饿",
-  "ī": "衣", "í": "移", "ǐ": "椅", "ì": "意",
-  "ō": "喔", "ó": "噢", "ǒ": "偶", "ò": "卧",
-  "ū": "乌", "ú": "无", "ǔ": "五", "ù": "物",
+  // Single Tones with Context Word Padding (Forces Browser TTS Pitch Contour 55, 35, 214, 51)
+  "ā": "阿拉伯",
+  "á": "什么",
+  "ǎ": "苹果",
+  "à": "再见",
+  "ē": "俄罗斯",
+  "é": "白鹅",
+  "ě": "恶心",
+  "è": "饥饿",
+  "ī": "衣服",
+  "í": "移动",
+  "ǐ": "椅子",
+  "ì": "意思",
+  "ō": "喔哦",
+  "ó": "噢耶",
+  "ǒ": "偶然",
+  "ò": "卧铺",
+  "ū": "乌鸦",
+  "ú": "无数",
+  "ǔ": "五个",
+  "ù": "物理",
 
-  // Syllables Table & Builder
-  "bā": "八", "bá": "拔", "bǎ": "把", "bà": "爸",
-  "pā": "趴", "pá": "爬", "pǎ": "趴", "pà": "怕",
-  "mā": "妈", "má": "麻", "mǎ": "马", "mà": "骂",
-  "fā": "发", "fá": "罚", "fǎ": "法", "fà": "发",
-  "dā": "搭", "dá": "答", "dǎ": "打", "dà": "大",
-  "tā": "他", "tá": "踏", "tǎ": "塔", "tà": "踏",
-  "nā": "纳", "ná": "拿", "nǎ": "哪", "nà": "那",
-  "lā": "拉", "lá": "来", "lǎ": "喇", "là": "辣",
-  "gā": "咖", "gá": "嘎", "gǎ": "嘎", "gà": "尬",
-  "kā": "咔", "ká": "咖", "kǎ": "卡", "kà": "咖",
-  "hā": "哈", "há": "蛤", "hǎ": "哈", "hà": "哈",
+  // Syllables Builder & Table with Context Word Padding
+  "bā": "数字八",
+  "bá": "拔牙",
+  "bǎ": "一把",
+  "bà": "爸爸",
+  "pā": "趴下",
+  "pá": "爬山",
+  "pǎ": "趴趴",
+  "pà": "害怕",
+  "mā": "妈妈",
+  "má": "芝麻",
+  "mǎ": "小马",
+  "mà": "骂人",
+  "fā": "发现",
+  "fá": "罚款",
+  "fǎ": "法律",
+  "fà": "头发",
+  "dā": "搭积木",
+  "dá": "回答",
+  "dǎ": "打球",
+  "dà": "大小",
+  "tā": "他们",
+  "tá": "塌陷",
+  "tǎ": "宝塔",
+  "tà": "踏步",
+  "nā": "纳凉",
+  "ná": "拿走",
+  "nǎ": "哪里",
+  "nà": "那个",
+  "lā": "拉手",
+  "lá": "来吧",
+  "lǎ": "喇叭",
+  "là": "辣椒",
+  "gā": "咖啡",
+  "gá": "嘎嘎",
+  "gǎ": "嘎子",
+  "gà": "尴尬",
+  "kā": "咔嚓",
+  "ká": "咖啡",
+  "kǎ": "卡片",
+  "kà": "看书",
+  "hā": "哈哈",
+  "há": "蛤蟆",
+  "hǎ": "哈欠",
+  "hà": "哈尔滨",
 
-  "bō": "波", "bó": "伯", "bǒ": "簸", "bò": "播",
-  "pō": "坡", "pó": "婆", "pǒ": "叵", "pò": "破",
-  "mō": "摸", "mó": "摩", "mǒ": "抹", "mò": "墨",
-  "fō": "佛", "fó": "佛", "fǒ": "否", "fò": "佛",
+  "bō": "菠萝",
+  "bó": "伯伯",
+  "bǒ": "簸箕",
+  "bò": "薄荷",
+  "pō": "泼水",
+  "pó": "婆婆",
+  "pǒ": "叵测",
+  "pò": "破坏",
+  "mō": "抚摸",
+  "mó": "魔术",
+  "mǒ": "抹布",
+  "mò": "墨水",
+  "fō": "佛法",
+  "fó": "佛祖",
+  "fǒ": "否定",
+  "fò": "佛门",
 
-  "kē": "科", "ké": "壳", "kě": "可", "kè": "课",
-  "chā": "插", "chá": "茶", "chǎ": "碴", "chà": "差",
-  "māo": "猫", "máo": "毛", "mǎo": "卯", "mào": "帽",
-  "gōu": "钩", "góu": "狗", "gǒu": "狗", "gòu": "够",
-  "bēizi": "杯子", "xuéshēng": "学生", "xué": "学", "hē": "喝",
-  "cài": "菜", "jīdàn": "鸡蛋", "kǒu": "口", "fàn": "饭",
-  "èr": "二", "péngyou": "朋友", "miànbāo": "面包", "mèimei": "妹妹",
-  "fángjiān": "房间", "báitiān": "白天", "fàndiàn": "饭店", "diànnǎo": "电脑",
+  "kē": "科学",
+  "ké": "咳嗽",
+  "kě": "可以",
+  "kè": "上课",
+  "chā": "插花",
+  "chá": "绿茶",
+  "chǎ": "碴儿",
+  "chà": "差别",
+  "māo": "小猫",
+  "máo": "毛笔",
+  "mǎo": "卯时",
+  "mào": "帽子",
+  "gōu": "钩子",
+  "góu": "小狗",
+  "gǒu": "小狗",
+  "gòu": "足够",
 
-  // Playground Audio Questions
-  "bā": "八",
-  "máo": "毛",
-  "gǒu": "狗",
-  "chá": "茶",
-  "xué": "学",
-  "tā": "他"
+  "bēizi": "杯子",
+  "xuéshēng": "学生",
+  "xué": "学习",
+  "hē": "喝水",
+  "cài": "饭菜",
+  "jīdàn": "鸡蛋",
+  "kǒu": "人口",
+  "fàn": "吃饭",
+  "èr": "第二",
+  "péngyou": "好朋友",
+  "miànbāo": "面包",
+  "mèimei": "妹妹",
+  "fángjiān": "房间",
+  "báitiān": "白天",
+  "fàndiàn": "饭店",
+  "diànnǎo": "电脑"
 };
 
 // 5 Main Generated Vocabulary Data
@@ -213,20 +290,20 @@ export function SubjectL01({ onBack }) {
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal"); // 'slow' (0.65x) or 'normal' (1.0x)
 
-  // Hanzi-Powered Speech Engine (Converts Pinyin to exact Hanzi for 100% accurate Chinese Tone Pitch Inflection)
+  // Smart Context-Padded Speech Engine
   const speak = (text, customRate = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     // 1. Cancel previous ongoing speeches to avoid audio overlap
     window.speechSynthesis.cancel();
 
-    // 2. Convert Pinyin string to Chinese Hanzi via Mapping Table (Force browser to speak natural tones)
-    const hanziToSpeak = PINYIN_TO_HANZI_MAP[text] || text;
+    // 2. Apply Context Word Padding Strategy: Convert Pinyin / Single Hanzi to compound word context
+    const paddedTextToSpeak = PINYIN_TO_HANZI_MAP[text] || text;
 
     // 3. Determine Speech Rate
     const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.9);
 
-    const utterance = new SpeechSynthesisUtterance(hanziToSpeak);
+    const utterance = new SpeechSynthesisUtterance(paddedTextToSpeak);
     utterance.lang = "zh-CN";
     utterance.rate = rate;
     utterance.pitch = 1.0;
