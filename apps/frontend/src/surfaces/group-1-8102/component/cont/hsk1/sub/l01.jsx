@@ -204,7 +204,7 @@ export function SubjectL01({ onBack }) {
     utterance.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
-    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang) && (v.name.includes("Female") || v.name.includes("Xiaoxiao") || v.name.includes("Yaoyao") || true));
+    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
     if (chineseVoice) {
       utterance.voice = chineseVoice;
     }
@@ -217,56 +217,35 @@ export function SubjectL01({ onBack }) {
   };
 
   // ====================================================================
-  // BILINGUAL CUTE FEMALE WELCOME VOICE QUEUE FUNCTION (THAI FEMALE -> CHINESE FEMALE)
+  // PURE CHINESE WELCOME SPEECH FUNCTION (NATIVE CHINESE VOICE ONLY)
   // ====================================================================
   const playWelcomeVoice = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     window.speechSynthesis.cancel();
 
-    const voices = window.speechSynthesis.getVoices();
-    
-    // Filter specifically for Cute Female Thai Voice (or apply higher pitch for sweet female voice)
-    const thaiVoice = voices.find((v) => 
-      /^th[-_]/i.test(v.lang) && (v.name.includes("Kanya") || v.name.includes("Pattara") || v.name.includes("Female") || v.name.includes("Premwadee") || v.name.includes("Google") || v.name.includes("Natural"))
-    ) || voices.find((v) => /^th[-_]/i.test(v.lang));
+    const chineseMessage = "你好！欢迎来到智能中文课堂！让我们开始学习吧！";
+    const rate = voicePaceMode === "slow" ? 0.65 : 0.88;
 
-    // Filter Chinese Female Voice
+    const utterance = new SpeechSynthesisUtterance(chineseMessage);
+    utterance.lang = "zh-CN";
+    utterance.rate = rate;
+    utterance.pitch = 1.05; // Slightly lively cute pitch
+
+    const voices = window.speechSynthesis.getVoices();
     const chineseVoice = voices.find((v) => 
       /^zh[-_]/i.test(v.lang) && (v.name.includes("Xiaoxiao") || v.name.includes("Yaoyao") || v.name.includes("Female") || v.name.includes("Google"))
     ) || voices.find((v) => /^zh[-_]/i.test(v.lang));
 
-    const thaiMessage = "สวัสดีค่ะ ยินดีต้อนรับเข้าสู่บทเรียนไซเบอร์คลาสรูมกับเสี่ยวอวี่นะคะ มาร่วมสนุกกับการเรียนภาษาจีนกันเลยค่ะ!";
-    const chineseMessage = "欢迎来到智能中文课堂！让我们开始学习吧！";
+    if (chineseVoice) {
+      utterance.voice = chineseVoice;
+    }
 
-    const rate = voicePaceMode === "slow" ? 0.65 : 0.9;
+    utterance.onstart = () => setActiveSpeechText(chineseMessage);
+    utterance.onend = () => setActiveSpeechText(null);
+    utterance.onerror = () => setActiveSpeechText(null);
 
-    // Queue 1: Thai Female Speech (Pitch=1.35 creates cute sweet female voice!)
-    const utteranceTh = new SpeechSynthesisUtterance(thaiMessage);
-    utteranceTh.lang = "th-TH";
-    utteranceTh.rate = 0.95;
-    utteranceTh.pitch = 1.35; // Cute higher female pitch inflection!
-    if (thaiVoice) utteranceTh.voice = thaiVoice;
-
-    // Queue 2: Chinese Female Speech (Pitch=1.20 for cute sweet female Chinese voice!)
-    const utteranceZh = new SpeechSynthesisUtterance(chineseMessage);
-    utteranceZh.lang = "zh-CN";
-    utteranceZh.rate = rate;
-    utteranceZh.pitch = 1.20;
-    if (chineseVoice) utteranceZh.voice = chineseVoice;
-
-    utteranceTh.onstart = () => setActiveSpeechText(thaiMessage);
-    utteranceTh.onerror = () => setActiveSpeechText(null);
-
-    utteranceTh.onend = () => {
-      setActiveSpeechText(chineseMessage);
-      window.speechSynthesis.speak(utteranceZh);
-    };
-
-    utteranceZh.onend = () => setActiveSpeechText(null);
-    utteranceZh.onerror = () => setActiveSpeechText(null);
-
-    window.speechSynthesis.speak(utteranceTh);
+    window.speechSynthesis.speak(utterance);
   };
 
   useEffect(() => {
@@ -419,11 +398,11 @@ export function SubjectL01({ onBack }) {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-6 relative z-10 pt-2">
-          {/* Interactive AI Xiaoyu Avatar (Click Image Directly to Play Sound!) */}
+          {/* Interactive AI Xiaoyu Avatar (Click Image Directly to Play Chinese Welcome Voice!) */}
           <div
             className="relative group cursor-pointer"
             onClick={playWelcomeVoice}
-            title="คลิกที่เสี่ยวอวี่เพื่อฟังเสียงต้อนรับน่ารักๆ 2 ภาษา!"
+            title="คลิกที่เสี่ยวอวี่เพื่อฟังเสียงต้อนรับภาษาจีน!"
           >
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-red-500 via-amber-400 to-red-500 opacity-75 blur group-hover:opacity-100 transition duration-500 animate-pulse" />
             <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 border-2 border-amber-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-300">
@@ -469,7 +448,7 @@ export function SubjectL01({ onBack }) {
               AI Xiǎoyǔ, nǐ hǎo! (สวัสดี! ฉันคือ AI เสี่ยวอวี่ ผู้ช่วยการเรียนรู้ภาษาจีนของคุณ)
             </p>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-              (💡 <em>คลิกที่รูปน้องเสี่ยวอวี่ด้านซ้ายเพื่อฟังเสียงต้อนรับน่ารักๆ 2 ภาษาได้เลยค่ะ!</em>)
+              (💡 <em>คลิกที่รูปน้องเสี่ยวอวี่ด้านซ้ายเพื่อฟังเสียงต้อนรับภาษาจีนได้เลยค่ะ!</em>)
             </p>
           </div>
         </div>
