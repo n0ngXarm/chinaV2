@@ -1847,8 +1847,7 @@
 .g3-reader {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
-  height: calc(100svh - 91px);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .g3-reader-rail {
@@ -1934,8 +1933,6 @@
 
 .g3-reading-stage {
   min-width: 0;
-  height: 100%;
-  overflow-y: auto;
   padding: clamp(2rem, 5vw, 4.5rem) clamp(1.2rem, 5vw, 5.5rem) 7rem;
 }
 
@@ -4417,8 +4414,8 @@
 /* full-screen fit: whole lesson fits the stage, no scroll (desktop) */
 @media (min-width: 701px) {
   .g3-reading-stage {
-    overflow-y: hidden;
-    padding: 1.2rem 2rem 0.65rem;
+    overflow-y: visible;
+    padding: clamp(1.4rem, 3.5vw, 3rem) clamp(1.2rem, 4vw, 4.5rem) 6.5rem;
   }
   .g3-stage-heading {
     gap: 1.5rem;
