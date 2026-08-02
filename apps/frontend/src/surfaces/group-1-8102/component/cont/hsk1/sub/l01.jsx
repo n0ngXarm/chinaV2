@@ -12,14 +12,44 @@ import {
 } from "../../../ui/icon/index.jsx";
 
 import {
+  HAS_IMAGE,
   LESSON_OBJECTIVES,
   CULTURE_TIPS,
-  VOCAB_GROUPS,
-  TONE_QUIZ,
-  GRAMMAR_QUIZ,
+  ESSENTIAL_20_PHRASES,
+  MAIN_20_VOCAB,
   CHAT_SCENARIOS,
-  DIALOGUE_MATCH
+  INITIALS_DATA,
+  FINALS_DATA,
+  TONE_DRILL,
+  TRANSLATION_QUIZ,
+  DIALOGUE_MATCH,
+  SHUFFLED_ANSWERS
 } from "./data/l01Data.js";
+
+// Inline Custom Icons
+function Sliders({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+    </svg>
+  );
+}
+
+function Gamepad2({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 5M9 5m6 0a3 3 0 013 3v8a3 3 0 01-3 3H9a3 3 0 01-3-3V8a3 3 0 013-3h6zM6 11h4m-2-2v4m7-2h.01M17 13h.01" />
+    </svg>
+  );
+}
+
+function Zap({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+    </svg>
+  );
+}
 
 function Square({ className = "h-4 w-4" }) {
   return (
@@ -29,18 +59,16 @@ function Square({ className = "h-4 w-4" }) {
   );
 }
 
-function Settings({ className = "h-4 w-4" }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-    </svg>
-  );
-}
+const getAssetPath = (filename) => {
+  try {
+    return new URL(`../../../../doc/HSK1/lesson-01/assets/vocabulary/${filename}`, import.meta.url).href;
+  } catch (e) {
+    return `/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/${filename}`;
+  }
+};
+const AI_XIAOYU_FALLBACK = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80";
 
-const AI_XIAOYU_AVATAR = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80";
-
-// Sound Effects Engine
+// Web Audio API Sound Effects
 const playSuccessSound = () => {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -67,7 +95,7 @@ const playErrorSound = () => {
 };
 
 export function SubjectL01({ onBack }) {
-  // TTS Engine States
+  // Speech Engine States
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
   const [voiceStatus, setVoiceStatus] = useState("loading");
@@ -75,34 +103,20 @@ export function SubjectL01({ onBack }) {
   const femaleChineseVoiceRef = useRef(null);
   const maleChineseVoiceRef = useRef(null);
 
-  // Settings Dropdown & Display Toggles
-  const [showSettings, setShowSettings] = useState(false);
+  // UI Control & Display Toggles
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [showPinyin, setShowPinyin] = useState(true);
   const [showThai, setShowThai] = useState(true);
   const [showEnglish, setShowEnglish] = useState(false);
+  const [lowDataMode, setLowDataMode] = useState(false);
 
-  // Game-Feel States: Current Micro-Step (1..5), Streak Counter, Mascot Instant Reaction
-  const [currentStep, setCurrentStep] = useState(1);
-  const [streak, setStreak] = useState(0);
-  const [mascotFeedback, setMascotFeedback] = useState(null);
+  // Active Section Stepper
+  const [activeSection, setActiveSection] = useState("phrases");
 
-  // Scenario State
-  const [activeScenarioId, setActiveScenarioId] = useState("intro");
+  // Chat Scenarios State
+  const [activeChatScenarioId, setActiveChatScenarioId] = useState("intro");
 
-  // Step 1: Tone Quiz Ans
-  const [toneAns, setToneAns] = useState({});
-
-  // Step 2: Vocab Quizzes Ans (by Group)
-  const [vocabAns, setVocabAns] = useState({});
-
-  // Step 3: Grammar Quiz Ans
-  const [grammarAns, setGrammarAns] = useState({});
-
-  // Step 4: Dialogue Match Ans
-  const [selDlgQ, setSelDlgQ] = useState(null);
-  const [dlgAns, setDlgAns] = useState({});
-
-  // TTS Voice Resolver
+  // Voice Resolution Engine with Dual Speaker Profile Matching
   const resolveChineseVoice = useCallback(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) { setVoiceStatus("unavailable"); return; }
     const voices = window.speechSynthesis.getVoices();
@@ -136,7 +150,7 @@ export function SubjectL01({ onBack }) {
     return () => { synth.removeEventListener("voiceschanged", resolveChineseVoice); clearTimeout(t); };
   }, [resolveChineseVoice]);
 
-  const speak = useCallback((chineseText, customRate = null) => {
+  const speak = useCallback((chineseText, customRate = null, onEndCallback = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     if (!chineseVoiceRef.current) {
       setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน");
@@ -151,12 +165,19 @@ export function SubjectL01({ onBack }) {
     u.rate = rate;
     u.pitch = 1.15;
     u.onstart = () => setActiveSpeechText(chineseText);
-    u.onend = () => setActiveSpeechText(null);
-    u.onerror = () => setActiveSpeechText(null);
+    u.onend = () => {
+      setActiveSpeechText(null);
+      if (onEndCallback) onEndCallback();
+    };
+    u.onerror = () => {
+      setActiveSpeechText(null);
+      if (onEndCallback) onEndCallback();
+    };
     window.speechSynthesis.speak(u);
   }, [voicePaceMode]);
 
-  const speakAs = useCallback((chineseText, isAI = true) => {
+  // Distinct Speaker Voice Engine (AI Xiaoyu vs User)
+  const speakAs = useCallback((chineseText, isAI = true, customRate = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     if (!chineseVoiceRef.current) {
       setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน");
@@ -164,15 +185,15 @@ export function SubjectL01({ onBack }) {
       return;
     }
     window.speechSynthesis.cancel();
-    const rate = voicePaceMode === "slow" ? 0.65 : 0.88;
+    const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
     const u = new SpeechSynthesisUtterance(chineseText);
 
     if (isAI) {
       u.voice = femaleChineseVoiceRef.current || chineseVoiceRef.current;
-      u.pitch = 1.22; // Cute female pitch
+      u.pitch = 1.22; // Cute female pitch (Miku style)
     } else {
       u.voice = maleChineseVoiceRef.current || chineseVoiceRef.current;
-      u.pitch = 0.86; // Deeper pitch for User
+      u.pitch = 0.86; // Distinct deeper pitch for User/Speaker A
     }
 
     u.lang = u.voice.lang;
@@ -185,35 +206,14 @@ export function SubjectL01({ onBack }) {
 
   const playWelcomeVoice = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2000); return; }
+    if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2500); return; }
     window.speechSynthesis.cancel();
-    const msg = "你好！我是AI小语，欢迎和我一起玩游戏学中文！";
+    const msg = "你好！我是AI小语，欢迎来到智能中文课堂！让我们开始学习吧！";
     const u = new SpeechSynthesisUtterance(msg);
     u.voice = femaleChineseVoiceRef.current || chineseVoiceRef.current;
     u.lang = u.voice.lang; u.rate = voicePaceMode === "slow" ? 0.65 : 0.88; u.pitch = 1.20;
     u.onstart = () => setActiveSpeechText(msg); u.onend = () => setActiveSpeechText(null); u.onerror = () => setActiveSpeechText(null);
     window.speechSynthesis.speak(u);
-  };
-
-  const speakDialogue = (messages) => {
-    if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2000); return; }
-    window.speechSynthesis.cancel();
-
-    let i = 0;
-    const speakNextLine = () => {
-      if (i >= messages.length) { setActiveSpeechText(null); return; }
-      const line = messages[i++];
-      const u = new SpeechSynthesisUtterance(line.zh);
-      u.voice = line.isAI ? (femaleChineseVoiceRef.current || chineseVoiceRef.current) : (maleChineseVoiceRef.current || chineseVoiceRef.current);
-      u.pitch = line.isAI ? 1.22 : 0.86;
-      u.lang = u.voice.lang;
-      u.rate = voicePaceMode === "slow" ? 0.65 : 0.85;
-      u.onstart = () => setActiveSpeechText(line.zh);
-      u.onend = () => setTimeout(speakNextLine, 350);
-      u.onerror = () => setTimeout(speakNextLine, 350);
-      window.speechSynthesis.speak(u);
-    };
-    speakNextLine();
   };
 
   const stopSpeech = useCallback(() => {
@@ -223,544 +223,723 @@ export function SubjectL01({ onBack }) {
     setActiveSpeechText(null);
   }, []);
 
-  // Mascot Answer Feedback
-  const handleAnswerResult = (isCorrect) => {
-    if (isCorrect) {
-      playSuccessSound();
-      setStreak(s => s + 1);
-      setMascotFeedback({ isCorrect: true, text: "เก่งมาก! 🎉" });
-    } else {
-      playErrorSound();
-      setStreak(0);
-      setMascotFeedback({ isCorrect: false, text: "ใกล้แล้ว ลองใหม่! 💪" });
-    }
-    setTimeout(() => setMascotFeedback(null), 2200);
+  // Speak dialogue scenario messages in sequence with distinct speaker voices!
+  const speakDialogue = (messages) => {
+    if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2000); return; }
+    window.speechSynthesis.cancel();
+
+    let i = 0;
+    const speakNextLine = () => {
+      if (i >= messages.length) {
+        setActiveSpeechText(null);
+        return;
+      }
+      const line = messages[i];
+      i++;
+      const u = new SpeechSynthesisUtterance(line.zh);
+      if (line.isAI) {
+        u.voice = femaleChineseVoiceRef.current || chineseVoiceRef.current;
+        u.pitch = 1.22;
+      } else {
+        u.voice = maleChineseVoiceRef.current || chineseVoiceRef.current;
+        u.pitch = 0.86;
+      }
+      u.lang = u.voice.lang;
+      u.rate = voicePaceMode === "slow" ? 0.65 : 0.85;
+      u.onstart = () => setActiveSpeechText(line.zh);
+      u.onend = () => setTimeout(speakNextLine, 350);
+      u.onerror = () => setTimeout(speakNextLine, 350);
+      window.speechSynthesis.speak(u);
+    };
+
+    speakNextLine();
   };
+
+  // Image error handling & AI avatar
+  const [imgErrors, setImgErrors] = useState({});
+  const handleImageError = (id) => setImgErrors(prev => ({ ...prev, [id]: true }));
+  const [aiImgError, setAiImgError] = useState(false);
+  const aiAvatarSrc = aiImgError ? AI_XIAOYU_FALLBACK : getAssetPath("ai_xiaoyu.png");
+
+  // Learning States
+  const [audioSpeed, setAudioSpeed] = useState(0.85);
+  const filteredPhrases = ESSENTIAL_20_PHRASES.filter(p => selectedCategory === "all" || p.category === selectedCategory);
+
+  // Phase 2: Game States
+  const [g1Ans, setG1Ans] = useState({});
+  const g1Q = [
+    { id:1, target:"bā", audio:"八", opts:["bā","pá","mǎ","fà"] },
+    { id:2, target:"máo", audio:"毛", opts:["mā","máo","mǎo","mào"] },
+    { id:3, target:"gǒu", audio:"狗", opts:["gōu","góu","gǒu","gòu"] },
+    { id:4, target:"chá", audio:"茶", opts:["chā","chá","chǎ","chà"] },
+    { id:5, target:"xué", audio:"学", opts:["xiē","xué","xǔe","xuè"] }
+  ];
+  const [g2Ans, setG2Ans] = useState({});
+  const g2Q = [
+    { id:1, audio:"八", fin:"ā", tgt:"b", opts:["b","p","m","f"] },
+    { id:2, audio:"他", fin:"ā", tgt:"t", opts:["d","t","n","l"] },
+    { id:3, audio:"狗", fin:"ǒu", tgt:"g", opts:["g","k","h","j"] },
+    { id:4, audio:"茶", fin:"á", tgt:"ch", opts:["zh","ch","sh","r"] },
+    { id:5, audio:"喝", fin:"ē", tgt:"h", opts:["g","k","h","f"] }
+  ];
+  const [selMatch, setSelMatch] = useState(null);
+  const [g3Match, setG3Match] = useState({});
+  const MATCH_5 = MAIN_20_VOCAB.filter(v => HAS_IMAGE.includes(v.id));
+
+  // Exercises
+  const [toneDone, setToneDone] = useState({});
+  const [transAns, setTransAns] = useState({});
+  const [selDlgQ, setSelDlgQ] = useState(null);
+  const [dlgMatch, setDlgMatch] = useState({});
 
   // Scoring
-  const toneScore = TONE_QUIZ.filter(q => toneAns[q.id] === q.target).length;
-  const vocabScore = Object.keys(vocabAns).filter(k => vocabAns[k].isCorrect).length;
-  const grammarScore = GRAMMAR_QUIZ.filter(q => grammarAns[q.id] === q.answer).length;
-  const dlgScore = DIALOGUE_MATCH.filter(q => dlgAns[q.id] === q.a).length;
-  const totalScore = toneScore + vocabScore + grammarScore + dlgScore;
-  const maxScore = 20;
+  const g1Score = g1Q.filter(q => g1Ans[q.id] === q.target).length;
+  const g2Score = g2Q.filter(q => g2Ans[q.id] === q.tgt).length;
+  const g3Score = Object.keys(g3Match).filter(k => g3Match[k] === k).length;
+  const toneScore = Object.values(toneDone).filter(Boolean).length;
+  const transScore = TRANSLATION_QUIZ.filter(q => transAns[q.id] === q.answer).length;
+  const dlgScore = DIALOGUE_MATCH.filter(q => dlgMatch[q.id] === q.a).length;
+  const totalScore = g1Score + g2Score + g3Score + toneScore + transScore + dlgScore;
+  const maxScore = 30;
 
   const resetAll = () => {
-    setToneAns({}); setVocabAns({}); setGrammarAns({}); setDlgAns({});
-    setStreak(0); setCurrentStep(1); setMascotFeedback(null);
+    setG1Ans({}); setG2Ans({}); setG3Match({}); setSelMatch(null);
+    setToneDone({}); setTransAns({}); setSelDlgQ(null); setDlgMatch({});
   };
 
-  return (
-    <div className="space-y-6 max-w-4xl mx-auto pb-32 px-3 sm:px-6 text-slate-100 font-sans">
-      
-      {/* ========== COMPACT TOP BAR (Streak + Progress Dots + Dropdown Settings) ========== */}
-      <header className="flex items-center justify-between bg-slate-950/90 p-3 rounded-2xl border border-red-500/30 backdrop-blur-xl shadow-lg relative">
-        <div className="flex items-center gap-3">
-          {onBack && (
-            <button type="button" onClick={onBack} className="p-2 rounded-xl bg-slate-900 text-amber-300 hover:bg-red-600 hover:text-white transition-all border border-slate-800">
-              <ArrowLeft className="h-4 w-4" />
-            </button>
+  const scrollToSection = (id) => {
+    setActiveSection(id);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  // Vocab card renderer
+  const VocabCard = ({ item }) => {
+    const hasFile = item.file && HAS_IMAGE.includes(item.id);
+    const hasErr = imgErrors[item.id];
+    return (
+      <div className="rounded-2xl border border-slate-800 bg-slate-950/80 hover:border-red-500/50 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] transition-all p-3.5 flex flex-col justify-between space-y-2 group">
+        <div>
+          {hasFile && !hasErr ? (
+            <div className="w-full aspect-square rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative mb-2">
+              <img src={getAssetPath(item.file)} alt={item.word} onError={() => handleImageError(item.id)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <button type="button" onClick={(e) => { e.stopPropagation(); speak(item.word); }} className="absolute top-1.5 right-1.5 p-1.5 rounded-xl bg-slate-950/90 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 shadow-md" title="ฟังเสียง">
+                <Volume2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : (
+            <div className="w-full aspect-square rounded-xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-800 border border-slate-700/80 flex items-center justify-center relative mb-2 shadow-inner">
+              <span className="text-4xl group-hover:scale-110 transition-transform">{item.emoji}</span>
+              <button type="button" onClick={(e) => { e.stopPropagation(); speak(item.word); }} className="absolute top-1.5 right-1.5 p-1.5 rounded-xl bg-slate-950/90 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 shadow-md" title="ฟังเสียง">
+                <Volume2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
           )}
-          <div className="flex items-center gap-1.5">
-            {[1, 2, 3, 4, 5].map((step) => (
-              <button
-                key={step}
-                type="button"
-                onClick={() => setCurrentStep(step)}
-                className={`w-3 h-3 rounded-full transition-all ${
-                  currentStep === step
-                    ? "bg-amber-400 ring-4 ring-amber-400/30 scale-125"
-                    : currentStep > step
-                    ? "bg-emerald-500"
-                    : "bg-slate-800"
-                }`}
-                title={`ขั้นที่ ${step}`}
-              />
-            ))}
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-xl font-black text-red-400">{item.word}</span>
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-red-500/10 text-red-300 border border-red-500/30">{item.pos} {item.posLabel}</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          {/* Streak Counter */}
-          <div className="flex items-center gap-1 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30 text-xs font-black text-amber-300">
-            <Flame className="h-4 w-4 text-amber-400 animate-pulse" />
-            <span>x{streak}</span>
+        <div className="space-y-0.5 border-t border-slate-800/80 pt-2">
+          {showPinyin && <div className="text-xs font-bold text-amber-300">{item.pinyin}</div>}
+          {showThai && <div className="text-xs text-slate-200">{item.th}</div>}
+          {showEnglish && <div className="text-[11px] text-cyan-300">{item.en}</div>}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className={`space-y-10 animate-fade-in max-w-5xl mx-auto pb-32 px-2 sm:px-4 text-slate-100 ${lowDataMode ? "disable-animations" : ""}`}>
+      {onBack && (
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-red-500/20 transition-all shadow-md backdrop-blur-md">
+          <ArrowLeft className="h-4 w-4" /> กลับสู่รายการบทเรียน HSK 1
+        </button>
+      )}
+
+      {/* ========== STICKY STEPPER NAVIGATION BAR ========== */}
+      <nav className="sticky top-3 z-40 rounded-2xl bg-slate-950/90 border border-red-500/30 p-2 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
+        {[
+          { id: "tone-lab", label: "01 🎵 Tone Lab" },
+          { id: "vocab", label: "02 📘 คลังศัพท์ 20 คำ" },
+          { id: "culture-tips", label: "03 💡 เกร็ดไวยากรณ์" },
+          { id: "chat-window", label: "04 🗣️ แชตโต้ตอบ" },
+          { id: "playground", label: "05 🎮 แบบฝึกหัด" }
+        ].map((step) => (
+          <button
+            key={step.id}
+            type="button"
+            onClick={() => scrollToSection(step.id)}
+            className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all flex items-center gap-1.5 border ${
+              activeSection === step.id
+                ? "bg-gradient-to-r from-red-600 to-amber-600 text-white border-amber-400/80 shadow-md scale-[1.02]"
+                : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700"
+            }`}
+          >
+            {step.label}
+          </button>
+        ))}
+      </nav>
+
+      {/* ========== WELCOME HERO & OBJECTIVES ========== */}
+      <header className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-gradient-to-br from-red-950/90 via-slate-900/95 to-slate-950 p-6 sm:p-10 backdrop-blur-xl shadow-[0_0_40px_rgba(239,68,68,0.18)] space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> AI System: Online
+            </span>
+            {voiceStatus === "ready" ? (
+              <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-[10px] font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Voice: 中文 Dual Voice Ready ✓
+              </span>
+            ) : (
+              <span className="rounded-full bg-red-500/20 px-3 py-1 text-[10px] font-bold text-red-300 border border-red-500/40 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-400" /> ⚠️ No Chinese Voice
+              </span>
+            )}
           </div>
 
-          {/* Settings Dropdown Button */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setShowSettings(v => !v)}
-              className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition-colors"
-              title="การตั้งค่าแสดงผล"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
+          {/* DISPLAY TOGGLES & SPEED CONTROL */}
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+              <button type="button" onClick={() => setShowPinyin(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showPinyin ? "bg-amber-500 text-black" : "text-slate-500 hover:text-white"}`}>Pinyin</button>
+              <button type="button" onClick={() => setShowThai(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showThai ? "bg-red-600 text-white" : "text-slate-500 hover:text-white"}`}>ไทย</button>
+              <button type="button" onClick={() => setShowEnglish(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showEnglish ? "bg-cyan-600 text-white" : "text-slate-500 hover:text-white"}`}>EN</button>
+              <button type="button" onClick={() => setLowDataMode(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${lowDataMode ? "bg-purple-600 text-white" : "text-slate-500 hover:text-white"}`}>⚡️ Smooth</button>
+            </div>
 
-            {showSettings && (
-              <div className="absolute right-0 top-11 z-50 w-48 rounded-2xl bg-slate-950 border border-slate-800 p-3 shadow-2xl space-y-2">
-                <div className="text-[11px] font-black text-amber-400 uppercase border-b border-slate-800 pb-1">ตั้งค่าตัวเลือก</div>
-                <button type="button" onClick={() => setShowPinyin(v => !v)} className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-bold text-left flex justify-between ${showPinyin ? "bg-amber-500/20 text-amber-300" : "text-slate-400"}`}>
-                  <span>Pinyin</span><span>{showPinyin ? "✓" : "✗"}</span>
-                </button>
-                <button type="button" onClick={() => setShowThai(v => !v)} className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-bold text-left flex justify-between ${showThai ? "bg-red-500/20 text-red-300" : "text-slate-400"}`}>
-                  <span>คำแปลไทย</span><span>{showThai ? "✓" : "✗"}</span>
-                </button>
-                <button type="button" onClick={() => setVoicePaceMode(m => m === "slow" ? "normal" : "slow")} className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-bold text-left flex justify-between ${voicePaceMode === "slow" ? "bg-purple-500/20 text-purple-300" : "text-slate-400"}`}>
-                  <span>พูดช้า 🐢</span><span>{voicePaceMode === "slow" ? "✓" : "✗"}</span>
-                </button>
+            <div className="flex items-center gap-1 bg-slate-950/90 px-3 py-1 rounded-2xl border border-amber-500/30 text-xs font-bold text-amber-300">
+              <button type="button" onClick={() => setVoicePaceMode("slow")} className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode==="slow"?"bg-amber-500 text-black font-black":"text-slate-400 hover:text-white"}`}>🐢 ช้า</button>
+              <button type="button" onClick={() => setVoicePaceMode("normal")} className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode==="normal"?"bg-amber-500 text-black font-black":"text-slate-400 hover:text-white"}`}>⚡️ ปกติ</button>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center gap-6 relative z-10 pt-2">
+          <div className="relative group cursor-pointer" onClick={playWelcomeVoice} title="คลิกฟังเสียงต้อนรับภาษาจีน!">
+            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 border-2 border-amber-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-300">
+              <img src={aiAvatarSrc} alt="AI เสี่ยวอวี่" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <div className="p-2 rounded-full bg-red-600/90 text-amber-300 border border-amber-400 shadow-lg flex items-center gap-1 text-xs font-bold">
+                  <Volume2 className="h-5 w-5 animate-bounce text-amber-300" /> ฟังเสียง 🔊
+                </div>
               </div>
-            )}
+              {activeSpeechText && (
+                <div className="absolute bottom-0 inset-x-0 bg-slate-950/90 p-1 flex items-center justify-center gap-1 border-t border-amber-500/40">
+                  <span className="w-1.5 h-3 bg-amber-400 animate-bounce" /><span className="w-1.5 h-5 bg-red-500 animate-bounce delay-75" /><span className="w-1.5 h-2 bg-amber-300 animate-bounce delay-150" />
+                  <span className="text-[10px] font-black text-amber-300 ml-1">กำลังพูด...</span>
+                </div>
+              )}
+            </div>
+            <span className="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-full bg-red-600 text-[10px] font-black text-white shadow-md border border-red-400 flex items-center gap-1"><Zap className="h-3 w-3" /> AI 小语</span>
+          </div>
+          <div className="space-y-2 text-center sm:text-left flex-1">
+            <div className="inline-block px-3 py-1 rounded-xl bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-300 mb-1">🤖 HSK 1 Lesson 01</div>
+            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">AI 小语，你好！</h1>
+            <p className="text-sm sm:text-base font-bold text-amber-300">AI Xiǎoyǔ, nǐ hǎo! (สวัสดี AI เสี่ยวอวี่!)</p>
+            <p className="text-xs text-slate-300">(💡 <em>คลิกที่รูปน้องเสี่ยวอวี่เพื่อฟังเสียงต้อนรับภาษาจีน!</em>)</p>
+          </div>
+        </div>
+
+        {/* Embedded Lesson Objectives Grid */}
+        <div className="border-t border-slate-800/80 pt-6 space-y-3">
+          <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+            <span>🎯 วัตถุประสงค์การเรียนรู้ประจำบท (Lesson Objectives)</span>
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            {LESSON_OBJECTIVES.map((obj, i) => (
+              <div key={i} className="rounded-2xl bg-slate-950/70 p-3.5 border border-slate-800/80 space-y-1 hover:border-amber-500/40 transition-colors">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">{obj.icon}</span>
+                  <span className="text-xs font-black text-white">{obj.title}</span>
+                </div>
+                <p className="text-[11px] text-slate-400 leading-relaxed">{obj.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </header>
 
-      {/* ========== STEP [0]: MASCOT HERO & OBJECTIVE CHIPS (Compact Single Row) ========== */}
-      <section className="rounded-3xl border border-red-500/30 bg-gradient-to-r from-red-950/80 via-slate-900 to-slate-950 p-4 sm:p-6 backdrop-blur-xl shadow-xl flex flex-col sm:flex-row items-center gap-4 relative overflow-hidden">
-        <div className="relative group cursor-pointer shrink-0" onClick={playWelcomeVoice} title="คลิกฟังเสียงต้อนรับ">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-slate-950 border-2 border-amber-400 shadow-md">
-            <img src={AI_XIAOYU_AVATAR} alt="AI Xiaoyu" className="w-full h-full object-cover" />
-          </div>
-          <span className="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-full bg-red-600 text-[9px] font-black text-white shadow-md border border-red-400">AI 小语</span>
+      {/* ========== PHASE 1: LEARNING ========== */}
+      <div className="space-y-10">
+        <div className="flex items-center gap-3 border-b border-red-500/30 pb-3">
+          <span className="px-3.5 py-1 rounded-xl bg-red-600 text-white font-black text-xs uppercase tracking-wider shadow-md">Phase 1</span>
+          <h2 className="text-2xl font-black text-white">📘 ส่วนบทเรียน Interactive</h2>
         </div>
 
-        <div className="space-y-2 text-center sm:text-left flex-1">
-          <div className="flex items-center gap-2 justify-center sm:justify-start">
-            <h1 className="text-2xl sm:text-3xl font-black text-white">你好，AI 小语！</h1>
-            <span className="text-xs font-bold text-amber-300">(HSK 1 Lesson 01)</span>
+        {/* S1: Tone Lab */}
+        <section id="tone-lab" className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Flame className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">ส่วนที่ 1: ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
+              <p className="text-xs text-slate-400">ทดลองฟังเสียงวรรณยุกต์ 4 เสียง พร้อมปรับความเร็ว</p>
+            </div>
           </div>
-
-          {/* 4 Objective Chips in Single Row */}
-          <div className="flex flex-wrap items-center gap-1.5 justify-center sm:justify-start pt-1">
-            {LESSON_OBJECTIVES.map((obj, i) => (
-              <span key={i} className="px-2.5 py-1 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] font-bold text-amber-300 flex items-center gap-1 shadow-sm">
-                <span>{obj.icon}</span> <span>{obj.title}</span>
-              </span>
+          <div className="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-300"><Sliders className="h-4 w-4" /> ความเร็วเสียง: {audioSpeed}x</div>
+            <input type="range" min="0.5" max="1.5" step="0.1" value={audioSpeed} onChange={e => setAudioSpeed(parseFloat(e.target.value))} className="w-full sm:w-64 accent-amber-500 cursor-pointer" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { tone:"一声 (เสียง 1)", mark:"ā", pitch:"55", desc:"สูงราบสม่ำเสมอ", sample:"bā (八 แปด)", text:"八" },
+              { tone:"二声 (เสียง 2)", mark:"á", pitch:"35", desc:"ขึ้นสูงจากกลาง", sample:"bá (拔 ถอน)", text:"拔" },
+              { tone:"三声 (เสียง 3)", mark:"ǎ", pitch:"214", desc:"กดต่ำทุ้มลึก", sample:"bǎ (把 จับ)", text:"把" },
+              { tone:"四声 (เสียง 4)", mark:"à", pitch:"51", desc:"ตกจากสูงลงต่ำ", sample:"bà (爸 พ่อ)", text:"爸" }
+            ].map((t,i) => (
+              <div key={i} className="rounded-2xl bg-slate-950/90 p-4 border border-amber-500/20 space-y-3 hover:border-amber-500/50 transition-all">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-400">{t.tone}</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">Pitch {t.pitch}</span>
+                </div>
+                <div className="text-4xl font-black text-red-400 my-2">{t.mark}</div>
+                <p className="text-xs text-slate-400">{t.desc}</p>
+                <div className="text-xs font-semibold text-amber-300">ตัวอย่าง: {t.sample}</div>
+                <button type="button" onClick={() => speak(t.text, audioSpeed)} className="w-full py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-500/30 transition-colors">
+                  <Volume2 className="h-4 w-4" /> ฟังเสียง
+                </button>
+              </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Instant Mascot Feedback Bubble */}
-        {mascotFeedback && (
-          <div className={`absolute top-2 right-4 px-3 py-1.5 rounded-full border text-xs font-black shadow-lg animate-bounce ${
-            mascotFeedback.isCorrect ? "bg-emerald-500 text-black border-emerald-400" : "bg-red-600 text-white border-amber-400"
-          }`}>
-            {mascotFeedback.text}
-          </div>
-        )}
-      </section>
-
-      {/* ========== STEPPER NAVIGATION CONTROL (5 Micro Steps) ========== */}
-      <div className="flex items-center justify-between gap-1 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 overflow-x-auto text-xs font-bold scrollbar-none">
-        {[
-          { step: 1, label: "1. 🎵 Tone Lab" },
-          { step: 2, label: "2. 📘 คำศัพท์ 20 คำ" },
-          { step: 3, label: "3. 💡 ไวยากรณ์" },
-          { step: 4, label: "4. 🗣️ บทสนทนา" },
-          { step: 5, label: "5. 🏆 สรุปผล" }
-        ].map((s) => (
-          <button
-            key={s.step}
-            type="button"
-            onClick={() => setCurrentStep(s.step)}
-            className={`px-3 py-2 rounded-xl transition-all whitespace-nowrap ${
-              currentStep === s.step
-                ? "bg-gradient-to-r from-red-600 to-amber-600 text-white shadow-md font-black scale-[1.02]"
-                : "text-slate-400 hover:text-white hover:bg-slate-900"
-            }`}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-
-      {/* ========== STEP 1: TONE LAB + INSTANT MINI-QUIZ (3 Qs) ========== */}
-      {currentStep === 1 && (
-        <section className="space-y-6 animate-fade-in">
-          <div className="rounded-3xl border border-amber-500/30 bg-slate-900/80 p-5 sm:p-6 space-y-4 shadow-xl">
-            <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
-              <Flame className="h-5 w-5 text-amber-400" />
-              <h3 className="text-base font-black text-white">1. ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
-            </div>
-
-            {/* 4 Tones Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[
-                { tone: "เสียง 1", mark: "ā", sample: "bā (八)", text: "八" },
-                { tone: "เสียง 2", mark: "á", sample: "bá (拔)", text: "拔" },
-                { tone: "เสียง 3", mark: "ǎ", sample: "bǎ (把)", text: "把" },
-                { tone: "เสียง 4", mark: "à", sample: "bà (爸)", text: "爸" }
-              ].map((t, i) => (
-                <div key={i} className="rounded-2xl bg-slate-950 p-3.5 border border-slate-800 text-center space-y-2 hover:border-amber-500/40 transition-colors">
-                  <span className="text-[10px] font-bold text-amber-400">{t.tone}</span>
-                  <div className="text-3xl font-black text-red-400">{t.mark}</div>
-                  <div className="text-[11px] text-slate-300 font-semibold">{t.sample}</div>
-                  <button type="button" onClick={() => speak(t.text)} className="w-full py-1.5 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-bold hover:bg-amber-500/30 flex items-center justify-center gap-1">
-                    <Volume2 className="h-3.5 w-3.5" /> ฟัง
-                  </button>
-                </div>
-              ))}
+        {/* S2: 20 Vocabulary Gallery */}
+        <section id="vocab" className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><BookOpen className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">ส่วนที่ 2: คลังคำศัพท์ 20 คำ (Vocabulary Gallery)</h3>
+              <p className="text-xs text-slate-400">คำศัพท์ HSK1 บทที่ 1 ครบ 20 คำ พร้อมป้ายกำกับประเภทคำ (Part of Speech)</p>
             </div>
           </div>
-
-          {/* Instant Tone Quiz (3 Questions) */}
-          <div className="rounded-3xl border border-amber-500/40 bg-slate-950/90 p-5 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-amber-400">⚡️ มินิเกมทายวรรณยุกต์ (3 ข้อ)</span>
-              <span className="text-xs font-bold text-slate-400">{toneScore}/3</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {TONE_QUIZ.map((q) => (
-                <div key={q.id} className="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-slate-400">ข้อ {q.id}</span>
-                    <button type="button" onClick={() => speak(q.audio)} className="px-2.5 py-1 rounded-xl bg-amber-500 text-black font-black text-xs flex items-center gap-1 hover:bg-amber-400">
-                      <Volume2 className="h-3.5 w-3.5" /> ฟัง 🔊
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {q.opts.map((o) => {
-                      const isSel = toneAns[q.id] === o;
-                      const isCor = o === q.target;
-                      return (
-                        <button
-                          key={o}
-                          type="button"
-                          onClick={() => {
-                            setToneAns(p => ({ ...p, [q.id]: o }));
-                            handleAnswerResult(isCor);
-                          }}
-                          className={`py-1.5 rounded-xl border text-center font-bold text-xs transition-all ${
-                            isSel
-                              ? isCor
-                                ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black"
-                                : "bg-red-500/20 border-red-500 text-red-300 font-black"
-                              : "bg-slate-950 border-slate-800 text-slate-300 hover:border-amber-500/40"
-                          }`}
-                        >
-                          {o}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            {MAIN_20_VOCAB.map(item => <VocabCard key={item.id} item={item} />)}
           </div>
         </section>
-      )}
 
-      {/* ========== STEP 2: VOCABULARY IN 4 BATCHES (5 WORDS EACH) + MINI MATCH QUIZZES ========== */}
-      {currentStep === 2 && (
-        <section className="space-y-6 animate-fade-in">
-          {VOCAB_GROUPS.map((group) => (
-            <div key={group.groupId} className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 p-5 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h4 className="text-sm font-black text-emerald-300">{group.title}</h4>
-                <span className="text-[11px] font-bold text-slate-400">5 คำศัพท์ + ควิซ 3 ข้อ</span>
-              </div>
-
-              {/* 5 Word Cards Grid (Strict Pure Emojis!) */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                {group.words.map((w) => (
-                  <div key={w.id} className="rounded-2xl bg-slate-950 p-3 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-1 text-center group">
-                    <div className="text-3xl my-1 group-hover:scale-110 transition-transform">{w.emoji}</div>
-                    <div className="text-lg font-black text-red-400">{w.word}</div>
-                    {showPinyin && <div className="text-xs font-bold text-amber-300">{w.pinyin}</div>}
-                    {showThai && <div className="text-[11px] text-slate-300">{w.th}</div>}
-                    <button type="button" onClick={() => speak(w.word)} className="mt-1 w-full py-1 rounded-xl bg-emerald-500/20 text-emerald-300 text-[10px] font-bold hover:bg-emerald-500/30 flex items-center justify-center gap-1">
-                      <Volume2 className="h-3 w-3" /> ฟัง
-                    </button>
+        {/* S3: Culture & Grammar Note Cards */}
+        <section id="culture-tips" className="rounded-3xl border border-purple-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20"><Sparkles className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">ส่วนที่ 3: เกร็ดไวยากรณ์ & วัฒนธรรมน่ารู้ (Culture & Grammar Notes)</h3>
+              <p className="text-xs text-slate-400">เกร็ดความรู้สำคัญในการใช้ภาษาจีนให้ถูกต้องและสุภาพในชีวิตจริง</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {CULTURE_TIPS.map((tip, i) => (
+              <div key={i} className="rounded-2xl bg-slate-950 p-5 border border-purple-500/20 space-y-3 hover:border-purple-500/50 transition-all">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">{tip.icon}</span>
+                    <h4 className="text-sm font-black text-white">{tip.title}</h4>
                   </div>
-                ))}
+                </div>
+                <div className="text-lg font-black text-amber-300 bg-slate-900 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <span>{tip.zh}</span>
+                  <button type="button" onClick={() => speak(tip.zh)} className="p-1 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/40"><Volume2 className="h-4 w-4" /></button>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">{tip.desc}</p>
               </div>
+            ))}
+          </div>
+        </section>
 
-              {/* Instant 3 Mini Matching Questions for this Batch */}
-              <div className="bg-slate-950/90 p-3.5 rounded-2xl border border-emerald-500/20 space-y-2">
-                <span className="text-[11px] font-black text-emerald-400 block">🎮 ควิซจับคู่สั้นประจำหมวด ({group.title}):</span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {group.quiz.map((q, idx) => {
-                    const qKey = `${group.groupId}_${idx}`;
-                    const currentAns = vocabAns[qKey];
-                    return (
-                      <div key={idx} className="bg-slate-900 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
-                        <span className="text-2xl">{q.q}</span>
-                        <div className="flex gap-1 flex-1 justify-end">
-                          {q.opts.map((opt) => {
-                            const isSel = currentAns?.ans === opt;
-                            const isCor = opt === q.answer;
-                            return (
-                              <button
-                                key={opt}
-                                type="button"
-                                onClick={() => {
-                                  setVocabAns(p => ({ ...p, [qKey]: { ans: opt, isCorrect: isCor } }));
-                                  handleAnswerResult(isCor);
-                                }}
-                                className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all ${
-                                  isSel
-                                    ? isCor
-                                      ? "bg-emerald-500 text-black border-emerald-400 font-black"
-                                      : "bg-red-500 text-white border-red-400 font-black"
-                                    : "bg-slate-950 text-slate-300 border-slate-800 hover:border-emerald-500/40"
-                                }`}
-                              >
-                                {opt}
-                              </button>
-                            );
-                          })}
-                        </div>
+        {/* S4: Extended AI Chat Window with Multiple Scenarios & Distinct Voices */}
+        <section id="chat-window" className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
+                <MessageSquare className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-white">
+                  ส่วนที่ 4: ห้องสนทนาโต้ตอบหลากสถานการณ์ (Extended AI Chat Window)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  แชตโต้ตอบยาวและมีมิติ พร้อมเสียงพูดที่แตกต่างกันอย่างชัดเจนระหว่างผู้เรียนกับ AI เสี่ยวอวี่
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Scenario Selector Chips */}
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-amber-400 block">เลือกสถานการณ์สนทนา (6 Scenarios):</span>
+            <div className="flex flex-wrap gap-2">
+              {CHAT_SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => setActiveChatScenarioId(sc.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border ${
+                    activeChatScenarioId === sc.id
+                      ? "bg-gradient-to-r from-red-600 to-amber-600 text-white border-amber-400/60 shadow-lg font-black scale-[1.02]"
+                      : "bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white"
+                  }`}
+                >
+                  <span>{sc.title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Current Active Scenario Description & Controls */}
+          {(() => {
+            const currentScenario = CHAT_SCENARIOS.find(s => s.id === activeChatScenarioId) || CHAT_SCENARIOS[0];
+            return (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800 flex-wrap gap-2">
+                  <div>
+                    <span className="text-sm font-black text-amber-300">{currentScenario.title}</span>
+                    <p className="text-xs text-slate-400">{currentScenario.desc}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speakDialogue(currentScenario.messages)}
+                    className="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-2 hover:bg-red-500 transition-colors shadow-md"
+                  >
+                    <Volume2 className="h-4 w-4" /> 🔊 เล่นเสียงบทสนทนานี้ทั้งหมด (เสียงโต้ตอบ 2 ตัวละคร)
+                  </button>
+                </div>
+
+                {/* Chat Bubbles */}
+                <div className="space-y-4 bg-slate-950/90 p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-inner max-h-[500px] overflow-y-auto">
+                  {currentScenario.messages.map((d, idx) => (
+                    <div key={idx} className={`flex items-start gap-3 ${d.isAI ? "flex-row" : "flex-row-reverse"}`}>
+                      <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-700 shadow-md">
+                        {d.isAI ? (
+                          <img
+                            src={aiAvatarSrc}
+                            alt="AI Xiaoyu"
+                            onError={() => setAiImgError(true)}
+                            className="w-full h-full object-cover cursor-pointer"
+                            onClick={playWelcomeVoice}
+                            title="ฟังเสียงต้อนรับ"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-black text-xs">
+                            คุณ
+                          </div>
+                        )}
                       </div>
-                    );
+
+                      <div className={`max-w-[80%] rounded-2xl p-4 border space-y-1.5 shadow-md ${
+                        d.isAI ? "bg-slate-900 border-red-500/30 rounded-tl-none text-left" : "bg-amber-950/40 border-amber-500/30 rounded-tr-none text-right"
+                      }`}>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-base font-black text-white">{d.zh}</span>
+                          <button
+                            type="button"
+                            onClick={() => speakAs(d.zh, d.isAI)}
+                            className="p-1.5 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors"
+                            title={d.isAI ? "ฟังเสียง AI เสี่ยวอวี่" : "ฟังเสียงผู้เรียน"}
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        {showPinyin && <div className="text-xs font-semibold text-amber-300">{d.pinyin}</div>}
+                        {showThai && <div className="text-xs text-slate-300">{d.th}</div>}
+                        {showEnglish && <div className="text-xs text-cyan-300">{d.en}</div>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+        </section>
+      </div>
+
+      {/* ========== PHASE 2: PLAYGROUND ========== */}
+      <div id="playground" className="space-y-10 pt-6">
+        <div className="flex items-center justify-between border-b border-amber-500/40 pb-3 flex-wrap gap-3">
+          <div className="flex items-center gap-3">
+            <span className="px-3.5 py-1 rounded-xl bg-amber-500 text-black font-black text-xs uppercase tracking-wider shadow-md">Phase 2</span>
+            <h2 className="text-2xl font-black text-white">🎮 Playground & แบบฝึกหัด</h2>
+          </div>
+          <div className="text-xs font-bold text-amber-300 bg-amber-950/60 px-4 py-1.5 rounded-xl border border-amber-500/30">
+            คะแนนรวม: {totalScore} / {maxScore}
+          </div>
+        </div>
+
+        {/* G1: Audio Word Ring */}
+        <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Gamepad2 className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-black text-white">เกม 1: เลือกพยางค์จากเสียง (5 ข้อ)</h3>
+                <p className="text-xs text-slate-400">กดฟังเสียงแล้วคลิกพยางค์ที่ถูกต้อง</p>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">{g1Score}/5</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {g1Q.map(q => (
+              <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-400">ข้อ {q.id}</span>
+                  <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-amber-500 text-black font-black text-xs flex items-center gap-1 shadow-md hover:bg-amber-400"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
+                </div>
+                <div className="grid grid-cols-4 gap-2">
+                  {q.opts.map(o => {
+                    const sel = g1Ans[q.id]===o, cor = o===q.target;
+                    return <button key={o} type="button" onClick={() => { setG1Ans(p=>({...p,[q.id]:o})); cor?playSuccessSound():playErrorSound(); }}
+                      className={`py-3 rounded-2xl border text-center font-bold text-sm transition-all ${sel?(cor?"bg-emerald-500/20 border-emerald-500 text-emerald-300 ring-4 ring-emerald-500/40 font-black":"bg-red-500/20 border-red-500 text-red-300 ring-4 ring-red-500/40"):"bg-slate-900 border-slate-800 text-slate-200 hover:border-amber-500/40"}`}>{o}</button>;
                   })}
                 </div>
               </div>
-            </div>
-          ))}
-        </section>
-      )}
-
-      {/* ========== STEP 3: GRAMMAR & CULTURE (2 SHORT CARDS) + MINI-QUIZ (2 Qs) ========== */}
-      {currentStep === 3 && (
-        <section className="space-y-6 animate-fade-in">
-          <div className="rounded-3xl border border-purple-500/30 bg-slate-900/80 p-5 space-y-4 shadow-xl">
-            <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
-              <Sparkles className="h-5 w-5 text-purple-400" />
-              <h3 className="text-base font-black text-white">3. เกร็ดไวยากรณ์ & วัฒนธรรม (Grammar & Culture)</h3>
-            </div>
-
-            {/* 2 Short Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {CULTURE_TIPS.map((tip, i) => (
-                <div key={i} className="rounded-2xl bg-slate-950 p-4 border border-purple-500/20 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 font-black text-xs text-purple-300">
-                      <span>{tip.icon}</span> <span>{tip.title}</span>
-                    </div>
-                    <button type="button" onClick={() => speak(tip.zh)} className="p-1 rounded-lg bg-purple-500/20 text-purple-300 hover:bg-purple-500/40">
-                      <Volume2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                  <div className="text-sm font-black text-amber-300 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800">{tip.zh}</div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed">{tip.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Instant Mini-Quiz (2 Questions) */}
-          <div className="rounded-3xl border border-purple-500/40 bg-slate-950/90 p-5 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-purple-300">⚡️ มินิควิซไวยากรณ์ (2 ข้อ)</span>
-              <span className="text-xs font-bold text-slate-400">{grammarScore}/2</span>
-            </div>
-            <div className="space-y-3">
-              {GRAMMAR_QUIZ.map((q) => (
-                <div key={q.id} className="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 space-y-2">
-                  <p className="text-xs font-bold text-white">ข้อ {q.id}: {q.q}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {q.opts.map((o) => {
-                      const isSel = grammarAns[q.id] === o;
-                      const isCor = o === q.answer;
-                      return (
-                        <button
-                          key={o}
-                          type="button"
-                          onClick={() => {
-                            setGrammarAns(p => ({ ...p, [q.id]: o }));
-                            handleAnswerResult(isCor);
-                          }}
-                          className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
-                            isSel
-                              ? isCor
-                                ? "bg-emerald-500 text-black border-emerald-400 font-black"
-                                : "bg-red-500 text-white border-red-400 font-black"
-                              : "bg-slate-950 text-slate-300 border-slate-800 hover:border-purple-500/40"
-                          }`}
-                        >
-                          {o}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </section>
-      )}
 
-      {/* ========== STEP 4: DIALOGUE SCENARIOS (3 RICH SCENARIOS) + SENTENCE MATCH ========== */}
-      {currentStep === 4 && (
-        <section className="space-y-6 animate-fade-in">
-          <div className="rounded-3xl border border-red-500/30 bg-slate-900/80 p-5 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 flex-wrap gap-2">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="h-5 w-5 text-red-400" />
-                <h3 className="text-base font-black text-white">4. ห้องสนทนาโต้ตอบสถานการณ์</h3>
+        {/* G2: Fill Initial */}
+        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><Gamepad2 className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-black text-white">เกม 2: เติมพยัญชนะต้น (5 ข้อ)</h3>
+                <p className="text-xs text-slate-400">ฟังเสียงเต็มแล้วเลือกพยัญชนะต้น</p>
               </div>
-              <div className="flex gap-1.5">
-                {CHAT_SCENARIOS.map((sc) => (
-                  <button
-                    key={sc.id}
-                    type="button"
-                    onClick={() => setActiveScenarioId(sc.id)}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold transition-all border ${
-                      activeScenarioId === sc.id
-                        ? "bg-red-600 text-white border-amber-400 shadow-md font-black"
-                        : "bg-slate-950 text-slate-400 border-slate-800 hover:text-white"
-                    }`}
-                  >
-                    {sc.title}
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">{g2Score}/5</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {g2Q.map(q => (
+              <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-slate-400">ข้อ {q.id}:</span>
+                    <div className="text-xl font-black text-amber-400 bg-slate-900 px-3 py-1 rounded-xl border border-slate-800">
+                      <span className="text-red-400 underline decoration-wavy underline-offset-4">{g2Ans[q.id]||"_"}</span><span>{q.fin}</span>
+                    </div>
+                  </div>
+                  <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-1 shadow-md hover:bg-red-500"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
+                </div>
+                <div className="grid grid-cols-4 gap-2">
+                  {q.opts.map(o => {
+                    const sel = g2Ans[q.id]===o, cor = o===q.tgt;
+                    return <button key={o} type="button" onClick={() => { setG2Ans(p=>({...p,[q.id]:o})); cor?playSuccessSound():playErrorSound(); }}
+                      className={`py-2.5 rounded-xl border text-center font-bold text-sm transition-all ${sel?(cor?"bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black":"bg-red-500/20 border-red-500 text-red-300 font-black"):"bg-slate-900 border-slate-800 text-slate-200 hover:border-red-500/40"}`}>{o}</button>;
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* G3: Click to Match */}
+        <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><Gamepad2 className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-black text-white">เกม 3: จับคู่คำศัพท์กับรูปภาพ (5 ข้อ)</h3>
+                <p className="text-xs text-slate-400">คลิกเลือกคำศัพท์ → คลิกจับคู่รูป</p>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">{g3Score}/5</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-amber-400 block mb-2">คลิกเลือกคำศัพท์</span>
+              {MATCH_5.map(v => {
+                const matched = g3Match[v.id]===v.id;
+                return <button key={v.id} type="button" onClick={() => setSelMatch(v)}
+                  className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all ${matched?"bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black":selMatch?.id===v.id?"bg-amber-500/20 border-amber-500 text-amber-300 ring-2 ring-amber-500/50":"bg-slate-950 border-slate-800 text-slate-200 hover:border-emerald-500/40"}`}>
+                  <div className="flex items-center gap-3"><span className="text-lg font-black text-red-400">{v.word}</span><span className="text-xs font-bold text-amber-300">({v.pinyin})</span></div>
+                  {matched && <CheckCircle2 className="h-5 w-5 text-emerald-400" />}
+                </button>;
+              })}
+            </div>
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-emerald-400 block mb-2">คลิกจับคู่รูปภาพ</span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {[MATCH_5[2],MATCH_5[0],MATCH_5[4],MATCH_5[1],MATCH_5[3]].map(img => (
+                  <button key={img.id} type="button" onClick={() => { if(selMatch){setG3Match(p=>({...p,[selMatch.id]:img.id})); selMatch.id===img.id?playSuccessSound():playErrorSound(); setSelMatch(null);} }}
+                    className="group relative aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-emerald-500 transition-all p-1">
+                    <img src={getAssetPath(img.file)} alt="" onError={() => handleImageError(img.id)} className="w-full h-full object-cover rounded-xl" />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs">คลิกจับคู่</div>
                   </button>
                 ))}
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Active Scenario Messages with Dual Speaker Playback */}
-            {(() => {
-              const curSc = CHAT_SCENARIOS.find(s => s.id === activeScenarioId) || CHAT_SCENARIOS[0];
-              return (
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between bg-slate-950 p-3 rounded-2xl border border-slate-800">
-                    <span className="text-xs font-bold text-amber-300">{curSc.desc}</span>
-                    <button type="button" onClick={() => speakDialogue(curSc.messages)} className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-1.5 hover:bg-red-500 shadow-md">
-                      <Volume2 className="h-3.5 w-3.5" /> 🔊 เล่นทั้งหมด (2 เสียง)
-                    </button>
-                  </div>
-
-                  <div className="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 max-h-96 overflow-y-auto">
-                    {curSc.messages.map((d, idx) => (
-                      <div key={idx} className={`flex items-start gap-2.5 ${d.isAI ? "flex-row" : "flex-row-reverse"}`}>
-                        <div className="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0 font-bold text-xs">
-                          {d.isAI ? "🤖" : "👤"}
-                        </div>
-                        <div className={`max-w-[80%] rounded-2xl p-3 border space-y-1 ${
-                          d.isAI ? "bg-slate-900 border-red-500/30 rounded-tl-none" : "bg-amber-950/40 border-amber-500/30 rounded-tr-none text-right"
-                        }`}>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-black text-white">{d.zh}</span>
-                            <button type="button" onClick={() => speakAs(d.zh, d.isAI)} className="p-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40" title="ฟังเสียง">
-                              <Volume2 className="h-3 w-3" />
-                            </button>
-                          </div>
-                          {showPinyin && <div className="text-[11px] font-semibold text-amber-300">{d.pinyin}</div>}
-                          {showThai && <div className="text-[11px] text-slate-300">{d.th}</div>}
-                        </div>
-                      </div>
+        {/* E1: Tone Reading Drill */}
+        <section className="rounded-3xl border border-purple-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20"><Gamepad2 className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-black text-white">แบบฝึกหัด 1: ฝึกอ่านออกเสียงวรรณยุกต์ (5 กลุ่ม)</h3>
+                <p className="text-xs text-slate-400">กดฟังเสียงแต่ละตัวอักษร ฝึกพูดตาม แล้วกดเช็ค ✅</p>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">{toneScore}/5</span>
+          </div>
+          <div className="space-y-3">
+            {TONE_DRILL.map(group => (
+              <div key={group.id} className={`bg-slate-950 p-4 rounded-2xl border transition-all ${toneDone[group.id]?"border-emerald-500/50 bg-emerald-950/20":"border-slate-800"}`}>
+                <div className="flex items-center justify-between flex-wrap gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="text-xs font-bold text-slate-400">กลุ่ม {group.id}:</span>
+                    {group.tones.map((tone, idx) => (
+                      <button key={idx} type="button" onClick={() => speak(group.chars[idx])} className="px-3 py-2 rounded-xl bg-purple-500/10 border border-purple-500/30 hover:bg-purple-500/20 transition-colors text-center">
+                        <div className="text-lg font-black text-purple-300">{tone}</div>
+                        <div className="text-[10px] text-slate-400">{group.chars[idx]}</div>
+                      </button>
                     ))}
                   </div>
-                </div>
-              );
-            })()}
-          </div>
-
-          {/* Sentence Matching Quiz (3 Questions) */}
-          <div className="rounded-3xl border border-pink-500/40 bg-slate-950/90 p-5 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-pink-300">⚡️ เกมจับคู่ประโยคตอบรับ (3 ข้อ)</span>
-              <span className="text-xs font-bold text-slate-400">{dlgScore}/3</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <span className="text-[11px] font-bold text-pink-400 block">เลือกประโยคทักทาย:</span>
-                {DIALOGUE_MATCH.map((q) => {
-                  const isMatched = dlgAns[q.id] === q.a;
-                  return (
-                    <button
-                      key={q.id}
-                      type="button"
-                      onClick={() => setSelDlgQ(q)}
-                      className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between text-xs transition-all ${
-                        isMatched
-                          ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black"
-                          : selDlgQ?.id === q.id
-                          ? "bg-pink-500/20 border-pink-500 text-pink-300 ring-2 ring-pink-500/50 font-bold"
-                          : "bg-slate-900 border-slate-800 text-slate-200 hover:border-pink-500/40"
-                      }`}
-                    >
-                      <span>{q.q}</span>
-                      {isMatched && <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-[11px] font-bold text-emerald-400 block">เลือกประโยคตอบรับ:</span>
-                {[DIALOGUE_MATCH[2], DIALOGUE_MATCH[0], DIALOGUE_MATCH[1]].map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    onClick={() => {
-                      if (selDlgQ) {
-                        const isCor = selDlgQ.a === a.a;
-                        setDlgAns(p => ({ ...p, [selDlgQ.id]: a.a }));
-                        handleAnswerResult(isCor);
-                        setSelDlgQ(null);
-                      }
-                    }}
-                    className="w-full p-2.5 rounded-xl border border-slate-800 bg-slate-900 text-left hover:border-emerald-500/40 transition-all flex items-center justify-between text-xs font-bold"
-                  >
-                    <span>{a.a}</span>
-                    <span className="text-[10px] text-slate-400">({a.aTh})</span>
+                  <button type="button" onClick={() => { setToneDone(p => ({...p, [group.id]: !p[group.id]})); if(!toneDone[group.id]) playSuccessSound(); }}
+                    className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${toneDone[group.id]?"bg-emerald-500 text-black shadow-md":"bg-slate-900 text-slate-400 border border-slate-700 hover:border-emerald-500/50"}`}>
+                    {toneDone[group.id] ? "✅ ฝึกแล้ว" : "☐ ฝึกพูดตามแล้วกดเช็ค"}
                   </button>
-                ))}
+                </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* E2: Dialogue Match */}
+        <section className="rounded-3xl border border-pink-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-pink-500/10 text-pink-400 border border-pink-500/20"><MessageSquare className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-black text-white">แบบฝึกหัด 2: จับคู่บทสนทนา (5 ข้อ)</h3>
+                <p className="text-xs text-slate-400">คลิกคำถามซ้าย → คลิกคำตอบขวาที่ถูกต้อง (กด 🔊 เพื่อฟังเสียงได้)</p>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">{dlgScore}/5</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-pink-400 block mb-2">คำถาม (เลือกก่อน)</span>
+              {DIALOGUE_MATCH.map(q => {
+                const matched = dlgMatch[q.id] === q.a;
+                return <button key={q.id} type="button" onClick={() => setSelDlgQ(q)}
+                  className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all ${matched?"bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black":selDlgQ?.id===q.id?"bg-pink-500/20 border-pink-500 text-pink-300 ring-2 ring-pink-500/50":"bg-slate-950 border-slate-800 text-slate-200 hover:border-pink-500/40"}`}>
+                  <div className="flex items-center gap-2">
+                    <button type="button" onClick={(e) => { e.stopPropagation(); speak(q.q); }} className="p-1.5 rounded-lg bg-pink-500/20 text-pink-300 hover:bg-pink-500/40 transition-colors" title="ฟังเสียงคำถาม">
+                      <Volume2 className="h-3.5 w-3.5" />
+                    </button>
+                    <div><span className="text-sm font-black text-white">{q.q}</span><span className="text-[10px] text-slate-400 ml-2">{q.qTh}</span></div>
+                  </div>
+                  {matched && <CheckCircle2 className="h-5 w-5 text-emerald-400" />}
+                </button>;
+              })}
+            </div>
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-emerald-400 block mb-2">คำตอบ (จับคู่)</span>
+              {SHUFFLED_ANSWERS.map(a => (
+                <button key={a.id} type="button" onClick={() => { if(selDlgQ){setDlgMatch(p=>({...p,[selDlgQ.id]:a.a})); selDlgQ.a===a.a?playSuccessSound():playErrorSound(); setSelDlgQ(null);} }}
+                  className="w-full p-3 rounded-2xl border border-slate-800 bg-slate-950 text-left hover:border-emerald-500/40 transition-all flex items-center justify-between">
+                  <div>
+                    <span className="text-sm font-black text-white">{a.a}</span><span className="text-[10px] text-slate-400 ml-2">{a.aTh}</span>
+                  </div>
+                  <button type="button" onClick={(e) => { e.stopPropagation(); speak(a.a); }} className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/40 transition-colors" title="ฟังเสียงคำตอบ">
+                    <Volume2 className="h-3.5 w-3.5" />
+                  </button>
+                </button>
+              ))}
             </div>
           </div>
         </section>
-      )}
 
-      {/* ========== STEP 5: COMPACT RESULTS & BADGES UNLOCKED ========== */}
-      {currentStep === 5 && (
-        <section className="rounded-3xl border border-amber-500/40 bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/70 p-6 text-center space-y-6 shadow-2xl backdrop-blur-xl animate-fade-in">
-          <div className="inline-flex p-3 rounded-full bg-gradient-to-br from-amber-500/20 to-red-500/20 text-amber-300 border border-amber-500/40 shadow-inner">
-            <Award className="h-8 w-8" />
+        {/* E3: Translation Quiz */}
+        <section className="rounded-3xl border border-orange-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-400 border border-orange-500/20"><Gamepad2 className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-black text-white">แบบฝึกหัด 3: แปลคำศัพท์ ไทย → จีน (5 ข้อ)</h3>
+                <p className="text-xs text-slate-400">เห็นคำไทย → เลือกคำจีนที่ตรง (มีพินอินกำกับใต้ตัวจีน)</p>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">{transScore}/5</span>
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {TRANSLATION_QUIZ.map(q => (
+              <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-slate-400">ข้อ {q.id}:</span>
+                  <span className="text-lg font-black text-orange-400 bg-orange-500/10 px-4 py-1 rounded-xl border border-orange-500/30">{q.th}</span>
+                </div>
+                <div className="grid grid-cols-4 gap-2">
+                  {q.options.map(o => {
+                    const sel = transAns[q.id]===o.zh, cor = o.zh===q.answer;
+                    return <button key={o.zh} type="button" onClick={() => { setTransAns(p=>({...p,[q.id]:o.zh})); cor?playSuccessSound():playErrorSound(); }}
+                      className={`py-2 px-1 rounded-xl border text-center font-bold transition-all flex flex-col items-center justify-center ${sel?(cor?"bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black shadow-md":"bg-red-500/20 border-red-500 text-red-300 font-black"):"bg-slate-900 border-slate-800 text-slate-200 hover:border-orange-500/40"}`}>
+                      <span className="text-base font-black text-white">{o.zh}</span>
+                      <span className="text-[10px] text-amber-300 font-normal">{o.pinyin}</span>
+                    </button>;
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
+        {/* AI Diagnostic Center */}
+        <section className="rounded-3xl border border-amber-500/40 bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/70 p-6 sm:p-10 text-center space-y-6 shadow-2xl backdrop-blur-xl">
+          <div className="inline-flex p-4 rounded-full bg-gradient-to-br from-amber-500/20 to-red-500/20 text-amber-300 border border-amber-500/40 shadow-inner mb-1"><Award className="h-10 w-10" /></div>
           <div>
-            <h3 className="text-2xl font-black text-white">🏆 สรุปผลการเรียน HSK 1 Lesson 01</h3>
-            <p className="text-xs text-slate-400 mt-1">คะแนนรวมทั้งหมด: <span className="text-amber-400 font-black text-lg">{totalScore}</span> / {maxScore}</p>
+            <h3 className="text-2xl sm:text-4xl font-black text-white">📊 AI Diagnostic Center</h3>
+            <p className="text-xs text-slate-400 mt-1">สรุปคะแนนจากเกม 3 ข้อ + แบบฝึกหัด 3 ข้อ</p>
           </div>
 
-          {/* Unlocked Badges Row */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <div className={`px-3 py-2 rounded-2xl border text-xs font-black flex items-center gap-1.5 ${toneScore >= 2 ? "bg-amber-500/20 border-amber-400 text-amber-300" : "bg-slate-900 border-slate-800 text-slate-600"}`}>
-              <span>🏅</span> <span>นักวรรณยุกต์มือใหม่</span>
+          <div className="max-w-xl mx-auto p-5 rounded-2xl bg-slate-950/80 border border-red-500/30 text-left space-y-3 shadow-lg">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-red-400 cursor-pointer" onClick={playWelcomeVoice}><img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" /></div>
+              <div>
+                <div className="text-xs font-bold text-red-400">AI เสี่ยวอวี่ (Diagnostic Report)</div>
+                <div className="text-xs text-amber-300 font-semibold">{totalScore>=24?"Status: Mastered 🚀":totalScore>=14?"Status: Intermediate ⚡️":"Status: Need Practice 🔄"}</div>
+              </div>
             </div>
-            <div className={`px-3 py-2 rounded-2xl border text-xs font-black flex items-center gap-1.5 ${vocabScore >= 8 ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900 border-slate-800 text-slate-600"}`}>
-              <span>🏅</span> <span>เจ้าแห่งคำศัพท์ 20 คำ</span>
-            </div>
-            <div className={`px-3 py-2 rounded-2xl border text-xs font-black flex items-center gap-1.5 ${dlgScore >= 2 ? "bg-pink-500/20 border-pink-400 text-pink-300" : "bg-slate-900 border-slate-800 text-slate-600"}`}>
-              <span>🏅</span> <span>เซียนสนทนาจีน</span>
-            </div>
+            <p className="text-xs text-slate-200 leading-relaxed italic">
+              {totalScore>=24?`"ยอดเยี่ยมค่ะ! คะแนน ${totalScore}/${maxScore} ระดับเหรียญทอง! คุณเข้าใจพินอิน วรรณยุกต์ คำศัพท์ และบทสนทนาแม่นยำมาก!"`:totalScore>=14?`"ทำได้ดีค่ะ! ${totalScore}/${maxScore} ลองกลับไปทบทวนแล้วเล่นใหม่เพื่อเก็บคะแนนเต็มนะคะ!"`:`"ไม่ต้องกังวลค่ะ! ค่อยๆ ฝึกฟังในเฟส 1 แล้วกลับมาเล่นใหม่ได้ไม่จำกัด!"`}
+            </p>
           </div>
 
-          {/* 1-Line Mascot Comment */}
-          <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800 max-w-md mx-auto text-xs font-bold text-amber-300">
-            {totalScore >= 16 ? "🎉 สุโค่ย! คุณเก่งภาษาจีนมากๆ พร้อมลุยบทถัดไปแล้ว!" : "💪 ยอดเยี่ยมมากครับ! ลองทบทวนจุดที่ผิดแล้วมาเก็บเต็มกัน!"}
+          <div className="inline-flex items-center justify-center gap-3 bg-slate-950/90 px-6 py-4 rounded-2xl border border-slate-800 shadow-md flex-wrap">
+            {[
+              {l:"เกม 1",s:g1Score,m:5,c:"text-amber-400"},
+              {l:"เกม 2",s:g2Score,m:5,c:"text-red-400"},
+              {l:"เกม 3",s:g3Score,m:5,c:"text-emerald-400"},
+              {l:"ฝึกอ่าน",s:toneScore,m:5,c:"text-purple-400"},
+              {l:"จับคู่สนทนา",s:dlgScore,m:5,c:"text-pink-400"},
+              {l:"แปลคำ",s:transScore,m:5,c:"text-orange-400"}
+            ].map((x,i) => (
+              <div key={i} className="text-xs text-slate-400 font-bold">{x.l}: <span className={x.c}>{x.s}/{x.m}</span></div>
+            ))}
+            <div className="text-sm font-black text-white border-l border-slate-700 pl-3">
+              รวม: <span className="text-2xl font-black text-amber-400">{totalScore}/{maxScore}</span>
+            </div>
           </div>
 
           <div className="pt-2">
-            <button type="button" onClick={resetAll} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white text-xs font-black shadow-lg hover:brightness-110 transition-all border border-red-400/40">
-              <RefreshCw className="h-4 w-4" /> เล่นใหม่อีกครั้ง
+            <button type="button" onClick={resetAll} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white text-xs font-black shadow-xl hover:brightness-110 transition-all border border-red-400/40">
+              <RefreshCw className="h-4 w-4" /> รีเซ็ตคะแนนทั้งหมด
             </button>
           </div>
         </section>
-      )}
+      </div>
 
-      {/* Floating Stop Speech Pill */}
+      {/* Floating Stop Speech Pill (Visible whenever any speech is playing) */}
       {activeSpeechText && (
-        <div className="fixed bottom-6 right-4 z-50 animate-bounce">
+        <div className="fixed bottom-6 right-4 sm:right-6 z-50 animate-bounce">
           <button
             type="button"
             onClick={stopSpeech}
-            className="px-4 py-2 rounded-full bg-red-600 text-white font-black text-xs border border-amber-400 shadow-xl flex items-center gap-2 hover:bg-red-500 transition-all backdrop-blur-md"
+            className="px-4 py-2.5 rounded-full bg-red-600/95 text-white font-black text-xs border-2 border-amber-400 shadow-[0_0_20px_rgba(239,68,68,0.6)] flex items-center gap-2 hover:bg-red-500 transition-all backdrop-blur-md"
           >
-            <Square className="h-3.5 w-3.5 fill-white" />
-            <span>🛑 หยุดเล่นเสียง</span>
+            <Square className="h-4 w-4 fill-white" />
+            <span>🛑 หยุดเล่นเสียงทันที</span>
           </button>
         </div>
       )}
