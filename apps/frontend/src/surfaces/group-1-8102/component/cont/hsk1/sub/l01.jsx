@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
   BookOpen,
   ArrowLeft,
@@ -11,6 +11,19 @@ import {
   RefreshCw
 } from "../../../ui/icon/index.jsx";
 
+import {
+  HAS_IMAGE,
+  ESSENTIAL_20_PHRASES,
+  MAIN_20_VOCAB,
+  DIALOGUE_SCENARIOS,
+  INITIALS_DATA,
+  FINALS_DATA,
+  TONE_DRILL,
+  TRANSLATION_QUIZ,
+  DIALOGUE_MATCH,
+  SHUFFLED_ANSWERS
+} from "./data/l01Data.js";
+
 // Inline Custom Icons
 function Sliders({ className = "h-4 w-4" }) {
   return (
@@ -19,6 +32,7 @@ function Sliders({ className = "h-4 w-4" }) {
     </svg>
   );
 }
+
 function Gamepad2({ className = "h-4 w-4" }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -26,10 +40,43 @@ function Gamepad2({ className = "h-4 w-4" }) {
     </svg>
   );
 }
+
 function Zap({ className = "h-4 w-4" }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+    </svg>
+  );
+}
+
+function Play({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  );
+}
+
+function Pause({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+    </svg>
+  );
+}
+
+function SkipNext({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+    </svg>
+  );
+}
+
+function SkipPrev({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
     </svg>
   );
 }
@@ -69,161 +116,33 @@ const playErrorSound = () => {
   } catch(e){}
 };
 
-// ============================
-// DATA: 20 Everyday Phrases
-// ============================
-const ESSENTIAL_20_PHRASES = [
-  { id: 1, category: "greeting", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี", note: "ใช้ทักทายทั่วไปได้ทุกเวลา" },
-  { id: 2, category: "greeting", zh: "你好吗？", pinyin: "nǐ hǎo ma?", th: "คุณสบายดีไหม?", note: "ถามสารทุกข์สุขดิบ" },
-  { id: 3, category: "greeting", zh: "我很好", pinyin: "wǒ hěn hǎo", th: "ฉันสบายดีมาก", note: "ตอบรับพื้นฐาน" },
-  { id: 4, category: "courtesy", zh: "谢谢", pinyin: "xièxie", th: "ขอบคุณ", note: "คำขอบคุณยอดนิยม" },
-  { id: 5, category: "courtesy", zh: "不客气", pinyin: "bú kèqi", th: "ยินดีครับ/ค่ะ", note: "ตอบรับขอบคุณ" },
-  { id: 6, category: "greeting", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน", note: "กล่าวลา" },
-  { id: 7, category: "courtesy", zh: "对不起", pinyin: "duìbuqǐ", th: "ขอโทษ", note: "แสดงความเสียใจ" },
-  { id: 8, category: "courtesy", zh: "没关系", pinyin: "méi guānxi", th: "ไม่เป็นไร", note: "ตอบรับขอโทษ" },
-  { id: 9, category: "courtesy", zh: "请问", pinyin: "qǐngwèn", th: "ขอถามหน่อย", note: "ขึ้นต้นถามทาง" },
-  { id: 10, category: "intro", zh: "你叫什么名字？", pinyin: "nǐ jiào shénme míngzi?", th: "คุณชื่ออะไร?", note: "ถามชื่อยอดฮิต" },
-  { id: 11, category: "intro", zh: "我叫李文", pinyin: "wǒ jiào Lǐ Wén", th: "ฉันชื่อหลี่เหวิน", note: "แนะนำชื่อ" },
-  { id: 12, category: "intro", zh: "很高兴认识你", pinyin: "hěn gāoxìng rènshi nǐ", th: "ยินดีที่ได้รู้จัก", note: "เจอกันครั้งแรก" },
-  { id: 13, category: "intro", zh: "我是中国人", pinyin: "wǒ shì Zhōngguórén", th: "ฉันเป็นคนจีน", note: "บอกสัญชาติ" },
-  { id: 14, category: "intro", zh: "你是哪国人？", pinyin: "nǐ shì nǎ guó rén?", th: "คุณเป็นคนประเทศไหน?", note: "ถามสัญชาติ" },
-  { id: 15, category: "greeting", zh: "早上好", pinyin: "zǎoshang hǎo", th: "สวัสดีตอนเช้า", note: "ทักทายช่วงเช้า" },
-  { id: 16, category: "greeting", zh: "晚安", pinyin: "wǎn'ān", th: "ราตรีสวัสดิ์", note: "บอกเข้านอน" },
-  { id: 17, category: "greeting", zh: "明天见", pinyin: "míngtiān jiàn", th: "พรุ่งนี้เจอกัน", note: "ลานัดพบ" },
-  { id: 18, category: "daily", zh: "加油", pinyin: "jiāyóu", th: "สู้ๆ", note: "ให้กำลังใจ" },
-  { id: 19, category: "daily", zh: "没问题", pinyin: "méi wèntí", th: "ไม่มีปัญหา", note: "ตกลงง่ายๆ" },
-  { id: 20, category: "daily", zh: "好的", pinyin: "hǎo de", th: "ตกลง / โอเค", note: "ตอบรับสั้นๆ" }
-];
-
-// ============================
-// DATA: 20 Vocabulary (lesson doc)
-// ============================
-const HAS_IMAGE = ["cha","gou","mao","beizi","xuesheng"];
-const MAIN_20_VOCAB = [
-  { id:"cha", word:"茶", pinyin:"chá", th:"ชา", en:"Tea", emoji:"🍵", file:"cha.png" },
-  { id:"gou", word:"狗", pinyin:"gǒu", th:"สุนัข", en:"Dog", emoji:"🐕", file:"gou.png" },
-  { id:"mao", word:"猫", pinyin:"māo", th:"แมว", en:"Cat", emoji:"🐱", file:"mao.png" },
-  { id:"cai", word:"菜", pinyin:"cài", th:"ผัก / อาหาร", en:"Vegetable", emoji:"🥬" },
-  { id:"beizi", word:"杯子", pinyin:"bēizi", th:"แก้วน้ำ", en:"Cup", emoji:"🥤", file:"beizi.png" },
-  { id:"xuesheng", word:"学生", pinyin:"xuéshēng", th:"นักเรียน", en:"Student", emoji:"👨‍🎓", file:"xuesheng.png" },
-  { id:"laoshi", word:"老师", pinyin:"lǎoshī", th:"ครู", en:"Teacher", emoji:"👩‍🏫" },
-  { id:"jidan", word:"鸡蛋", pinyin:"jīdàn", th:"ไข่ไก่", en:"Egg", emoji:"🥚" },
-  { id:"kou", word:"口", pinyin:"kǒu", th:"ปาก", en:"Mouth", emoji:"👄" },
-  { id:"fan", word:"饭", pinyin:"fàn", th:"ข้าว", en:"Rice/Meal", emoji:"🍚" },
-  { id:"he", word:"喝", pinyin:"hē", th:"ดื่ม", en:"Drink", emoji:"🧃" },
-  { id:"er", word:"二", pinyin:"èr", th:"สอง", en:"Two", emoji:"✌️" },
-  { id:"nihao", word:"你好", pinyin:"nǐ hǎo", th:"สวัสดี", en:"Hello", emoji:"👋" },
-  { id:"pengyou", word:"朋友", pinyin:"péngyou", th:"เพื่อน", en:"Friend", emoji:"🤝" },
-  { id:"mianbao", word:"面包", pinyin:"miànbāo", th:"ขนมปัง", en:"Bread", emoji:"🍞" },
-  { id:"meimei", word:"妹妹", pinyin:"mèimei", th:"น้องสาว", en:"Younger Sister", emoji:"👧" },
-  { id:"fangjian", word:"房间", pinyin:"fángjiān", th:"ห้อง", en:"Room", emoji:"🏠" },
-  { id:"baitian", word:"白天", pinyin:"báitiān", th:"กลางวัน", en:"Daytime", emoji:"☀️" },
-  { id:"fandian", word:"饭店", pinyin:"fàndiàn", th:"ร้านอาหาร", en:"Restaurant", emoji:"🍽️" },
-  { id:"diannao", word:"电脑", pinyin:"diànnǎo", th:"คอมพิวเตอร์", en:"Computer", emoji:"💻" }
-];
-
-// ============================
-// DATA: 6 Dialogue Scenarios
-// ============================
-const DIALOGUE_SCENARIOS = [
-  { id:1, title:"👋 ทักทายเพื่อน", desc:"การทักทายทั่วไป", lines:[
-    { speaker:"A", zh:"你好！", pinyin:"Nǐ hǎo!", th:"สวัสดี!" },
-    { speaker:"B", zh:"你好！", pinyin:"Nǐ hǎo!", th:"สวัสดี!" }
-  ]},
-  { id:2, title:"👥 ทักทายกลุ่ม", desc:"ทักทายหลายคนพร้อมกัน", lines:[
-    { speaker:"A", zh:"你好！", pinyin:"Nǐ hǎo!", th:"สวัสดี!" },
-    { speaker:"B", zh:"你们好！", pinyin:"Nǐmen hǎo!", th:"สวัสดีทุกคน!" }
-  ]},
-  { id:3, title:"🙏 ขอบคุณ & ตอบรับ", desc:"แสดงความขอบคุณ", lines:[
-    { speaker:"A", zh:"谢谢！", pinyin:"Xièxie!", th:"ขอบคุณ!" },
-    { speaker:"B", zh:"不客气！", pinyin:"Bú kèqi!", th:"ยินดีค่ะ!" }
-  ]},
-  { id:4, title:"😔 ขอโทษ & ให้อภัย", desc:"กล่าวขอโทษและตอบรับ", lines:[
-    { speaker:"A", zh:"对不起！", pinyin:"Duìbuqǐ!", th:"ขอโทษค่ะ!" },
-    { speaker:"B", zh:"没关系！", pinyin:"Méi guānxi!", th:"ไม่เป็นไรค่ะ!" }
-  ]},
-  { id:5, title:"🙋 แนะนำตัว", desc:"ถามชื่อและแนะนำตนเอง", lines:[
-    { speaker:"A", zh:"你叫什么名字？", pinyin:"Nǐ jiào shénme míngzi?", th:"คุณชื่ออะไร?" },
-    { speaker:"B", zh:"我叫李文。很高兴认识你！", pinyin:"Wǒ jiào Lǐ Wén. Hěn gāoxìng rènshi nǐ!", th:"ฉันชื่อหลี่เหวิน ยินดีที่ได้รู้จัก!" }
-  ]},
-  { id:6, title:"🍵 ชวนดื่มชา", desc:"ชักชวนในชีวิตประจำวัน", lines:[
-    { speaker:"A", zh:"你想喝茶吗？", pinyin:"Nǐ xiǎng hē chá ma?", th:"คุณอยากดื่มชาไหม?" },
-    { speaker:"B", zh:"好的，谢谢！", pinyin:"Hǎo de, xièxie!", th:"ตกลง ขอบคุณค่ะ!" }
-  ]}
-];
-
-// ============================
-// DATA: Initials & Finals Reference
-// ============================
-const INITIALS_DATA = [
-  { initial:"b", example:"八", pinyin:"bā", th:"แปด" },
-  { initial:"p", example:"怕", pinyin:"pà", th:"กลัว" },
-  { initial:"m", example:"妈", pinyin:"mā", th:"แม่" },
-  { initial:"f", example:"饭", pinyin:"fàn", th:"ข้าว" },
-  { initial:"d", example:"大", pinyin:"dà", th:"ใหญ่" },
-  { initial:"t", example:"他", pinyin:"tā", th:"เขา" },
-  { initial:"n", example:"你", pinyin:"nǐ", th:"คุณ" },
-  { initial:"l", example:"老", pinyin:"lǎo", th:"เก่า/แก่" },
-  { initial:"g", example:"狗", pinyin:"gǒu", th:"สุนัข" },
-  { initial:"k", example:"口", pinyin:"kǒu", th:"ปาก" },
-  { initial:"h", example:"喝", pinyin:"hē", th:"ดื่ม" }
-];
-const FINALS_DATA = [
-  { final:"a", example:"八", pinyin:"bā", th:"แปด" },
-  { final:"o", example:"波", pinyin:"bō", th:"คลื่น" },
-  { final:"e", example:"喝", pinyin:"hē", th:"ดื่ม" },
-  { final:"i", example:"你", pinyin:"nǐ", th:"คุณ" },
-  { final:"u", example:"五", pinyin:"wǔ", th:"ห้า" },
-  { final:"er", example:"二", pinyin:"èr", th:"สอง" },
-  { final:"ai", example:"白", pinyin:"bái", th:"ขาว" },
-  { final:"ei", example:"北", pinyin:"běi", th:"เหนือ" },
-  { final:"ao", example:"猫", pinyin:"māo", th:"แมว" },
-  { final:"ou", example:"狗", pinyin:"gǒu", th:"สุนัข" },
-  { final:"an", example:"饭", pinyin:"fàn", th:"ข้าว" },
-  { final:"en", example:"们", pinyin:"men", th:"พวก" },
-  { final:"ang", example:"房", pinyin:"fáng", th:"ห้อง" },
-  { final:"eng", example:"朋", pinyin:"péng", th:"เพื่อน" },
-  { final:"ong", example:"东", pinyin:"dōng", th:"ตะวันออก" }
-];
-
-// ============================
-// DATA: Exercises
-// ============================
-const TONE_DRILL = [
-  { id:1, tones:["ā","á","ǎ","à"], chars:["阿","啊","啊","啊"] },
-  { id:2, tones:["ē","é","ě","è"], chars:["鹅","额","恶","饿"] },
-  { id:3, tones:["dā","dá","dǎ","dà"], chars:["搭","答","打","大"] },
-  { id:4, tones:["kē","ké","kě","kè"], chars:["科","壳","可","课"] },
-  { id:5, tones:["ér","ěr","èr"], chars:["儿","耳","二"] }
-];
-const TRANSLATION_QUIZ = [
-  { id:1, th:"ชา", answer:"茶", options:["茶","菜","饭","喝"] },
-  { id:2, th:"ครู", answer:"老师", options:["学生","老师","朋友","妹妹"] },
-  { id:3, th:"คอมพิวเตอร์", answer:"电脑", options:["电脑","房间","饭店","面包"] },
-  { id:4, th:"สวัสดี", answer:"你好", options:["再见","谢谢","你好","对不起"] },
-  { id:5, th:"เพื่อน", answer:"朋友", options:["妹妹","老师","学生","朋友"] }
-];
-const DIALOGUE_MATCH = [
-  { id:1, q:"你好！", qTh:"สวัสดี!", a:"你好！", aTh:"สวัสดี!" },
-  { id:2, q:"谢谢！", qTh:"ขอบคุณ!", a:"不客气！", aTh:"ยินดีค่ะ!" },
-  { id:3, q:"对不起！", qTh:"ขอโทษ!", a:"没关系！", aTh:"ไม่เป็นไร!" },
-  { id:4, q:"你叫什么名字？", qTh:"คุณชื่ออะไร?", a:"我叫李文。", aTh:"ฉันชื่อหลี่เหวิน" },
-  { id:5, q:"你想喝茶吗？", qTh:"อยากดื่มชาไหม?", a:"好的，谢谢！", aTh:"ตกลง ขอบคุณค่ะ!" }
-];
-const SHUFFLED_ANSWERS = [DIALOGUE_MATCH[2], DIALOGUE_MATCH[4], DIALOGUE_MATCH[0], DIALOGUE_MATCH[3], DIALOGUE_MATCH[1]];
-
-// ============================
-// COMPONENT
-// ============================
 export function SubjectL01({ onBack }) {
+  // Speech Engine States
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
-  const [selectedCategory, setSelectedCategory] = useState("all");
   const [voiceStatus, setVoiceStatus] = useState("loading");
-  const chineseVoiceRef = React.useRef(null);
+  const chineseVoiceRef = useRef(null);
+
+  // UI Control & Display Toggles
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showPinyin, setShowPinyin] = useState(true);
+  const [showThai, setShowThai] = useState(true);
+  const [showEnglish, setShowEnglish] = useState(false);
+  const [lowDataMode, setLowDataMode] = useState(false);
+
+  // Auto-Play Dock States
+  const [autoPlayActive, setAutoPlayActive] = useState(false);
+  const [autoPlayIndex, setAutoPlayIndex] = useState(-1);
+  const autoPlayTimerRef = useRef(null);
+
+  // Roleplay States
+  const [roleplayMode, setRoleplayMode] = useState(false);
+  const [userRole, setUserRole] = useState("A"); // "A" or "B"
+  const [activeDialogueId, setActiveDialogueId] = useState(1);
+  const [roleplayTurn, setRoleplayTurn] = useState("A");
 
   // Voice Resolution Engine
-  const resolveChineseVoice = React.useCallback(() => {
+  const resolveChineseVoice = useCallback(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) { setVoiceStatus("unavailable"); return; }
     const voices = window.speechSynthesis.getVoices();
     if (!voices || voices.length === 0) return;
@@ -244,16 +163,31 @@ export function SubjectL01({ onBack }) {
     return () => { synth.removeEventListener("voiceschanged", resolveChineseVoice); clearTimeout(t); };
   }, [resolveChineseVoice]);
 
-  const speak = (chineseText, customRate = null) => {
+  const speak = useCallback((chineseText, customRate = null, onEndCallback = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2000); return; }
+    if (!chineseVoiceRef.current) {
+      setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน");
+      setTimeout(() => setActiveSpeechText(null), 2000);
+      return;
+    }
     window.speechSynthesis.cancel();
     const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
     const u = new SpeechSynthesisUtterance(chineseText);
-    u.voice = chineseVoiceRef.current; u.lang = chineseVoiceRef.current.lang; u.rate = rate; u.pitch = 1.12;
-    u.onstart = () => setActiveSpeechText(chineseText); u.onend = () => setActiveSpeechText(null); u.onerror = () => setActiveSpeechText(null);
+    u.voice = chineseVoiceRef.current;
+    u.lang = chineseVoiceRef.current.lang;
+    u.rate = rate;
+    u.pitch = 1.12;
+    u.onstart = () => setActiveSpeechText(chineseText);
+    u.onend = () => {
+      setActiveSpeechText(null);
+      if (onEndCallback) onEndCallback();
+    };
+    u.onerror = () => {
+      setActiveSpeechText(null);
+      if (onEndCallback) onEndCallback();
+    };
     window.speechSynthesis.speak(u);
-  };
+  }, [voicePaceMode]);
 
   const playWelcomeVoice = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -266,28 +200,88 @@ export function SubjectL01({ onBack }) {
     window.speechSynthesis.speak(u);
   };
 
-  // Speak dialogue scenario (both lines in sequence)
-  const speakDialogue = (lines) => {
-    if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2000); return; }
-    window.speechSynthesis.cancel();
-    const allText = lines.map(l => l.zh).join("。");
-    const u = new SpeechSynthesisUtterance(allText);
-    u.voice = chineseVoiceRef.current; u.lang = chineseVoiceRef.current.lang; u.rate = voicePaceMode === "slow" ? 0.55 : 0.78; u.pitch = 1.12;
-    u.onstart = () => setActiveSpeechText(allText); u.onend = () => setActiveSpeechText(null); u.onerror = () => setActiveSpeechText(null);
-    window.speechSynthesis.speak(u);
-  };
-
+  // Image error handling & AI avatar
   const [imgErrors, setImgErrors] = useState({});
   const handleImageError = (id) => setImgErrors(prev => ({ ...prev, [id]: true }));
   const [aiImgError, setAiImgError] = useState(false);
   const aiAvatarSrc = aiImgError ? AI_XIAOYU_FALLBACK : getAssetPath("ai_xiaoyu.png");
 
-  // Phase 1 States
+  // Learning States
   const [audioSpeed, setAudioSpeed] = useState(0.85);
-  const [selectedVocab, setSelectedVocab] = useState(MAIN_20_VOCAB[0]);
   const filteredPhrases = ESSENTIAL_20_PHRASES.filter(p => selectedCategory === "all" || p.category === selectedCategory);
 
-  // Phase 2: Original Games
+  // Auto-Play Step Execution
+  const playAutoStep = useCallback((index) => {
+    if (index < 0 || index >= filteredPhrases.length) {
+      setAutoPlayActive(false);
+      setAutoPlayIndex(-1);
+      return;
+    }
+    setAutoPlayIndex(index);
+    const phrase = filteredPhrases[index];
+    speak(phrase.zh, null, () => {
+      autoPlayTimerRef.current = setTimeout(() => {
+        setAutoPlayIndex(prev => {
+          const next = prev + 1;
+          if (next < filteredPhrases.length) {
+            playAutoStep(next);
+            return next;
+          } else {
+            setAutoPlayActive(false);
+            return -1;
+          }
+        });
+      }, 1200);
+    });
+  }, [filteredPhrases, speak]);
+
+  const toggleAutoPlay = () => {
+    if (autoPlayActive) {
+      window.speechSynthesis.cancel();
+      if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+      setAutoPlayActive(false);
+    } else {
+      setAutoPlayActive(true);
+      playAutoStep(0);
+    }
+  };
+
+  const handleNextAuto = () => {
+    if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+    const next = autoPlayIndex + 1;
+    if (next < filteredPhrases.length) playAutoStep(next);
+  };
+
+  const handlePrevAuto = () => {
+    if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+    const prev = autoPlayIndex - 1;
+    if (prev >= 0) playAutoStep(prev);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+    };
+  }, []);
+
+  // Roleplay Step Execution
+  const triggerRoleplayLine = (scenario, lineIndex) => {
+    const line = scenario.lines[lineIndex];
+    if (!line) return;
+
+    if (line.speaker === userRole) {
+      setRoleplayTurn(userRole);
+    } else {
+      setRoleplayTurn(line.speaker);
+      speak(line.zh, null, () => {
+        if (lineIndex + 1 < scenario.lines.length) {
+          setRoleplayTurn(scenario.lines[lineIndex + 1].speaker);
+        }
+      });
+    }
+  };
+
+  // Phase 2: Game States
   const [g1Ans, setG1Ans] = useState({});
   const g1Q = [
     { id:1, target:"bā", audio:"八", opts:["bā","pá","mǎ","fà"] },
@@ -308,7 +302,7 @@ export function SubjectL01({ onBack }) {
   const [g3Match, setG3Match] = useState({});
   const MATCH_5 = MAIN_20_VOCAB.filter(v => HAS_IMAGE.includes(v.id));
 
-  // Phase 2: New Exercises
+  // Exercises
   const [toneDone, setToneDone] = useState({});
   const [transAns, setTransAns] = useState({});
   const [selDlgQ, setSelDlgQ] = useState(null);
@@ -329,12 +323,12 @@ export function SubjectL01({ onBack }) {
     setToneDone({}); setTransAns({}); setSelDlgQ(null); setDlgMatch({});
   };
 
-  // Helper: Vocab card renderer
-  const VocabCard = ({ item, small }) => {
+  // Vocab card renderer
+  const VocabCard = ({ item }) => {
     const hasFile = item.file && HAS_IMAGE.includes(item.id);
     const hasErr = imgErrors[item.id];
     return (
-      <div className={`rounded-2xl border border-slate-800 bg-slate-950/80 hover:border-red-500/40 transition-all p-3 flex flex-col items-center gap-1.5 ${small ? "" : "p-4"}`}>
+      <div className="rounded-2xl border border-slate-800 bg-slate-950/80 hover:border-red-500/40 transition-all p-3 flex flex-col items-center gap-1.5">
         {hasFile && !hasErr ? (
           <div className="w-full aspect-square rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative">
             <img src={getAssetPath(item.file)} alt={item.word} onError={() => handleImageError(item.id)} className="w-full h-full object-cover" />
@@ -351,14 +345,15 @@ export function SubjectL01({ onBack }) {
           </div>
         )}
         <div className="text-lg font-black text-red-400">{item.word}</div>
-        <div className="text-[11px] font-bold text-amber-300">{item.pinyin}</div>
-        <div className="text-[10px] text-slate-300">{item.th}</div>
+        {showPinyin && <div className="text-[11px] font-bold text-amber-300">{item.pinyin}</div>}
+        {showThai && <div className="text-[10px] text-slate-300">{item.th}</div>}
+        {showEnglish && <div className="text-[10px] text-cyan-300">{item.en}</div>}
       </div>
     );
   };
 
   return (
-    <div className="space-y-12 animate-fade-in max-w-5xl mx-auto pb-20 px-2 sm:px-4 text-slate-100">
+    <div className={`space-y-12 animate-fade-in max-w-5xl mx-auto pb-32 px-2 sm:px-4 text-slate-100 ${lowDataMode ? "disable-animations" : ""}`}>
       {onBack && (
         <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-red-500/20 transition-all shadow-md backdrop-blur-md">
           <ArrowLeft className="h-4 w-4" /> กลับสู่รายการบทเรียน HSK 1
@@ -367,8 +362,6 @@ export function SubjectL01({ onBack }) {
 
       {/* ========== WELCOME HERO ========== */}
       <header className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-gradient-to-br from-red-950/90 via-slate-900/95 to-slate-950 p-6 sm:p-10 backdrop-blur-xl shadow-[0_0_40px_rgba(239,68,68,0.18)] space-y-6">
-        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-red-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
         <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shadow-sm">
@@ -378,25 +371,31 @@ export function SubjectL01({ onBack }) {
               <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-[10px] font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Voice: 中文 Ready ✓
               </span>
-            ) : voiceStatus === "loading" ? (
-              <span className="rounded-full bg-amber-500/20 px-3 py-1 text-[10px] font-bold text-amber-300 border border-amber-500/40 flex items-center gap-1.5 animate-pulse">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" /> Voice: Loading...
-              </span>
             ) : (
               <span className="rounded-full bg-red-500/20 px-3 py-1 text-[10px] font-bold text-red-300 border border-red-500/40 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400" /> ⚠️ No Chinese Voice
               </span>
             )}
           </div>
-          <div className="flex items-center gap-1 bg-slate-950/90 px-3 py-1 rounded-2xl border border-amber-500/30 text-xs font-bold text-amber-300">
-            <span className="text-[11px] text-slate-400 mr-1">ความเร็วเสียง:</span>
-            <button type="button" onClick={() => setVoicePaceMode("slow")} className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode==="slow"?"bg-amber-500 text-black font-black":"text-slate-400 hover:text-white"}`}>🐢 ช้า</button>
-            <button type="button" onClick={() => setVoicePaceMode("normal")} className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode==="normal"?"bg-amber-500 text-black font-black":"text-slate-400 hover:text-white"}`}>⚡️ ปกติ</button>
+
+          {/* DISPLAY TOGGLES & SPEED CONTROL */}
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+              <button type="button" onClick={() => setShowPinyin(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showPinyin ? "bg-amber-500 text-black" : "text-slate-500 hover:text-white"}`}>Pinyin</button>
+              <button type="button" onClick={() => setShowThai(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showThai ? "bg-red-600 text-white" : "text-slate-500 hover:text-white"}`}>ไทย</button>
+              <button type="button" onClick={() => setShowEnglish(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showEnglish ? "bg-cyan-600 text-white" : "text-slate-500 hover:text-white"}`}>EN</button>
+              <button type="button" onClick={() => setLowDataMode(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${lowDataMode ? "bg-purple-600 text-white" : "text-slate-500 hover:text-white"}`}>⚡️ Smooth</button>
+            </div>
+
+            <div className="flex items-center gap-1 bg-slate-950/90 px-3 py-1 rounded-2xl border border-amber-500/30 text-xs font-bold text-amber-300">
+              <button type="button" onClick={() => setVoicePaceMode("slow")} className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode==="slow"?"bg-amber-500 text-black font-black":"text-slate-400 hover:text-white"}`}>🐢 ช้า</button>
+              <button type="button" onClick={() => setVoicePaceMode("normal")} className={`px-2.5 py-1 rounded-xl transition-all ${voicePaceMode==="normal"?"bg-amber-500 text-black font-black":"text-slate-400 hover:text-white"}`}>⚡️ ปกติ</button>
+            </div>
           </div>
         </div>
+
         <div className="flex flex-col sm:flex-row items-center gap-6 relative z-10 pt-2">
           <div className="relative group cursor-pointer" onClick={playWelcomeVoice} title="คลิกฟังเสียงต้อนรับภาษาจีน!">
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-red-500 via-amber-400 to-red-500 opacity-75 blur group-hover:opacity-100 transition duration-500 animate-pulse" />
             <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 border-2 border-amber-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-300">
               <img src={aiAvatarSrc} alt="AI เสี่ยวอวี่" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -406,7 +405,7 @@ export function SubjectL01({ onBack }) {
               </div>
               {activeSpeechText && (
                 <div className="absolute bottom-0 inset-x-0 bg-slate-950/90 p-1 flex items-center justify-center gap-1 border-t border-amber-500/40">
-                  <span className="w-1.5 h-3 bg-amber-400 animate-bounce" /><span className="w-1.5 h-5 bg-red-500 animate-bounce delay-75" /><span className="w-1.5 h-2 bg-amber-300 animate-bounce delay-150" /><span className="w-1.5 h-4 bg-emerald-400 animate-bounce delay-100" />
+                  <span className="w-1.5 h-3 bg-amber-400 animate-bounce" /><span className="w-1.5 h-5 bg-red-500 animate-bounce delay-75" /><span className="w-1.5 h-2 bg-amber-300 animate-bounce delay-150" />
                   <span className="text-[10px] font-black text-amber-300 ml-1">กำลังพูด...</span>
                 </div>
               )}
@@ -446,20 +445,23 @@ export function SubjectL01({ onBack }) {
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {filteredPhrases.map(p => (
-              <div key={p.id} className={`rounded-2xl p-4 border transition-all flex flex-col justify-between space-y-2 ${activeSpeechText===p.zh?"bg-slate-950 border-amber-400 ring-2 ring-amber-400/50":"bg-slate-950/80 border-slate-800 hover:border-red-500/40"}`}>
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">#{p.id}</span>
-                    <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
+            {filteredPhrases.map((p, idx) => {
+              const isAutoCurrent = autoPlayActive && autoPlayIndex === idx;
+              return (
+                <div key={p.id} className={`rounded-2xl p-4 border transition-all flex flex-col justify-between space-y-2 ${isAutoCurrent ? "bg-amber-950/60 border-amber-400 ring-2 ring-amber-400/80 shadow-[0_0_25px_rgba(245,158,11,0.35)] scale-[1.02]" : activeSpeechText===p.zh?"bg-slate-950 border-amber-400 ring-2 ring-amber-400/50":"bg-slate-950/80 border-slate-800 hover:border-red-500/40"}`}>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">#{p.id}</span>
+                      <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
+                    </div>
+                    <div className="text-2xl font-black text-red-400 pt-1">{p.zh}</div>
+                    {showPinyin && <div className="text-xs font-bold text-amber-300">{p.pinyin}</div>}
+                    {showThai && <div className="text-xs text-slate-200">{p.th}</div>}
                   </div>
-                  <div className="text-2xl font-black text-red-400 pt-1">{p.zh}</div>
-                  <div className="text-xs font-bold text-amber-300">{p.pinyin}</div>
-                  <div className="text-xs text-slate-200">{p.th}</div>
+                  <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">💡 {p.note}</div>
                 </div>
-                <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">💡 {p.note}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -522,16 +524,14 @@ export function SubjectL01({ onBack }) {
               <p className="text-xs text-slate-400">ตารางอ้างอิง 11 พยัญชนะต้น (声母) + 15 สระ (韵母) พร้อมตัวอย่าง</p>
             </div>
           </div>
-
-          {/* Initials */}
           <div className="space-y-3">
             <h4 className="text-sm font-black text-cyan-300">🔤 พยัญชนะต้น (声母 Initials) — 11 ตัว</h4>
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
               {INITIALS_DATA.map((d,i) => (
                 <div key={i} className="rounded-xl bg-slate-950 p-3 border border-slate-800 hover:border-cyan-500/40 transition-all text-center space-y-1">
                   <div className="text-2xl font-black text-cyan-400">{d.initial}</div>
-                  <div className="text-xs text-slate-400">{d.example} ({d.pinyin})</div>
-                  <div className="text-[10px] text-slate-500">{d.th}</div>
+                  <div className="text-xs text-slate-400">{d.example} {showPinyin && `(${d.pinyin})`}</div>
+                  {showThai && <div className="text-[10px] text-slate-500">{d.th}</div>}
                   <button type="button" onClick={() => speak(d.example)} className="mt-1 px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[10px] font-bold hover:bg-cyan-500/30 transition-colors flex items-center gap-1 mx-auto">
                     <Volume2 className="h-3 w-3" /> ฟัง
                   </button>
@@ -539,16 +539,14 @@ export function SubjectL01({ onBack }) {
               ))}
             </div>
           </div>
-
-          {/* Finals */}
           <div className="space-y-3">
             <h4 className="text-sm font-black text-cyan-300">🔡 สระ (韵母 Finals) — 15 ตัว</h4>
             <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-5 gap-2">
               {FINALS_DATA.map((d,i) => (
                 <div key={i} className="rounded-xl bg-slate-950 p-3 border border-slate-800 hover:border-cyan-500/40 transition-all text-center space-y-1">
                   <div className="text-xl font-black text-amber-400">{d.final}</div>
-                  <div className="text-xs text-slate-400">{d.example} ({d.pinyin})</div>
-                  <div className="text-[10px] text-slate-500">{d.th}</div>
+                  <div className="text-xs text-slate-400">{d.example} {showPinyin && `(${d.pinyin})`}</div>
+                  {showThai && <div className="text-[10px] text-slate-500">{d.th}</div>}
                   <button type="button" onClick={() => speak(d.example)} className="mt-1 px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-bold hover:bg-amber-500/30 transition-colors flex items-center gap-1 mx-auto">
                     <Volume2 className="h-3 w-3" /> ฟัง
                   </button>
@@ -558,41 +556,78 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* S5: 6 Dialogue Scenarios */}
+        {/* S5: 6 Dialogue Scenarios with Roleplay Theatre Mode */}
         <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
-          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><MessageSquare className="h-6 w-6" /></div>
-            <div>
-              <h3 className="text-lg font-black text-white">ส่วนที่ 5: 6 สถานการณ์สนทนา (Dialogue Scenarios)</h3>
-              <p className="text-xs text-slate-400">ฝึกฟังบทสนทนาจริง 6 สถานการณ์ — กดฟังทีละประโยคหรือทั้งบท</p>
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><MessageSquare className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-black text-white">ส่วนที่ 5: 6 สถานการณ์สนทนา & โหมดสวมบทบาท (Roleplay Theatre)</h3>
+                <p className="text-xs text-slate-400">เลือกสวมบทบาทเป็นตัวละคร A หรือ B เพื่อฝึกพูดตอบรับกับ AI เสี่ยวอวี่</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs">
+              <button type="button" onClick={() => setRoleplayMode(r => !r)} className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 ${roleplayMode ? "bg-amber-500 text-black font-black" : "text-slate-400 hover:text-white"}`}>
+                <Sparkles className="h-3.5 w-3.5" /> {roleplayMode ? "🎭 Roleplay Enabled" : "🎭 เปิดโหมดสวมบทบาท"}
+              </button>
+              {roleplayMode && (
+                <div className="flex items-center gap-1 border-l border-slate-800 pl-2">
+                  <span className="text-[10px] text-slate-400">ฉันเป็น:</span>
+                  <button type="button" onClick={() => setUserRole("A")} className={`px-2 py-0.5 rounded font-black ${userRole === "A" ? "bg-amber-400 text-black" : "text-slate-400"}`}>A</button>
+                  <button type="button" onClick={() => setUserRole("B")} className={`px-2 py-0.5 rounded font-black ${userRole === "B" ? "bg-red-500 text-white" : "text-slate-400"}`}>B</button>
+                </div>
+              )}
             </div>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {DIALOGUE_SCENARIOS.map(d => (
-              <div key={d.id} className="rounded-2xl bg-slate-950 p-5 border border-slate-800 space-y-4 hover:border-red-500/30 transition-all">
+              <div key={d.id} className={`rounded-2xl bg-slate-950 p-5 border space-y-4 transition-all ${activeDialogueId === d.id && roleplayMode ? "border-amber-400 ring-2 ring-amber-400/40" : "border-slate-800 hover:border-red-500/30"}`}>
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="text-sm font-black text-white">{d.title}</h4>
                     <p className="text-[10px] text-slate-400">{d.desc}</p>
                   </div>
-                  <button type="button" onClick={() => speakDialogue(d.lines)} className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-[10px] flex items-center gap-1 hover:bg-red-500 transition-colors shadow-md">
-                    <Volume2 className="h-3.5 w-3.5" /> ฟังทั้งบท
-                  </button>
+                  <div className="flex items-center gap-2">
+                    {roleplayMode && (
+                      <button type="button" onClick={() => { setActiveDialogueId(d.id); triggerRoleplayLine(d, 0); }} className="px-2.5 py-1 rounded-xl bg-amber-500 text-black font-black text-[10px] flex items-center gap-1 shadow-md hover:bg-amber-400">
+                        🎭 เริ่ม Roleplay
+                      </button>
+                    )}
+                    <button type="button" onClick={() => speakDialogue(d.lines)} className="px-2.5 py-1 rounded-xl bg-red-600 text-white font-bold text-[10px] flex items-center gap-1 hover:bg-red-500 transition-colors shadow-md">
+                      <Volume2 className="h-3.5 w-3.5" /> ฟังทั้งหมด
+                    </button>
+                  </div>
                 </div>
+
                 <div className="space-y-3">
-                  {d.lines.map((line, idx) => (
-                    <div key={idx} className={`flex items-start gap-3 ${line.speaker==="B"?"flex-row-reverse":""}`}>
-                      <span className={`shrink-0 w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs ${line.speaker==="A"?"bg-amber-500/20 text-amber-300 border border-amber-500/30":"bg-red-500/20 text-red-300 border border-red-500/30"}`}>{line.speaker}</span>
-                      <div className={`flex-1 rounded-2xl p-3 border space-y-1 ${line.speaker==="A"?"bg-slate-900 border-slate-800 rounded-tl-none":"bg-red-950/30 border-red-500/20 rounded-tr-none text-right"}`}>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-black text-white">{line.zh}</span>
-                          <button type="button" onClick={() => speak(line.zh)} className="p-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors"><Volume2 className="h-3 w-3" /></button>
+                  {d.lines.map((line, idx) => {
+                    const isUserTurn = roleplayMode && activeDialogueId === d.id && line.speaker === userRole && roleplayTurn === userRole;
+                    const isAITurn = roleplayMode && activeDialogueId === d.id && line.speaker !== userRole && roleplayTurn === line.speaker;
+
+                    return (
+                      <div key={idx} className={`flex items-start gap-3 ${line.speaker === "B" ? "flex-row-reverse" : ""}`}>
+                        <span className={`shrink-0 w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs ${line.speaker === "A" ? "bg-amber-500/20 text-amber-300 border border-amber-500/30" : "bg-red-500/20 text-red-300 border border-red-500/30"}`}>
+                          {line.speaker}
+                        </span>
+                        <div className={`flex-1 rounded-2xl p-3 border space-y-1 ${isUserTurn ? "bg-amber-950/70 border-amber-400 ring-2 ring-amber-400/80 animate-pulse" : isAITurn ? "bg-red-950/70 border-red-400 ring-2 ring-red-400/80" : line.speaker === "A" ? "bg-slate-900 border-slate-800 rounded-tl-none" : "bg-red-950/30 border-red-500/20 rounded-tr-none text-right"}`}>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-black text-white">{line.zh}</span>
+                            <button type="button" onClick={() => speak(line.zh)} className="p-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors"><Volume2 className="h-3 w-3" /></button>
+                          </div>
+                          {showPinyin && <div className="text-[11px] font-semibold text-amber-300">{line.pinyin}</div>}
+                          {showThai && <div className="text-[10px] text-slate-300">{line.th}</div>}
+                          {showEnglish && <div className="text-[10px] text-cyan-300">{line.en}</div>}
+                          {isUserTurn && (
+                            <div className="text-[10px] font-black text-amber-300 pt-1 text-center border-t border-amber-500/30">
+                              👉 ถึงตาคุณแล้ว! ลองอ่านออกเสียงบทบาท {line.speaker}
+                            </div>
+                          )}
                         </div>
-                        <div className="text-[11px] font-semibold text-amber-300">{line.pinyin}</div>
-                        <div className="text-[10px] text-slate-300">{line.th}</div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}
@@ -679,7 +714,7 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* G3: Click to Match (5 image vocab) */}
+        {/* G3: Click to Match */}
         <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center justify-between border-b border-slate-800 pb-4">
             <div className="flex items-center gap-3">
@@ -863,6 +898,55 @@ export function SubjectL01({ onBack }) {
             </button>
           </div>
         </section>
+      </div>
+
+      {/* ====================================================================
+          ▶️ FLOATING AUTO-PLAY DOCK (Inspired by Group 3 Playback Dock)
+          ==================================================================== */}
+      <div className="fixed bottom-4 inset-x-2 sm:inset-x-auto sm:right-6 sm:w-96 z-50 rounded-2xl bg-slate-950/95 border border-amber-500/40 p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.8)] backdrop-blur-xl flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+            <span className="text-xs font-black text-amber-300 uppercase tracking-wider">Lesson Reader Dock</span>
+          </div>
+          <span className="text-[10px] font-bold text-slate-400">
+            {autoPlayIndex >= 0 ? `${autoPlayIndex + 1} / ${filteredPhrases.length}` : "Ready"}
+          </span>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div
+            className="h-full bg-gradient-to-r from-red-500 to-amber-400 transition-all duration-300"
+            style={{ width: `${autoPlayIndex >= 0 ? ((autoPlayIndex + 1) / filteredPhrases.length) * 100 : 0}%` }}
+          />
+        </div>
+
+        {/* Current Playing Phrase Text */}
+        <div className="text-center py-0.5 truncate">
+          {autoPlayIndex >= 0 ? (
+            <span className="text-sm font-black text-white animate-pulse">
+              {filteredPhrases[autoPlayIndex]?.zh} <span className="text-xs font-normal text-amber-300">({filteredPhrases[autoPlayIndex]?.pinyin})</span>
+            </span>
+          ) : (
+            <span className="text-xs text-slate-400 italic">กด ▶️ เพื่อเล่นเสียง 20 ประโยคต่อเนื่องอัตโนมัติ</span>
+          )}
+        </div>
+
+        {/* Transport Controls */}
+        <div className="flex items-center justify-between pt-1 border-t border-slate-800/80">
+          <button type="button" onClick={handlePrevAuto} disabled={!autoPlayActive || autoPlayIndex <= 0} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800">
+            <SkipPrev className="h-4 w-4" />
+          </button>
+
+          <button type="button" onClick={toggleAutoPlay} className={`px-5 py-2 rounded-xl font-black text-xs flex items-center gap-2 shadow-lg transition-all ${autoPlayActive ? "bg-amber-500 text-black ring-2 ring-amber-400" : "bg-red-600 text-white hover:bg-red-500"}`}>
+            {autoPlayActive ? <><Pause className="h-4 w-4" /> พักการเล่น</> : <><Play className="h-4 w-4" /> เล่นอัตโนมัติ</>}
+          </button>
+
+          <button type="button" onClick={handleNextAuto} disabled={!autoPlayActive || autoPlayIndex >= filteredPhrases.length - 1} className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white disabled:opacity-30 border border-slate-800">
+            <SkipNext className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </div>
   );
