@@ -48,58 +48,75 @@ export const MAIN_20_VOCAB = [
   { id: "diannao", word: "电脑", pinyin: "diànnǎo", th: "คอมพิวเตอร์", en: "Computer", emoji: "💻" }
 ];
 
-export const DIALOGUE_SCENARIOS = [
+export const CHAT_SCENARIOS = [
   {
-    id: 1,
-    title: "👋 ทักทายเพื่อน",
-    desc: "การทักทายทั่วไปในชีวิตประจำวัน",
-    lines: [
-      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดี!", en: "Hello!" },
-      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดี!", en: "Hello!" }
+    id: "intro",
+    title: "👋 1. ทักทาย & แนะนำตัว",
+    desc: "การทักทายแรกพบ ถามชื่อ สัญชาติ และทำความรู้จักกัน",
+    messages: [
+      { sender: "ผู้เรียน", isAI: false, zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดีครับ/ค่ะ!" },
+      { sender: "AI 小语", isAI: true, zh: "你好！我是AI小语，很高兴认识你。", pinyin: "Nǐ hǎo! Wǒ shì AI Xiǎoyǔ, hěn gāoxìng rènshi nǐ.", th: "สวัสดีค่ะ! ฉันคือ AI เสี่ยวอวี่ ยินดีที่ได้รู้จักนะคะ" },
+      { sender: "ผู้เรียน", isAI: false, zh: "你叫什么名字？", pinyin: "Nǐ jiào shénme míngzi?", th: "คุณชื่ออะไรเหรอครับ/ค่ะ?" },
+      { sender: "AI 小语", isAI: true, zh: "我叫AI小语，是你的中文学习助手。", pinyin: "Wǒ jiào AI Xiǎoyǔ, shì nǐ de Zhōngwén xuéxí zhùshǒu.", th: "ฉันชื่อ AI เสี่ยวอวี่ เป็นผู้ช่วยเรียนภาษาจีนของคุณค่ะ" },
+      { sender: "ผู้เรียน", isAI: false, zh: "你是哪国人？", pinyin: "Nǐ shì nǎ guó rén?", th: "คุณเป็นคนประเทศไหนเหรอครับ/ค่ะ?" },
+      { sender: "AI 小语", isAI: true, zh: "我是中国人。你也是吗？", pinyin: "Wǒ shì Zhōngguórén. Nǐ yě shì ma?", th: "ฉันเป็นคนจีนค่ะ คุณก็เป็นคนจีนด้วยไหมคะ?" }
     ]
   },
   {
-    id: 2,
-    title: "👥 ทักทายกลุ่ม",
-    desc: "ทักทายเพื่อนหลายคนพร้อมกัน",
-    lines: [
-      { speaker: "A", name: "คุณครู / ตัวละคร A", zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดี!", en: "Hello!" },
-      { speaker: "B", name: "นักเรียน / ตัวละคร B", zh: "你们好！", pinyin: "Nǐmen hǎo!", th: "สวัสดีทุกคน!", en: "Hello everyone!" }
+    id: "tea",
+    title: "🍵 2. ชวนดื่มชา & เครื่องดื่ม",
+    desc: "บทสนทนาถามไถ่ความต้องการ ชวนดื่มชา หรือดื่มน้ำ",
+    messages: [
+      { sender: "ผู้เรียน", isAI: false, zh: "你好吗？", pinyin: "Nǐ hǎo ma?", th: "คุณสบายดีไหมครับ/ค่ะ?" },
+      { sender: "AI 小语", isAI: true, zh: "我很好，谢谢你！你今天想喝茶吗？", pinyin: "Wǒ hěn hǎo, xièxie nǐ! Nǐ jīntiān xiǎng hē chá ma?", th: "ฉันสบายดีมาก ขอบคุณนะคะ! วันนี้คุณอยากดื่มชาไหมคะ?" },
+      { sender: "ผู้เรียน", isAI: false, zh: "好的，我想喝茶。", pinyin: "Hǎo de, wǒ xiǎng hē chá.", th: "ตกลงครับ/ค่ะ ฉันอยากดื่มชา" },
+      { sender: "AI 小语", isAI: true, zh: "给你杯子！请喝茶。", pinyin: "Gěi nǐ bēizi! Qǐng hē chá.", th: "นี่แก้วน้ำค่ะ เชิญดื่มชาได้เลยค่ะ" },
+      { sender: "ผู้เรียน", isAI: false, zh: "谢谢你！", pinyin: "Xièxie nǐ!", th: "ขอบคุณมากครับ/ค่ะ!" },
+      { sender: "AI 小语", isAI: true, zh: "不客气！", pinyin: "Bú kèqi!", th: "ยินดีค่ะ ไม่ต้องเกรงใจนะคะ!" }
     ]
   },
   {
-    id: 3,
-    title: "🙏 ขอบคุณ & ตอบรับ",
-    desc: "แสดงความขอบคุณเมื่อได้รับการช่วยเหลือ",
-    lines: [
-      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "谢谢！", pinyin: "Xièxie!", th: "ขอบคุณ!", en: "Thank you!" },
-      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "不客气！", pinyin: "Bú kèqi!", th: "ยินดีครับ/ค่ะ! 不客气", en: "You're welcome!" }
+    id: "school",
+    title: "🏫 3. พูดคุยชีวิตนักเรียน",
+    desc: "การทักทายระหว่างครูกับนักเรียนในห้องเรียน",
+    messages: [
+      { sender: "ผู้เรียน", isAI: false, zh: "老师，早上好！", pinyin: "Lǎoshī, zǎoshang hǎo!", th: "คุณครูครับ/ค่ะ อรุณสวัสดิ์ครับ/ค่ะ!" },
+      { sender: "AI 小语", isAI: true, zh: "早上好！你是学生吗？", pinyin: "Zǎoshang hǎo! Nǐ shì xuéshēng ma?", th: "อรุณสวัสดิ์ค่ะ! คุณเป็นนักเรียนใช่ไหมคะ?" },
+      { sender: "ผู้เรียน", isAI: false, zh: "是的，我是学生。", pinyin: "Shì de, wǒ shì xuéshēng.", th: "ใช่ครับ/ค่ะ ฉันเป็นนักเรียน" },
+      { sender: "AI 小语", isAI: true, zh: "很高兴看你在中文课堂学习！加油！", pinyin: "Hěn gāoxìng kàn nǐ zài Zhōngwén kètáng xuéxí! Jiāyóu!", th: "ยินดีมากที่เห็นคุณตั้งใจเรียนในห้องเรียนภาษาจีนค่ะ สู้ๆ นะคะ!" }
     ]
   },
   {
-    id: 4,
-    title: "😔 ขอโทษ & ให้อภัย",
-    desc: "กล่าวขอโทษและตอบรับให้อภัย",
-    lines: [
-      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "对不起！", pinyin: "Duìbuqǐ!", th: "ขอโทษค่ะ!", en: "Sorry!" },
-      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "没关系！", pinyin: "Méi guānxi!", th: "ไม่เป็นไรค่ะ!", en: "That's okay!" }
+    id: "pets",
+    title: "🐱 4. คุยเรื่องสัตว์เลี้ยง สุนัข & แมว",
+    desc: "บทสนทนาเกี่ยวกับสุนัข แมว และสิ่งที่ชอบ",
+    messages: [
+      { sender: "ผู้เรียน", isAI: false, zh: "你喜欢猫还是狗？", pinyin: "Nǐ xǐhuan māo háishì gǒu?", th: "คุณชอบแมวหรือชอบสุนัขครับ/ค่ะ?" },
+      { sender: "AI 小语", isAI: true, zh: "我喜欢猫，也喜欢狗！你呢？", pinyin: "Wǒ xǐhuan māo, yě xǐhuan gǒu! Nǐ ne?", th: "ฉันชอบทั้งแมวและสุนัขเลยค่ะ แล้วคุณล่ะคะ?" },
+      { sender: "ผู้เรียน", isAI: false, zh: "我喜欢狗！", pinyin: "Wǒ xǐhuan gǒu!", th: "ฉันชอบสุนัขครับ/ค่ะ!" },
+      { sender: "AI 小语", isAI: true, zh: "狗很可爱！它的名字叫什么？", pinyin: "Gǒu hěn kě'ài! Tā de míngzi jiào shénme?", th: "สุนัขน่ารักมากเลยค่ะ! มันชื่ออะไรเหรอคะ?" }
     ]
   },
   {
-    id: 5,
-    title: "🙋 แนะนำตัว",
-    desc: "ถามชื่อและกล่าวแนะนำตนเอง",
-    lines: [
-      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "你叫什么名字？", pinyin: "Nǐ jiào shénme míngzi?", th: "คุณชื่ออะไร?", en: "What is your name?" },
-      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "我叫李文。很高兴认识你！", pinyin: "Wǒ jiào Lǐ Wén. Hěn gāoxìng rènshi nǐ!", th: "ฉันชื่อหลี่เหวิน ยินดีที่ได้รู้จัก!", en: "My name is Li Wen. Nice to meet you!" }
+    id: "courtesy",
+    title: "🙏 5. ขอโทษ & แสดงความเกรงใจ",
+    desc: "การกล่าวขอโทษ ตอบรับ และให้กำลังใจ",
+    messages: [
+      { sender: "ผู้เรียน", isAI: false, zh: "对不起，我晚到了！", pinyin: "Duìbuqǐ, wǒ wǎn dào le!", th: "ขอโทษครับ/ค่ะ ฉันมาสาย!" },
+      { sender: "AI 小语", isAI: true, zh: "没关系！请进！", pinyin: "Méi guānxi! Qǐng jìn!", th: "ไม่เป็นไรเลยค่ะ! เชิญเข้ามาด้านในเลยค่ะ" },
+      { sender: "ผู้เรียน", isAI: false, zh: "谢谢你，AI小语！", pinyin: "Xièxie nǐ, AI Xiǎoyǔ!", th: "ขอบคุณนะ AI เสี่ยวอวี่!" },
+      { sender: "AI 小语", isAI: true, zh: "不客气！没问题！", pinyin: "Bú kèqi! Méi wèntí!", th: "ยินดีค่ะ ไม่มีปัญหาเลย!" }
     ]
   },
   {
-    id: 6,
-    title: "🍵 ชวนดื่มชา", desc: "ชักชวนชวนกันดื่มชาหรือน้ำ",
-    lines: [
-      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "你想喝茶吗？", pinyin: "Nǐ xiǎng hē chá ma?", th: "คุณอยากดื่มชาไหม?", en: "Do you want to drink tea?" },
-      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "好的，谢谢！", pinyin: "Hǎo de, xièxie!", th: "ตกลง ขอบคุณค่ะ!", en: "Okay, thank you!" }
+    id: "farewell",
+    title: "☀️ 6. ทักทายตามเวลา & การบอกลา",
+    desc: "การทักทายช่วงค่ำ นัดพบวันถัดไป และกล่าวลา",
+    messages: [
+      { sender: "ผู้เรียน", isAI: false, zh: "明天见，AI小语！", pinyin: "Míngtiān jiàn, AI Xiǎoyǔ!", th: "พรุ่งนี้เจอกันนะ AI เสี่ยวอวี่!" },
+      { sender: "AI 小语", isAI: true, zh: "明天见！晚安！", pinyin: "Míngtiān jiàn! Wǎn'ān!", th: "พรุ่งนี้เจอกันค่ะ! ราตรีสวัสดิ์นะคะ!" },
+      { sender: "ผู้เรียน", isAI: false, zh: "再见！", pinyin: "Zàijiàn!", th: "ลาก่อนครับ/ค่ะ!" },
+      { sender: "AI 小语", isAI: true, zh: "再见！加油！", pinyin: "Zàijiàn! Jiāyóu!", th: "ลาก่อนค่ะ! สู้ๆ นะคะ!" }
     ]
   }
 ];

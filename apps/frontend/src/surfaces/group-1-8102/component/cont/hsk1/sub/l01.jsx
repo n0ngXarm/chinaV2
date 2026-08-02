@@ -15,7 +15,7 @@ import {
   HAS_IMAGE,
   ESSENTIAL_20_PHRASES,
   MAIN_20_VOCAB,
-  DIALOGUE_SCENARIOS,
+  CHAT_SCENARIOS,
   INITIALS_DATA,
   FINALS_DATA,
   TONE_DRILL,
@@ -138,6 +138,10 @@ export function SubjectL01({ onBack }) {
   const [showEnglish, setShowEnglish] = useState(false);
   const [lowDataMode, setLowDataMode] = useState(false);
 
+  // Chat Scenarios & AI Emotion States
+  const [activeChatScenarioId, setActiveChatScenarioId] = useState("intro");
+  const [aiEmotion, setAiEmotion] = useState("teaching");
+
   // Auto-Play Dock States
   const [autoPlayActive, setAutoPlayActive] = useState(false);
   const [autoPlayIndex, setAutoPlayIndex] = useState(-1);
@@ -217,6 +221,17 @@ export function SubjectL01({ onBack }) {
     setAutoPlayActive(false);
     setAutoPlayIndex(-1);
   }, []);
+
+  // Speak dialogue scenario messages in sequence
+  const speakDialogue = (messages) => {
+    if (!chineseVoiceRef.current) { setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน"); setTimeout(() => setActiveSpeechText(null), 2000); return; }
+    window.speechSynthesis.cancel();
+    const allText = messages.map(l => l.zh).join("。");
+    const u = new SpeechSynthesisUtterance(allText);
+    u.voice = chineseVoiceRef.current; u.lang = chineseVoiceRef.current.lang; u.rate = voicePaceMode === "slow" ? 0.55 : 0.78; u.pitch = 1.12;
+    u.onstart = () => setActiveSpeechText(allText); u.onend = () => setActiveSpeechText(null); u.onerror = () => setActiveSpeechText(null);
+    window.speechSynthesis.speak(u);
+  };
 
   // Image error handling & AI avatar
   const [imgErrors, setImgErrors] = useState({});
@@ -574,82 +589,132 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* S5: 6 Dialogue Scenarios with Roleplay Theatre Mode */}
-        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        {/* S5: Extended AI Chat Window with Multiple Scenarios & Emotion Switcher */}
+        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><MessageSquare className="h-6 w-6" /></div>
+              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
+                <MessageSquare className="h-6 w-6" />
+              </div>
               <div>
-                <h3 className="text-lg font-black text-white">ส่วนที่ 5: 6 สถานการณ์สนทนา & โหมดสวมบทบาท (Roleplay Theatre)</h3>
-                <p className="text-xs text-slate-400">เลือกสวมบทบาทเป็นตัวละคร A หรือ B เพื่อฝึกพูดตอบรับกับ AI เสี่ยวอวี่</p>
+                <h3 className="text-xl font-black text-white">
+                  ส่วนที่ 5: ห้องสนทนาโต้ตอบหลากสถานการณ์ (Extended AI Chat Window)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  แชตโต้ตอบยาวและมีมิติกับ AI เสี่ยวอวี่ ครบ 6 สถานการณ์สมมติ
+                </p>
               </div>
             </div>
 
+            {/* AI Emotion Status Switcher */}
             <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs">
-              <button type="button" onClick={() => setRoleplayMode(r => !r)} className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 ${roleplayMode ? "bg-amber-500 text-black font-black" : "text-slate-400 hover:text-white"}`}>
-                <Sparkles className="h-3.5 w-3.5" /> {roleplayMode ? "🎭 Roleplay Enabled" : "🎭 เปิดโหมดสวมบทบาท"}
-              </button>
-              {roleplayMode && (
-                <div className="flex items-center gap-1 border-l border-slate-800 pl-2">
-                  <span className="text-[10px] text-slate-400">ฉันเป็น:</span>
-                  <button type="button" onClick={() => setUserRole("A")} className={`px-2 py-0.5 rounded font-black ${userRole === "A" ? "bg-amber-400 text-black" : "text-slate-400"}`}>A</button>
-                  <button type="button" onClick={() => setUserRole("B")} className={`px-2 py-0.5 rounded font-black ${userRole === "B" ? "bg-red-500 text-white" : "text-slate-400"}`}>B</button>
-                </div>
-              )}
+              <span className="text-[11px] font-bold text-slate-400 px-2">อารมณ์ AI:</span>
+              {[
+                { id: "teaching", label: "⚡️ Teaching" },
+                { id: "happy", label: "😊 Happy" },
+                { id: "thinking", label: "🧠 Thinking" }
+              ].map((emo) => (
+                <button
+                  key={emo.id}
+                  type="button"
+                  onClick={() => setAiEmotion(emo.id)}
+                  className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
+                    aiEmotion === emo.id
+                      ? "bg-red-600 text-white shadow-sm"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {emo.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {DIALOGUE_SCENARIOS.map(d => (
-              <div key={d.id} className={`rounded-2xl bg-slate-950 p-5 border space-y-4 transition-all ${activeDialogueId === d.id && roleplayMode ? "border-amber-400 ring-2 ring-amber-400/40" : "border-slate-800 hover:border-red-500/30"}`}>
-                <div className="flex items-center justify-between">
+          {/* Scenario Selector Chips */}
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-amber-400 block">เลือกสถานการณ์สนทนา (6 Scenarios):</span>
+            <div className="flex flex-wrap gap-2">
+              {CHAT_SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => setActiveChatScenarioId(sc.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border ${
+                    activeChatScenarioId === sc.id
+                      ? "bg-gradient-to-r from-red-600 to-amber-600 text-white border-amber-400/60 shadow-lg font-black scale-[1.02]"
+                      : "bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white"
+                  }`}
+                >
+                  <span>{sc.title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Current Active Scenario Description & Controls */}
+          {(() => {
+            const currentScenario = CHAT_SCENARIOS.find(s => s.id === activeChatScenarioId) || CHAT_SCENARIOS[0];
+            return (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800 flex-wrap gap-2">
                   <div>
-                    <h4 className="text-sm font-black text-white">{d.title}</h4>
-                    <p className="text-[10px] text-slate-400">{d.desc}</p>
+                    <span className="text-sm font-black text-amber-300">{currentScenario.title}</span>
+                    <p className="text-xs text-slate-400">{currentScenario.desc}</p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    {roleplayMode && (
-                      <button type="button" onClick={() => { setActiveDialogueId(d.id); triggerRoleplayLine(d, 0); }} className="px-2.5 py-1 rounded-xl bg-amber-500 text-black font-black text-[10px] flex items-center gap-1 shadow-md hover:bg-amber-400">
-                        🎭 เริ่ม Roleplay
-                      </button>
-                    )}
-                    <button type="button" onClick={() => speakDialogue(d.lines)} className="px-2.5 py-1 rounded-xl bg-red-600 text-white font-bold text-[10px] flex items-center gap-1 hover:bg-red-500 transition-colors shadow-md">
-                      <Volume2 className="h-3.5 w-3.5" /> ฟังทั้งหมด
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speakDialogue(currentScenario.messages)}
+                    className="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-2 hover:bg-red-500 transition-colors shadow-md"
+                  >
+                    <Volume2 className="h-4 w-4" /> 🔊 เล่นเสียงบทสนทนานี้ทั้งหมด
+                  </button>
                 </div>
 
-                <div className="space-y-3">
-                  {d.lines.map((line, idx) => {
-                    const isUserTurn = roleplayMode && activeDialogueId === d.id && line.speaker === userRole && roleplayTurn === userRole;
-                    const isAITurn = roleplayMode && activeDialogueId === d.id && line.speaker !== userRole && roleplayTurn === line.speaker;
-
-                    return (
-                      <div key={idx} className={`flex items-start gap-3 ${line.speaker === "B" ? "flex-row-reverse" : ""}`}>
-                        <span className={`shrink-0 w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs ${line.speaker === "A" ? "bg-amber-500/20 text-amber-300 border border-amber-500/30" : "bg-red-500/20 text-red-300 border border-red-500/30"}`}>
-                          {line.speaker}
-                        </span>
-                        <div className={`flex-1 rounded-2xl p-3 border space-y-1 ${isUserTurn ? "bg-amber-950/70 border-amber-400 ring-2 ring-amber-400/80 animate-pulse" : isAITurn ? "bg-red-950/70 border-red-400 ring-2 ring-red-400/80" : line.speaker === "A" ? "bg-slate-900 border-slate-800 rounded-tl-none" : "bg-red-950/30 border-red-500/20 rounded-tr-none text-right"}`}>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-black text-white">{line.zh}</span>
-                            <button type="button" onClick={() => speak(line.zh)} className="p-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors"><Volume2 className="h-3 w-3" /></button>
+                {/* Chat Bubbles */}
+                <div className="space-y-4 bg-slate-950/90 p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-inner max-h-[500px] overflow-y-auto">
+                  {currentScenario.messages.map((d, idx) => (
+                    <div key={idx} className={`flex items-start gap-3 ${d.isAI ? "flex-row" : "flex-row-reverse"}`}>
+                      <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-700 shadow-md">
+                        {d.isAI ? (
+                          <img
+                            src={aiAvatarSrc}
+                            alt="AI Xiaoyu"
+                            onError={() => setAiImgError(true)}
+                            className="w-full h-full object-cover cursor-pointer"
+                            onClick={playWelcomeVoice}
+                            title="ฟังเสียงต้อนรับ"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-black text-xs">
+                            คุณ
                           </div>
-                          {showPinyin && <div className="text-[11px] font-semibold text-amber-300">{line.pinyin}</div>}
-                          {showThai && <div className="text-[10px] text-slate-300">{line.th}</div>}
-                          {showEnglish && <div className="text-[10px] text-cyan-300">{line.en}</div>}
-                          {isUserTurn && (
-                            <div className="text-[10px] font-black text-amber-300 pt-1 text-center border-t border-amber-500/30">
-                              👉 ถึงตาคุณแล้ว! ลองอ่านออกเสียงบทบาท {line.speaker}
-                            </div>
-                          )}
-                        </div>
+                        )}
                       </div>
-                    );
-                  })}
+
+                      <div className={`max-w-[80%] rounded-2xl p-4 border space-y-1.5 shadow-md ${
+                        d.isAI ? "bg-slate-900 border-red-500/30 rounded-tl-none text-left" : "bg-amber-950/40 border-amber-500/30 rounded-tr-none text-right"
+                      }`}>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-base font-black text-white">{d.zh}</span>
+                          <button
+                            type="button"
+                            onClick={() => speak(d.zh)}
+                            className="p-1.5 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/40 transition-colors"
+                            title="ฟังเสียง AI"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        {showPinyin && <div className="text-xs font-semibold text-amber-300">{d.pinyin}</div>}
+                        {showThai && <div className="text-xs text-slate-300">{d.th}</div>}
+                        {showEnglish && <div className="text-xs text-cyan-300">{d.en}</div>}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })()}
         </section>
       </div>
 
