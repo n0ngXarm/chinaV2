@@ -4063,9 +4063,11 @@
   left: 50%;
   transform: translateX(-50%);
   width: min(90vw, 36rem);
-  background: var(--g3-bg);
-  border: 1px solid var(--g3-line);
-  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+  background: color-mix(in srgb, var(--g3-bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--g3-line) 60%, transparent);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.12);
   border-radius: 1.25rem;
   padding: 1rem;
   display: flex;
@@ -4154,15 +4156,32 @@
 
 .g3-playback-transport {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: 1fr auto 1fr;
   gap: 0.5rem;
   align-items: center;
 }
 
+.g3-playback-transport-side {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.g3-playback-transport-side.is-right {
+  justify-content: flex-end;
+}
+
 .g3-playback-transport .is-primary {
+  width: 3.5rem;
+  height: 3.5rem;
   background: var(--g3-red);
   color: var(--g3-bg);
   box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, var(--g3-red) 35%, transparent);
+}
+
+.g3-playback-transport .is-primary svg {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .g3-playback-dock-details {

@@ -93,9 +93,14 @@ export function StoryPlaybackDock({
       </div>
 
       <div className="g3-playback-transport">
-        <button type="button" onClick={onPrevious} disabled={controlsDisabled || !canPrevious} aria-label={text.previousLine}>
-          <Icon paths={arrowLeftIcon} />
-        </button>
+        <div className="g3-playback-transport-side">
+          <button type="button" onClick={onPrevious} disabled={controlsDisabled || !canPrevious} aria-label={text.previousLine}>
+            <Icon paths={arrowLeftIcon} />
+          </button>
+          <button type="button" onClick={onNext} disabled={controlsDisabled || !canNext} aria-label={text.nextLine}>
+            <Icon paths={arrowRightIcon} />
+          </button>
+        </div>
         <button
           className="is-primary"
           data-g3-playback-primary
@@ -107,19 +112,18 @@ export function StoryPlaybackDock({
         >
           <Icon paths={isPlaying ? pauseIcon : playIcon} />
         </button>
-        <button type="button" onClick={onNext} disabled={controlsDisabled || !canNext} aria-label={text.nextLine}>
-          <Icon paths={arrowRightIcon} />
-        </button>
-        <button
-          className={soundBlocked ? "needs-attention" : ""}
-          type="button"
-          onClick={onToggleSound}
-          disabled={controlsDisabled}
-          aria-label={soundBlocked ? text.enableSound : soundEnabled ? text.soundOff : text.soundOn}
-          aria-pressed={soundEnabled && !soundBlocked}
-        >
-          <Icon paths={soundEnabled && !soundBlocked ? volumeHighIcon : volumeXmarkIcon} />
-        </button>
+        <div className="g3-playback-transport-side is-right">
+          <button
+            className={soundBlocked ? "needs-attention" : ""}
+            type="button"
+            onClick={onToggleSound}
+            disabled={controlsDisabled}
+            aria-label={soundBlocked ? text.enableSound : soundEnabled ? text.soundOff : text.soundOn}
+            aria-pressed={soundEnabled && !soundBlocked}
+          >
+            <Icon paths={soundEnabled && !soundBlocked ? volumeHighIcon : volumeXmarkIcon} />
+          </button>
+        </div>
       </div>
 
       <div className="g3-playback-dock-details" id="g3-playback-details">
