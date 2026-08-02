@@ -204,7 +204,7 @@ export function SubjectL01({ onBack }) {
     utterance.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
-    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
+    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang) && (v.name.includes("Female") || v.name.includes("Xiaoxiao") || v.name.includes("Yaoyao") || true));
     if (chineseVoice) {
       utterance.voice = chineseVoice;
     }
@@ -217,42 +217,47 @@ export function SubjectL01({ onBack }) {
   };
 
   // ====================================================================
-  // BILINGUAL WELCOME SPEECH QUEUE FUNCTION (PLAY WELCOME VOICE THAI -> CHINESE)
+  // BILINGUAL CUTE FEMALE WELCOME VOICE QUEUE FUNCTION (THAI FEMALE -> CHINESE FEMALE)
   // ====================================================================
   const playWelcomeVoice = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
-    // Stop any currently playing audio
     window.speechSynthesis.cancel();
 
     const voices = window.speechSynthesis.getVoices();
-    const thaiVoice = voices.find((v) => /^th[-_]/i.test(v.lang));
-    const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
+    
+    // Filter specifically for Cute Female Thai Voice (or apply higher pitch for sweet female voice)
+    const thaiVoice = voices.find((v) => 
+      /^th[-_]/i.test(v.lang) && (v.name.includes("Kanya") || v.name.includes("Pattara") || v.name.includes("Female") || v.name.includes("Premwadee") || v.name.includes("Google") || v.name.includes("Natural"))
+    ) || voices.find((v) => /^th[-_]/i.test(v.lang));
 
-    const thaiMessage = "สวัสดีค่ะ ยินดีต้อนรับเข้าสู่บทเรียนไซเบอร์คลาสรูมกับเสี่ยวอวี่นะคะ มาร่วมสนุกกับการเรียนภาษาจีนกันเลย!";
+    // Filter Chinese Female Voice
+    const chineseVoice = voices.find((v) => 
+      /^zh[-_]/i.test(v.lang) && (v.name.includes("Xiaoxiao") || v.name.includes("Yaoyao") || v.name.includes("Female") || v.name.includes("Google"))
+    ) || voices.find((v) => /^zh[-_]/i.test(v.lang));
+
+    const thaiMessage = "สวัสดีค่ะ ยินดีต้อนรับเข้าสู่บทเรียนไซเบอร์คลาสรูมกับเสี่ยวอวี่นะคะ มาร่วมสนุกกับการเรียนภาษาจีนกันเลยค่ะ!";
     const chineseMessage = "欢迎来到智能中文课堂！让我们开始学习吧！";
 
     const rate = voicePaceMode === "slow" ? 0.65 : 0.9;
 
-    // Queue 1: Thai Speech
+    // Queue 1: Thai Female Speech (Pitch=1.35 creates cute sweet female voice!)
     const utteranceTh = new SpeechSynthesisUtterance(thaiMessage);
     utteranceTh.lang = "th-TH";
     utteranceTh.rate = 0.95;
-    utteranceTh.pitch = 1.0;
+    utteranceTh.pitch = 1.35; // Cute higher female pitch inflection!
     if (thaiVoice) utteranceTh.voice = thaiVoice;
 
-    // Queue 2: Chinese Speech
+    // Queue 2: Chinese Female Speech (Pitch=1.20 for cute sweet female Chinese voice!)
     const utteranceZh = new SpeechSynthesisUtterance(chineseMessage);
     utteranceZh.lang = "zh-CN";
     utteranceZh.rate = rate;
-    utteranceZh.pitch = 1.0;
+    utteranceZh.pitch = 1.20;
     if (chineseVoice) utteranceZh.voice = chineseVoice;
 
-    // State Visual Soundwave Linkage
     utteranceTh.onstart = () => setActiveSpeechText(thaiMessage);
     utteranceTh.onerror = () => setActiveSpeechText(null);
 
-    // Queue chaining: Play Chinese immediately after Thai finishes
     utteranceTh.onend = () => {
       setActiveSpeechText(chineseMessage);
       window.speechSynthesis.speak(utteranceZh);
@@ -261,7 +266,6 @@ export function SubjectL01({ onBack }) {
     utteranceZh.onend = () => setActiveSpeechText(null);
     utteranceZh.onerror = () => setActiveSpeechText(null);
 
-    // Start Queue 1
     window.speechSynthesis.speak(utteranceTh);
   };
 
@@ -415,8 +419,12 @@ export function SubjectL01({ onBack }) {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-6 relative z-10 pt-2">
-          {/* Interactive AI Xiaoyu Avatar with Clickable Bilingual Speech */}
-          <div className="relative group cursor-pointer" onClick={playWelcomeVoice} title="คลิกเพื่อให้เสี่ยวอวี่ออกเสียงต้อนรับ 2 ภาษา!">
+          {/* Interactive AI Xiaoyu Avatar (Click Image Directly to Play Sound!) */}
+          <div
+            className="relative group cursor-pointer"
+            onClick={playWelcomeVoice}
+            title="คลิกที่เสี่ยวอวี่เพื่อฟังเสียงต้อนรับน่ารักๆ 2 ภาษา!"
+          >
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-red-500 via-amber-400 to-red-500 opacity-75 blur group-hover:opacity-100 transition duration-500 animate-pulse" />
             <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 border-2 border-amber-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-300">
               <img
@@ -426,10 +434,11 @@ export function SubjectL01({ onBack }) {
                 className="w-full h-full object-cover"
               />
               
-              {/* Overlay Play Indicator on Hover */}
+              {/* Subtle Sound Icon Overlay on Hover */}
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <div className="p-3 rounded-full bg-red-600/90 text-amber-300 border border-amber-400 shadow-lg scale-90 group-hover:scale-100 transition-transform">
-                  <Volume2 className="h-6 w-6 animate-pulse" />
+                <div className="p-2.5 rounded-full bg-red-600/90 text-amber-300 border border-amber-400 shadow-lg scale-90 group-hover:scale-100 transition-transform flex items-center gap-1.5 text-xs font-bold">
+                  <Volume2 className="h-5 w-5 animate-bounce text-amber-300" />
+                  <span>ฟังเสียง 🔊</span>
                 </div>
               </div>
 
@@ -449,7 +458,7 @@ export function SubjectL01({ onBack }) {
             </span>
           </div>
 
-          <div className="space-y-3 text-center sm:text-left flex-1">
+          <div className="space-y-2 text-center sm:text-left flex-1">
             <div className="inline-block px-3 py-1 rounded-xl bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-300 mb-1">
               🤖 HSK 1 Lesson 01 Cyber-Classroom
             </div>
@@ -459,18 +468,9 @@ export function SubjectL01({ onBack }) {
             <p className="text-sm sm:text-base font-bold text-amber-300">
               AI Xiǎoyǔ, nǐ hǎo! (สวัสดี! ฉันคือ AI เสี่ยวอวี่ ผู้ช่วยการเรียนรู้ภาษาจีนของคุณ)
             </p>
-            
-            {/* Interactive Bilingual Welcome Speech Button */}
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={playWelcomeVoice}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-red-600 via-amber-600 to-red-600 text-white font-black text-xs shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:brightness-110 hover:scale-105 transition-all border border-amber-400/60"
-              >
-                <Volume2 className="h-4.5 w-4.5 text-amber-300 animate-pulse" />
-                <span>🎧 คลิกฟังเสียงต้อนรับจากเสี่ยวอวี่ (ไทย ➔ จีน)</span>
-              </button>
-            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+              (💡 <em>คลิกที่รูปน้องเสี่ยวอวี่ด้านซ้ายเพื่อฟังเสียงต้อนรับน่ารักๆ 2 ภาษาได้เลยค่ะ!</em>)
+            </p>
           </div>
         </div>
       </header>
