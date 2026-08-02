@@ -3096,6 +3096,17 @@
   .g3-catalog-intro-actions .g3-source-stamp { display: none; }
   .g3-catalog-browser { padding: 0.65rem 1rem 0.8rem; }
   .g3-catalog-feature { grid-template-columns: minmax(0, 1.05fr) minmax(17rem, 0.95fr); }
+
+  .g3-scene-briefing {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .g3-briefing-image,
+  .g3-briefing-image img {
+    min-height: 15rem;
+    max-height: 19rem;
+  }
 }
 
 @media (max-width: 700px) {
