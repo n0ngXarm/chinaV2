@@ -2703,7 +2703,7 @@
 }
 
 .g3-qte-progress {
-  height: 0.35rem;
+  height: 0.42rem;
   margin: 0 clamp(1.3rem, 4vw, 2.5rem);
   background: rgba(55, 44, 31, 0.1);
 }
@@ -2711,8 +2711,22 @@
 .g3-qte-progress span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--g3-red), var(--g3-gold));
-  transition: width 100ms linear;
+  background: linear-gradient(90deg, #4db08a, #2f9e6e);
+  transition: width 100ms linear, background 300ms ease;
+}
+
+.g3-qte-progress span[data-tone="warn"] {
+  background: linear-gradient(90deg, #e0ab3c, #c2922f);
+}
+
+.g3-qte-progress span[data-tone="low"] {
+  background: linear-gradient(90deg, #e0604a, var(--g3-red-deep));
+  animation: g3-qte-low 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes g3-qte-low {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.4); }
 }
 
 .g3-pause-time {

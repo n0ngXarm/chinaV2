@@ -177,6 +177,8 @@ export function QteChallenge({ challenge, language, timed, onResolve, onRestart 
   };
 
   const progress = duration ? Math.max(0, Math.min(100, (remaining / duration) * 100)) : 100;
+  const ratio = duration ? Math.max(0, remaining / duration) : 1;
+  const tone = ratio > 0.5 ? "ok" : ratio > 0.25 ? "warn" : "low";
   return (
     <div className="g3-challenge-backdrop">
       <section ref={dialogRef} className={`g3-challenge g3-qte is-${status}`} role="dialog" aria-modal="true" aria-labelledby="g3-qte-title">
@@ -186,7 +188,7 @@ export function QteChallenge({ challenge, language, timed, onResolve, onRestart 
             <b>{timed ? Math.ceil(remaining) : "∞"}</b><small>{timed ? text.seconds : text.timerOff}</small>
           </div>
         </header>
-        <div className="g3-qte-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
+        <div className="g3-qte-progress" aria-hidden="true"><span data-tone={tone} style={{ width: `${progress}%` }} /></div>
         {timed && status === "active" && <button className="g3-pause-time" type="button" onClick={togglePause}><Icon paths={paused ? playIcon : pauseIcon} />{paused ? text.resume : text.pause}</button>}
         <div className="g3-qte-options">
           {challenge.options.map((option, index) => (

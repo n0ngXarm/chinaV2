@@ -162,6 +162,11 @@ function Roleplay2D({
     const char = characters[profile] || {};
     return char.imageFocus ? { objectPosition: char.imageFocus } : undefined;
   };
+  const profileColor = (profile) => {
+    const hex = PROFILE_COLORS[profile];
+    return hex ? `#${hex.toString(16).padStart(6, "0")}` : null;
+  };
+  const speakerColor = activeProfile ? profileColor(activeProfile) : null;
 
   return (
     <div className="g3-roleplay-2d">
@@ -216,12 +221,12 @@ function Roleplay2D({
             );
           })}
         </div>
-        <div key={lineIndex} className="g3-roleplay-2d-line">
+        <div key={lineIndex} className="g3-roleplay-2d-line" style={speakerColor ? { borderLeftColor: speakerColor } : undefined}>
           {currentLine ? (
             <>
               <span className="g3-roleplay-2d-who">
-                <i />
-                <strong>{speakerName.hanzi || activeProfile}</strong>
+                <i style={speakerColor ? { backgroundColor: speakerColor, boxShadow: `0 0 0.6rem ${speakerColor}` } : undefined} />
+                <strong style={speakerColor ? { color: speakerColor } : undefined}>{speakerName.hanzi || activeProfile}</strong>
                 <em>{profileName(speakerName)}</em>
               </span>
               <strong className="g3-roleplay-2d-text">{currentLine.hanzi}</strong>
