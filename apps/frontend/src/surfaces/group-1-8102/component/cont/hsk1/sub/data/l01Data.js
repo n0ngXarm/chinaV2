@@ -2,6 +2,28 @@
 
 export const HAS_IMAGE = ["cha", "gou", "mao", "beizi", "xuesheng"];
 
+export const LESSON_OBJECTIVES = [
+  { icon: "🗣️", title: "การทักทาย & แนะนำตัว", desc: "ถามชื่อ สัญชาติ และกล่าวคำทักทายง่ายๆ ในชีวิตประจำวัน" },
+  { icon: "🔤", title: "พยัญชนะ & สระจีน", desc: "ออกเสียง 11 พยัญชนะต้น และ 15 สระพื้นฐานได้ถูกต้อง" },
+  { icon: "🎵", title: "วรรณยุกต์ 4 เสียง", desc: "จำจำแนกและออกเสียงวรรณยุกต์ 4 เสียงได้อย่างแม่นยำ" },
+  { icon: "🙏", title: "มารยาทภาษาจีน", desc: "ใช้วลีขอบคุณ ขอโทษ และการตอบรับอย่างสุภาพ" }
+];
+
+export const CULTURE_TIPS = [
+  {
+    icon: "💡",
+    title: "การเปลี่ยนเสียงวรรณยุกต์ 3 + 3 (Tone Sandhi)",
+    zh: "你好 (nǐ + hǎo ➔ ní hǎo)",
+    desc: "เมื่อคำที่มีวรรณยุกต์เสียง 3 (ǎ) สองคำอยู่ติดกัน คำแรกจะเปลี่ยนเสียงอ่านเป็นเสียง 2 (á) อัตโนมัติ เพื่อให้ออกเสียงลื่นไหลขึ้น!"
+  },
+  {
+    icon: "🇨🇳",
+    title: "การทักทายผู้ใหญ่ด้วยความเคารพ (您好)",
+    zh: "您好 (nín hǎo)",
+    desc: "เปลี่ยนจาก 你 (คุณ) เป็น 您 (ท่าน) เพื่อใช้ทักทายคุณครู ผู้ใหญ่ หรือผู้ที่มีอายุมากกว่าเพื่อแสดงความเคารพอย่างสูง"
+  }
+];
+
 export const ESSENTIAL_20_PHRASES = [
   { id: 1, category: "greeting", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี", note: "ใช้ทักทายทั่วไปได้ทุกเวลา" },
   { id: 2, category: "greeting", zh: "你好吗？", pinyin: "nǐ hǎo ma?", th: "คุณสบายดีไหม?", note: "ถามสารทุกข์สุขดิบ" },
@@ -26,26 +48,26 @@ export const ESSENTIAL_20_PHRASES = [
 ];
 
 export const MAIN_20_VOCAB = [
-  { id: "cha", word: "茶", pinyin: "chá", th: "ชา", en: "Tea", emoji: "🍵", file: "cha.png" },
-  { id: "gou", word: "狗", pinyin: "gǒu", th: "สุนัข", en: "Dog", emoji: "🐕", file: "gou.png" },
-  { id: "mao", word: "猫", pinyin: "māo", th: "แมว", en: "Cat", emoji: "🐱", file: "mao.png" },
-  { id: "cai", word: "菜", pinyin: "cài", th: "ผัก / อาหาร", en: "Vegetable / Dish", emoji: "🥬" },
-  { id: "beizi", word: "杯子", pinyin: "bēizi", th: "แก้วน้ำ", en: "Cup / Glass", emoji: "🥤", file: "beizi.png" },
-  { id: "xuesheng", word: "学生", pinyin: "xuéshēng", th: "นักเรียน", en: "Student", emoji: "👨‍🎓", file: "xuesheng.png" },
-  { id: "laoshi", word: "老师", pinyin: "lǎoshī", th: "ครู", en: "Teacher", emoji: "👩‍🏫" },
-  { id: "jidan", word: "鸡蛋", pinyin: "jīdàn", th: "ไข่ไก่", en: "Egg", emoji: "🥚" },
-  { id: "kou", word: "口", pinyin: "kǒu", th: "ปาก", en: "Mouth", emoji: "👄" },
-  { id: "fan", word: "饭", pinyin: "fàn", th: "ข้าว", en: "Rice / Meal", emoji: "🍚" },
-  { id: "he", word: "喝", pinyin: "hē", th: "ดื่ม", en: "Drink", emoji: "🧃" },
-  { id: "er", word: "二", pinyin: "èr", th: "สอง", en: "Two", emoji: "✌️" },
-  { id: "nihao", word: "你好", pinyin: "nǐ hǎo", th: "สวัสดี", en: "Hello", emoji: "👋" },
-  { id: "pengyou", word: "朋友", pinyin: "péngyou", th: "เพื่อน", en: "Friend", emoji: "🤝" },
-  { id: "mianbao", word: "面包", pinyin: "miànbāo", th: "ขนมปัง", en: "Bread", emoji: "🍞" },
-  { id: "meimei", word: "妹妹", pinyin: "mèimei", th: "น้องสาว", en: "Younger Sister", emoji: "👧" },
-  { id: "fangjian", word: "房间", pinyin: "fángjiān", th: "ห้อง", en: "Room", emoji: "🏠" },
-  { id: "baitian", word: "白天", pinyin: "báitiān", th: "กลางวัน", en: "Daytime", emoji: "☀️" },
-  { id: "fandian", word: "饭店", pinyin: "fàndiàn", th: "ร้านอาหาร", en: "Restaurant", emoji: "🍽️" },
-  { id: "diannao", word: "电脑", pinyin: "diànnǎo", th: "คอมพิวเตอร์", en: "Computer", emoji: "💻" }
+  { id: "cha", word: "茶", pinyin: "chá", pos: "n.", posLabel: "คำนาม", th: "ชา", en: "Tea", emoji: "🍵", file: "cha.png" },
+  { id: "gou", word: "狗", pinyin: "gǒu", pos: "n.", posLabel: "คำนาม", th: "สุนัข", en: "Dog", emoji: "🐕", file: "gou.png" },
+  { id: "mao", word: "猫", pinyin: "māo", pos: "n.", posLabel: "คำนาม", th: "แมว", en: "Cat", emoji: "🐱", file: "mao.png" },
+  { id: "cai", word: "菜", pinyin: "cài", pos: "n.", posLabel: "คำนาม", th: "ผัก / อาหาร", en: "Vegetable / Dish", emoji: "🥬" },
+  { id: "beizi", word: "杯子", pinyin: "bēizi", pos: "n.", posLabel: "คำนาม", th: "แก้วน้ำ", en: "Cup / Glass", emoji: "🥤", file: "beizi.png" },
+  { id: "xuesheng", word: "学生", pinyin: "xuéshēng", pos: "n.", posLabel: "คำนาม", th: "นักเรียน", en: "Student", emoji: "👨‍🎓", file: "xuesheng.png" },
+  { id: "laoshi", word: "老师", pinyin: "lǎoshī", pos: "n.", posLabel: "คำนาม", th: "ครู", en: "Teacher", emoji: "👩‍🏫" },
+  { id: "jidan", word: "鸡蛋", pinyin: "jīdàn", pos: "n.", posLabel: "คำนาม", th: "ไข่ไก่", en: "Egg", emoji: "🥚" },
+  { id: "kou", word: "口", pinyin: "kǒu", pos: "n.", posLabel: "คำนาม", th: "ปาก", en: "Mouth", emoji: "👄" },
+  { id: "fan", word: "饭", pinyin: "fàn", pos: "n.", posLabel: "คำนาม", th: "ข้าว", en: "Rice / Meal", emoji: "🍚" },
+  { id: "he", word: "喝", pinyin: "hē", pos: "v.", posLabel: "คำกริยา", th: "ดื่ม", en: "Drink", emoji: "🧃" },
+  { id: "er", word: "二", pinyin: "èr", pos: "num.", posLabel: "ตัวเลข", th: "สอง", en: "Two", emoji: "✌️" },
+  { id: "nihao", word: "你好", pinyin: "nǐ hǎo", pos: "phrase", posLabel: "วลีทักทาย", th: "สวัสดี", en: "Hello", emoji: "👋" },
+  { id: "pengyou", word: "朋友", pinyin: "péngyou", pos: "n.", posLabel: "คำนาม", th: "เพื่อน", en: "Friend", emoji: "🤝" },
+  { id: "mianbao", word: "面包", pinyin: "miànbāo", pos: "n.", posLabel: "คำนาม", th: "ขนมปัง", en: "Bread", emoji: "🍞" },
+  { id: "meimei", word: "妹妹", pinyin: "mèimei", pos: "n.", posLabel: "คำนาม", th: "น้องสาว", en: "Younger Sister", emoji: "👧" },
+  { id: "fangjian", word: "房间", pinyin: "fángjiān", pos: "n.", posLabel: "คำนาม", th: "ห้อง", en: "Room", emoji: "🏠" },
+  { id: "baitian", word: "白天", pinyin: "báitiān", pos: "n.", posLabel: "คำนาม", th: "กลางวัน", en: "Daytime", emoji: "☀️" },
+  { id: "fandian", word: "饭店", pinyin: "fàndiàn", pos: "n.", posLabel: "คำนาม", th: "ร้านอาหาร", en: "Restaurant", emoji: "🍽️" },
+  { id: "diannao", word: "电脑", pinyin: "diànnǎo", pos: "n.", posLabel: "คำนาม", th: "คอมพิวเตอร์", en: "Computer", emoji: "💻" }
 ];
 
 export const CHAT_SCENARIOS = [
@@ -131,7 +153,7 @@ export const CHAT_SCENARIOS = [
     messages: [
       { sender: "ผู้เรียน", isAI: false, zh: "晚上好，AI小语！", pinyin: "Wǎnshang hǎo, AI Xiǎoyǔ!", th: "สวัสดีตอนค่ำครับ/ค่ะ AI เสี่ยวอวี่!" },
       { sender: "AI 小语", isAI: true, zh: "晚上好！今天学习辛苦了！", pinyin: "Wǎnshang hǎo! Jīntiān xuéxí xīnkǔ le!", th: "สวัสดีตอนค่ำค่ะ! วันนี้ตั้งใจเรียนเหนื่อยเลยนะคะ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "不辛苦！今天学到了很多中文คำศัพท์！", pinyin: "Bù xīnkǔ! Jīntiān xuédào le hěn duō Zhōngwén cíhǔi!", th: "ไม่เหนื่อยเลยครับ/ค่ะ! วันนี้ได้เรียนรู้คำศัพท์ภาษาจีนเยอะมาก!" },
+      { sender: "ผู้เรียน", isAI: false, zh: "不辛苦！今天学到了很多中文词汇！", pinyin: "Bù xīnkǔ! Jīntiān xuédào le hěn duō Zhōngwén cíhǔi!", th: "ไม่เหนื่อยเลยครับ/ค่ะ! วันนี้ได้เรียนรู้คำศัพท์ภาษาจีนเยอะมาก!" },
       { sender: "AI 小语", isAI: true, zh: "太棒了！你学得非常快，进步很大！", pinyin: "Tài bàng le! Nǐ xué de fēicháng kuài, jìnbù hěn dà!", th: "เยี่ยมยอดมากค่ะ! คุณเรียนรู้ไวมาก ก้าวหน้าขึ้นเยอะเลย!" },
       { sender: "ผู้เรียน", isAI: false, zh: "谢谢 AI小语！明天见！", pinyin: "Xièxie AI Xiǎoyǔ! Míngtiān jiàn!", th: "ขอบคุณนะ AI เสี่ยวอวี่! พรุ่งนี้เจอกันครับ/ค่ะ!" },
       { sender: "AI 小语", isAI: true, zh: "明天见！祝你有个好梦，晚安！", pinyin: "Míngtiān jiàn! Zhù nǐ yǒu gè hǎo mèng, wǎn'ān!", th: "พรุ่งนี้เจอกันค่ะ! ขอให้ฝันดีนะคะ ราตรีสวัสดิ์ค่ะ!" },
@@ -173,7 +195,6 @@ export const FINALS_DATA = [
   { final: "ong", example: "东", pinyin: "dōng", th: "ตะวันออก" }
 ];
 
-// Tone drill with distinct Chinese characters for crystal clear 4 tones
 export const TONE_DRILL = [
   { id: 1, tones: ["bā", "bá", "bǎ", "bà"], chars: ["八", "拔", "把", "爸"] },
   { id: 2, tones: ["ē", "é", "ě", "è"], chars: ["鹅", "额", "恶", "饿"] },
@@ -182,7 +203,6 @@ export const TONE_DRILL = [
   { id: 5, tones: ["ér", "ěr", "èr"], chars: ["儿", "耳", "二"] }
 ];
 
-// Translation quiz with Pinyin annotations for each option
 export const TRANSLATION_QUIZ = [
   {
     id: 1,

@@ -13,6 +13,8 @@ import {
 
 import {
   HAS_IMAGE,
+  LESSON_OBJECTIVES,
+  CULTURE_TIPS,
   ESSENTIAL_20_PHRASES,
   MAIN_20_VOCAB,
   CHAT_SCENARIOS,
@@ -45,38 +47,6 @@ function Zap({ className = "h-4 w-4" }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-    </svg>
-  );
-}
-
-function Play({ className = "h-4 w-4" }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-  );
-}
-
-function Pause({ className = "h-4 w-4" }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-    </svg>
-  );
-}
-
-function SkipNext({ className = "h-4 w-4" }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
-    </svg>
-  );
-}
-
-function SkipPrev({ className = "h-4 w-4" }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
     </svg>
   );
 }
@@ -130,6 +100,8 @@ export function SubjectL01({ onBack }) {
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
   const [voiceStatus, setVoiceStatus] = useState("loading");
   const chineseVoiceRef = useRef(null);
+  const femaleChineseVoiceRef = useRef(null);
+  const maleChineseVoiceRef = useRef(null);
 
   // UI Control & Display Toggles
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -138,23 +110,11 @@ export function SubjectL01({ onBack }) {
   const [showEnglish, setShowEnglish] = useState(false);
   const [lowDataMode, setLowDataMode] = useState(false);
 
+  // Active Section Stepper
+  const [activeSection, setActiveSection] = useState("phrases");
+
   // Chat Scenarios State
   const [activeChatScenarioId, setActiveChatScenarioId] = useState("intro");
-
-  // Auto-Play Dock States
-  const [autoPlayActive, setAutoPlayActive] = useState(false);
-  const [autoPlayIndex, setAutoPlayIndex] = useState(-1);
-  const autoPlayTimerRef = useRef(null);
-
-  // Roleplay States
-  const [roleplayMode, setRoleplayMode] = useState(false);
-  const [userRole, setUserRole] = useState("A"); // "A" or "B"
-  const [activeDialogueId, setActiveDialogueId] = useState(1);
-  const [roleplayTurn, setRoleplayTurn] = useState("A");
-
-  // Dual Voice Refs (Female for AI Xiaoyu, Male/Deeper Pitch for User)
-  const femaleChineseVoiceRef = useRef(null);
-  const maleChineseVoiceRef = useRef(null);
 
   // Voice Resolution Engine with Dual Speaker Profile Matching
   const resolveChineseVoice = useCallback(() => {
@@ -260,10 +220,7 @@ export function SubjectL01({ onBack }) {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
-    if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
     setActiveSpeechText(null);
-    setAutoPlayActive(false);
-    setAutoPlayIndex(-1);
   }, []);
 
   // Speak dialogue scenario messages in sequence with distinct speaker voices!
@@ -308,77 +265,6 @@ export function SubjectL01({ onBack }) {
   const [audioSpeed, setAudioSpeed] = useState(0.85);
   const filteredPhrases = ESSENTIAL_20_PHRASES.filter(p => selectedCategory === "all" || p.category === selectedCategory);
 
-  // Auto-Play Step Execution
-  const playAutoStep = useCallback((index) => {
-    if (index < 0 || index >= filteredPhrases.length) {
-      setAutoPlayActive(false);
-      setAutoPlayIndex(-1);
-      return;
-    }
-    setAutoPlayIndex(index);
-    const phrase = filteredPhrases[index];
-    speak(phrase.zh, null, () => {
-      autoPlayTimerRef.current = setTimeout(() => {
-        setAutoPlayIndex(prev => {
-          const next = prev + 1;
-          if (next < filteredPhrases.length) {
-            playAutoStep(next);
-            return next;
-          } else {
-            setAutoPlayActive(false);
-            return -1;
-          }
-        });
-      }, 1200);
-    });
-  }, [filteredPhrases, speak]);
-
-  const toggleAutoPlay = () => {
-    if (autoPlayActive) {
-      window.speechSynthesis.cancel();
-      if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
-      setAutoPlayActive(false);
-    } else {
-      setAutoPlayActive(true);
-      playAutoStep(0);
-    }
-  };
-
-  const handleNextAuto = () => {
-    if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
-    const next = autoPlayIndex + 1;
-    if (next < filteredPhrases.length) playAutoStep(next);
-  };
-
-  const handlePrevAuto = () => {
-    if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
-    const prev = autoPlayIndex - 1;
-    if (prev >= 0) playAutoStep(prev);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
-    };
-  }, []);
-
-  // Roleplay Step Execution
-  const triggerRoleplayLine = (scenario, lineIndex) => {
-    const line = scenario.lines[lineIndex];
-    if (!line) return;
-
-    if (line.speaker === userRole) {
-      setRoleplayTurn(userRole);
-    } else {
-      setRoleplayTurn(line.speaker);
-      speak(line.zh, null, () => {
-        if (lineIndex + 1 < scenario.lines.length) {
-          setRoleplayTurn(scenario.lines[lineIndex + 1].speaker);
-        }
-      });
-    }
-  };
-
   // Phase 2: Game States
   const [g1Ans, setG1Ans] = useState({});
   const g1Q = [
@@ -421,44 +307,84 @@ export function SubjectL01({ onBack }) {
     setToneDone({}); setTransAns({}); setSelDlgQ(null); setDlgMatch({});
   };
 
+  const scrollToSection = (id) => {
+    setActiveSection(id);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   // Vocab card renderer
   const VocabCard = ({ item }) => {
     const hasFile = item.file && HAS_IMAGE.includes(item.id);
     const hasErr = imgErrors[item.id];
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-950/80 hover:border-red-500/40 transition-all p-3 flex flex-col items-center gap-1.5">
-        {hasFile && !hasErr ? (
-          <div className="w-full aspect-square rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative">
-            <img src={getAssetPath(item.file)} alt={item.word} onError={() => handleImageError(item.id)} className="w-full h-full object-cover" />
-            <button type="button" onClick={(e) => { e.stopPropagation(); speak(item.word); }} className="absolute top-1 right-1 p-1 rounded-lg bg-slate-950/80 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30" title="ฟังเสียง">
-              <Volume2 className="h-3 w-3" />
-            </button>
+      <div className="rounded-2xl border border-slate-800 bg-slate-950/80 hover:border-red-500/50 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] transition-all p-3.5 flex flex-col justify-between space-y-2 group">
+        <div>
+          {hasFile && !hasErr ? (
+            <div className="w-full aspect-square rounded-xl overflow-hidden bg-slate-900 border border-slate-800 relative mb-2">
+              <img src={getAssetPath(item.file)} alt={item.word} onError={() => handleImageError(item.id)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <button type="button" onClick={(e) => { e.stopPropagation(); speak(item.word); }} className="absolute top-1.5 right-1.5 p-1.5 rounded-xl bg-slate-950/90 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 shadow-md" title="ฟังเสียง">
+                <Volume2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : (
+            <div className="w-full aspect-square rounded-xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-800 border border-slate-700/80 flex items-center justify-center relative mb-2 shadow-inner">
+              <span className="text-4xl group-hover:scale-110 transition-transform">{item.emoji}</span>
+              <button type="button" onClick={(e) => { e.stopPropagation(); speak(item.word); }} className="absolute top-1.5 right-1.5 p-1.5 rounded-xl bg-slate-950/90 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 shadow-md" title="ฟังเสียง">
+                <Volume2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-xl font-black text-red-400">{item.word}</span>
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-red-500/10 text-red-300 border border-red-500/30">{item.pos} {item.posLabel}</span>
           </div>
-        ) : (
-          <div className="w-full aspect-square rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 flex items-center justify-center relative">
-            <span className="text-4xl">{item.emoji}</span>
-            <button type="button" onClick={(e) => { e.stopPropagation(); speak(item.word); }} className="absolute top-1 right-1 p-1 rounded-lg bg-slate-950/80 text-amber-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30" title="ฟังเสียง">
-              <Volume2 className="h-3 w-3" />
-            </button>
-          </div>
-        )}
-        <div className="text-lg font-black text-red-400">{item.word}</div>
-        {showPinyin && <div className="text-[11px] font-bold text-amber-300">{item.pinyin}</div>}
-        {showThai && <div className="text-[10px] text-slate-300">{item.th}</div>}
-        {showEnglish && <div className="text-[10px] text-cyan-300">{item.en}</div>}
+        </div>
+
+        <div className="space-y-0.5 border-t border-slate-800/80 pt-2">
+          {showPinyin && <div className="text-xs font-bold text-amber-300">{item.pinyin}</div>}
+          {showThai && <div className="text-xs text-slate-200">{item.th}</div>}
+          {showEnglish && <div className="text-[11px] text-cyan-300">{item.en}</div>}
+        </div>
       </div>
     );
   };
 
   return (
-    <div className={`space-y-12 animate-fade-in max-w-5xl mx-auto pb-32 px-2 sm:px-4 text-slate-100 ${lowDataMode ? "disable-animations" : ""}`}>
+    <div className={`space-y-10 animate-fade-in max-w-5xl mx-auto pb-32 px-2 sm:px-4 text-slate-100 ${lowDataMode ? "disable-animations" : ""}`}>
       {onBack && (
         <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-red-500/20 transition-all shadow-md backdrop-blur-md">
           <ArrowLeft className="h-4 w-4" /> กลับสู่รายการบทเรียน HSK 1
         </button>
       )}
 
-      {/* ========== WELCOME HERO ========== */}
+      {/* ========== STICKY STEPPER NAVIGATION BAR ========== */}
+      <nav className="sticky top-3 z-40 rounded-2xl bg-slate-950/90 border border-red-500/30 p-2 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
+        {[
+          { id: "phrases", label: "01 💬 20 ประโยค" },
+          { id: "tone-lab", label: "02 🎵 Tone Lab" },
+          { id: "vocab", label: "03 📘 คลังศัพท์ 20 คำ" },
+          { id: "pinyin-table", label: "04 🔤 พยัญชนะ/สระ" },
+          { id: "culture-tips", label: "05 💡 เกร็ดไวยากรณ์" },
+          { id: "chat-window", label: "06 🗣️ แชตโต้ตอบ" },
+          { id: "playground", label: "07 🎮 แบบฝึกหัด" }
+        ].map((step) => (
+          <button
+            key={step.id}
+            type="button"
+            onClick={() => scrollToSection(step.id)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all flex items-center gap-1 border ${
+              activeSection === step.id
+                ? "bg-gradient-to-r from-red-600 to-amber-600 text-white border-amber-400/80 shadow-md scale-[1.02]"
+                : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700"
+            }`}
+          >
+            {step.label}
+          </button>
+        ))}
+      </nav>
+
+      {/* ========== WELCOME HERO & OBJECTIVES ========== */}
       <header className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-gradient-to-br from-red-950/90 via-slate-900/95 to-slate-950 p-6 sm:p-10 backdrop-blur-xl shadow-[0_0_40px_rgba(239,68,68,0.18)] space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
           <div className="flex items-center gap-2 flex-wrap">
@@ -467,7 +393,7 @@ export function SubjectL01({ onBack }) {
             </span>
             {voiceStatus === "ready" ? (
               <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-[10px] font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Voice: 中文 Ready ✓
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Voice: 中文 Dual Voice Ready ✓
               </span>
             ) : (
               <span className="rounded-full bg-red-500/20 px-3 py-1 text-[10px] font-bold text-red-300 border border-red-500/40 flex items-center gap-1.5">
@@ -517,6 +443,24 @@ export function SubjectL01({ onBack }) {
             <p className="text-xs text-slate-300">(💡 <em>คลิกที่รูปน้องเสี่ยวอวี่เพื่อฟังเสียงต้อนรับภาษาจีน!</em>)</p>
           </div>
         </div>
+
+        {/* Embedded Lesson Objectives Grid */}
+        <div className="border-t border-slate-800/80 pt-6 space-y-3">
+          <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+            <span>🎯 วัตถุประสงค์การเรียนรู้ประจำบท (Lesson Objectives)</span>
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            {LESSON_OBJECTIVES.map((obj, i) => (
+              <div key={i} className="rounded-2xl bg-slate-950/70 p-3.5 border border-slate-800/80 space-y-1 hover:border-amber-500/40 transition-colors">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">{obj.icon}</span>
+                  <span className="text-xs font-black text-white">{obj.title}</span>
+                </div>
+                <p className="text-[11px] text-slate-400 leading-relaxed">{obj.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </header>
 
       {/* ========== PHASE 1: LEARNING ========== */}
@@ -527,7 +471,7 @@ export function SubjectL01({ onBack }) {
         </div>
 
         {/* S1: 20 Everyday Phrases */}
-        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        <section id="phrases" className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center justify-between flex-wrap gap-3 border-b border-slate-800 pb-4">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><BookOpen className="h-6 w-6" /></div>
@@ -543,28 +487,25 @@ export function SubjectL01({ onBack }) {
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {filteredPhrases.map((p, idx) => {
-              const isAutoCurrent = autoPlayActive && autoPlayIndex === idx;
-              return (
-                <div key={p.id} className={`rounded-2xl p-4 border transition-all flex flex-col justify-between space-y-2 ${isAutoCurrent ? "bg-amber-950/60 border-amber-400 ring-2 ring-amber-400/80 shadow-[0_0_25px_rgba(245,158,11,0.35)] scale-[1.02]" : activeSpeechText===p.zh?"bg-slate-950 border-amber-400 ring-2 ring-amber-400/50":"bg-slate-950/80 border-slate-800 hover:border-red-500/40"}`}>
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">#{p.id}</span>
-                      <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
-                    </div>
-                    <div className="text-2xl font-black text-red-400 pt-1">{p.zh}</div>
-                    {showPinyin && <div className="text-xs font-bold text-amber-300">{p.pinyin}</div>}
-                    {showThai && <div className="text-xs text-slate-200">{p.th}</div>}
+            {filteredPhrases.map((p) => (
+              <div key={p.id} className={`rounded-2xl p-4 border transition-all flex flex-col justify-between space-y-2 ${activeSpeechText===p.zh?"bg-slate-950 border-amber-400 ring-2 ring-amber-400/50":"bg-slate-950/80 border-slate-800 hover:border-red-500/40"}`}>
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">#{p.id}</span>
+                    <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
                   </div>
-                  <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">💡 {p.note}</div>
+                  <div className="text-2xl font-black text-red-400 pt-1">{p.zh}</div>
+                  {showPinyin && <div className="text-xs font-bold text-amber-300">{p.pinyin}</div>}
+                  {showThai && <div className="text-xs text-slate-200">{p.th}</div>}
                 </div>
-              );
-            })}
+                <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">💡 {p.note}</div>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* S2: Tone Lab */}
-        <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        <section id="tone-lab" className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Flame className="h-6 w-6" /></div>
             <div>
@@ -578,10 +519,10 @@ export function SubjectL01({ onBack }) {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { tone:"一声 (เสียง 1)", mark:"ā", pitch:"55", desc:"สูงราบสม่ำเสมอ", sample:"mā (妈 แม่)", text:"妈" },
-              { tone:"二声 (เสียง 2)", mark:"á", pitch:"35", desc:"ขึ้นสูงจากกลาง", sample:"má (麻 ป่าน)", text:"麻" },
-              { tone:"三声 (เสียง 3)", mark:"ǎ", pitch:"214", desc:"กดต่ำทุ้มลึก", sample:"mǎ (马 ม้า)", text:"马" },
-              { tone:"四声 (เสียง 4)", mark:"à", pitch:"51", desc:"ตกจากสูงลงต่ำ", sample:"mà (骂 ด่า)", text:"骂" }
+              { tone:"一声 (เสียง 1)", mark:"ā", pitch:"55", desc:"สูงราบสม่ำเสมอ", sample:"bā (八 แปด)", text:"八" },
+              { tone:"二声 (เสียง 2)", mark:"á", pitch:"35", desc:"ขึ้นสูงจากกลาง", sample:"bá (拔 ถอน)", text:"拔" },
+              { tone:"三声 (เสียง 3)", mark:"ǎ", pitch:"214", desc:"กดต่ำทุ้มลึก", sample:"bǎ (把 จับ)", text:"把" },
+              { tone:"四声 (เสียง 4)", mark:"à", pitch:"51", desc:"ตกจากสูงลงต่ำ", sample:"bà (爸 พ่อ)", text:"爸" }
             ].map((t,i) => (
               <div key={i} className="rounded-2xl bg-slate-950/90 p-4 border border-amber-500/20 space-y-3 hover:border-amber-500/50 transition-all">
                 <div className="flex items-center justify-between">
@@ -600,12 +541,12 @@ export function SubjectL01({ onBack }) {
         </section>
 
         {/* S3: 20 Vocabulary Gallery */}
-        <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        <section id="vocab" className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><BookOpen className="h-6 w-6" /></div>
             <div>
               <h3 className="text-lg font-black text-white">ส่วนที่ 3: คลังคำศัพท์ 20 คำ (Vocabulary Gallery)</h3>
-              <p className="text-xs text-slate-400">คำศัพท์ HSK1 บทที่ 1 ครบ 20 คำ — คลิก 🔊 เพื่อฟังเสียง</p>
+              <p className="text-xs text-slate-400">คำศัพท์ HSK1 บทที่ 1 ครบ 20 คำ พร้อมป้ายกำกับประเภทคำ (Part of Speech)</p>
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
@@ -614,7 +555,7 @@ export function SubjectL01({ onBack }) {
         </section>
 
         {/* S4: Initials & Finals Reference */}
-        <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        <section id="pinyin-table" className="rounded-3xl border border-cyan-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="p-3 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"><BookOpen className="h-6 w-6" /></div>
             <div>
@@ -654,8 +595,36 @@ export function SubjectL01({ onBack }) {
           </div>
         </section>
 
-        {/* S5: Extended AI Chat Window with Multiple Scenarios & Distinct Voices */}
-        <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+        {/* S5: Culture & Grammar Note Cards */}
+        <section id="culture-tips" className="rounded-3xl border border-purple-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+            <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20"><Sparkles className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">ส่วนที่ 5: เกร็ดไวยากรณ์ & วัฒนธรรมน่ารู้ (Culture & Grammar Notes)</h3>
+              <p className="text-xs text-slate-400">เกร็ดความรู้สำคัญในการใช้ภาษาจีนให้ถูกต้องและสุภาพในชีวิตจริง</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {CULTURE_TIPS.map((tip, i) => (
+              <div key={i} className="rounded-2xl bg-slate-950 p-5 border border-purple-500/20 space-y-3 hover:border-purple-500/50 transition-all">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">{tip.icon}</span>
+                    <h4 className="text-sm font-black text-white">{tip.title}</h4>
+                  </div>
+                </div>
+                <div className="text-lg font-black text-amber-300 bg-slate-900 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                  <span>{tip.zh}</span>
+                  <button type="button" onClick={() => speak(tip.zh)} className="p-1 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/40"><Volume2 className="h-4 w-4" /></button>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* S6: Extended AI Chat Window with Multiple Scenarios & Distinct Voices */}
+        <section id="chat-window" className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
@@ -663,7 +632,7 @@ export function SubjectL01({ onBack }) {
               </div>
               <div>
                 <h3 className="text-xl font-black text-white">
-                  ส่วนที่ 5: ห้องสนทนาโต้ตอบหลากสถานการณ์ (Extended AI Chat Window)
+                  ส่วนที่ 6: ห้องสนทนาโต้ตอบหลากสถานการณ์ (Extended AI Chat Window)
                 </h3>
                 <p className="text-xs text-slate-400">
                   แชตโต้ตอบยาวและมีมิติ พร้อมเสียงพูดที่แตกต่างกันอย่างชัดเจนระหว่างผู้เรียนกับ AI เสี่ยวอวี่
@@ -761,7 +730,7 @@ export function SubjectL01({ onBack }) {
       </div>
 
       {/* ========== PHASE 2: PLAYGROUND ========== */}
-      <div className="space-y-10 pt-6">
+      <div id="playground" className="space-y-10 pt-6">
         <div className="flex items-center justify-between border-b border-amber-500/40 pb-3 flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <span className="px-3.5 py-1 rounded-xl bg-amber-500 text-black font-black text-xs uppercase tracking-wider shadow-md">Phase 2</span>
