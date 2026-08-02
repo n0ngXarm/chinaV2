@@ -108,7 +108,7 @@ const playErrorSound = () => {
 };
 
 // ====================================================================
-// EXACT 1-TO-1 PINYIN PHONETIC MAP (NO EXTRA WORDS & NO ENGLISH READING)
+// EXACT PINYIN PHONETIC MAP (1 HANZI = 1 EXACT CHINESE SYLLABLE)
 // ====================================================================
 const PINYIN_TO_HANZI_MAP = {
   // 1. 23 Initials (Pronounced with standard Chinese Pinyin sound basis)
@@ -125,7 +125,7 @@ const PINYIN_TO_HANZI_MAP = {
   "er": "二", "ai": "爱", "ei": "诶", "ao": "奥", "ou": "欧",
   "an": "安", "en": "恩", "ang": "昂", "eng": "鞥", "ong": "轰",
 
-  // 3. Single Tones (1 Syllables Exactly - No extra words!)
+  // 3. Single Tones (1 Syllable Exact)
   "ā": "阿", "á": "啊", "ǎ": "矮", "à": "爱",
   "ē": "俄", "é": "鹅", "ě": "恶", "è": "饿",
   "ī": "衣", "í": "移", "ǐ": "椅", "ì": "意",
@@ -133,7 +133,7 @@ const PINYIN_TO_HANZI_MAP = {
   "ū": "乌", "ú": "无", "ǔ": "五", "ù": "物",
   "ǖ": "迂", "ǘ": "驴", "ǚ": "女", "ǜ": "律",
 
-  // 4. Exact Syllables (1 Hanzi = 1 Syllables Output)
+  // 4. Exact Syllables (1 Hanzi = 1 Syllable)
   "bā": "八", "bá": "拔", "bǎ": "把", "bà": "爸",
   "pā": "趴", "pá": "爬", "pǎ": "趴", "pà": "怕",
   "mā": "妈", "má": "麻", "mǎ": "马", "mà": "骂",
@@ -259,18 +259,43 @@ export function SubjectL01({ onBack }) {
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
 
-  // Precision Pinyin Speech Engine
-  const speak = (text, customRate = null) => {
+  // Dynamic Tone Pitch & Rate Modulation Engine (Forces Clear Tone 1, 2, 3, 4 Pitch Distinction)
+  const speak = (text, customRate = null, toneNum = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     window.speechSynthesis.cancel();
     const textToSpeak = PINYIN_TO_HANZI_MAP[text] || text;
-    const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.9);
+    let baseRate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.9);
+    let pitch = 1.0;
+
+    // Detect tone number from Pinyin marks or toneNum argument
+    let activeTone = toneNum;
+    if (!activeTone) {
+      if (/[āēīōūǖ]/.test(text)) activeTone = 1;
+      else if (/[áéíóúǘ]/.test(text)) activeTone = 2;
+      else if (/[ǎěǐǒǔǚ]/.test(text)) activeTone = 3;
+      else if (/[àèìòùǜ]/.test(text)) activeTone = 4;
+    }
+
+    // Dynamic Tone Pitch Contour Modulation (55, 35, 214, 51)
+    if (activeTone === 1) {
+      pitch = 1.35; // Tone 1: High flat pitch (55)
+      baseRate = baseRate * 0.85;
+    } else if (activeTone === 2) {
+      pitch = 1.15; // Tone 2: Rising pitch (35)
+      baseRate = baseRate * 0.95;
+    } else if (activeTone === 3) {
+      pitch = 0.68; // Tone 3: Deep low dipping pitch (214) - noticeably lower voice!
+      baseRate = baseRate * 0.60;
+    } else if (activeTone === 4) {
+      pitch = 1.45; // Tone 4: Sharp falling pitch (51) - punchy drop!
+      baseRate = baseRate * 1.15;
+    }
 
     const utterance = new SpeechSynthesisUtterance(textToSpeak);
     utterance.lang = "zh-CN";
-    utterance.rate = rate;
-    utterance.pitch = 1.0;
+    utterance.rate = baseRate;
+    utterance.pitch = pitch;
 
     const voices = window.speechSynthesis.getVoices();
     const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
@@ -526,7 +551,7 @@ export function SubjectL01({ onBack }) {
                 ส่วนที่ 1: เครื่องผสมพยางค์ภาษาจีน (Syllable Constructor - 23 พยัญชนะ)
               </h3>
               <p className="text-xs text-slate-400">
-                เลือกพยัญชนะต้นจาก 23 ตัว (คลิกฟังเสียงพยัญชนะแต่ละตัวได้เป๊ะ 100%) + สระ + วรรณยุกต์
+                เลือกพยัญชนะต้นจาก 23 ตัว + สระ + วรรณยุกต์ (ผัน Pitch เสียงสูง-ต่ำ 4 เสียงตามธรรมชาติ)
               </p>
             </div>
           </div>
@@ -541,7 +566,7 @@ export function SubjectL01({ onBack }) {
                 ⚠️ AI เสี่ยวอวี่ แจ้งเตือนด่วน:
               </span>
               <p className="leading-relaxed">
-                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ จิ้มเลือกพยัญชนะต้นครบ 23 ตัว (กดฟังเสียงได้ทีละตัว) + สระ + วรรณยุกต์ เพื่อทดลองฟังเสียงที่สมบูรณ์กันนะคะ!"
+                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ จิ้มเลือกพยัญชนะต้น + สระ + วรรณยุกต์ (ทดลองกดเปลี่ยนเสียง 1, 2, 3, 4 เพื่อฟังระดับ Pitch เสียงดนตรีที่แตกต่างกัน) กันนะคะ!"
               </p>
             </div>
           </div>
@@ -558,10 +583,10 @@ export function SubjectL01({ onBack }) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => speak(constructedPinyin)}
+                  onClick={() => speak(constructedPinyin, null, parseInt(selectedToneNum, 10))}
                   className={`p-3 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 text-white hover:brightness-110 transition-all shadow-lg border border-red-400/40 flex items-center gap-2 text-xs font-bold ${activeSpeechText === constructedPinyin ? "ring-4 ring-amber-400/50" : ""}`}
                 >
-                  <Volume2 className="h-5 w-5" /> ฟังเสียงพยางค์ 🔊
+                  <Volume2 className="h-5 w-5" /> ฟังเสียงพยางค์ (เสียง {selectedToneNum}) 🔊
                 </button>
               </div>
             </div>
@@ -569,7 +594,7 @@ export function SubjectL01({ onBack }) {
             {/* Categorized 23 Initials Grid Selector */}
             <div className="space-y-4 pt-2">
               <label className="text-xs font-bold text-red-400 block border-b border-slate-800 pb-1">
-                1. เลือกพยัญชนะต้น (23 Initials Categorized by Sound Basis - คลิกเลือกและฟังเสียงจีนเป๊ะ):
+                1. เลือกพยัญชนะต้น (23 Initials Categorized by Sound Basis):
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {INITIALS_GROUPS.map((group, idx) => (
@@ -582,7 +607,7 @@ export function SubjectL01({ onBack }) {
                           type="button"
                           onClick={() => {
                             setSelectedInitial(init);
-                            speak(init); // Reads Chinese phonetic initial (e.g., b -> 玻 bō, j -> 鸡 jī)
+                            speak(init);
                           }}
                           className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
                             selectedInitial === init
@@ -602,7 +627,7 @@ export function SubjectL01({ onBack }) {
               {/* Finals Grid Selector */}
               <div className="space-y-2 pt-2">
                 <label className="text-xs font-bold text-amber-400 block border-b border-slate-800 pb-1">
-                  2. เลือกสระ (Finals - คลิกเลือกและฟังเสียงสระจีน):
+                  2. เลือกสระ (Finals):
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {FINALS_LIST.map((fin) => (
@@ -611,7 +636,7 @@ export function SubjectL01({ onBack }) {
                       type="button"
                       onClick={() => {
                         setSelectedFinal(fin);
-                        speak(fin); // Reads Chinese phonetic vowel
+                        speak(fin);
                       }}
                       className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
                         selectedFinal === fin
@@ -629,26 +654,31 @@ export function SubjectL01({ onBack }) {
               {/* Tones Selector */}
               <div className="space-y-2 pt-2">
                 <label className="text-xs font-bold text-emerald-400 block border-b border-slate-800 pb-1">
-                  3. เลือกวรรณยุกต์ (Tones):
+                  3. เลือกวรรณยุกต์ (Tones - ลองเปลี่ยนเสียงเพื่อฟัง Pitch สูง-ต่ำ):
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
-                    { num: "1", label: "เสียง 1 (ˉ)" },
-                    { num: "2", label: "เสียง 2 (ˊ)" },
-                    { num: "3", label: "เสียง 3 (ˇ)" },
-                    { num: "4", label: "เสียง 4 (ˋ)" }
+                    { num: "1", label: "เสียง 1 (ˉ - สูง)" },
+                    { num: "2", label: "เสียง 2 (ˊ - ขึ้น)" },
+                    { num: "3", label: "เสียง 3 (ˇ - ทุ้มต่ำ)" },
+                    { num: "4", label: "เสียง 4 (ˋ - ตกลง)" }
                   ].map((t) => (
                     <button
                       key={t.num}
                       type="button"
-                      onClick={() => setSelectedToneNum(t.num)}
-                      className={`py-2 px-1 rounded-xl border text-xs font-bold transition-all ${
+                      onClick={() => {
+                        setSelectedToneNum(t.num);
+                        const newPinyin = getConstructedPinyin(selectedInitial, selectedFinal, t.num);
+                        speak(newPinyin, null, parseInt(t.num, 10)); // Immediately play inflected tone sound!
+                      }}
+                      className={`py-2.5 px-2 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                         selectedToneNum === t.num
-                          ? "bg-emerald-600 border-emerald-400 text-white shadow-md"
+                          ? "bg-emerald-600 border-emerald-400 text-white shadow-md font-black scale-105"
                           : "bg-slate-950 border-slate-800 text-slate-300 hover:border-emerald-500/40"
                       }`}
                     >
-                      {t.label}
+                      <span>{t.label}</span>
+                      <Volume2 className="h-3.5 w-3.5 opacity-80" />
                     </button>
                   ))}
                 </div>
@@ -710,10 +740,10 @@ export function SubjectL01({ onBack }) {
           {/* 4 Tone Cards with Pitch Indicators */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { tone: "一声 (เสียง 1)", mark: "ā", pitch: "55", desc: "เสียงสูงราบสม่ำเสมอ", sample: "mā (妈 - แม่)" },
-              { tone: "二声 (เสียง 2)", mark: "á", pitch: "35", desc: "เสียงขึ้นสูงจากกลาง", sample: "má (麻 - ป่าน)" },
-              { tone: "三声 (เสียง 3)", mark: "ǎ", pitch: "214", desc: "เสียงกดต่ำแล้วยกขึ้น", sample: "mǎ (马 - ม้า)" },
-              { tone: "四声 (เสียง 4)", mark: "à", pitch: "51", desc: "เสียงตกลงมาจากสูง", sample: "mà (骂 - ด่า)" }
+              { tone: "一声 (เสียง 1)", mark: "ā", pitch: "55", desc: "เสียงสูงราบสม่ำเสมอ", sample: "mā (妈 - แม่)", tNum: 1 },
+              { tone: "二声 (เสียง 2)", mark: "á", pitch: "35", desc: "เสียงขึ้นสูงจากกลาง", sample: "má (麻 - ป่าน)", tNum: 2 },
+              { tone: "三声 (เสียง 3)", mark: "ǎ", pitch: "214", desc: "เสียงกดต่ำทุ้มลึก", sample: "mǎ (马 - ม้า)", tNum: 3 },
+              { tone: "四声 (เสียง 4)", mark: "à", pitch: "51", desc: "เสียงตกลงมาจากสูง", sample: "mà (骂 - ด่า)", tNum: 4 }
             ].map((t, idx) => (
               <div key={idx} className="rounded-2xl bg-slate-950/90 p-4 border border-amber-500/20 space-y-3 flex flex-col justify-between hover:border-amber-500/50 transition-all">
                 <div>
@@ -730,7 +760,7 @@ export function SubjectL01({ onBack }) {
 
                 <button
                   type="button"
-                  onClick={() => speak(t.mark, audioSpeed)}
+                  onClick={() => speak(t.mark, audioSpeed, t.tNum)}
                   className="w-full py-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-500/30 transition-colors"
                 >
                   <Volume2 className="h-4 w-4" /> ฟังเสียง Pitch {t.pitch}
