@@ -107,129 +107,29 @@ const playErrorSound = () => {
   }
 };
 
-// ====================================================================
-// NATURAL CHINESE HANZI PHONETIC MAPPING DICTIONARY (ZERO DISTORTION)
-// ====================================================================
-const PINYIN_TO_HANZI_MAP = {
-  // 1. 23 Initials (Phonetic Sound Basis)
-  "b": "玻", "p": "坡", "m": "摸", "f": "佛",
-  "d": "得", "t": "特", "n": "呐", "l": "勒",
-  "g": "哥", "k": "科", "h": "喝",
-  "j": "鸡", "q": "七", "x": "西",
-  "zh": "知", "ch": "吃", "sh": "师", "r": "日",
-  "z": "资", "c": "雌", "s": "思",
-  "y": "衣", "w": "乌",
-
-  // 2. Core Finals (Single & Compound Vowels)
-  "a": "阿", "o": "喔", "e": "鹅", "i": "衣", "u": "乌", "ü": "迂",
-  "er": "二", "ai": "爱", "ei": "诶", "ao": "奥", "ou": "欧",
-  "an": "安", "en": "恩", "ang": "昂", "eng": "鞥", "ong": "轰",
-
-  // 3. Single Tones (1 Syllable Exact)
-  "ā": "阿", "á": "啊", "ǎ": "矮", "à": "爱",
-  "ē": "俄", "é": "鹅", "ě": "恶", "è": "饿",
-  "ī": "衣", "í": "移", "ǐ": "椅", "ì": "意",
-  "ō": "喔", "ó": "噢", "ǒ": "偶", "ò": "卧",
-  "ū": "乌", "ú": "无", "ǔ": "五", "ù": "物",
-  "ǖ": "迂", "ǘ": "驴", "ǚ": "女", "ǜ": "律",
-
-  // 4. Syllable Tone Matrix (Natural Chinese Hanzi Inflection)
-  "bā": "八", "bá": "拔", "bǎ": "把", "bà": "爸",
-  "pā": "趴", "pá": "爬", "pǎ": "趴", "pà": "怕",
-  "mā": "妈", "má": "麻", "mǎ": "马", "mà": "骂",
-  "fā": "发", "fá": "罚", "fǎ": "法", "fà": "发",
-
-  "dā": "搭", "dá": "答", "dǎ": "打", "dà": "大",
-  "tā": "他", "tá": "踏", "tǎ": "塔", "tà": "踏",
-  "nā": "纳", "ná": "拿", "nǎ": "哪", "nà": "那",
-  "lā": "拉", "lá": "来", "lǎ": "喇", "là": "辣",
-
-  "gā": "咖", "gá": "嘎", "gǎ": "嘎", "gà": "尬",
-  "kā": "咔", "ká": "咖", "kǎ": "卡", "kà": "看",
-  "hā": "哈", "há": "蛤", "hǎ": "哈", "hà": "哈",
-
-  "jī": "鸡", "jí": "急", "jǐ": "几", "jì": "记",
-  "qī": "七", "qí": "骑", "qǐ": "起", "qì": "汽",
-  "xī": "西", "xí": "习", "xǐ": "喜", "xì": "细",
-
-  "zhī": "知", "zhí": "直", "zhǐ": "纸", "zhì": "智",
-  "chī": "吃", "chí": "迟", "chǐ": "尺", "chì": "翅",
-  "shī": "师", "shí": "时", "shǐ": "史", "shì": "事",
-  "rī": "日", "rí": "日", "rǐ": "日", "rì": "日",
-
-  "zī": "资", "zǐ": "子", "zì": "字",
-  "cī": "瑕", "cí": "词", "cǐ": "此", "cì": "次",
-  "sī": "思", "sí": "丝", "sǐ": "死", "sì": "四",
-
-  "yī": "衣", "yí": "移", "yǐ": "椅", "yì": "意",
-  "wū": "屋", "wú": "无", "wǔ": "五", "wù": "物",
-
-  "bō": "波", "bó": "伯", "bǒ": "簸", "bò": "播",
-  "pō": "坡", "pó": "婆", "pǒ": "叵", "pò": "破",
-  "mō": "摸", "mó": "摩", "mǒ": "抹", "mò": "墨",
-  "fō": "佛", "fó": "佛", "fǒ": "否", "fò": "佛",
-
-  "dē": "得", "dé": "德", "dě": "得", "dè": "得",
-  "tē": "特", "té": "特", "tě": "特", "tè": "特",
-  "nē": "呐", "né": "哪", "ně": "哪", "nè": "呢",
-  "lē": "勒", "lé": "勒", "lě": "勒", "lè": "乐",
-
-  "gē": "哥", "gé": "革", "gě": "合", "gè": "个",
-  "kē": "科", "ké": "壳", "kě": "可", "kè": "课",
-  "hē": "喝", "hé": "和", "hě": "合", "hè": "贺",
-
-  "jū": "居", "jú": "菊", "jǔ": "举", "jù": "句",
-  "qū": "区", "qú": "渠", "qǔ": "取", "qù": "去",
-  "xū": "需", "xú": "徐", "xǔ": "许", "xù": "续",
-
-  "lū": "噜", "lú": "炉", "lǔ": "鲁", "lù": "路",
-  "nǚ": "女", "lǘ": "驴", "lǜ": "绿",
-  "yū": "迂", "yú": "鱼", "yǔ": "雨", "yù": "玉",
-
-  "māo": "猫", "máo": "毛", "mǎo": "卯", "mào": "帽",
-  "gōu": "钩", "góu": "狗", "gǒu": "狗", "gòu": "够",
-
-  "chā": "插", "chá": "茶", "chǎ": "碴", "chà": "差",
-  "bēizi": "杯子", "xuéshēng": "学生", "xué": "学",
-  "cài": "菜", "jīdàn": "鸡蛋", "kǒu": "口", "fàn": "饭",
-  "èr": "二", "péngyou": "朋友", "miànbāo": "面包", "mèimei": "妹妹",
-  "fángjiān": "房间", "báitiān": "白天", "fàndiàn": "饭店", "diànnǎo": "电脑"
-};
-
-// Fallback Pinyin Tone to Character Converter
-const getHanziFallback = (pinyinStr, toneNum) => {
-  if (PINYIN_TO_HANZI_MAP[pinyinStr]) {
-    return PINYIN_TO_HANZI_MAP[pinyinStr];
-  }
-
-  const tone1Hanzi = ["八", "搭", "哥", "妈", "趴", "拉", "吧", "发", "科", "喝", "包", "家"];
-  const tone2Hanzi = ["拔", "答", "革", "麻", "爬", "来", "拔", "罚", "壳", "和", "宝", "夹"];
-  const tone3Hanzi = ["把", "打", "合", "马", "趴", "喇", "靶", "法", "可", "合", "保", "假"];
-  const tone4Hanzi = ["爸", "大", "个", "骂", "怕", "辣", "坝", "发", "课", "贺", "报", "驾"];
-
-  const hash = Array.from(pinyinStr).reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const idx = hash % 12;
-
-  if (toneNum === 1) return tone1Hanzi[idx];
-  if (toneNum === 2) return tone2Hanzi[idx];
-  if (toneNum === 3) return tone3Hanzi[idx];
-  if (toneNum === 4) return tone4Hanzi[idx];
-  return pinyinStr;
-};
-
-// 23 Initials Categorized by Sound Basis
-const INITIALS_GROUPS = [
-  { groupName: "ริมฝีปาก (Lips)", list: ["b", "p", "m", "f"] },
-  { groupName: "ปลายลิ้นแตะปุ่มเหงือก (Alveolar)", list: ["d", "t", "n", "l"] },
-  { groupName: "โคนลิ้น (Velar)", list: ["g", "k", "h"] },
-  { groupName: "หน้าลิ้นซีรีส์ (J/Q/X)", list: ["j", "q", "x"] },
-  { groupName: "ปลายลิ้นม้วน (ZH/CH/SH/R)", list: ["zh", "ch", "sh", "r"] },
-  { groupName: "ปลายลิ้นแตะฟัน (Z/C/S)", list: ["z", "c", "s"] },
-  { groupName: "กึ่งสระ (Semi-vowels)", list: ["y", "w"] }
+// 20 Essential Everyday Chinese Conversation & Practice Phrases
+const ESSENTIAL_20_PHRASES = [
+  { id: 1, category: "greeting", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี", note: "ใช้ทักทายทั่วไปได้ทุกเวลา" },
+  { id: 2, category: "greeting", zh: "你好吗？", pinyin: "nǐ hǎo ma?", th: "คุณสบายดีไหม?", note: "ใช้ถามสารพัดประโยชน์เมื่อเจอเพื่อน" },
+  { id: 3, category: "greeting", zh: "我很好", pinyin: "wǒ hěn hǎo", th: "ฉันสบายดีมาก", note: "ประโยคตอบรับระดับพื้นฐาน" },
+  { id: 4, category: "courtesy", zh: "谢谢", pinyin: "xièxie", th: "ขอบคุณ", note: "คำกล่าวขอบคุณยอดนิยม" },
+  { id: 5, category: "courtesy", zh: "不客气", pinyin: "bú kèqi", th: "ไม่ต้องเกรงใจ / ยินดีครับ", note: "ใช้ตอบรับเมื่อมีคนขอบคุณ" },
+  { id: 6, category: "greeting", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน / แล้วพบกันใหม่", note: "ใช้กล่าวลาเมื่อแยกย้าย" },
+  { id: 7, category: "courtesy", zh: "对不起", pinyin: "duìbuqǐ", th: "ขอโทษ", note: "ใช้แสดงความเสียใจ/ขออภัย" },
+  { id: 8, category: "courtesy", zh: "没关系", pinyin: "méi guānxi", th: "ไม่เป็นไร", note: "ใช้ตอบกลับเมื่อมีคนขอโทษ" },
+  { id: 9, category: "courtesy", zh: "请问", pinyin: "qǐngwèn", th: "ขอถามหน่อยครับ/ค่ะ", note: "ใช้ขึ้นต้นประโยคเมื่อต้องการถามทางหรือข้อมูล" },
+  { id: 10, category: "intro", zh: "你叫什么名字？", pinyin: "nǐ jiào shénme míngzi?", th: "คุณชื่ออะไร?", note: "ประโยคถามชื่อยอดฮิต" },
+  { id: 11, category: "intro", zh: "我叫李文", pinyin: "wǒ jiào Lǐ Wén", th: "ฉันชื่อหลี่เหวิน", note: "รูปแบบการแนะนำชื่อตนเอง" },
+  { id: 12, category: "intro", zh: "很高兴认识你", pinyin: "hěn gāoxìng rènshi nǐ", th: "ยินดีที่ได้รู้จักคุณ", note: "ใช้พูดเมื่อเจอกันครั้งแรก" },
+  { id: 13, category: "intro", zh: "我是中国人", pinyin: "wǒ shì Zhōngguórén", th: "ฉันเป็นคนจีน", note: "บอกสัญชาติ/ภูมิภาค" },
+  { id: 14, category: "intro", zh: "你是哪国人？", pinyin: "nǐ shì nǎ guó rén?", th: "คุณเป็นคนประเทศไหน?", note: "ถามสัญชาติคู่สนทนา" },
+  { id: 15, category: "greeting", zh: "早上好", pinyin: "zǎoshang hǎo", th: "อรุณสวัสดิ์ / สวัสดีตอนเช้า", note: "ใช้ทักทายช่วงเช้า" },
+  { id: 16, category: "greeting", zh: "晚安", pinyin: "wǎn'ān", th: "ราตรีสวัสดิ์", note: "ใช้บอกเข้านอนช่วงค่ำ" },
+  { id: 17, category: "greeting", zh: "明天见", pinyin: "míngtiān jiàn", th: "พรุ่งนี้เจอกัน", note: "กล่าวลานัดพบวันถัดไป" },
+  { id: 18, category: "daily", zh: "加油", pinyin: "jiāyóu", th: "สู้ๆ / เป็นกำลังใจให้", note: "คำให้กำลังใจยอดฮิต" },
+  { id: 19, category: "daily", zh: "没问题", pinyin: "méi wèntí", th: "ไม่มีปัญหา", note: "ใช้ตกลงรับคำตกลงง่ายๆ" },
+  { id: 20, category: "daily", zh: "好的", pinyin: "hǎo de", th: "ตกลง / โอเค", note: "คำตอบรับเห็นด้วยสั้นๆ" }
 ];
-
-// Finals Categorized by Single & Compound
-const FINALS_LIST = ["a", "o", "e", "i", "u", "ü", "er", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "ong"];
 
 // 5 Main Generated Vocabulary Data
 const MAIN_5_VOCAB = [
@@ -289,35 +189,19 @@ export function SubjectL01({ onBack }) {
   // State for Currently Active Speech Audio
   const [activeSpeechText, setActiveSpeechText] = useState(null);
   const [voicePaceMode, setVoicePaceMode] = useState("normal");
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-  // Smooth & Natural Chinese Speech Engine (Natural Pitch Pitch=1.0 Zero Distortion)
-  const speak = (text, customRate = null, toneNum = null) => {
+  // Pure Chinese Speech Engine (Reads Chinese Sentences Flawlessly 100%)
+  const speak = (chineseText, customRate = null) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
     window.speechSynthesis.cancel();
-    
-    let activeTone = toneNum;
-    if (!activeTone) {
-      if (/[āēīōūǖ1]/.test(text)) activeTone = 1;
-      else if (/[áéíóúǘ2]/.test(text)) activeTone = 2;
-      else if (/[ǎěǐǒǔǚ3]/.test(text)) activeTone = 3;
-      else if (/[àèìòùǜ4]/.test(text)) activeTone = 4;
-      else activeTone = 1;
-    }
+    const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
 
-    // Translate Pinyin to Hanzi so Chinese Voice Engine reads natural tone inflections
-    const textToSpeak = getHanziFallback(text, activeTone);
-
-    // Natural Speech Rate (No pitch warping, keeping pitch=1.0 for 100% clean human voice)
-    let baseRate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
-    if (activeTone === 3) {
-      baseRate = baseRate * 0.85; // Slight pace adjustment for dipping tone
-    }
-
-    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    const utterance = new SpeechSynthesisUtterance(chineseText);
     utterance.lang = "zh-CN";
-    utterance.rate = baseRate;
-    utterance.pitch = 1.0; // Fixed 1.0 eliminates robotic vibrating distortions!
+    utterance.rate = rate;
+    utterance.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
     const chineseVoice = voices.find((v) => /^zh[-_]/i.test(v.lang));
@@ -325,7 +209,7 @@ export function SubjectL01({ onBack }) {
       utterance.voice = chineseVoice;
     }
 
-    utterance.onstart = () => setActiveSpeechText(text);
+    utterance.onstart = () => setActiveSpeechText(chineseText);
     utterance.onend = () => setActiveSpeechText(null);
     utterance.onerror = () => setActiveSpeechText(null);
 
@@ -349,67 +233,28 @@ export function SubjectL01({ onBack }) {
   // ==========================================
   // PHASE 1: CYBER LEARNING STATES
   // ==========================================
-  const [selectedInitial, setSelectedInitial] = useState("b");
-  const [selectedFinal, setSelectedFinal] = useState("a");
-  const [selectedToneNum, setSelectedToneNum] = useState("1");
-
-  // Special Pinyin Orthography Rule Handler (e.g., j/q/x + ü -> ju/qu/xu without dots)
-  const getConstructedPinyin = (initial, final, toneNum) => {
-    let pinyinFinal = final;
-    if (["j", "q", "x", "y"].includes(initial) && final === "ü") {
-      pinyinFinal = "u";
-    }
-
-    const toneOverlayMap = {
-      a: ["a", "ā", "á", "ǎ", "à"],
-      o: ["o", "ō", "ó", "ǒ", "ò"],
-      e: ["e", "ē", "é", "ě", "è"],
-      i: ["i", "ī", "í", "ǐ", "ì"],
-      u: ["u", "ū", "ú", "ǔ", "ù"],
-      ü: ["ü", "ǖ", "ǘ", "ǚ", "ǜ"],
-      er: ["er", "ēr", "ér", "ěr", "èr"],
-      ai: ["ai", "āi", "ái", "ǎi", "ài"],
-      ei: ["ei", "ēi", "éi", "ěi", "èi"],
-      ao: ["ao", "āo", "áo", "ǎo", "ào"],
-      ou: ["ou", "ōu", "óu", "ǒu", "òu"],
-      an: ["an", "ān", "án", "ǎn", "àn"],
-      en: ["en", "ēn", "én", "ěn", "èn"],
-      ang: ["ang", "āng", "áng", "ǎng", "àng"],
-      eng: ["eng", "ēng", "éng", "ěng", "èng"],
-      ong: ["ong", "ōng", "óng", "ǒng", "òng"]
-    };
-
-    const tIdx = parseInt(toneNum, 10);
-    const mainVowel = pinyinFinal.charAt(0);
-    const tonedVowel = toneOverlayMap[pinyinFinal]
-      ? toneOverlayMap[pinyinFinal][tIdx]
-      : (toneOverlayMap[mainVowel] ? toneOverlayMap[mainVowel][tIdx] : mainVowel);
-
-    const tonedFinal = toneOverlayMap[pinyinFinal]
-      ? toneOverlayMap[pinyinFinal][tIdx]
-      : pinyinFinal.replace(mainVowel, tonedVowel);
-
-    return `${initial}${tonedFinal}`;
-  };
-
-  const constructedPinyin = getConstructedPinyin(selectedInitial, selectedFinal, selectedToneNum);
-
   const [audioSpeed, setAudioSpeed] = useState(0.85);
   const [selectedVocabInsight, setSelectedVocabInsight] = useState(MAIN_5_VOCAB[0]);
   const [showPinyin, setShowPinyin] = useState(true);
   const [showTranslation, setShowTranslation] = useState(true);
   const [aiEmotion, setAiEmotion] = useState("teaching");
 
+  // Filter 20 Everyday Phrases
+  const filteredPhrases = ESSENTIAL_20_PHRASES.filter((p) => {
+    if (selectedCategory === "all") return true;
+    return p.category === selectedCategory;
+  });
+
   // ==========================================
   // PHASE 2: THE PLAYGROUND MINI-GAMES STATES
   // ==========================================
   const [g1Answers, setG1Answers] = useState({});
   const g1Questions = [
-    { id: 1, target: "bā", audioText: "bā", options: ["bā", "pá", "mǎ", "fà"] },
-    { id: 2, target: "máo", audioText: "máo", options: ["mā", "máo", "mǎo", "mào"] },
-    { id: 3, target: "gǒu", audioText: "gǒu", options: ["gōu", "góu", "gǒu", "gòu"] },
-    { id: 4, target: "chá", audioText: "chá", options: ["chā", "chá", "chǎ", "chà"] },
-    { id: 5, target: "xué", audioText: "xué", options: ["xiē", "xué", "xǔe", "xuè"] }
+    { id: 1, target: "bā", audioText: "八", options: ["bā", "pá", "mǎ", "fà"] },
+    { id: 2, target: "máo", audioText: "毛", options: ["mā", "máo", "mǎo", "mào"] },
+    { id: 3, target: "gǒu", audioText: "狗", options: ["gōu", "góu", "gǒu", "gòu"] },
+    { id: 4, target: "chá", audioText: "茶", options: ["chā", "chá", "chǎ", "chà"] },
+    { id: 5, target: "xué", audioText: "学", options: ["xiē", "xué", "xǔe", "xuè"] }
   ];
 
   const handleG1Answer = (qId, option, isCorrect) => {
@@ -423,11 +268,11 @@ export function SubjectL01({ onBack }) {
 
   const [g2Answers, setG2Answers] = useState({});
   const g2Questions = [
-    { id: 1, fullAudio: "bā", finalPart: "ā", targetInitial: "b", options: ["b", "p", "m", "f"] },
-    { id: 2, fullAudio: "tā", finalPart: "ā", targetInitial: "t", options: ["d", "t", "n", "l"] },
-    { id: 3, fullAudio: "gǒu", finalPart: "ǒu", targetInitial: "g", options: ["g", "k", "h", "j"] },
-    { id: 4, fullAudio: "chá", finalPart: "á", targetInitial: "ch", options: ["zh", "ch", "sh", "r"] },
-    { id: 5, fullAudio: "hē", finalPart: "ē", targetInitial: "h", options: ["g", "k", "h", "f"] }
+    { id: 1, fullAudio: "八", finalPart: "ā", targetInitial: "b", options: ["b", "p", "m", "f"] },
+    { id: 2, fullAudio: "他", finalPart: "ā", targetInitial: "t", options: ["d", "t", "n", "l"] },
+    { id: 3, fullAudio: "狗", finalPart: "ǒu", targetInitial: "g", options: ["g", "k", "h", "j"] },
+    { id: 4, fullAudio: "茶", finalPart: "á", targetInitial: "ch", options: ["zh", "ch", "sh", "r"] },
+    { id: 5, fullAudio: "喝", finalPart: "ē", targetInitial: "h", options: ["g", "k", "h", "f"] }
   ];
 
   const handleG2Answer = (qId, initial, isCorrect) => {
@@ -556,7 +401,7 @@ export function SubjectL01({ onBack }) {
               AI Xiǎoyǔ, nǐ hǎo! (สวัสดี! ฉันคือ AI เสี่ยวอวี่ ผู้ช่วยการเรียนรู้ภาษาจีนของคุณ)
             </p>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-              ร่วมสัมผัสประสบการณ์เรียนรู้ 2 เฟส: 📘 <strong>เฟสที่ 1</strong> ฝึกผสมพยางค์ 23 พยัญชนะ สระ และแชตกับ AI ➔ 🎮 <strong>เฟสที่ 2</strong> ปลดล็อก The Playground มินิเกมประลองทักษะพร้อมเสียงเอฟเฟกต์ทันที!
+              ร่วมสัมผัสประสบการณ์เรียนรู้ 2 เฟส: 📘 <strong>เฟสที่ 1</strong> คลัง 20 ประโยคสนทนาประจำวัน วรรณยุกต์ และแชตกับ AI ➔ 🎮 <strong>เฟสที่ 2</strong> ปลดล็อก The Playground มินิเกมประลองทักษะพร้อมเสียงเอฟเฟกต์ทันที!
             </p>
           </div>
         </div>
@@ -576,151 +421,110 @@ export function SubjectL01({ onBack }) {
         </div>
 
         {/* --------------------------------------------------
-            1. Syllables Constructor (23 Initials + Complete Finals)
+            1. 20 ESSENTIAL EVERYDAY CONVERSATION PHRASES (คลัง 20 ประโยคสนทนาติดปากประจำวัน)
             -------------------------------------------------- */}
         <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
-          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
-              <BookOpen className="h-6 w-6" />
+          <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
+                <BookOpen className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-white">
+                  ส่วนที่ 1: คลัง 20 ประโยคสนทนาติดปากประจำวัน (20 Essential Everyday Phrases)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  ฝึกฟังและออกเสียง 20 ประโยคจีนที่ใช้บ่อยที่สุดในชีวิตประจำวันสำหรับผู้เริ่มต้น
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-xl font-black text-white">
-                ส่วนที่ 1: เครื่องผสมพยางค์ภาษาจีน (Syllable Constructor - 23 พยัญชนะ)
-              </h3>
-              <p className="text-xs text-slate-400">
-                เลือกพยัญชนะต้นจาก 23 ตัว + สระ + วรรณยุกต์ (ออกเสียงเป็นธรรมชาติ เสียงใส ไม่เพี้ยน)
-              </p>
+
+            {/* Filter Category Chips */}
+            <div className="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs">
+              {[
+                { id: "all", label: "🌟 ทั้งหมด (20)" },
+                { id: "greeting", label: "👋 ทักทาย & ลา" },
+                { id: "courtesy", label: "🙏 มารยาท & ขอโทษ" },
+                { id: "intro", label: "🙋‍♂️ แนะนำตัว" },
+                { id: "daily", label: "⚡️ ติดปากประจำวัน" }
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-3 py-1 rounded-lg font-bold transition-all ${
+                    selectedCategory === cat.id
+                      ? "bg-red-600 text-white shadow-md font-black"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* AI Alert Warning Story */}
+          {/* AI Intro Story */}
           <div className="flex items-start gap-4 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs sm:text-sm">
             <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-amber-400">
               <img src={aiAvatarSrc} alt="AI Xiaoyu" onError={() => setAiImgError(true)} className="w-full h-full object-cover" />
             </div>
             <div className="space-y-1">
               <span className="font-bold text-amber-300 flex items-center gap-1.5">
-                ⚠️ AI เสี่ยวอวี่ แจ้งเตือนด่วน:
+                💡 คำแนะนำจาก AI เสี่ยวอวี่:
               </span>
               <p className="leading-relaxed">
-                "ระบบส่งสัญญาณเสียงพยางค์ขัดข้องชั่วคราว! มาช่วย AI เสี่ยวอวี่ จิ้มเลือกพยัญชนะต้น + สระ + วรรณยุกต์ (ทดลองกดเปลี่ยนเสียง 1, 2, 3, 4 เพื่อฟังระดับ Pitch เสียงดนตรีที่แตกต่างกัน) กันนะคะ!"
+                "คลิกฟังเสียงบนการ์ดคำศัพท์ทั้ง 20 ประโยคด้านล่างนี้ได้เลยค่ะ! เสียงพูดภาษาจีนแท้เป็นธรรมชาติ 100% ลองฝึกพูดตามเพื่อเสริมทักษะการสนทนาสำหรับบทเรียนแรกนะคะ!"
               </p>
             </div>
           </div>
 
-          {/* Syllable Builder Output */}
-          <div className="rounded-2xl border border-red-500/30 bg-slate-950/90 p-5 space-y-6 shadow-inner">
-            <div className="text-center space-y-2">
-              <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
-                ⚙️ Live Syllable Builder Output
-              </span>
-              <div className="flex items-center justify-center gap-4">
-                <div className="text-4xl sm:text-6xl font-black text-amber-400 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-                  {constructedPinyin}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => speak(constructedPinyin, null, parseInt(selectedToneNum, 10))}
-                  className={`p-3 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 text-white hover:brightness-110 transition-all shadow-lg border border-red-400/40 flex items-center gap-2 text-xs font-bold ${activeSpeechText === constructedPinyin ? "ring-4 ring-amber-400/50" : ""}`}
+          {/* 20 Phrase Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+            {filteredPhrases.map((phrase) => {
+              const isSpeaking = activeSpeechText === phrase.zh;
+              return (
+                <div
+                  key={phrase.id}
+                  className={`group rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between space-y-3 ${
+                    isSpeaking
+                      ? "bg-slate-950 border-amber-400 ring-2 ring-amber-400/50 shadow-[0_0_20px_rgba(245,158,11,0.25)]"
+                      : "bg-slate-950/80 border-slate-800 hover:border-red-500/40 hover:bg-slate-900"
+                  }`}
                 >
-                  <Volume2 className="h-5 w-5" /> ฟังเสียงพยางค์ (เสียง {selectedToneNum}) 🔊
-                </button>
-              </div>
-            </div>
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">
+                        #{phrase.id}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => speak(phrase.zh)}
+                        className="p-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 flex items-center gap-1 text-[11px] font-bold"
+                        title="ฟังเสียง"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                        <span>ฟังเสียง</span>
+                      </button>
+                    </div>
 
-            {/* Categorized 23 Initials Grid Selector */}
-            <div className="space-y-4 pt-2">
-              <label className="text-xs font-bold text-red-400 block border-b border-slate-800 pb-1">
-                1. เลือกพยัญชนะต้น (23 Initials Categorized by Sound Basis):
-              </label>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {INITIALS_GROUPS.map((group, idx) => (
-                  <div key={idx} className="bg-slate-900/60 p-3 rounded-xl border border-slate-800 space-y-1.5">
-                    <span className="text-[11px] font-bold text-amber-300 block">{group.groupName}</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {group.list.map((init) => (
-                        <button
-                          key={init}
-                          type="button"
-                          onClick={() => {
-                            setSelectedInitial(init);
-                            speak(init);
-                          }}
-                          className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
-                            selectedInitial === init
-                              ? "bg-red-600 border-red-400 text-white shadow-md font-extrabold scale-105"
-                              : "bg-slate-950 border-slate-800 text-slate-300 hover:border-red-500/40"
-                          }`}
-                        >
-                          <span>{init}</span>
-                          <Volume2 className="h-3 w-3 text-amber-400 opacity-70" />
-                        </button>
-                      ))}
+                    <div className="text-2xl font-black text-red-400 tracking-wide pt-1">
+                      {phrase.zh}
+                    </div>
+                    <div className="text-xs font-bold text-amber-300">
+                      {phrase.pinyin}
+                    </div>
+                    <div className="text-xs text-slate-200 font-medium">
+                      {phrase.th}
                     </div>
                   </div>
-                ))}
-              </div>
 
-              {/* Finals Grid Selector */}
-              <div className="space-y-2 pt-2">
-                <label className="text-xs font-bold text-amber-400 block border-b border-slate-800 pb-1">
-                  2. เลือกสระ (Finals):
-                </label>
-                <div className="flex flex-wrap gap-1.5">
-                  {FINALS_LIST.map((fin) => (
-                    <button
-                      key={fin}
-                      type="button"
-                      onClick={() => {
-                        setSelectedFinal(fin);
-                        speak(fin);
-                      }}
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
-                        selectedFinal === fin
-                          ? "bg-amber-600 border-amber-400 text-black font-black shadow-md scale-105"
-                          : "bg-slate-950 border-slate-800 text-slate-300 hover:border-amber-500/40"
-                      }`}
-                    >
-                      <span>{fin}</span>
-                      <Volume2 className="h-3 w-3 text-slate-400 opacity-70" />
-                    </button>
-                  ))}
+                  <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">
+                    💡 {phrase.note}
+                  </div>
                 </div>
-              </div>
-
-              {/* Tones Selector */}
-              <div className="space-y-2 pt-2">
-                <label className="text-xs font-bold text-emerald-400 block border-b border-slate-800 pb-1">
-                  3. เลือกวรรณยุกต์ (Tones - ลองเปลี่ยนเสียงเพื่อฟัง Pitch สูง-ต่ำ):
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {[
-                    { num: "1", label: "เสียง 1 (ˉ - สูง)" },
-                    { num: "2", label: "เสียง 2 (ˊ - ขึ้น)" },
-                    { num: "3", label: "เสียง 3 (ˇ - ทุ้มต่ำ)" },
-                    { num: "4", label: "เสียง 4 (ˋ - ตกลง)" }
-                  ].map((t) => (
-                    <button
-                      key={t.num}
-                      type="button"
-                      onClick={() => {
-                        setSelectedToneNum(t.num);
-                        const newPinyin = getConstructedPinyin(selectedInitial, selectedFinal, t.num);
-                        speak(newPinyin, null, parseInt(t.num, 10));
-                      }}
-                      className={`py-2.5 px-2 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
-                        selectedToneNum === t.num
-                          ? "bg-emerald-600 border-emerald-400 text-white shadow-md font-black scale-105"
-                          : "bg-slate-950 border-slate-800 text-slate-300 hover:border-emerald-500/40"
-                      }`}
-                    >
-                      <span>{t.label}</span>
-                      <Volume2 className="h-3.5 w-3.5 opacity-80" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </section>
 
@@ -777,10 +581,10 @@ export function SubjectL01({ onBack }) {
           {/* 4 Tone Cards with Pitch Indicators */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { tone: "一声 (เสียง 1)", mark: "ā", pitch: "55", desc: "เสียงสูงราบสม่ำเสมอ", sample: "mā (妈 - แม่)", tNum: 1 },
-              { tone: "二声 (เสียง 2)", mark: "á", pitch: "35", desc: "เสียงขึ้นสูงจากกลาง", sample: "má (麻 - ป่าน)", tNum: 2 },
-              { tone: "三声 (เสียง 3)", mark: "ǎ", pitch: "214", desc: "เสียงกดต่ำทุ้มลึก", sample: "mǎ (马 - ม้า)", tNum: 3 },
-              { tone: "四声 (เสียง 4)", mark: "à", pitch: "51", desc: "เสียงตกลงมาจากสูง", sample: "mà (骂 - ด่า)", tNum: 4 }
+              { tone: "一声 (เสียง 1)", mark: "ā", pitch: "55", desc: "เสียงสูงราบสม่ำเสมอ", sample: "mā (妈 - แม่)", text: "妈" },
+              { tone: "二声 (เสียง 2)", mark: "á", pitch: "35", desc: "เสียงขึ้นสูงจากกลาง", sample: "má (麻 - ป่าน)", text: "麻" },
+              { tone: "三声 (เสียง 3)", mark: "ǎ", pitch: "214", desc: "เสียงกดต่ำทุ้มลึก", sample: "mǎ (马 - ม้า)", text: "马" },
+              { tone: "四声 (เสียง 4)", mark: "à", pitch: "51", desc: "เสียงตกลงมาจากสูง", sample: "mà (骂 - ด่า)", text: "骂" }
             ].map((t, idx) => (
               <div key={idx} className="rounded-2xl bg-slate-950/90 p-4 border border-amber-500/20 space-y-3 flex flex-col justify-between hover:border-amber-500/50 transition-all">
                 <div>
@@ -797,7 +601,7 @@ export function SubjectL01({ onBack }) {
 
                 <button
                   type="button"
-                  onClick={() => speak(t.mark, audioSpeed, t.tNum)}
+                  onClick={() => speak(t.text, audioSpeed)}
                   className="w-full py-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-500/30 transition-colors"
                 >
                   <Volume2 className="h-4 w-4" /> ฟังเสียง Pitch {t.pitch}
