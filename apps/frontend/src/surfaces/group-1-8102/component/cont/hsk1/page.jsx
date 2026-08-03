@@ -1,0 +1,300 @@
+import React, { useState } from "react";
+import {
+  BookOpen,
+  Search,
+  ArrowRight,
+  MessageSquare,
+  Sparkles,
+  CheckCircle2,
+} from "../../ui/icon/index.jsx";
+import { SubjectL01 } from "./sub/l01.jsx";
+
+export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
+  const getSubjectFromUrl = () => {
+    try {
+      const cleanPath = window.location.pathname.replace(/\/$/, "");
+      const match = cleanPath.match(/(?:\/hsk1|\/home\/hsk1|\/group1\/hsk1)?\/(?:l|lesson-?)(\d+)/i);
+      if (match) return Number(match[1]);
+    } catch (_) {}
+    return null;
+  };
+
+  const [expandedDialogue, setExpandedDialogue] = useState(null);
+  const [activeSubjectId, setActiveSubjectId] = useState(() => {
+    const urlSub = getSubjectFromUrl();
+    return urlSub !== null ? urlSub : 1;
+  });
+
+  const handleSelectSubject = (id) => {
+    setActiveSubjectId(id);
+    try {
+      const targetPath = id ? `/hsk1/l${String(id).padStart(2, "0")}/` : "/hsk1/";
+      if (!window.location.pathname.includes(`/hsk1/l${String(id).padStart(2, "0")}`)) {
+        window.history.pushState({}, "", targetPath);
+      }
+    } catch (_) {}
+  };
+
+  const handleBackFromSubject = () => {
+    setActiveSubjectId(null);
+    try {
+      if (window.location.pathname !== "/hsk1/") {
+        window.history.pushState({}, "", "/hsk1/");
+      }
+    } catch (_) {}
+  };
+
+  React.useEffect(() => {
+    const syncSubjectFromUrl = () => {
+      const urlSub = getSubjectFromUrl();
+      if (urlSub !== null) setActiveSubjectId(urlSub);
+    };
+    window.addEventListener("popstate", syncSubjectFromUrl);
+    return () => window.removeEventListener("popstate", syncSubjectFromUrl);
+  }, []);
+
+  const defaultHsk1Lessons = [
+    {
+      id: "hsk1-l1",
+      book_id: "HSK1",
+      lesson_number: 1,
+      title_zh: "AI 小语，你好！",
+      title_pinyin: "AI Xiǎoyǔ, nǐ hǎo!",
+      title_th: "AI เสี่ยวหยู่ สวัสดี!",
+      vocabulary: [
+        { word: "你好", pinyin: "nǐ hǎo", th: "สวัสดี" },
+        { word: "AI", pinyin: "AI", th: "ปัญญาประดิษฐ์" },
+        { word: "小语", pinyin: "Xiǎoyǔ", th: "เสี่ยวหยู่ (ชื่อ)" },
+      ],
+      dialogues: [
+        { speaker_name: "用户", text_zh: "你好！", text_pinyin: "Nǐ hǎo!", translation_th: "สวัสดี!" },
+        { speaker_name: "AI 小语", text_zh: "你好！我是AI小语。", text_pinyin: "Nǐ hǎo! Wǒ shì AI Xiǎoyǔ.", translation_th: "สวัสดี! ฉันคือ AI เสี่ยวหยู่" },
+      ],
+    },
+    {
+      id: "hsk1-l2",
+      book_id: "HSK1",
+      lesson_number: 2,
+      title_zh: "我叫李文",
+      title_pinyin: "Wǒ jiào Lǐ Wén",
+      title_th: "ฉันชื่อหลี่เหวิน",
+      vocabulary: [
+        { word: "叫", pinyin: "jiào", th: "ชื่อ/เรียกว่า" },
+        { word: "什么", pinyin: "shénme", th: "อะไร" },
+        { word: "名字", pinyin: "míngzi", th: "ชื่อ" },
+      ],
+      dialogues: [
+        { speaker_name: "A", text_zh: "你叫什么名字？", text_pinyin: "Nǐ jiào shénme míngzi?", translation_th: "คุณชื่ออะไร?" },
+        { speaker_name: "B", text_zh: "我叫李文。", text_pinyin: "Wǒ jiào Lǐ Wén.", translation_th: "ฉันชื่อหลี่เหวิน" },
+      ],
+    },
+    {
+      id: "hsk1-l3",
+      book_id: "HSK1",
+      lesson_number: 3,
+      title_zh: "我是中国人",
+      title_pinyin: "Wǒ shì Zhōngguórén",
+      title_th: "ฉันเป็นคนจีน",
+      vocabulary: [
+        { word: "是", pinyin: "shì", th: "เป็น/คือ" },
+        { word: "中国", pinyin: "Zhōngguó", th: "ประเทศจีน" },
+        { word: "人", pinyin: "rén", th: "คน" },
+      ],
+      dialogues: [
+        { speaker_name: "A", text_zh: "你是哪国人？", text_pinyin: "Nǐ shì nǎ guó rén?", translation_th: "คุณเป็นคนประเทศไหน?" },
+        { speaker_name: "B", text_zh: "我是中国人。", text_pinyin: "Wǒ shì Zhōngguórén.", translation_th: "ฉันเป็นคนจีน" },
+      ],
+    },
+    {
+      id: "hsk1-l12",
+      book_id: "HSK1",
+      lesson_number: 12,
+      title_zh: "昨天下雪了",
+      title_pinyin: "Zuótiān xià xuě le",
+      title_th: "เมื่อวานหิมะตก",
+      vocabulary: [
+        { word: "昨天", pinyin: "zuótiān", th: "เมื่อวาน" },
+        { word: "下雪", pinyin: "xià xuě", th: "หิมะตก" },
+        { word: "冷", pinyin: "lěng", th: "หนาว" },
+      ],
+      dialogues: [
+        { speaker_name: "A", text_zh: "昨天天气怎么样？", text_pinyin: "Zuótiān tiānqì zěnmeyàng?", translation_th: "เมื่อวานอากาศเป็นอย่างไรบ้าง?" },
+        { speaker_name: "B", text_zh: "昨天下雪了，很冷。", text_pinyin: "Zuótiān xià xuě le, hěn lěng.", translation_th: "เมื่อวานหิมะตก หนาวมาก" },
+      ],
+    },
+    {
+      id: "hsk1-l14",
+      book_id: "HSK1",
+      lesson_number: 14,
+      title_zh: "我看了一个电影",
+      title_pinyin: "Wǒ kàn le yí gè diànyǐng",
+      title_th: "ฉันดูหนังมาเรื่องหนึ่ง",
+      vocabulary: [
+        { word: "看", pinyin: "kàn", th: "ดู/มอง" },
+        { word: "电影", pinyin: "diànyǐng", th: "ภาพยนตร์/หนัง" },
+        { word: "好听", pinyin: "hǎotīng", th: "เพราะ/น่าฟัง" },
+      ],
+      dialogues: [
+        { speaker_name: "A", text_zh: "你昨天做什么了？", text_pinyin: "Nǐ zuótiān zuò shénme le?", translation_th: "เมื่อวานคุณทำอะไรมา?" },
+        { speaker_name: "B", text_zh: "我看了一个电影。", text_pinyin: "Wǒ kàn le yí gè diànyǐng.", translation_th: "ฉันดูหนังมาเรื่องหนึ่ง" },
+      ],
+    },
+  ];
+
+  const displayLessons = lessons.length > 0 ? lessons : defaultHsk1Lessons;
+
+  const filteredLessons = displayLessons.filter((l) => {
+    if (!searchQuery) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      l.title_zh?.toLowerCase().includes(q) ||
+      l.title_th?.toLowerCase().includes(q) ||
+      l.title_pinyin?.toLowerCase().includes(q)
+    );
+  });
+
+  if (activeSubjectId === 1) return <SubjectL01 onBack={handleBackFromSubject} />;
+
+  return (
+    <div className="space-y-6 animate-fade-in">
+      
+      {/* Header Banner */}
+      <div className="relative overflow-hidden rounded-3xl border border-red-500/20 bg-gradient-to-r from-red-600/15 via-amber-600/10 to-transparent p-6 sm:p-8 backdrop-blur-xl shadow-[var(--soft-shadow)]">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-red-500/20 px-3 py-1 text-xs font-black text-red-500 border border-red-500/30">
+              <BookOpen className="h-3.5 w-3.5" />
+              HSK LEVEL 1 (5 บทเรียน)
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[var(--fg)] tracking-tight">
+              การทักทาย ประโยคพื้นฐาน & ตัวเลข
+            </h2>
+            <p className="text-xs text-[var(--muted)] leading-relaxed max-w-xl">
+              เรียนรู้รูปประโยคทักทาย การแนะนำตัว การสอบถามสภาพอากาศ และประโยคประจำวันง่ายๆ HSK 1
+            </p>
+          </div>
+          <div className="flex items-center gap-2 rounded-2xl bg-[var(--card)] p-4 border border-[var(--border)] text-center">
+            <div>
+              <div className="text-2xl font-black text-red-500">{filteredLessons.length}</div>
+              <div className="text-[10px] font-bold text-[var(--muted)]">บทเรียนย่อย</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Lesson Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {filteredLessons.map((lesson) => {
+          const isExpanded = expandedDialogue === lesson.id;
+          const vocabList = lesson.vocabulary || [];
+          const dialogues = lesson.dialogues || [];
+
+          return (
+            <div
+              key={lesson.id}
+              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-[var(--soft-shadow)] hover:border-red-500/50 transition-all duration-300"
+            >
+              {/* Top Meta */}
+              <div className="flex items-center justify-between">
+                <span className="rounded-full bg-red-500/10 px-3 py-1 text-xs font-black text-red-500 border border-red-500/20">
+                  Lesson {String(lesson.lesson_number).padStart(2, "0")}
+                </span>
+                <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1">
+                  <CheckCircle2 className="h-3 w-3" />
+                  พร้อมเรียน
+                </span>
+              </div>
+
+              {/* Chinese & Thai Titles */}
+              <div>
+                <h3 className="text-xl font-black text-[var(--fg)] tracking-wide">
+                  {lesson.title_zh}
+                </h3>
+                <div className="text-xs font-semibold text-[var(--gold)] mt-0.5">
+                  {lesson.title_pinyin}
+                </div>
+                <p className="text-xs text-[var(--muted)] mt-1">
+                  {lesson.title_th}
+                </p>
+              </div>
+
+              {/* Vocab Pills Showcase */}
+              {vocabList.length > 0 && (
+                <div className="space-y-1.5 pt-2">
+                  <span className="text-[10px] font-black uppercase text-[var(--muted)]">
+                    คำศัพท์สำคัญในบท:
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {vocabList.slice(0, 4).map((v, i) => (
+                      <span
+                        key={i}
+                        className="rounded-lg bg-[var(--control-bg)] px-2.5 py-1 text-xs font-semibold border border-[var(--border)] text-[var(--fg)]"
+                      >
+                        <b className="text-[var(--gold)]">{v.word}</b> ({v.pinyin}) - {v.th}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Interactive Dialogue Expander */}
+              {dialogues.length > 0 && (
+                <div className="pt-2 border-t border-[var(--border)]">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedDialogue(isExpanded ? null : lesson.id)}
+                    className="flex items-center justify-between w-full text-xs font-bold text-[var(--gold)] hover:underline"
+                  >
+                    <span className="flex items-center gap-1">
+                      <MessageSquare className="h-3.5 w-3.5" />
+                      {isExpanded ? "ซ่อนตัวอย่างบทสนทนา" : "ดูตัวอย่างบทสนทนาในบทนี้"}
+                    </span>
+                    <span>{isExpanded ? "▲" : "▼"}</span>
+                  </button>
+
+                  {isExpanded && (
+                    <div className="mt-3 space-y-2 rounded-2xl bg-[var(--control-bg)] p-3 border border-[var(--border)] text-xs animate-fade-in">
+                      {dialogues.map((d, idx) => (
+                        <div key={idx} className="space-y-0.5">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-bold text-red-500">{d.speaker_name || "A"}:</span>
+                            <span className="font-black text-[var(--fg)]">{d.text_zh}</span>
+                            <span className="text-[10px] text-[var(--muted)]">({d.text_pinyin})</span>
+                          </div>
+                          <p className="text-[11px] text-[var(--muted)] pl-4">
+                            {d.translation_th}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Action Open Button */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const num = Number(lesson.lesson_number);
+                    if ([1, 2, 3, 12, 14].includes(num)) {
+                      handleSelectSubject(num);
+                    } else if (onSelectLesson) {
+                      onSelectLesson(lesson);
+                    }
+                  }}
+                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:scale-[1.02] transition-transform"
+                >
+                  <span>เข้าสู่บทเรียนฉบับเต็ม</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+
+            </div>
+          );
+        })}
+      </div>
+
+    </div>
+  );
+}

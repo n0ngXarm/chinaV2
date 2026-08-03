@@ -17,10 +17,10 @@ import { Hsk1Page } from "./component/cont/hsk1/page.jsx";
 import { Hsk2Page } from "./component/cont/hsk2/page.jsx";
 import { Hsk3Page } from "./component/cont/hsk3/page.jsx";
 
-import hsk1Image from "./component/ui/assets/hsk1.jpg";
-import hsk2Image from "./component/ui/assets/hsk2.jpg";
-import hsk3Image from "./component/ui/assets/hsk3.jpg";
-import heroBgImage from "./component/ui/assets/hero-bg.jpg";
+const hsk1Image = "/covers/cover1.jpg";
+const hsk2Image = "/covers/cover2.jpg";
+const hsk3Image = "/covers/cover3.jpg";
+const heroBgImage = "/covers/cover1.jpg";
 
 import { useTheme } from "../../shared/hooks/useTheme.js";
 import { apiService } from "../../shared/services/api.service.js";
@@ -77,11 +77,28 @@ export function Group1App() {
       });
   }, []);
 
+  const handleTabChange = (newTab) => {
+    setActiveTab(newTab);
+    setSelectedLesson(null);
+
+    try {
+      const targetPath = getPathFromTab(newTab);
+      const url = new URL(window.location.href);
+      if (url.pathname !== targetPath) {
+        url.pathname = targetPath;
+        url.searchParams.delete("tab");
+        if (theme === "dark" || theme === "light") {
+          url.searchParams.set("theme", theme);
+        }
+        window.history.pushState({ tab: newTab }, "", url.pathname + url.search + url.hash);
+      }
+    } catch (_) {}
+  };
+
   const handleSelectLesson = (lesson) => {
     recordRecentLesson(1, lesson);
     if (lesson.lesson_number === 1 || lesson.id === "hsk1-l1" || lesson.id === 1) {
-      setActiveTab("hsk1");
-      setSelectedLesson(null);
+      handleTabChange("hsk1");
     } else {
       setSelectedLesson(lesson);
     }
@@ -166,10 +183,7 @@ export function Group1App() {
       {/* Top Header Navigation */}
       <Nav
         activeTab={activeTab}
-        setActiveTab={(tab) => {
-          setActiveTab(tab);
-          setSelectedLesson(null);
-        }}
+        setActiveTab={handleTabChange}
         language={language}
         setLanguage={setLanguage}
         searchQuery={searchQuery}
@@ -185,10 +199,7 @@ export function Group1App() {
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
           activeTab={activeTab}
-          setActiveTab={(tab) => {
-            setActiveTab(tab);
-            setSelectedLesson(null);
-          }}
+          setActiveTab={handleTabChange}
           language={language}
           groupData={groupData}
         />

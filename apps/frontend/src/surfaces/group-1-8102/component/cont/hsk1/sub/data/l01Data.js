@@ -84,7 +84,19 @@ export const CHAT_SCENARIOS = [
       { sender: "AI 小语", isAI: true, zh: "李文你好！很高兴认识你！", pinyin: "Lǐ Wén nǐ hǎo! Hěn gāoxìng rènshi nǐ!", th: "ยินดีที่ได้รู้จักคุณหลี่เหวินนะคะ!" },
       { sender: "ผู้เรียน", isAI: false, zh: "我也很高兴认识你！谢谢，再见！", pinyin: "Wǒ yě hěn gāoxìng rènshi nǐ! Xièxie, zàijiàn!", th: "ยินดีที่ได้รู้จักเช่นกันครับ/ค่ะ ขอบคุณครับ/ค่ะ ลาก่อน!" },
       { sender: "AI 小语", isAI: true, zh: "不客气！再见！明天见！", pinyin: "Bú kèqi! Zàijiàn! Míngtiān jiàn!", th: "ยินดีค่ะ! ลาก่อน พรุ่งนี้เจอกันนะคะ!" }
-    ]
+    ],
+    qteAtLine: 3,
+    challenge: {
+      promptTh: "🎯 [QTE Challenge] AI เสี่ยวอวี่ถามว่า '你叫什么名字？' คุณควรตอบว่าอย่างไร?",
+      correct: "A",
+      evidenceTh: "ประโยค '我叫...' (Wǒ jiào...) ใช้สำหรับแนะนำชื่อของตัวเอง",
+      options: [
+        { value: "A", zh: "我叫李文", pinyin: "wǒ jiào Lǐ Wén", th: "ฉันชื่อหลี่เหวิน" },
+        { value: "B", zh: "我是中国人", pinyin: "wǒ shì Zhōngguórén", th: "ฉันเป็นคนจีน" },
+        { value: "C", zh: "不客气", pinyin: "bú kèqi", th: "ยินดีครับ" },
+        { value: "D", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน" }
+      ]
+    }
   },
   {
     id: "tea",
@@ -99,7 +111,19 @@ export const CHAT_SCENARIOS = [
       { sender: "AI 小语", isAI: true, zh: "不客气！喜欢就多喝一点！", pinyin: "Bú kèqi! Xǐhuan jiù duō hē yìdiǎn!", th: "ยินดีค่ะ! ถ้าชอบก็ดื่มเพิ่มได้เลยนะคะ!" },
       { sender: "ผู้เรียน", isAI: false, zh: "好的，谢谢！明天见！", pinyin: "Hǎo de, xièxie! Míngtiān jiàn!", th: "ตกลงครับ/ค่ะ ขอบคุณ พรุ่งนี้เจอกันนะ!" },
       { sender: "AI 小语", isAI: true, zh: "明天见！祝你今天开心！", pinyin: "Míngtiān jiàn! Zhù nǐ jīntiān kāixīn!", th: "พรุ่งนี้เจอกันค่ะ! ขอให้วันนี้มีความสุขนะคะ!" }
-    ]
+    ],
+    qteAtLine: 3,
+    challenge: {
+      promptTh: "🎯 [QTE Challenge] เมื่อเสี่ยวอวี่ยื่นแก้วน้ำและชวนว่า '请喝茶' คำว่า '杯子' หมายถึงอะไร?",
+      correct: "C",
+      evidenceTh: "杯子 (bēizi) แปลว่า แก้วน้ำ / ถ้วย",
+      options: [
+        { value: "A", zh: "茶", pinyin: "chá", th: "ชา" },
+        { value: "B", zh: "菜", pinyin: "cài", th: "อาหาร" },
+        { value: "C", zh: "杯子", pinyin: "bēizi", th: "แก้วน้ำ" },
+        { value: "D", zh: "饭", pinyin: "fàn", th: "ข้าว" }
+      ]
+    }
   },
   {
     id: "school",
@@ -114,7 +138,19 @@ export const CHAT_SCENARIOS = [
       { sender: "AI 小语", isAI: true, zh: "太棒了！只要勤练习，你一定会学得很好！加油！", pinyin: "Tài bàng le! Zhǐyào qín liànxí, nǐ yídìng huì xué de hěn hǎo! Jiāyóu!", th: "เยี่ยมมากเลยค่ะ! แค่ขยันฝึกฝน คุณต้องเก่งแน่นอนค่ะ สู้ๆ นะคะ!" },
       { sender: "ผู้เรียน", isAI: false, zh: "谢谢老师！今天学到了很多，再见！", pinyin: "Xièxie lǎoshī! Jīntiān xuédào le hěn duō, zàijiàn!", th: "ขอบคุณครับ/ค่ะคุณครู! วันนี้ได้ความรู้เยอะเลย ลาก่อนครับ/ค่ะ!" },
       { sender: "AI 小语", isAI: true, zh: "不客气！再见！明天见！", pinyin: "Bú kèqi! Zàijiàn! Míngtiān jiàn!", th: "ยินดีค่ะ! ลาก่อน แล้วพบกันใหม่พรุ่งนี้นะคะ!" }
-    ]
+    ],
+    qteAtLine: 1,
+    challenge: {
+      promptTh: "🎯 [QTE Challenge] คุณครูถามว่า '你是学生吗？' คำว่า '学生' แปลว่าอะไร?",
+      correct: "B",
+      evidenceTh: "学生 (xuéshēng) แปลว่า นักเรียน",
+      options: [
+        { value: "A", zh: "老师", pinyin: "lǎoshī", th: "ครู" },
+        { value: "B", zh: "学生", pinyin: "xuéshēng", th: "นักเรียน" },
+        { value: "C", zh: "朋友", pinyin: "péngyou", th: "เพื่อน" },
+        { value: "D", zh: "妹妹", pinyin: "mèimei", th: "น้องสาว" }
+      ]
+    }
   },
   {
     id: "pets",
@@ -129,7 +165,19 @@ export const CHAT_SCENARIOS = [
       { sender: "AI 小语", isAI: true, zh: "“小白”这个名字真好听！它一定很聪明！", pinyin: "“Xiǎobái” zhège míngzi zhēn hǎotīng! Tā yídìng hěn cōngmíng!", th: "ชื่อ “เสี่ยวไป๋” เพราะมากเลยค่ะ! มันต้องฉลาดมากแน่ๆ!" },
       { sender: "ผู้เรียน", isAI: false, zh: "是的！谢谢你，AI小语！再见！", pinyin: "Shì de! Xièxie nǐ, AI Xiǎoyǔ! Zàijiàn!", th: "ใช่เลยครับ/ค่ะ! ขอบคุณนะ AI เสี่ยวอวี่! ลาก่อนครับ/ค่ะ!" },
       { sender: "AI 小语", isAI: true, zh: "不客气！祝你和小白今天过得开心！再见！", pinyin: "Bú kèqi! Zhù nǐ hé Xiǎobái jīntiān guò de kāixīn! Zàijiàn!", th: "ยินดีค่ะ! ขอให้คุณและเสี่ยวไป๋มีความสุขในวันนี้นะคะ! ลาก่อนค่ะ!" }
-    ]
+    ],
+    qteAtLine: 2,
+    challenge: {
+      promptTh: "🎯 [QTE Challenge] คำว่า '狗' (gǒu) และ '猫' (māo) แปลว่าอะไรตามลำดับ?",
+      correct: "A",
+      evidenceTh: "狗 (gǒu) = สุนัข, 猫 (māo) = แมว",
+      options: [
+        { value: "A", zh: "狗=สุนัข, 猫=แมว", pinyin: "gǒu & māo", th: "สุนัข และ แมว" },
+        { value: "B", zh: "狗=แมว, 猫=สุนัข", pinyin: "māo & gǒu", th: "แมว และ สุนัข" },
+        { value: "C", zh: "狗=นก, 猫=เสือ", pinyin: "niǎo & hǔ", th: "นก และ เสือ" },
+        { value: "D", zh: "狗=ปลา, 猫=กระต่าย", pinyin: "yú & tù", th: "ปลา และ กระต่าย" }
+      ]
+    }
   },
   {
     id: "courtesy",
@@ -144,7 +192,19 @@ export const CHAT_SCENARIOS = [
       { sender: "AI 小语", isAI: true, zh: "不用客气！没问题！准备好了我们就开始学习吧！", pinyin: "Búyòng kèqi! Méi wèntí! Zhǔnbèi hǎo le wǒmen jiù kāishǐ xuéxí ba!", th: "ไม่ต้องเกรงใจค่ะ! ไม่มีปัญหา! พร้อมแล้วพวกเราเริ่มเรียนกันเลยนะคะ!" },
       { sender: "ผู้เรียน", isAI: false, zh: "好的！我准备好了！", pinyin: "Hǎo de! Wǒ zhǔnbèi hǎo le!", th: "โอเคครับ/ค่ะ! ฉันพร้อมแล้ว!" },
       { sender: "AI 小语", isAI: true, zh: "太棒了！加油！", pinyin: "Tài bàng le! Jiāyóu!", th: "เยี่ยมเลยค่ะ! สู้ๆ นะคะ!" }
-    ]
+    ],
+    qteAtLine: 1,
+    challenge: {
+      promptTh: "🎯 [QTE Challenge] เมื่อมีคนกล่าวว่า '对不起' (duìbuqǐ) คุณควรตอบว่าอย่างไร?",
+      correct: "A",
+      evidenceTh: "没关系 (méi guānxi) แปลว่า ไม่เป็นไร ใช้ตอบรับเมื่อมีคนขอโทษ",
+      options: [
+        { value: "A", zh: "没关系", pinyin: "méi guānxi", th: "ไม่เป็นไร" },
+        { value: "B", zh: "不客气", pinyin: "bú kèqi", th: "ยินดีครับ" },
+        { value: "C", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน" },
+        { value: "D", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี" }
+      ]
+    }
   },
   {
     id: "farewell",
@@ -159,7 +219,19 @@ export const CHAT_SCENARIOS = [
       { sender: "AI 小语", isAI: true, zh: "明天见！祝你有个好梦，晚安！", pinyin: "Míngtiān jiàn! Zhù nǐ yǒu gè hǎo mèng, wǎn'ān!", th: "พรุ่งนี้เจอกันค่ะ! ขอให้ฝันดีนะคะ ราตรีสวัสดิ์ค่ะ!" },
       { sender: "ผู้เรียน", isAI: false, zh: "晚安！再见！", pinyin: "Wǎn'ān! Zàijiàn!", th: "ราตรีสวัสดิ์ครับ/ค่ะ! ลาก่อน!" },
       { sender: "AI 小语", isAI: true, zh: "晚安！拜拜！", pinyin: "Wǎn'ān! Bàibài!", th: "ราตรีสวัสดิ์ค่ะ! บ๊ายบาย!" }
-    ]
+    ],
+    qteAtLine: 5,
+    challenge: {
+      promptTh: "🎯 [QTE Challenge] คำว่า '晚安' (wǎn'ān) มีความหมายว่าอย่างไร?",
+      correct: "C",
+      evidenceTh: "晚安 (wǎn'ān) แปลว่า ราตรีสวัสดิ์ (Good night)",
+      options: [
+        { value: "A", zh: "早上好", pinyin: "zǎoshang hǎo", th: "อรุณสวัสดิ์" },
+        { value: "B", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี" },
+        { value: "C", zh: "晚安", pinyin: "wǎn'ān", th: "ราตรีสวัสดิ์" },
+        { value: "D", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน" }
+      ]
+    }
   }
 ];
 
