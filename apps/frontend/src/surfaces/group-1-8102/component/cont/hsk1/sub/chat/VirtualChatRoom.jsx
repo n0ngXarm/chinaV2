@@ -34,11 +34,11 @@ export const VIRTUAL_CHAT_SCENARIOS = [
       {
         id: 3,
         type: "quiz",
-        question: "❓ คำถามทดสอบ: คำว่า 同学们 (Tóngxuémen) แปลว่าอะไร?",
+        question: "🗣️ ตอบบทสนทนา: ครูเสี่ยวอวี่บอกว่า '我也很高兴认识大家。今天我们开始学习第一课！' คุณในฐานะนักเรียนควรตอบว่าอย่างไร?",
         options: [
-          { text: "A. นักเรียนทุกคน", isCorrect: true, hint: "ถูกต้อง! 同学 แปลว่าเพื่อนนักเรียน 们 แสดงพหูพจน์" },
-          { text: "B. คุณครูทุกคน", isCorrect: false, hint: "ยังไม่ถูกต้อง (คุณครูคือ 老师)" },
-          { text: "C. เพื่อนร่วมงาน", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+          { text: "太好了！我们准备好了。", py: "Tài hǎo le! Wǒmen zhǔnbèi hǎo le.", th: "ดีเลย! พวกเราพร้อมแล้ว", isCorrect: true, hint: "ถูกต้อง! 太好了 = ดีเลย 我们准备好了 = เราพร้อมแล้ว" },
+          { text: "对不起，我迟到了。", py: "Duìbuqǐ, wǒ chídào le.", th: "ขอโทษ ฉันมาสาย", isCorrect: false, hint: "ยังไม่ถูกต้อง (เป็นคำขอโทษที่มาสาย ไม่ตรงบริบทนี้)" },
+          { text: "再见，老师。", py: "Zàijiàn, lǎoshī.", th: "ลาก่อนคุณครู", isCorrect: false, hint: "ยังไม่ถูกต้อง (ลาก่อน ยังไม่ใช่ตอนนี้)" },
         ],
       },
       {
@@ -85,11 +85,11 @@ export const VIRTUAL_CHAT_SCENARIOS = [
       {
         id: 2,
         type: "quiz",
-        question: "❓ คำถามทดสอบ: 安妮 (Annie) พาใครมาแนะนำให้อาจารย์รู้จัก?",
+        question: "🗣️ ตอบบทสนทนา: อาจารย์หวังพูดกับคุณ (เดวิด) ว่า '你好大卫！欢迎你来到我们班。' คุณควรตอบว่าอย่างไร?",
         options: [
-          { text: "A. เพื่อนใหม่ ชื่อ David (大卫)", isCorrect: true, hint: "ถูกต้อง! 大卫 (Dàwèi) คือเดวิด" },
-          { text: "B. คุณพ่อของเธอ", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
-          { text: "C. คุณครูคนใหม่", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+          { text: "谢谢老师！请多指教。", py: "Xièxie lǎoshī! Qǐng duō zhǐjiào.", th: "ขอบคุณคุณครู ฝากตัวด้วยครับ/ค่ะ", isCorrect: true, hint: "ถูกต้อง! 请多指教 = ฝากเนื้อฝากตัว/โปรดชี้แนะด้วย" },
+          { text: "我很好，谢谢。", py: "Wǒ hěn hǎo, xièxie.", th: "ฉันสบายดี ขอบคุณ", isCorrect: false, hint: "ยังไม่ถูกต้อง (ตอบว่าเราสบายดี ไม่ใช่ตอบรับการต้อนรับ)" },
+          { text: "再见！", py: "Zàijiàn!", th: "ลาก่อน", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
         ],
       },
       {
@@ -146,11 +146,11 @@ export const VIRTUAL_CHAT_SCENARIOS = [
       {
         id: 3,
         type: "quiz",
-        question: "❓ คำถามทดสอบ: ประโยคเปรียบเทียบหรือมอบของขวัญ '送给她花' กริยาคืออะไร?",
+        question: "🗣️ ตอบบทสนทนา: เพื่อนเสนอ '王老师喜欢花，就送给她花吧。' คุณเห็นด้วย ควรตอบว่าอย่างไร?",
         options: [
-          { text: "A. 送 (sòng - มอบ/ให้)", isCorrect: true, hint: "ถูกต้อง! 送 (sòng) แปลว่า มอบ/มอบให้" },
-          { text: "B. 买 (mǎi - ซื้อ)", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
-          { text: "C. 喜欢 (xǐhuan - ชอบ)", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+          { text: "这个主意真好！我们买这一束吧。", py: "Zhège zhǔyi zhēn hǎo! Wǒmen mǎi zhè yí shù ba.", th: "ความคิดนี้ยอดเยี่ยม! เราซื้อช่อนี้กันเถอะ", isCorrect: true, hint: "ถูกต้อง! 主意真好 = ความคิดนี้ยอดเยี่ยม 我们买这一束吧 = เราซื้อช่อนี้กันเถอะ" },
+          { text: "我不喜欢花。", py: "Wǒ bù xǐhuan huā.", th: "ฉันไม่ชอบดอกไม้", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+          { text: "再见，明天见。", py: "Zàijiàn, míngtiān jiàn.", th: "ลาก่อน พรุ่งนี้เจอกัน", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
         ],
       },
       {
@@ -194,14 +194,14 @@ export const VIRTUAL_CHAT_SCENARIOS = [
         pinyin: "Dāngrán kěyǐ! Ná gěi nǐ, zhège běnzi shì xīn de.",
         th: "ได้แน่นอน! ยื่นให้นะ สมุดเล่มนี้เป็นเล่มใหม่จ้า",
       },
-      {
+{
         id: 3,
         type: "quiz",
-        question: "❓ คำถามทดสอบ: ประโยค '拿给你' (Ná gěi nǐ) มีโครงสร้างไวยากรณ์แบบใด?",
+        question: "🗣️ ตอบบทสนทนา: เพื่อนร่วมโต๊ะยื่นสมุดให้ '当然可以！拿给你，这个本子是新的。' คุณควรขอบคุณเขาว่าอย่างไร?",
         options: [
-          { text: "A. ประโยคที่มีกรรมสองตัว (Double-Object Sentence)", isCorrect: true, hint: "ถูกต้อง! 拿 (Verb) + 给 + 你 (Target) + Object" },
-          { text: "B. ประโยคปฏิเสธ (Negative Sentence)", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
-          { text: "C. ประโยคถามคำถาม (Question Sentence)", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+          { text: "太谢谢你了！", py: "Tài xièxie nǐ le!", th: "ขอบใจเธอมากเลย!", isCorrect: true, hint: "ถูกต้อง! 太谢谢你了 = ขอบใจเธอมากเลย" },
+          { text: "对不起！", py: "Duìbuqǐ!", th: "ขอโทษ!", isCorrect: false, hint: "ยังไม่ถูกต้อง (เป็นคำขอโทษ)" },
+          { text: "不客气。", py: "Bú kèqi.", th: "ไม่เป็นไรครับ/ค่ะ", isCorrect: false, hint: "ยังไม่ถูกต้อง (เป็นคำขอบคุณ/ตอบรับคำว่าขอบคุณ)" },
         ],
       },
       {
@@ -258,11 +258,11 @@ export const VIRTUAL_CHAT_SCENARIOS = [
       {
         id: 4,
         type: "quiz",
-        question: "❓ คำถามทดสอบ: เมื่อมีคนพูดว่า '谢谢' (Xièxie) เราควรตอบกลับว่าอย่างไร?",
-        options: [
-          { text: "A. 不客气 (Bú kèqi - ไม่เป็นไร/ด้วยความยินดี)", isCorrect: true, hint: "ถูกต้อง! 不客气 เป็นคำตอบรับความขอบคุณอย่างสุภาพ" },
-          { text: "B. 对不起 (Duìbuqǐ - ขอโทษ)", isCorrect: false, hint: "ยังไม่ถูกต้อง (ใช้เมื่อต้องการขอโทษ)" },
-          { text: "C. 再见 (Zàijiàn - ลาก่อน)", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+        question: "🗣️ ตอบบทสนทนา: ครูบอกว่า 'ไม่เป็นไร! พยายามต่อไปนะ' คุณจะรับคำและให้คำมั่นว่าอย่างไร?",
+options: [
+          { text: "好的，我会努力的。", py: "Hǎo de, wǒ huì nǔlì de.", th: "ได้ครับ ฉันจะพยายาม", isCorrect: true, hint: "ถูกต้อง! 我会努力的 = ฉันจะพยายาม" },
+          { text: "再见，老师。", py: "Zàijiàn, lǎoshī.", th: "ลาก่อนคุณครู", isCorrect: false, hint: "ยังไม่ถูกต้อง (ลาก่อน ไม่ใช่ตอนนี้)" },
+          { text: "我饿了。", py: "Wǒ è le.", th: "ฉันหิวแล้ว", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
         ],
       },
     ],
@@ -299,11 +299,11 @@ export const VIRTUAL_CHAT_SCENARIOS = [
       {
         id: 3,
         type: "quiz",
-        question: "❓ คำถามทดสอบ: คำว่า '再见' (Zàijiàn) มีความหมายตรงกับข้อใด?",
+        question: "🗣️ ตอบบทสนทนา: ครูบอก '同学们再见！明天见！' คุณจะตอบกลับว่าอย่างไร?",
         options: [
-          { text: "A. ลาก่อน / พบกันใหม่", isCorrect: true, hint: "ถูกต้อง! 再 (พบอีก) + 见 (พบ/เจอ)" },
-          { text: "B. สวัสดีตอนเช้า", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
-          { text: "C. ขอบคุณมาก", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+          { text: "明天见！", py: "Míngtiān jiàn!", th: "พรุ่งนี้เจอกัน!", isCorrect: true, hint: "ถูกต้อง! 明天见 = พรุ่งนี้เจอกัน" },
+          { text: "早上好！", py: "Zǎoshang hǎo!", th: "สวัสดีตอนเช้า", isCorrect: false, hint: "ยังไม่ถูกต้อง (เป็นคำทักทายตอนเช้า)" },
+          { text: "谢谢你！", py: "Xièxie nǐ!", th: "ขอบคุณ!", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
         ],
       },
       {
@@ -354,6 +354,13 @@ export function VirtualChatRoom({ scenarios = VIRTUAL_CHAT_SCENARIOS, speak, onB
 
   return (
     <div className="min-h-screen bg-[var(--page-bg)] text-[var(--fg)] p-4 sm:p-8 space-y-6 animate-fade-in">
+      <style>{`
+        .chat-scrollbar{scrollbar-width:thin;scrollbar-color:rgba(251,191,36,.4) transparent;}
+        .chat-scrollbar::-webkit-scrollbar{width:8px;}
+        .chat-scrollbar::-webkit-scrollbar-track{background:transparent;}
+        .chat-scrollbar::-webkit-scrollbar-thumb{background:rgba(251,191,36,.35);border-radius:9999px;}
+        .chat-scrollbar::-webkit-scrollbar-thumb:hover{background:rgba(251,191,36,.6);}
+      `}</style>
       <div className="max-w-4xl mx-auto space-y-6 pb-16">
         
         {/* Top Bar with Navigation */}
@@ -483,7 +490,8 @@ export function VirtualChatRoom({ scenarios = VIRTUAL_CHAT_SCENARIOS, speak, onB
             </div>
 
             {/* Chat Messages Feed */}
-            <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-6 shadow-xl min-h-[400px]">
+            <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-xl">
+              <div className="max-h-[55vh] sm:max-h-[70vh] lg:max-h-[72vh] overflow-y-auto chat-scrollbar p-4 sm:p-6 space-y-6 min-h-[300px] sm:min-h-[400px]">
               {selectedScenario.messages.map((msg, idx) => {
                 if (msg.type === "quiz") {
                   const answeredOption = quizAnswers[msg.id];
@@ -530,7 +538,11 @@ export function VirtualChatRoom({ scenarios = VIRTUAL_CHAT_SCENARIOS, speak, onB
                                   : "bg-[var(--card)] border-[var(--border)] text-[var(--fg)] hover:border-amber-500 hover:text-amber-400"
                               }`}
                             >
-                              <span>{opt.text}</span>
+                              <span className="space-y-0.5 block">
+                                <span className="block font-black text-[13px]">{opt.text}</span>
+                                {opt.py && <span className="block text-[10px] font-semibold text-amber-500/80">{opt.py}</span>}
+                                {opt.th && <span className="block text-[10px] text-[var(--muted)]">{opt.th}</span>}
+                              </span>
                               {isSelected && (
                                 <span className="text-[10px] opacity-80 mt-1">{opt.hint}</span>
                               )}
@@ -593,6 +605,7 @@ export function VirtualChatRoom({ scenarios = VIRTUAL_CHAT_SCENARIOS, speak, onB
                   </div>
                 );
               })}
+              </div>
             </div>
           </div>
         )}

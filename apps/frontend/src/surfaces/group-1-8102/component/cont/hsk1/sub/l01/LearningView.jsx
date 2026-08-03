@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useL01 } from "./L01Context.jsx";
 import { BookOpen, ArrowLeft, Volume2, Sparkles, Flame, MessageSquare, CheckCircle2, X } from "../../../../ui/icon/index.jsx";
 import { ESSENTIAL_20_PHRASES, MAIN_20_VOCAB, DIALOGUE_SCENARIOS } from "../data/l01Data.js";
+import { WeChatScenarioView } from "./WeChatScenarioView.jsx";
 
 function Sliders({ className = "h-4 w-4" }) {
   return (
@@ -31,7 +32,7 @@ function XiaoyuAvatar({ size = "md", border = "border-red-400", bg = "bg-red-950
 
 export function LearningView() {
   const {
-    setCurrentView, speak, speakRole, activeSpeechText, stopSpeech,
+    setCurrentView, speak, activeSpeechText, stopSpeech,
     showPinyin, setShowPinyin, showThai, setShowThai, showEnglish, setShowEnglish,
     quiz1Ans, setQuiz1Ans, quiz2Ans, setQuiz2Ans, quiz3Ans, setQuiz3Ans,
     playSuccessSound, playErrorSound
@@ -42,36 +43,17 @@ export function LearningView() {
   const [dailyQuizAns, setDailyQuizAns] = useState(null);
   const [vQuizAns, setVQuizAns] = useState({});
 
-  // Dialogue state
-  const [selectedScenario, setSelectedScenario] = useState(null);
-  const [chatQuizAns, setChatQuizAns] = useState({});
-  const [autoChatPlaying, setAutoChatPlaying] = useState(false);
-  const [playingIdx, setPlayingIdx] = useState(-1);
-
   const filteredPhrases = ESSENTIAL_20_PHRASES.filter(p => phraseCategory === "all" || p.category === phraseCategory);
+  const [wechatScenario, setWechatScenario] = useState(null);
 
-  const handlePlayFullChat = (lines) => {
-    setAutoChatPlaying(true);
-    let index = 0;
-    const playNext = () => {
-      if (index >= lines.length) { setAutoChatPlaying(false); setPlayingIdx(-1); return; }
-      // Skip quiz line slot (idx 3 is quiz, which is between lines)
-      const line = lines[index];
-      setPlayingIdx(index);
-      speakRole(line.zh, line.speaker, null, () => {
-        index++;
-        setTimeout(playNext, 700);
-      });
-    };
-    playNext();
-  };
-
-  const handleCloseScenario = () => {
-    stopSpeech();
-    setAutoChatPlaying(false);
-    setPlayingIdx(-1);
-    setSelectedScenario(null);
-  };
+  if (wechatScenario) {
+    return (
+      <WeChatScenarioView
+        scenario={wechatScenario}
+        onBack={() => { stopSpeech(); setWechatScenario(null); }}
+      />
+    );
+  }
 
   return (
     <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-800 dark:text-slate-100 bg-[#FAF7F2] dark:bg-slate-950 min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 dark:border-slate-800 shadow-xl relative">
@@ -290,10 +272,10 @@ export function LearningView() {
           </div>
           <div>
             <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">
-              4. ห้องสนทนาโต้ตอบ 6 สถานการณ์ 🎭
+              4. ห้องสนทนาโต้ตอบ 6 สถานการณ์ (WeChat Style Modern Chat)
             </h3>
             <p className="text-xs text-stone-500 dark:text-slate-400">
-              เลือกสถานการณ์ → เรียนรู้บทสนทนา → ตอบคำถามระหว่างสนทนา (Classroom Story Style)
+              เลือกสถานการณ์ → แชทอินเตอร์แอคทีฟสไตล์ WeChat → ตอบควิซสนทนาเพื่อคุยต่อ (ต้องตอบถูกถึงไปต่อ)
             </p>
           </div>
         </div>
@@ -338,7 +320,7 @@ export function LearningView() {
             return (
               <div
                 key={s.id}
-                onClick={() => { stopSpeech(); setSelectedScenario(s); }}
+                onClick={() => { stopSpeech(); setWechatScenario(s); }}
                 className={`group cursor-pointer rounded-2xl bg-gradient-to-br ${colors[s.id - 1]} border p-4 space-y-3 flex flex-col justify-between hover:scale-[1.02] hover:shadow-lg transition-all`}
               >
                 <div className="space-y-2">
@@ -352,179 +334,13 @@ export function LearningView() {
                   <p className="text-[11px] text-stone-600 dark:text-slate-400 line-clamp-2">{s.desc}</p>
                 </div>
                 <button type="button" className={`w-full py-2.5 rounded-xl bg-gradient-to-r ${btns[s.id - 1]} text-white font-black text-xs flex items-center justify-center gap-2 shadow-md group-hover:brightness-110 transition-all`}>
-                  🎭 เปิดบทสนทนา →
+                  🎭 เปิดแชท WeChat →
                 </button>
               </div>
             );
           })}
         </div>
       </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          CLASSROOM STORY MODAL (REBUILT — NOT WECHAT ANYMORE)
-          ───────────────────────────────────────────────────────────── */}
-      {selectedScenario && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-[#FBF8F2] dark:bg-slate-900 border-2 border-red-200 dark:border-red-800/50 rounded-3xl w-full max-w-2xl max-h-[93vh] flex flex-col shadow-[0_8px_60px_rgba(180,60,40,0.25)] overflow-hidden">
-
-            {/* Modal Header — Classroom Banner */}
-            <div className="bg-gradient-to-r from-red-800 via-red-700 to-amber-800 p-4 flex items-center justify-between gap-3 shrink-0">
-              <div className="flex items-center gap-3">
-                <XiaoyuAvatar size="md" border="border-amber-300" bg="bg-red-950" />
-                <div>
-                  <div className="text-xs font-black text-amber-200 uppercase tracking-wider">🎭 บทสนทนาสถานการณ์</div>
-                  <h3 className="text-base font-black text-white leading-tight">{selectedScenario.title}</h3>
-                  <p className="text-[10px] text-amber-300">{selectedScenario.desc}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handlePlayFullChat(selectedScenario.lines)}
-                  disabled={autoChatPlaying}
-                  className="px-3 py-1.5 rounded-full bg-white/20 text-white font-black text-xs border border-white/30 hover:bg-white/30 flex items-center gap-1.5 disabled:opacity-50 transition-all"
-                >
-                  <Volume2 className="h-3.5 w-3.5" />
-                  {autoChatPlaying ? "กำลังเล่น..." : "▶ ออโต้ 2 เสียง"}
-                </button>
-                <button type="button" onClick={handleCloseScenario} className="p-2 rounded-full bg-white/10 text-white/80 hover:bg-white/25 transition-colors border border-white/20">
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Legend bar */}
-            <div className="bg-amber-50 dark:bg-slate-800 border-b border-amber-200 dark:border-slate-700 px-4 py-2 flex items-center gap-4 text-[11px] shrink-0">
-              <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-cyan-500 border border-cyan-300" />
-                <span className="font-bold text-stone-700 dark:text-slate-300">AI เสี่ยวอวี่ (Voice A — สูง)</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-rose-500 border border-rose-300" />
-                <span className="font-bold text-stone-700 dark:text-slate-300">ผู้เรียน (Voice B — ต่ำ)</span>
-              </div>
-              <div className="ml-auto text-stone-500 dark:text-slate-500">{selectedScenario.lines.length} บรรทัด</div>
-            </div>
-
-            {/* Scrollable Dialogue Body */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-[#FBF8F2] dark:bg-slate-900">
-
-              {selectedScenario.lines.map((line, idx) => {
-                const isAI = line.speaker === "A";
-                const isPlaying = playingIdx === idx;
-                return (
-                  <div key={idx} className="space-y-2">
-
-                    {/* Dialogue Turn */}
-                    <div className={`flex items-end gap-2.5 ${isAI ? "justify-start" : "justify-end flex-row-reverse"}`}>
-                      {/* Avatar */}
-                      {isAI ? (
-                        <XiaoyuAvatar size="sm" border="border-cyan-400" bg="bg-cyan-950" />
-                      ) : (
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-rose-400 to-pink-600 border-2 border-rose-300 flex items-center justify-center text-base shrink-0 shadow-md">
-                          👩‍🎓
-                        </div>
-                      )}
-
-                      {/* Bubble */}
-                      <div className={`max-w-[74%] group relative ${isAI
-                        ? "bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-2xl rounded-bl-md shadow-sm"
-                        : "bg-gradient-to-br from-rose-100 to-pink-50 dark:from-rose-900/40 dark:to-pink-900/30 border border-rose-200 dark:border-rose-800/50 rounded-2xl rounded-br-md shadow-sm"
-                      } p-3 space-y-1.5 ${isPlaying ? "ring-2 ring-amber-400 ring-offset-1" : ""}`}>
-
-                        {/* Speaker name + audio */}
-                        <div className={`flex items-center justify-between gap-2 ${isAI ? "" : "flex-row-reverse"}`}>
-                          <span className={`text-[10px] font-black uppercase tracking-wider ${isAI ? "text-cyan-600 dark:text-cyan-400" : "text-rose-600 dark:text-rose-400"}`}>
-                            {line.name}
-                          </span>
-                          <button type="button" onClick={() => speakRole(line.zh, line.speaker)} className={`p-1 rounded-lg transition-colors ${isAI ? "bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-600 hover:text-white" : "bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 hover:bg-rose-600 hover:text-white"}`}>
-                            <Volume2 className="h-3 w-3" />
-                          </button>
-                        </div>
-
-                        {/* Main Chinese text */}
-                        <div className={`text-base font-black font-serif ${isAI ? "text-stone-900 dark:text-white" : "text-rose-900 dark:text-rose-100"}`}>
-                          {line.zh}
-                        </div>
-
-                        {/* Pinyin & Thai */}
-                        {showPinyin && <div className="text-[11px] font-bold text-amber-700 dark:text-amber-300">{line.pinyin}</div>}
-                        {showThai && <div className="text-[11px] text-stone-600 dark:text-slate-300">{line.th}</div>}
-                        {showEnglish && <div className="text-[10px] text-stone-500 dark:text-slate-400 italic">{line.en}</div>}
-
-                        {/* Playing indicator */}
-                        {isPlaying && (
-                          <div className="flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-bounce" style={{animationDelay:"0ms"}} />
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-bounce" style={{animationDelay:"150ms"}} />
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-bounce" style={{animationDelay:"300ms"}} />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* In-dialogue Quiz — appears after line index 3 (4th turn) */}
-                    {idx === 3 && (
-                      <div className="mx-auto max-w-xl mt-1 bg-gradient-to-r from-amber-100 via-red-50 to-amber-100 dark:from-amber-950/40 dark:via-red-950/40 dark:to-amber-950/40 border-2 border-amber-400 dark:border-amber-700 rounded-2xl p-4 shadow-lg space-y-3">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-base">❓</span>
-                            <span className="text-xs font-black text-amber-900 dark:text-amber-300 uppercase tracking-wider">ควิซระหว่างบทสนทนา</span>
-                          </div>
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500 text-white shadow">In-Chat Quiz!</span>
-                        </div>
-                        <p className="text-sm font-bold text-stone-900 dark:text-white">{selectedScenario.quizQuestion}</p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {selectedScenario.quizOptions.map((opt, qIdx) => {
-                            const isCorrect = qIdx === selectedScenario.quizAnswer;
-                            const isSelected = chatQuizAns[selectedScenario.id] === qIdx;
-                            return (
-                              <button key={qIdx} type="button"
-                                onClick={() => { setChatQuizAns(p => ({...p, [selectedScenario.id]: qIdx})); isCorrect ? playSuccessSound() : playErrorSound(); }}
-                                className={`py-2 px-3 rounded-xl font-bold text-xs border text-left transition-all flex items-center gap-2 ${isSelected
-                                  ? (isCorrect ? "bg-emerald-100 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-black" : "bg-red-100 dark:bg-red-950/60 border-red-500 text-red-900 dark:text-red-200 font-black")
-                                  : "bg-white dark:bg-slate-800 border-stone-300 dark:border-slate-600 text-stone-700 dark:text-slate-200 hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/30"
-                                }`}>
-                                {isSelected && isCorrect && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />}
-                                {opt}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        {chatQuizAns[selectedScenario.id] !== undefined && (
-                          <p className={`text-xs font-bold ${chatQuizAns[selectedScenario.id] === selectedScenario.quizAnswer ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}>
-                            {chatQuizAns[selectedScenario.id] === selectedScenario.quizAnswer
-                              ? "✅ ถูกต้อง! เก่งมาก สนทนาต่อเลยนะ →"
-                              : `❌ ผิดแล้ว คำตอบที่ถูกคือ: "${selectedScenario.quizOptions[selectedScenario.quizAnswer]}"`}
-                          </p>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-
-              {/* End card */}
-              <div className="flex flex-col items-center gap-2 py-4 border-t-2 border-dashed border-red-200 dark:border-red-900/50 mt-4">
-                <span className="text-2xl">🎉</span>
-                <p className="text-sm font-black text-stone-700 dark:text-white">จบบทสนทนาแล้ว! ลองกดฟังอีกครั้งด้วยเสียงออโต้ได้เลย</p>
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="bg-amber-50 dark:bg-slate-800 border-t border-amber-200 dark:border-slate-700 p-3 flex items-center justify-between gap-2 shrink-0">
-              <button type="button" onClick={() => handlePlayFullChat(selectedScenario.lines)} disabled={autoChatPlaying}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-700 to-amber-700 text-white font-bold text-xs flex items-center gap-1.5 shadow hover:brightness-110 disabled:opacity-50 transition-all">
-                <Volume2 className="h-3.5 w-3.5" /> {autoChatPlaying ? "กำลังเล่น..." : "▶ เล่นทั้งหมด (2 เสียง)"}
-              </button>
-              <button type="button" onClick={handleCloseScenario}
-                className="px-5 py-2 rounded-xl bg-stone-200 dark:bg-slate-700 text-stone-800 dark:text-slate-200 font-bold text-xs hover:bg-stone-300 dark:hover:bg-slate-600 transition-colors shadow-sm">
-                ปิดบทสนทนา
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
