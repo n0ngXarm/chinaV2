@@ -2,28 +2,6 @@
 
 export const HAS_IMAGE = ["cha", "gou", "mao", "beizi", "xuesheng"];
 
-export const LESSON_OBJECTIVES = [
-  { icon: "🗣️", title: "การทักทาย & แนะนำตัว", desc: "ถามชื่อ สัญชาติ และกล่าวคำทักทายง่ายๆ ในชีวิตประจำวัน" },
-  { icon: "🔤", title: "พยัญชนะ & สระจีน", desc: "ออกเสียง 11 พยัญชนะต้น และ 15 สระพื้นฐานได้ถูกต้อง" },
-  { icon: "🎵", title: "วรรณยุกต์ 4 เสียง", desc: "จำจำแนกและออกเสียงวรรณยุกต์ 4 เสียงได้อย่างแม่นยำ" },
-  { icon: "🙏", title: "มารยาทภาษาจีน", desc: "ใช้วลีขอบคุณ ขอโทษ และการตอบรับอย่างสุภาพ" }
-];
-
-export const CULTURE_TIPS = [
-  {
-    icon: "💡",
-    title: "การเปลี่ยนเสียงวรรณยุกต์ 3 + 3 (Tone Sandhi)",
-    zh: "你好 (nǐ + hǎo ➔ ní hǎo)",
-    desc: "เมื่อคำที่มีวรรณยุกต์เสียง 3 (ǎ) สองคำอยู่ติดกัน คำแรกจะเปลี่ยนเสียงอ่านเป็นเสียง 2 (á) อัตโนมัติ เพื่อให้ออกเสียงลื่นไหลขึ้น!"
-  },
-  {
-    icon: "🇨🇳",
-    title: "การทักทายผู้ใหญ่ด้วยความเคารพ (您好)",
-    zh: "您好 (nín hǎo)",
-    desc: "เปลี่ยนจาก 你 (คุณ) เป็น 您 (ท่าน) เพื่อใช้ทักทายคุณครู ผู้ใหญ่ หรือผู้ที่มีอายุมากกว่าเพื่อแสดงความเคารพอย่างสูง"
-  }
-];
-
 export const ESSENTIAL_20_PHRASES = [
   { id: 1, category: "greeting", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี", note: "ใช้ทักทายทั่วไปได้ทุกเวลา" },
   { id: 2, category: "greeting", zh: "你好吗？", pinyin: "nǐ hǎo ma?", th: "คุณสบายดีไหม?", note: "ถามสารทุกข์สุขดิบ" },
@@ -48,190 +26,81 @@ export const ESSENTIAL_20_PHRASES = [
 ];
 
 export const MAIN_20_VOCAB = [
-  { id: "cha", word: "茶", pinyin: "chá", pos: "n.", posLabel: "คำนาม", th: "ชา", en: "Tea", emoji: "🍵", file: "cha.png" },
-  { id: "gou", word: "狗", pinyin: "gǒu", pos: "n.", posLabel: "คำนาม", th: "สุนัข", en: "Dog", emoji: "🐕", file: "gou.png" },
-  { id: "mao", word: "猫", pinyin: "māo", pos: "n.", posLabel: "คำนาม", th: "แมว", en: "Cat", emoji: "🐱", file: "mao.png" },
-  { id: "cai", word: "菜", pinyin: "cài", pos: "n.", posLabel: "คำนาม", th: "ผัก / อาหาร", en: "Vegetable / Dish", emoji: "🥬" },
-  { id: "beizi", word: "杯子", pinyin: "bēizi", pos: "n.", posLabel: "คำนาม", th: "แก้วน้ำ", en: "Cup / Glass", emoji: "🥤", file: "beizi.png" },
-  { id: "xuesheng", word: "学生", pinyin: "xuéshēng", pos: "n.", posLabel: "คำนาม", th: "นักเรียน", en: "Student", emoji: "👨‍🎓", file: "xuesheng.png" },
-  { id: "laoshi", word: "老师", pinyin: "lǎoshī", pos: "n.", posLabel: "คำนาม", th: "ครู", en: "Teacher", emoji: "👩‍🏫" },
-  { id: "jidan", word: "鸡蛋", pinyin: "jīdàn", pos: "n.", posLabel: "คำนาม", th: "ไข่ไก่", en: "Egg", emoji: "🥚" },
-  { id: "kou", word: "口", pinyin: "kǒu", pos: "n.", posLabel: "คำนาม", th: "ปาก", en: "Mouth", emoji: "👄" },
-  { id: "fan", word: "饭", pinyin: "fàn", pos: "n.", posLabel: "คำนาม", th: "ข้าว", en: "Rice / Meal", emoji: "🍚" },
-  { id: "he", word: "喝", pinyin: "hē", pos: "v.", posLabel: "คำกริยา", th: "ดื่ม", en: "Drink", emoji: "🧃" },
-  { id: "er", word: "二", pinyin: "èr", pos: "num.", posLabel: "ตัวเลข", th: "สอง", en: "Two", emoji: "✌️" },
-  { id: "nihao", word: "你好", pinyin: "nǐ hǎo", pos: "phrase", posLabel: "วลีทักทาย", th: "สวัสดี", en: "Hello", emoji: "👋" },
-  { id: "pengyou", word: "朋友", pinyin: "péngyou", pos: "n.", posLabel: "คำนาม", th: "เพื่อน", en: "Friend", emoji: "🤝" },
-  { id: "mianbao", word: "面包", pinyin: "miànbāo", pos: "n.", posLabel: "คำนาม", th: "ขนมปัง", en: "Bread", emoji: "🍞" },
-  { id: "meimei", word: "妹妹", pinyin: "mèimei", pos: "n.", posLabel: "คำนาม", th: "น้องสาว", en: "Younger Sister", emoji: "👧" },
-  { id: "fangjian", word: "房间", pinyin: "fángjiān", pos: "n.", posLabel: "คำนาม", th: "ห้อง", en: "Room", emoji: "🏠" },
-  { id: "baitian", word: "白天", pinyin: "báitiān", pos: "n.", posLabel: "คำนาม", th: "กลางวัน", en: "Daytime", emoji: "☀️" },
-  { id: "fandian", word: "饭店", pinyin: "fàndiàn", pos: "n.", posLabel: "คำนาม", th: "ร้านอาหาร", en: "Restaurant", emoji: "🍽️" },
-  { id: "diannao", word: "电脑", pinyin: "diànnǎo", pos: "n.", posLabel: "คำนาม", th: "คอมพิวเตอร์", en: "Computer", emoji: "💻" }
+  { id: "cha", word: "茶", pinyin: "chá", th: "ชา", en: "Tea", emoji: "🍵", file: "cha.png" },
+  { id: "gou", word: "狗", pinyin: "gǒu", th: "สุนัข", en: "Dog", emoji: "🐕", file: "gou.png" },
+  { id: "mao", word: "猫", pinyin: "māo", th: "แมว", en: "Cat", emoji: "🐱", file: "mao.png" },
+  { id: "cai", word: "菜", pinyin: "cài", th: "ผัก / อาหาร", en: "Vegetable / Dish", emoji: "🥬" },
+  { id: "beizi", word: "杯子", pinyin: "bēizi", th: "แก้วน้ำ", en: "Cup / Glass", emoji: "🥤", file: "beizi.png" },
+  { id: "xuesheng", word: "学生", pinyin: "xuéshēng", th: "นักเรียน", en: "Student", emoji: "👨‍🎓", file: "xuesheng.png" },
+  { id: "laoshi", word: "老师", pinyin: "lǎoshī", th: "ครู", en: "Teacher", emoji: "👩‍🏫" },
+  { id: "jidan", word: "鸡蛋", pinyin: "jīdàn", th: "ไข่ไก่", en: "Egg", emoji: "🥚" },
+  { id: "kou", word: "口", pinyin: "kǒu", th: "ปาก", en: "Mouth", emoji: "👄" },
+  { id: "fan", word: "饭", pinyin: "fàn", th: "ข้าว", en: "Rice / Meal", emoji: "🍚" },
+  { id: "he", word: "喝", pinyin: "hē", th: "ดื่ม", en: "Drink", emoji: "🧃" },
+  { id: "er", word: "二", pinyin: "èr", th: "สอง", en: "Two", emoji: "✌️" },
+  { id: "nihao", word: "你好", pinyin: "nǐ hǎo", th: "สวัสดี", en: "Hello", emoji: "👋" },
+  { id: "pengyou", word: "朋友", pinyin: "péngyou", th: "เพื่อน", en: "Friend", emoji: "🤝" },
+  { id: "mianbao", word: "面包", pinyin: "miànbāo", th: "ขนมปัง", en: "Bread", emoji: "🍞" },
+  { id: "meimei", word: "妹妹", pinyin: "mèimei", th: "น้องสาว", en: "Younger Sister", emoji: "👧" },
+  { id: "fangjian", word: "房间", pinyin: "fángjiān", th: "ห้อง", en: "Room", emoji: "🏠" },
+  { id: "baitian", word: "白天", pinyin: "báitiān", th: "กลางวัน", en: "Daytime", emoji: "☀️" },
+  { id: "fandian", word: "饭店", pinyin: "fàndiàn", th: "ร้านอาหาร", en: "Restaurant", emoji: "🍽️" },
+  { id: "diannao", word: "电脑", pinyin: "diànnǎo", th: "คอมพิวเตอร์", en: "Computer", emoji: "💻" }
 ];
 
-export const CHAT_SCENARIOS = [
+export const DIALOGUE_SCENARIOS = [
   {
-    id: "intro",
-    title: "👋 1. ทักทาย & แนะนำตัว",
-    desc: "การทักทายแรกพบ ถามชื่อ สัญชาติ แนะนำตัว และกล่าวลากันอย่างสมบูรณ์",
-    messages: [
-      { sender: "ผู้เรียน", isAI: false, zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดีครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "你好！我是AI小语，很高兴认识你。", pinyin: "Nǐ hǎo! Wǒ shì AI Xiǎoyǔ, hěn gāoxìng rènshi nǐ.", th: "สวัสดีค่ะ! ฉันคือ AI เสี่ยวอวี่ ยินดีที่ได้รู้จักนะคะ" },
-      { sender: "ผู้เรียน", isAI: false, zh: "你叫什么名字？", pinyin: "Nǐ jiào shénme míngzi?", th: "คุณชื่ออะไรเหรอครับ/ค่ะ?" },
-      { sender: "AI 小语", isAI: true, zh: "我叫AI小语。你叫什么名字？", pinyin: "Wǒ jiào AI Xiǎoyǔ. Nǐ jiào shénme míngzi?", th: "ฉันชื่อ AI เสี่ยวอวี่ คุณชื่ออะไรเหรอคะ?" },
-      { sender: "ผู้เรียน", isAI: false, zh: "我叫李文，我是学生。", pinyin: "Wǒ jiào Lǐ Wén, wǒ shì xuéshēng.", th: "ฉันชื่อหลี่เหวิน เป็นนักเรียนครับ/ค่ะ" },
-      { sender: "AI 小语", isAI: true, zh: "李文你好！很高兴认识你！", pinyin: "Lǐ Wén nǐ hǎo! Hěn gāoxìng rènshi nǐ!", th: "ยินดีที่ได้รู้จักคุณหลี่เหวินนะคะ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "我也很高兴认识你！谢谢，再见！", pinyin: "Wǒ yě hěn gāoxìng rènshi nǐ! Xièxie, zàijiàn!", th: "ยินดีที่ได้รู้จักเช่นกันครับ/ค่ะ ขอบคุณครับ/ค่ะ ลาก่อน!" },
-      { sender: "AI 小语", isAI: true, zh: "不客气！再见！明天见！", pinyin: "Bú kèqi! Zàijiàn! Míngtiān jiàn!", th: "ยินดีค่ะ! ลาก่อน พรุ่งนี้เจอกันนะคะ!" }
-    ],
-    qteAtLine: 3,
-    challenge: {
-      promptTh: "🎯 [QTE Challenge] AI เสี่ยวอวี่ถามว่า '你叫什么名字？' คุณควรตอบว่าอย่างไร?",
-      correct: "A",
-      evidenceTh: "ประโยค '我叫...' (Wǒ jiào...) ใช้สำหรับแนะนำชื่อของตัวเอง",
-      options: [
-        { value: "A", zh: "我叫李文", pinyin: "wǒ jiào Lǐ Wén", th: "ฉันชื่อหลี่เหวิน" },
-        { value: "B", zh: "我是中国人", pinyin: "wǒ shì Zhōngguórén", th: "ฉันเป็นคนจีน" },
-        { value: "C", zh: "不客气", pinyin: "bú kèqi", th: "ยินดีครับ" },
-        { value: "D", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน" }
-      ]
-    }
+    id: 1,
+    title: "👋 ทักทายเพื่อน",
+    desc: "การทักทายทั่วไปในชีวิตประจำวัน",
+    lines: [
+      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดี!", en: "Hello!" },
+      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดี!", en: "Hello!" }
+    ]
   },
   {
-    id: "tea",
-    title: "🍵 2. ชวนดื่มชา & เครื่องดื่ม",
-    desc: "บทสนทนาถามไถ่ความต้องการ ชวนดื่มชา มารยาท และการอำลาจบบท",
-    messages: [
-      { sender: "ผู้เรียน", isAI: false, zh: "你好吗？", pinyin: "Nǐ hǎo ma?", th: "คุณสบายดีไหมครับ/ค่ะ?" },
-      { sender: "AI 小语", isAI: true, zh: "我很好，谢谢你！你今天想喝茶吗？", pinyin: "Wǒ hěn hǎo, xièxie nǐ! Nǐ jīntiān xiǎng hē chá ma?", th: "ฉันสบายดีมาก ขอบคุณนะคะ! วันนี้คุณอยากดื่มชาไหมคะ?" },
-      { sender: "ผู้เรียน", isAI: false, zh: "好的，我想喝茶。", pinyin: "Hǎo de, wǒ xiǎng hē chá.", th: "ตกลงครับ/ค่ะ ฉันอยากดื่มชา" },
-      { sender: "AI 小语", isAI: true, zh: "给你杯子！请喝茶。", pinyin: "Gěi nǐ bēizi! Qǐng hē chá.", th: "นี่แก้วน้ำค่ะ เชิญดื่มชาได้เลยค่ะ" },
-      { sender: "ผู้เรียน", isAI: false, zh: "茶很好喝，谢谢你！", pinyin: "Chá hěn hǎo hē, xièxie nǐ!", th: "ชาอร่อยมากเลย ขอบคุณมากครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "不客气！喜欢就多喝一点！", pinyin: "Bú kèqi! Xǐhuan jiù duō hē yìdiǎn!", th: "ยินดีค่ะ! ถ้าชอบก็ดื่มเพิ่มได้เลยนะคะ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "好的，谢谢！明天见！", pinyin: "Hǎo de, xièxie! Míngtiān jiàn!", th: "ตกลงครับ/ค่ะ ขอบคุณ พรุ่งนี้เจอกันนะ!" },
-      { sender: "AI 小语", isAI: true, zh: "明天见！祝你今天开心！", pinyin: "Míngtiān jiàn! Zhù nǐ jīntiān kāixīn!", th: "พรุ่งนี้เจอกันค่ะ! ขอให้วันนี้มีความสุขนะคะ!" }
-    ],
-    qteAtLine: 3,
-    challenge: {
-      promptTh: "🎯 [QTE Challenge] เมื่อเสี่ยวอวี่ยื่นแก้วน้ำและชวนว่า '请喝茶' คำว่า '杯子' หมายถึงอะไร?",
-      correct: "C",
-      evidenceTh: "杯子 (bēizi) แปลว่า แก้วน้ำ / ถ้วย",
-      options: [
-        { value: "A", zh: "茶", pinyin: "chá", th: "ชา" },
-        { value: "B", zh: "菜", pinyin: "cài", th: "อาหาร" },
-        { value: "C", zh: "杯子", pinyin: "bēizi", th: "แก้วน้ำ" },
-        { value: "D", zh: "饭", pinyin: "fàn", th: "ข้าว" }
-      ]
-    }
+    id: 2,
+    title: "👥 ทักทายกลุ่ม",
+    desc: "ทักทายเพื่อนหลายคนพร้อมกัน",
+    lines: [
+      { speaker: "A", name: "คุณครู / ตัวละคร A", zh: "你好！", pinyin: "Nǐ hǎo!", th: "สวัสดี!", en: "Hello!" },
+      { speaker: "B", name: "นักเรียน / ตัวละคร B", zh: "你们好！", pinyin: "Nǐmen hǎo!", th: "สวัสดีทุกคน!", en: "Hello everyone!" }
+    ]
   },
   {
-    id: "school",
-    title: "🏫 3. พูดคุยชีวิตนักเรียน",
-    desc: "บทสนทนาระหว่างครูกับนักเรียนในห้องเรียนจนจบการเรียนประจำวัน",
-    messages: [
-      { sender: "ผู้เรียน", isAI: false, zh: "老师，早上好！", pinyin: "Lǎoshī, zǎoshang hǎo!", th: "คุณครูครับ/ค่ะ อรุณสวัสดิ์ครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "早上好！你是学生吗？", pinyin: "Zǎoshang hǎo! Nǐ shì xuéshēng ma?", th: "อรุณสวัสดิ์ค่ะ! คุณเป็นนักเรียนใช่ไหมคะ?" },
-      { sender: "ผู้เรียน", isAI: false, zh: "是的，我是学生。", pinyin: "Shì de, wǒ shì xuéshēng.", th: "ใช่ครับ/ค่ะ ฉันเป็นนักเรียน" },
-      { sender: "AI 小语", isAI: true, zh: "很高兴在中文课堂看到你！你喜欢学习中文吗？", pinyin: "Hěn gāoxìng zài Zhōngwén kètáng kàndào nǐ! Nǐ xǐhuan xuéxí Zhōngwén ma?", th: "ยินดีมากที่ได้พบคุณในห้องเรียนภาษาจีน! คุณชอบเรียนภาษาจีนไหมคะ?" },
-      { sender: "ผู้เรียน", isAI: false, zh: "我非常喜欢学习中文！", pinyin: "Wǒ fēicháng xǐhuan xuéxí Zhōngwén!", th: "ฉันชอบเรียนภาษาจีนมากเลยครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "太棒了！只要勤练习，你一定会学得很好！加油！", pinyin: "Tài bàng le! Zhǐyào qín liànxí, nǐ yídìng huì xué de hěn hǎo! Jiāyóu!", th: "เยี่ยมมากเลยค่ะ! แค่ขยันฝึกฝน คุณต้องเก่งแน่นอนค่ะ สู้ๆ นะคะ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "谢谢老师！今天学到了很多，再见！", pinyin: "Xièxie lǎoshī! Jīntiān xuédào le hěn duō, zàijiàn!", th: "ขอบคุณครับ/ค่ะคุณครู! วันนี้ได้ความรู้เยอะเลย ลาก่อนครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "不客气！再见！明天见！", pinyin: "Bú kèqi! Zàijiàn! Míngtiān jiàn!", th: "ยินดีค่ะ! ลาก่อน แล้วพบกันใหม่พรุ่งนี้นะคะ!" }
-    ],
-    qteAtLine: 1,
-    challenge: {
-      promptTh: "🎯 [QTE Challenge] คุณครูถามว่า '你是学生吗？' คำว่า '学生' แปลว่าอะไร?",
-      correct: "B",
-      evidenceTh: "学生 (xuéshēng) แปลว่า นักเรียน",
-      options: [
-        { value: "A", zh: "老师", pinyin: "lǎoshī", th: "ครู" },
-        { value: "B", zh: "学生", pinyin: "xuéshēng", th: "นักเรียน" },
-        { value: "C", zh: "朋友", pinyin: "péngyou", th: "เพื่อน" },
-        { value: "D", zh: "妹妹", pinyin: "mèimei", th: "น้องสาว" }
-      ]
-    }
+    id: 3,
+    title: "🙏 ขอบคุณ & ตอบรับ",
+    desc: "แสดงความขอบคุณเมื่อได้รับการช่วยเหลือ",
+    lines: [
+      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "谢谢！", pinyin: "Xièxie!", th: "ขอบคุณ!", en: "Thank you!" },
+      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "不客气！", pinyin: "Bú kèqi!", th: "ยินดีครับ/ค่ะ! 不客气", en: "You're welcome!" }
+    ]
   },
   {
-    id: "pets",
-    title: "🐱 4. คุยเรื่องสัตว์เลี้ยง สุนัข & แมว",
-    desc: "บทสนทนาแลกเปลี่ยนเรื่องสัตว์เลี้ยงตัวโปรดจนจบบทสนทนาอย่างสมบูรณ์",
-    messages: [
-      { sender: "ผู้เรียน", isAI: false, zh: "你好！你喜欢猫还是狗？", pinyin: "Nǐ hǎo! Nǐ xǐhuan māo háishì gǒu?", th: "สวัสดีครับ/ค่ะ คุณชอบแมวหรือชอบสุนัขครับ/ค่ะ?" },
-      { sender: "AI 小语", isAI: true, zh: "我喜欢猫，也喜欢狗！你呢？", pinyin: "Wǒ xǐhuan māo, yě xǐhuan gǒu! Nǐ ne?", th: "ฉันชอบทั้งแมวและสุนัขเลยค่ะ แล้วคุณล่ะคะ?" },
-      { sender: "ผู้เรียน", isAI: false, zh: "我喜欢狗！狗很可爱。", pinyin: "Wǒ xǐhuan gǒu! Gǒu hěn kě'ài.", th: "ฉันชอบสุนัขครับ/ค่ะ! สุนัขน่ารักมาก" },
-      { sender: "AI 小语", isAI: true, zh: "是的，狗很可爱！你有养狗吗？", pinyin: "Shì de, gǒu hěn kě'ài! Nǐ yǒu yǎng gǒu ma?", th: "ใช่ค่ะ สุนัขน่ารักมาก! คุณเลี้ยงสุนัขไว้ไหมคะ?" },
-      { sender: "ผู้เรียน", isAI: false, zh: "有，我有一只小狗，它叫小白。", pinyin: "Yǒu, wǒ yǒu yì zhī xiǎogǒu, tā jiào Xiǎobái.", th: "มีครับ/ค่ะ ฉันมีสุนัขตัวหนึ่ง ชื่อเสี่ยวไป๋" },
-      { sender: "AI 小语", isAI: true, zh: "“小白”这个名字真好听！它一定很聪明！", pinyin: "“Xiǎobái” zhège míngzi zhēn hǎotīng! Tā yídìng hěn cōngmíng!", th: "ชื่อ “เสี่ยวไป๋” เพราะมากเลยค่ะ! มันต้องฉลาดมากแน่ๆ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "是的！谢谢你，AI小语！再见！", pinyin: "Shì de! Xièxie nǐ, AI Xiǎoyǔ! Zàijiàn!", th: "ใช่เลยครับ/ค่ะ! ขอบคุณนะ AI เสี่ยวอวี่! ลาก่อนครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "不客气！祝你和小白今天过得开心！再见！", pinyin: "Bú kèqi! Zhù nǐ hé Xiǎobái jīntiān guò de kāixīn! Zàijiàn!", th: "ยินดีค่ะ! ขอให้คุณและเสี่ยวไป๋มีความสุขในวันนี้นะคะ! ลาก่อนค่ะ!" }
-    ],
-    qteAtLine: 2,
-    challenge: {
-      promptTh: "🎯 [QTE Challenge] คำว่า '狗' (gǒu) และ '猫' (māo) แปลว่าอะไรตามลำดับ?",
-      correct: "A",
-      evidenceTh: "狗 (gǒu) = สุนัข, 猫 (māo) = แมว",
-      options: [
-        { value: "A", zh: "狗=สุนัข, 猫=แมว", pinyin: "gǒu & māo", th: "สุนัข และ แมว" },
-        { value: "B", zh: "狗=แมว, 猫=สุนัข", pinyin: "māo & gǒu", th: "แมว และ สุนัข" },
-        { value: "C", zh: "狗=นก, 猫=เสือ", pinyin: "niǎo & hǔ", th: "นก และ เสือ" },
-        { value: "D", zh: "狗=ปลา, 猫=กระต่าย", pinyin: "yú & tù", th: "ปลา และ กระต่าย" }
-      ]
-    }
+    id: 4,
+    title: "😔 ขอโทษ & ให้อภัย",
+    desc: "กล่าวขอโทษและตอบรับให้อภัย",
+    lines: [
+      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "对不起！", pinyin: "Duìbuqǐ!", th: "ขอโทษค่ะ!", en: "Sorry!" },
+      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "没关系！", pinyin: "Méi guānxi!", th: "ไม่เป็นไรค่ะ!", en: "That's okay!" }
+    ]
   },
   {
-    id: "courtesy",
-    title: "🙏 5. ขอโทษ & แสดงความเกรงใจ",
-    desc: "การกล่าวขอโทษ การให้อภัย มารยาทต้อนรับ และคำลงท้ายอย่างอบอุ่น",
-    messages: [
-      { sender: "ผู้เรียน", isAI: false, zh: "对不起，我晚到了！", pinyin: "Duìbuqǐ, wǒ wǎn dào le!", th: "ขอโทษครับ/ค่ะ ฉันมาสาย!" },
-      { sender: "AI 小语", isAI: true, zh: "没关系！请进！", pinyin: "Méi guānxi! Qǐng jìn!", th: "ไม่เป็นไรเลยค่ะ! เชิญเข้ามาด้านในเลยค่ะ" },
-      { sender: "ผู้เรียน", isAI: false, zh: "谢谢你，AI小语！", pinyin: "Xièxie nǐ, AI Xiǎoyǔ!", th: "ขอบคุณนะ AI เสี่ยวอวี่!" },
-      { sender: "AI 小语", isAI: true, zh: "不客气！请坐，喝杯热茶吧。", pinyin: "Bú kèqi! Qǐng zuò, hē bēi rè chá ba.", th: "ยินดีค่ะ! เชิญนั่ง และดื่มชาอุ่นๆ สักแก้วนะคะ" },
-      { sender: "ผู้เรียน", isAI: false, zh: "好的，太谢谢你了！", pinyin: "Hǎo de, tài xièxie nǐ le!", th: "ตกลงครับ/ค่ะ ขอบคุณมากจริงๆ ครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "不用客气！没问题！准备好了我们就开始学习吧！", pinyin: "Búyòng kèqi! Méi wèntí! Zhǔnbèi hǎo le wǒmen jiù kāishǐ xuéxí ba!", th: "ไม่ต้องเกรงใจค่ะ! ไม่มีปัญหา! พร้อมแล้วพวกเราเริ่มเรียนกันเลยนะคะ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "好的！我准备好了！", pinyin: "Hǎo de! Wǒ zhǔnbèi hǎo le!", th: "โอเคครับ/ค่ะ! ฉันพร้อมแล้ว!" },
-      { sender: "AI 小语", isAI: true, zh: "太棒了！加油！", pinyin: "Tài bàng le! Jiāyóu!", th: "เยี่ยมเลยค่ะ! สู้ๆ นะคะ!" }
-    ],
-    qteAtLine: 1,
-    challenge: {
-      promptTh: "🎯 [QTE Challenge] เมื่อมีคนกล่าวว่า '对不起' (duìbuqǐ) คุณควรตอบว่าอย่างไร?",
-      correct: "A",
-      evidenceTh: "没关系 (méi guānxi) แปลว่า ไม่เป็นไร ใช้ตอบรับเมื่อมีคนขอโทษ",
-      options: [
-        { value: "A", zh: "没关系", pinyin: "méi guānxi", th: "ไม่เป็นไร" },
-        { value: "B", zh: "不客气", pinyin: "bú kèqi", th: "ยินดีครับ" },
-        { value: "C", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน" },
-        { value: "D", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี" }
-      ]
-    }
+    id: 5,
+    title: "🙋 แนะนำตัว",
+    desc: "ถามชื่อและกล่าวแนะนำตนเอง",
+    lines: [
+      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "你叫什么名字？", pinyin: "Nǐ jiào shénme míngzi?", th: "คุณชื่ออะไร?", en: "What is your name?" },
+      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "我叫李文。很高兴认识你！", pinyin: "Wǒ jiào Lǐ Wén. Hěn gāoxìng rènshi nǐ!", th: "ฉันชื่อหลี่เหวิน ยินดีที่ได้รู้จัก!", en: "My name is Li Wen. Nice to meet you!" }
+    ]
   },
   {
-    id: "farewell",
-    title: "☀️ 6. ทักทายตามเวลา & การบอกลา",
-    desc: "การทักทายยามค่ำ ชื่นชมความตั้งใจ สรุปบทเรียน และการกล่าวราตรีสวัสดิ์สมบูรณ์แบบ",
-    messages: [
-      { sender: "ผู้เรียน", isAI: false, zh: "晚上好，AI小语！", pinyin: "Wǎnshang hǎo, AI Xiǎoyǔ!", th: "สวัสดีตอนค่ำครับ/ค่ะ AI เสี่ยวอวี่!" },
-      { sender: "AI 小语", isAI: true, zh: "晚上好！今天学习辛苦了！", pinyin: "Wǎnshang hǎo! Jīntiān xuéxí xīnkǔ le!", th: "สวัสดีตอนค่ำค่ะ! วันนี้ตั้งใจเรียนเหนื่อยเลยนะคะ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "不辛苦！今天学到了很多中文词汇！", pinyin: "Bù xīnkǔ! Jīntiān xuédào le hěn duō Zhōngwén cíhǔi!", th: "ไม่เหนื่อยเลยครับ/ค่ะ! วันนี้ได้เรียนรู้คำศัพท์ภาษาจีนเยอะมาก!" },
-      { sender: "AI 小语", isAI: true, zh: "太棒了！你学得非常快，进步很大！", pinyin: "Tài bàng le! Nǐ xué de fēicháng kuài, jìnbù hěn dà!", th: "เยี่ยมยอดมากค่ะ! คุณเรียนรู้ไวมาก ก้าวหน้าขึ้นเยอะเลย!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "谢谢 AI小语！明天见！", pinyin: "Xièxie AI Xiǎoyǔ! Míngtiān jiàn!", th: "ขอบคุณนะ AI เสี่ยวอวี่! พรุ่งนี้เจอกันครับ/ค่ะ!" },
-      { sender: "AI 小语", isAI: true, zh: "明天见！祝你有个好梦，晚安！", pinyin: "Míngtiān jiàn! Zhù nǐ yǒu gè hǎo mèng, wǎn'ān!", th: "พรุ่งนี้เจอกันค่ะ! ขอให้ฝันดีนะคะ ราตรีสวัสดิ์ค่ะ!" },
-      { sender: "ผู้เรียน", isAI: false, zh: "晚安！再见！", pinyin: "Wǎn'ān! Zàijiàn!", th: "ราตรีสวัสดิ์ครับ/ค่ะ! ลาก่อน!" },
-      { sender: "AI 小语", isAI: true, zh: "晚安！拜拜！", pinyin: "Wǎn'ān! Bàibài!", th: "ราตรีสวัสดิ์ค่ะ! บ๊ายบาย!" }
-    ],
-    qteAtLine: 5,
-    challenge: {
-      promptTh: "🎯 [QTE Challenge] คำว่า '晚安' (wǎn'ān) มีความหมายว่าอย่างไร?",
-      correct: "C",
-      evidenceTh: "晚安 (wǎn'ān) แปลว่า ราตรีสวัสดิ์ (Good night)",
-      options: [
-        { value: "A", zh: "早上好", pinyin: "zǎoshang hǎo", th: "อรุณสวัสดิ์" },
-        { value: "B", zh: "你好", pinyin: "nǐ hǎo", th: "สวัสดี" },
-        { value: "C", zh: "晚安", pinyin: "wǎn'ān", th: "ราตรีสวัสดิ์" },
-        { value: "D", zh: "再见", pinyin: "zàijiàn", th: "ลาก่อน" }
-      ]
-    }
+    id: 6,
+    title: "🍵 ชวนดื่มชา", desc: "ชักชวนชวนกันดื่มชาหรือน้ำ",
+    lines: [
+      { speaker: "A", name: "ผู้เรียน / ตัวละคร A", zh: "你想喝茶吗？", pinyin: "Nǐ xiǎng hē chá ma?", th: "คุณอยากดื่มชาไหม?", en: "Do you want to drink tea?" },
+      { speaker: "B", name: "AI เสี่ยวอวี่", zh: "好的，谢谢！", pinyin: "Hǎo de, xièxie!", th: "ตกลง ขอบคุณค่ะ!", en: "Okay, thank you!" }
+    ]
   }
 ];
 
@@ -268,7 +137,7 @@ export const FINALS_DATA = [
 ];
 
 export const TONE_DRILL = [
-  { id: 1, tones: ["bā", "bá", "bǎ", "bà"], chars: ["八", "拔", "把", "爸"] },
+  { id: 1, tones: ["ā", "á", "ǎ", "à"], chars: ["阿", "啊", "啊", "啊"] },
   { id: 2, tones: ["ē", "é", "ě", "è"], chars: ["鹅", "额", "恶", "饿"] },
   { id: 3, tones: ["dā", "dá", "dǎ", "dà"], chars: ["搭", "答", "打", "大"] },
   { id: 4, tones: ["kē", "ké", "kě", "kè"], chars: ["科", "壳", "可", "课"] },
@@ -276,61 +145,11 @@ export const TONE_DRILL = [
 ];
 
 export const TRANSLATION_QUIZ = [
-  {
-    id: 1,
-    th: "ชา",
-    answer: "茶",
-    options: [
-      { zh: "茶", pinyin: "chá" },
-      { zh: "菜", pinyin: "cài" },
-      { zh: "饭", pinyin: "fàn" },
-      { zh: "喝", pinyin: "hē" }
-    ]
-  },
-  {
-    id: 2,
-    th: "ครู",
-    answer: "老师",
-    options: [
-      { zh: "学生", pinyin: "xuéshēng" },
-      { zh: "老师", pinyin: "lǎoshī" },
-      { zh: "朋友", pinyin: "péngyou" },
-      { zh: "妹妹", pinyin: "mèimei" }
-    ]
-  },
-  {
-    id: 3,
-    th: "คอมพิวเตอร์",
-    answer: "电脑",
-    options: [
-      { zh: "电脑", pinyin: "diànnǎo" },
-      { zh: "房间", pinyin: "fángjiān" },
-      { zh: "饭店", pinyin: "fàndiàn" },
-      { zh: "面包", pinyin: "miànbāo" }
-    ]
-  },
-  {
-    id: 4,
-    th: "สวัสดี",
-    answer: "你好",
-    options: [
-      { zh: "再见", pinyin: "zàijiàn" },
-      { zh: "谢谢", pinyin: "xièxie" },
-      { zh: "你好", pinyin: "nǐ hǎo" },
-      { zh: "对不起", pinyin: "duìbuqǐ" }
-    ]
-  },
-  {
-    id: 5,
-    th: "เพื่อน",
-    answer: "朋友",
-    options: [
-      { zh: "妹妹", pinyin: "mèimei" },
-      { zh: "老师", pinyin: "lǎoshī" },
-      { zh: "学生", pinyin: "xuéshēng" },
-      { zh: "朋友", pinyin: "péngyou" }
-    ]
-  }
+  { id: 1, th: "ชา", answer: "茶", options: ["茶", "菜", "饭", "喝"] },
+  { id: 2, th: "ครู", answer: "老师", options: ["学生", "老师", "朋友", "妹妹"] },
+  { id: 3, th: "คอมพิวเตอร์", answer: "电脑", options: ["电脑", "房间", "饭店", "面包"] },
+  { id: 4, th: "สวัสดี", answer: "你好", options: ["再见", "谢谢", "你好", "对不起"] },
+  { id: 5, th: "เพื่อน", answer: "朋友", options: ["妹妹", "老师", "学生", "朋友"] }
 ];
 
 export const DIALOGUE_MATCH = [
