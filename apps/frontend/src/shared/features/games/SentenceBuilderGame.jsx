@@ -13,7 +13,8 @@ export function SentenceBuilderGame({ gameData, onFinish, onBack }) {
   useEffect(() => {
     if (sentence) {
       setAssembled([]);
-      setAvailable([...sentence.shuffled]);
+      // Shuffle ใหม่ทุกครั้งที่เปลี่ยนประโยค (ไม่ใช้ sentence.shuffled คงที่)
+      setAvailable([...sentence.targetOrder].sort(() => Math.random() - 0.5));
       setStatus("building");
     }
   }, [currentIdx, sentence]);
@@ -63,7 +64,8 @@ export function SentenceBuilderGame({ gameData, onFinish, onBack }) {
 
   const resetCurrent = () => {
     setAssembled([]);
-    setAvailable([...sentence.shuffled]);
+    // Shuffle ใหม่ทุกครั้งรีเซ็ต
+    setAvailable([...sentence.targetOrder].sort(() => Math.random() - 0.5));
     setStatus("building");
   };
 

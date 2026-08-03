@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { playSynthSound, playChineseTTS } from "./gameSound.js";
 
 export function SpeedChallengeGame({ gameData, onFinish, onBack }) {
@@ -11,6 +11,17 @@ export function SpeedChallengeGame({ gameData, onFinish, onBack }) {
 
   const timerRef = useRef(null);
   const question = gameData.questions[currentIdx];
+
+  // Shuffle options + อัปเดต correctIndex ให้ตามตำแหน่งใหม่ ทุกครั้งที่เปลี่ยนข้อ
+  const { shuffledOpts, shuffledCorrectIdx } = useMemo(() => {
+    const originalCorrectText = question.options[question.correctIndex];
+    const opts = [...question.options].sort(() => Math.random() - 0.5);
+    return {
+      shuffledOpts: opts,
+      shuffledCorrectIdx: opts.indexOf(originalCorrectText),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIdx]);
 
   // Timer loop
   useEffect(() => {
@@ -46,7 +57,7 @@ export function SpeedChallengeGame({ gameData, onFinish, onBack }) {
 
     playChineseTTS(question.word);
 
-    if (idx === question.correctIndex) {
+    if (idx === shuffledCorrectIdx) {
       playSynthSound("correct");
       const currentCombo = combo + 1;
       setCombo(currentCombo);
@@ -108,10 +119,10 @@ export function SpeedChallengeGame({ gameData, onFinish, onBack }) {
       </div>
 
       <div className="speed-options-grid">
-        {question.options.map((opt, idx) => {
+        {shuffledOpts.map((opt, idx) => {
           let btnClass = "";
           if (isAnswered) {
-            if (idx === question.correctIndex) btnClass = "correct";
+            if (idx === shuffledCorrectIdx) btnClass = "correct";
             else if (idx === selectedIdx) btnClass = "wrong";
           }
 
@@ -131,14 +142,14 @@ export function SpeedChallengeGame({ gameData, onFinish, onBack }) {
 
       {isAnswered && (
         <div className="quiz-explanation animate-fade-in">
-          {selectedIdx === question.correctIndex ? (
+          {selectedIdx === shuffledCorrectIdx ? (
             <p className="text-amber-400 font-bold">
               ⚡ ตอบถูกอย่างรวดเร็ว! +{gameData.basePoints} {combo > 1 ? `(+${gameData.comboBonus} Combo Bonus!)` : ""}
             </p>
           ) : timeLeft === 0 ? (
-            <p className="text-red-400 font-semibold">⏰ หมดเวลา! คำตอบที่ถูกคือ: {question.options[question.correctIndex]}</p>
+            <p className="text-red-400 font-semibold">⏰ หมดเวลา! คำตอบที่ถูกคือ: {shuffledOpts[shuffledCorrectIdx]}</p>
           ) : (
-            <p className="text-red-400 font-semibold">❌ ตอบผิด! คำตอบที่ถูกคือ: {question.options[question.correctIndex]}</p>
+            <p className="text-red-400 font-semibold">❌ ตอบผิด! คำตอบที่ถูกคือ: {shuffledOpts[shuffledCorrectIdx]}</p>
           )}
         </div>
       )}

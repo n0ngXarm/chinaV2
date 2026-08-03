@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { playSynthSound, playChineseTTS } from "./gameSound.js";
 
 export function WhoAmIGame({ gameData, onFinish, onBack }) {
@@ -9,6 +9,13 @@ export function WhoAmIGame({ gameData, onFinish, onBack }) {
   const [isAnswered, setIsAnswered] = useState(false);
 
   const puzzle = gameData.puzzles[currentIdx];
+
+  // Shuffle ตัวเลือกทุกครั้งที่เปลี่ยนคำปริศนา
+  const shuffledPuzzleOptions = useMemo(
+    () => [...puzzle.options].sort(() => Math.random() - 0.5),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentIdx]
+  );
 
   const unlockNextHint = () => {
     if (hintsUnlocked < puzzle.hints.length) {
@@ -87,7 +94,7 @@ export function WhoAmIGame({ gameData, onFinish, onBack }) {
 
       <p className="pool-label mt-4">เลือกคำตอบที่คุณคิดว่าถูกต้อง:</p>
       <div className="whoami-options-grid">
-        {puzzle.options.map((optionHanzi) => {
+        {shuffledPuzzleOptions.map((optionHanzi) => {
           let btnClass = "";
           if (isAnswered) {
             if (optionHanzi === puzzle.answerHanzi) btnClass = "correct";

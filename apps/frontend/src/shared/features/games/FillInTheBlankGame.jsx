@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { playSynthSound, playChineseTTS } from "./gameSound.js";
 
 export function FillInTheBlankGame({ gameData, onFinish, onBack }) {
@@ -8,6 +8,13 @@ export function FillInTheBlankGame({ gameData, onFinish, onBack }) {
   const [isAnswered, setIsAnswered] = useState(false);
 
   const question = gameData.questions[currentIdx];
+
+  // Shuffle options ทุกครั้งที่เปลี่ยนข้อ
+  const shuffledOptions = useMemo(
+    () => [...question.options].sort(() => Math.random() - 0.5),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentIdx]
+  );
 
   const handleSelect = (option) => {
     if (isAnswered) return;
@@ -61,7 +68,7 @@ export function FillInTheBlankGame({ gameData, onFinish, onBack }) {
       </div>
 
       <div className="options-grid">
-        {question.options.map((opt, idx) => {
+        {shuffledOptions.map((opt, idx) => {
           let stateClass = "";
           if (isAnswered) {
             if (opt.isCorrect) stateClass = "correct";
