@@ -17,10 +17,10 @@ import { Hsk1Page } from "./component/cont/hsk1/page.jsx";
 import { Hsk2Page } from "./component/cont/hsk2/page.jsx";
 import { Hsk3Page } from "./component/cont/hsk3/page.jsx";
 
-const hsk1Image = "/covers/cover1.jpg";
-const hsk2Image = "/covers/cover2.jpg";
-const hsk3Image = "/covers/cover3.jpg";
-const heroBgImage = "/covers/cover1.jpg";
+import hsk1Image from "./component/ui/assets/hsk1.jpg";
+import hsk2Image from "./component/ui/assets/hsk2.jpg";
+import hsk3Image from "./component/ui/assets/hsk3.jpg";
+import heroBgImage from "./component/ui/assets/hero-bg.jpg";
 
 import { useTheme } from "../../shared/hooks/useTheme.js";
 import { apiService } from "../../shared/services/api.service.js";

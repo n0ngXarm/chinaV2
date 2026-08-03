@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { BookOpen, ArrowLeft, Volume2, CheckCircle2, Sparkles } from "../../../ui/icon/index.jsx";
-const hsk2BgImage = "/covers/cover2.jpg";
+import hsk2BgImage from "../../../ui/assets/hsk2.jpg";
 
 import { Warmup1Page } from "./warmup/1.jsx";
 import { Vocabulary1Page } from "./vocabulary/1.jsx";
@@ -244,7 +244,7 @@ export function SubjectL13({ onBack }) {
       <Vocabulary1Page speak={speak} />
 
       {/* Sub Component 3: Dialogue Section (sub/dialogue/1.jsx) */}
-      <Dialogue1Page speak={speak} />
+      <Dialogue1Page speak={speak} onOpenWarmup1={handleOpenWarmup1} />
 
       {/* Sub Component 4: Grammar Section (sub/grammar/1.jsx) */}
       <Grammar1Page speak={speak} />

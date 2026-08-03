@@ -25,9 +25,9 @@
 - **Formality:** Professional / Technical
 
 ## Project-specific overrides
-*Use this section only for exceptions to the standard .agent/WORKFLOW.md process that are unique to this project. If empty, the standard workflow applies unmodified.*
+*Use this section only for exceptions to the standard .agent/WORKFLOW.md process that are unique to this project.*
 
-- [None yet — add entries here as they come up, with a one-line reason]
+- **Strict Agent Guardrails:** Every AI Agent (Gemini, Claude, Codex, Cursor, etc.) MUST obey `.agent/RULES_FOR_AGENTS.md` to prevent scope creep, unauthorized file edits, or breaking shared infrastructure.
 
 ## Known agent failure modes for this project
 *A running list of mistakes the agent has made before, so they aren't repeated. Add an entry whenever a MAJOR or CRITICAL error (per .agent/CONTEXT.md's Error Recovery Protocol) is resolved.*
@@ -42,6 +42,7 @@
 
 ## Quick links
 - Entry point (auto-read): `CLAUDE.md`
+- Agent Operating Guardrails: `.agent/RULES_FOR_AGENTS.md`
 - Agent pointer files: `.cursorrules`, `.cursor/rules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `.idx/airules.md`, `GEMINI.md` — all redirect here
 - Rules and state: `.agent/CONTEXT.md`
 - Process: `.agent/WORKFLOW.md`

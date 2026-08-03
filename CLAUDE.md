@@ -37,6 +37,7 @@ Before touching any file, check which category it belongs to:
 AGENT SYSTEM — managed by agent, do not edit without a plan
   CLAUDE.md / GEMINI.md / AGENTS.md     root entry points
   .agent/CONTEXT.md                      rules + state (update after every session)
+  .agent/RULES_FOR_AGENTS.md             agent guardrails & forbidden paths
   .agent/WORKFLOW.md                     process
   .agent/DESIGN.md                       design system
   .agent/STRUCTURE.md                    directory layout
