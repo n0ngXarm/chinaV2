@@ -46,28 +46,28 @@ export function MiniGameView() {
   const totalGameScore = g1Score + g2Score + g3Score;
 
   return (
-    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-800 bg-[#FAF7F2] min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 shadow-xl">
+    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-800 dark:text-slate-100 bg-[#FAF7F2] dark:bg-slate-950 min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 dark:border-slate-800 shadow-xl">
       {/* Header Bar */}
-      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-stone-300 pb-4">
+      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-stone-300 dark:border-slate-800 pb-4">
         <button
           type="button"
           onClick={() => { stopSpeech(); setCurrentView("hub"); }}
-          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-800 hover:bg-stone-100 transition-all shadow-sm"
+          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-xs font-bold text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-slate-800 transition-all shadow-sm"
         >
           <ArrowLeft className="h-4 w-4" /> ← กลับสู่สารบัญหลัก HSK 1
         </button>
 
-        <div className="text-xs font-bold text-amber-900 bg-amber-100 px-4 py-1.5 rounded-xl border border-amber-300 shadow-sm">
+        <div className="text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 px-4 py-1.5 rounded-xl border border-amber-300 dark:border-amber-800 shadow-sm">
           คะแนนเกมรวม: {totalGameScore} / 15
         </div>
       </div>
 
-      <div className="space-y-2 border-l-4 border-amber-600 pl-4">
-        <span className="px-3 py-1 rounded bg-amber-100 text-amber-900 font-black text-xs uppercase tracking-wider border border-amber-200">
+      <div className="space-y-2 border-l-4 border-amber-600 dark:border-amber-500 pl-4">
+        <span className="px-3 py-1 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-black text-xs uppercase tracking-wider border border-amber-200 dark:border-amber-800">
           PAGE 02 · โซนกิจกรรม
         </span>
-        <h1 className="text-3xl font-black text-stone-900 font-serif">🎮 ศูนย์รวมมินิเกม (Playground Zone)</h1>
-        <p className="text-xs text-stone-600">ฝึกทักษะความแม่นยำผ่านมินิเกม 3 โหมด สนุกและท้าทาย</p>
+        <h1 className="text-3xl font-black text-stone-900 dark:text-white font-serif">🎮 ศูนย์รวมมินิเกม (Playground Zone)</h1>
+        <p className="text-xs text-stone-600 dark:text-slate-400">ฝึกทักษะความแม่นยำผ่านมินิเกม 3 โหมด สนุกและท้าทาย</p>
       </div>
 
       {/* Game 1 */}

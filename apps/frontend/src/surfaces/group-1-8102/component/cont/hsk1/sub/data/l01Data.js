@@ -192,27 +192,27 @@ export const FINALS_DATA = [
 ];
 
 export const TONE_DRILL = [
-  { id: 1, tones: ["ā", "á", "ǎ", "à"], chars: ["阿", "啊", "啊", "啊"] },
-  { id: 2, tones: ["ē", "é", "ě", "è"], chars: ["鹅", "额", "恶", "饿"] },
-  { id: 3, tones: ["dā", "dá", "dǎ", "dà"], chars: ["搭", "答", "打", "大"] },
-  { id: 4, tones: ["kē", "ké", "kě", "kè"], chars: ["科", "壳", "可", "课"] },
-  { id: 5, tones: ["ér", "ěr", "èr"], chars: ["儿", "耳", "二"] }
+  { id: 1, tones: ["ā", "á", "ǎ", "à"], chars: ["bā (八)", "bá (拔)", "bǎ (把)", "bà (爸)"], audioTexts: ["bā", "bá", "bǎ", "bà"] },
+  { id: 2, tones: ["ē", "é", "ě", "è"], chars: ["ē (阿)", "é (鹅)", "ě (恶)", "è (饿)"], audioTexts: ["ē", "é", "ě", "è"] },
+  { id: 3, tones: ["dā", "dá", "dǎ", "dà"], chars: ["dā (搭)", "dá (答)", "dǎ (打)", "dà (大)"], audioTexts: ["dā", "dá", "dǎ", "dà"] },
+  { id: 4, tones: ["kē", "ké", "kě", "kè"], chars: ["kē (科)", "ké (壳)", "kě (可)", "kè (课)"], audioTexts: ["kē", "ké", "kě", "kè"] },
+  { id: 5, tones: ["ér", "ěr", "èr"], chars: ["ér (儿)", "ěr (耳)", "èr (二)"], audioTexts: ["ér", "ěr", "èr"] }
 ];
 
 export const TRANSLATION_QUIZ = [
-  { id: 1, th: "ชา", answer: "茶", options: ["茶", "菜", "饭", "喝"] },
-  { id: 2, th: "ครู", answer: "老师", options: ["学生", "老师", "朋友", "妹妹"] },
-  { id: 3, th: "คอมพิวเตอร์", answer: "电脑", options: ["电脑", "房间", "饭店", "面包"] },
-  { id: 4, th: "สวัสดี", answer: "你好", options: ["再见", "谢谢", "你好", "对不起"] },
-  { id: 5, th: "เพื่อน", answer: "朋友", options: ["妹妹", "老师", "学生", "朋友"] }
+  { id: 1, th: "ชา", answer: "茶", options: [{ zh: "茶", py: "chá" }, { zh: "菜", py: "cài" }, { zh: "饭", py: "fàn" }, { zh: "喝", py: "hē" }] },
+  { id: 2, th: "ครู", answer: "老师", options: [{ zh: "学生", py: "xuéshēng" }, { zh: "老师", py: "lǎoshī" }, { zh: "朋友", py: "péngyou" }, { zh: "妹妹", py: "mèimei" }] },
+  { id: 3, th: "คอมพิวเตอร์", answer: "电脑", options: [{ zh: "电脑", py: "diànnǎo" }, { zh: "房间", py: "fángjiān" }, { zh: "饭店", py: "fàndiàn" }, { zh: "面包", py: "miànbāo" }] },
+  { id: 4, th: "สวัสดี", answer: "你好", options: [{ zh: "再见", py: "zàijiàn" }, { zh: "谢谢", py: "xièxie" }, { zh: "你好", py: "nǐ hǎo" }, { zh: "对不起", py: "duìbuqǐ" }] },
+  { id: 5, th: "เพื่อน", answer: "朋友", options: [{ zh: "妹妹", py: "mèimei" }, { zh: "老师", py: "lǎoshī" }, { zh: "学生", py: "xuéshēng" }, { zh: "朋友", py: "péngyou" }] }
 ];
 
 export const DIALOGUE_MATCH = [
-  { id: 1, q: "你好！", qTh: "สวัสดี!", a: "你好！", aTh: "สวัสดี!" },
-  { id: 2, q: "谢谢！", qTh: "ขอบคุณ!", a: "不客气！", aTh: "ยินดีค่ะ!" },
-  { id: 3, q: "对不起！", qTh: "ขอโทษ!", a: "没关系！", aTh: "ไม่เป็นไร!" },
-  { id: 4, q: "你叫什么名字？", qTh: "คุณชื่ออะไร?", a: "我叫李文。", aTh: "ฉันชื่อหลี่เหวิน" },
-  { id: 5, q: "你想喝茶吗？", qTh: "อยากดื่มชาไหม?", a: "好的，谢谢！", aTh: "ตกลง ขอบคุณค่ะ!" }
+  { id: 1, q: "你好！", qTh: "สวัสดี!", qPy: "Nǐ hǎo!", a: "你好！", aTh: "สวัสดี!", aPy: "Nǐ hǎo!" },
+  { id: 2, q: "谢谢！", qTh: "ขอบคุณ!", qPy: "Xièxie!", a: "不客气！", aTh: "ยินดีค่ะ!", aPy: "Bú kèqi!" },
+  { id: 3, q: "对不起！", qTh: "ขอโทษ!", qPy: "Duìbuqǐ!", a: "没关系！", aTh: "ไม่เป็นไร!", aPy: "Méi guānxi!" },
+  { id: 4, q: "你叫什么名字？", qTh: "คุณชื่ออะไร?", qPy: "Nǐ jiào shénme míngzi?", a: "我叫李文。", aTh: "ฉันชื่อหลี่เหวิน", aPy: "Wǒ jiào Lǐ Wén." },
+  { id: 5, q: "你想喝茶吗？", qTh: "อยากดื่มชาไหม?", qPy: "Nǐ xiǎng hē chá ma?", a: "好的，谢谢！", aTh: "ตกลง ขอบคุณค่ะ!", aPy: "Hǎo de, xièxie!" }
 ];
 
 export const SHUFFLED_ANSWERS = [

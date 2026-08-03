@@ -54,32 +54,32 @@ export function LearningView() {
   };
 
   return (
-    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-800 bg-[#FAF7F2] min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 shadow-xl relative">
+    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-800 dark:text-slate-100 bg-[#FAF7F2] dark:bg-slate-950 min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 dark:border-slate-800 shadow-xl relative">
       {/* Top Header Navigation */}
-      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-stone-300 pb-4">
+      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-stone-300 dark:border-slate-800 pb-4">
         <button
           type="button"
           onClick={() => { stopSpeech(); setCurrentView("hub"); }}
-          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-800 hover:bg-stone-100 transition-all shadow-sm"
+          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-xs font-bold text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-slate-800 transition-all shadow-sm"
         >
           <ArrowLeft className="h-4 w-4" /> ← กลับสู่สารบัญหลัก HSK 1
         </button>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-stone-300 text-xs shadow-sm">
-            <button type="button" onClick={() => setShowPinyin(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showPinyin ? "bg-red-700 text-white" : "text-stone-500 hover:text-stone-900"}`}>Pinyin</button>
-            <button type="button" onClick={() => setShowThai(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showThai ? "bg-amber-700 text-white" : "text-stone-500 hover:text-stone-900"}`}>ไทย</button>
-            <button type="button" onClick={() => setShowEnglish(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showEnglish ? "bg-cyan-700 text-white" : "text-stone-500 hover:text-stone-900"}`}>EN</button>
+          <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-stone-300 dark:border-slate-800 text-xs shadow-sm">
+            <button type="button" onClick={() => setShowPinyin(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showPinyin ? "bg-red-700 dark:bg-red-600 text-white" : "text-stone-500 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white"}`}>Pinyin</button>
+            <button type="button" onClick={() => setShowThai(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showThai ? "bg-amber-700 dark:bg-amber-600 text-white" : "text-stone-500 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white"}`}>ไทย</button>
+            <button type="button" onClick={() => setShowEnglish(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showEnglish ? "bg-cyan-700 dark:bg-cyan-600 text-white" : "text-stone-500 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white"}`}>EN</button>
           </div>
         </div>
       </div>
 
-      <div className="space-y-2 border-l-4 border-red-700 pl-4">
-        <span className="px-3 py-1 rounded bg-red-100 text-red-900 font-black text-xs uppercase tracking-wider border border-red-200">
+      <div className="space-y-2 border-l-4 border-red-700 dark:border-red-500 pl-4">
+        <span className="px-3 py-1 rounded bg-red-100 dark:bg-red-950/60 text-red-900 dark:text-red-300 font-black text-xs uppercase tracking-wider border border-red-200 dark:border-red-800">
           PAGE 01 · ตำราเรียน
         </span>
-        <h1 className="text-3xl font-black text-stone-900 font-serif">📖 บทเรียน & ควิซย่อย (Interactive Lesson)</h1>
-        <p className="text-xs text-stone-600">เรียนรู้ประโยคติดปาก, พินอิน, วรรณยุกต์, คลังศัพท์ 20 คำ และ 6 บทสนทนาป็อปอัป</p>
+        <h1 className="text-3xl font-black text-stone-900 dark:text-white font-serif">📖 บทเรียน & ควิซย่อย (Interactive Lesson)</h1>
+        <p className="text-xs text-stone-600 dark:text-slate-400">เรียนรู้ประโยคติดปาก, พินอิน, วรรณยุกต์, คลังศัพท์ 20 คำ และ 6 บทสนทนาป็อปอัป</p>
       </div>
 
       {/* PART 1: 20 Everyday Phrases */}
@@ -215,19 +215,21 @@ export function LearningView() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
           {MAIN_20_VOCAB.map(item => (
-            <div key={item.id} className="rounded-2xl border border-stone-300 bg-[#FAF8F5] hover:border-emerald-600 transition-all p-3 flex flex-col items-center gap-2 shadow-sm">
+            <div key={item.id} className="rounded-2xl border border-stone-300 dark:border-slate-800 bg-[#FAF8F5] dark:bg-slate-900 hover:border-emerald-600 transition-all p-3 flex flex-col items-center gap-2 shadow-sm">
               {/* Tianzige Grid Box */}
-              <div className="w-full aspect-square rounded-xl bg-white border-2 border-dashed border-red-300 flex flex-col items-center justify-center relative p-1 shadow-inner">
-                <span className="text-3xl font-serif font-black text-red-900">{item.word}</span>
-                <span className="text-xs font-bold text-amber-800 mt-1">{item.emoji}</span>
-                <button type="button" onClick={() => speak(item.word)} className="absolute top-1 right-1 p-1 rounded-md bg-stone-100 text-stone-700 hover:bg-emerald-700 hover:text-white transition-colors border border-stone-300" title="ฟังเสียง">
-                  <Volume2 className="h-3 w-3" />
+              <div className="w-full aspect-square rounded-xl bg-white dark:bg-slate-950 border-2 border-dashed border-red-300 dark:border-red-500/40 flex flex-col items-center justify-center relative p-1.5 shadow-inner">
+                <span className="text-3xl font-serif font-black text-red-900 dark:text-red-400">{item.word}</span>
+                <div className="mt-1 p-1 rounded-xl bg-amber-50 dark:bg-slate-900 border border-amber-200 dark:border-slate-800 flex items-center justify-center">
+                  <span className="text-3xl sm:text-4xl">{item.emoji}</span>
+                </div>
+                <button type="button" onClick={() => speak(item.word)} className="absolute top-1 right-1 p-1 rounded-md bg-stone-100 dark:bg-slate-900 text-stone-700 dark:text-amber-300 hover:bg-emerald-700 hover:text-white transition-colors border border-stone-300 dark:border-slate-800" title="ฟังเสียง">
+                  <Volume2 className="h-3.5 w-3.5" />
                 </button>
               </div>
-              {showPinyin && <div className="text-xs font-bold text-amber-900">{item.pinyin}</div>}
-              {showThai && <div className="text-[11px] text-stone-700 font-semibold">{item.th}</div>}
+              {showPinyin && <div className="text-xs font-bold text-amber-900 dark:text-amber-300">{item.pinyin}</div>}
+              {showThai && <div className="text-[11px] text-stone-700 dark:text-slate-300 font-semibold">{item.th}</div>}
             </div>
           ))}
         </div>
@@ -311,8 +313,16 @@ export function LearningView() {
             {/* WeChat Header */}
             <div className="p-4 bg-[#0d1612] border-b border-emerald-900/60 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-emerald-400 shrink-0 shadow-md">
-                  <img src="/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/ai_xiaoyu.png" alt="AI เสี่ยวอวี่" className="w-full h-full object-cover" />
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-emerald-400 shrink-0 shadow-md bg-emerald-950 flex items-center justify-center">
+                  <img
+                    src={new URL("../../doc/HSK1/lesson-01/assets/xiaoyu.png", import.meta.url).href}
+                    alt="AI เสี่ยวอวี่"
+                    className="w-full h-full object-cover"
+                    onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}
+                  />
+                  <div className="hidden inset-0 bg-cyan-500 rounded-full items-center justify-center text-white font-black text-xs">
+                    🤖
+                  </div>
                 </div>
                 <div>
                   <h3 className="text-base font-black text-white flex items-center gap-2">
@@ -354,8 +364,16 @@ export function LearningView() {
                     <div className={`flex items-start gap-2.5 ${isAI ? "justify-start" : "justify-end flex-row-reverse"}`}>
                       {/* Avatar Image */}
                       {isAI ? (
-                        <div className="w-9 h-9 rounded-full overflow-hidden border border-emerald-400 shrink-0 shadow-md">
-                          <img src="/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/ai_xiaoyu.png" alt="AI เสี่ยวอวี่" className="w-full h-full object-cover" />
+                        <div className="w-9 h-9 rounded-full overflow-hidden border border-emerald-400 shrink-0 shadow-md bg-emerald-950 flex items-center justify-center">
+                          <img
+                            src={new URL("../../doc/HSK1/lesson-01/assets/xiaoyu.png", import.meta.url).href}
+                            alt="AI เสี่ยวอวี่"
+                            className="w-full h-full object-cover"
+                            onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}
+                          />
+                          <div className="hidden inset-0 bg-cyan-500 rounded-full items-center justify-center text-white font-black text-xs">
+                            🤖
+                          </div>
                         </div>
                       ) : (
                         <div className="w-9 h-9 rounded-full bg-emerald-700 border border-emerald-400 shrink-0 flex items-center justify-center text-sm text-white font-black shadow-md">
