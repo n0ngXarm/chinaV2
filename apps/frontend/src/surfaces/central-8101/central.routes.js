@@ -32,6 +32,7 @@ export function parseRoute(pathname) {
     "dictionary",
     "settings",
     "report",
+    "games",
   ]);
   const simpleView = path.slice(1);
 

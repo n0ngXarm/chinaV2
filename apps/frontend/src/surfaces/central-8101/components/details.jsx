@@ -100,9 +100,19 @@ export function FinalDetail({ onBack, onToast, language }) {
   );
 }
 
-export function PracticeDetail({ onBack, onReview, onFinal, language }) {
+export function PracticeDetail({ onBack, onReview, onFinal, onGames, language }) {
   const text = TEXT[language];
   const cards = [
+    {
+      title: language === "th" ? "🎮 ชุดเกม Arcade (Lesson 15 & 17)" : "🎮 Arcade Mini-Games (L15 & L17)",
+      desc: language === "th"
+        ? "6 มินิเกมจับคู่ เรียงประโยค เติมคำ สปีดตอบไว จำลำดับคำ และทายคำจากคำใบ้!"
+        : "6 Mini-games: Memory Match, Sentence Builder, Fill in Blank, Speed Attack, Memory Sequence, Who Am I",
+      icon: iconPaths.cardsIcon,
+      action: language === "th" ? "เข้าเล่นเกม" : "Play Games",
+      onClick: onGames,
+      disabled: false,
+    },
     {
       title: text.flashcards,
       desc: language === "th"

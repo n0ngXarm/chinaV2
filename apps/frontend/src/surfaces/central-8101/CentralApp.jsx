@@ -5,6 +5,7 @@ import { Footer, Navbar } from "../../shared/components/layout/index.js";
 import { useTheme } from "../../shared/hooks/index.js";
 import { surfaceHref } from "../../shared/lib/surface-url.js";
 import { parseRoute } from "./central.routes.js";
+import { LessonGameSuite } from "../../shared/features/games/LessonGameSuite.jsx";
 import {
   AboutDetail,
   DictionaryDetail,
@@ -180,6 +181,10 @@ function App() {
     navigateTo("/report");
   };
 
+  const goGames = () => {
+    navigateTo("/games");
+  };
+
   return (
     <div className="app-shell min-h-screen">
       <a className="app-skip-link" href="#main-content">
@@ -234,7 +239,9 @@ function App() {
         ) : view === "final" ? (
           <ScrollReveal animation="animate-fade-up"><FinalDetail onBack={goHome} onToast={(message) => setToast({ visible: true, message })} language={language} /></ScrollReveal>
         ) : view === "practice" ? (
-          <ScrollReveal animation="animate-fade-up"><PracticeDetail onBack={goHome} onReview={goReview} onFinal={goFinal} language={language} /></ScrollReveal>
+          <ScrollReveal animation="animate-fade-up"><PracticeDetail onBack={goHome} onReview={goReview} onFinal={goFinal} onGames={goGames} language={language} /></ScrollReveal>
+        ) : view === "games" ? (
+          <ScrollReveal animation="animate-fade-up"><LessonGameSuite onBack={goHome} /></ScrollReveal>
         ) : view === "dictionary" ? (
           <ScrollReveal animation="animate-fade-up"><DictionaryDetail onBack={goHome} language={language} /></ScrollReveal>
         ) : view === "report" ? (
