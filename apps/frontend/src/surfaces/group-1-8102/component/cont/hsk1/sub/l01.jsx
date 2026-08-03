@@ -2,7 +2,6 @@ import React from "react";
 import { L01Provider, useL01 } from "./l01/L01Context.jsx";
 import { L01HubView } from "./l01/L01HubView.jsx";
 import { LearningView } from "./l01/LearningView.jsx";
-import { MiniGameView } from "./l01/MiniGameView.jsx";
 import { PracticeView } from "./l01/PracticeView.jsx";
 import { Square } from "../../../ui/icon/index.jsx";
 
@@ -13,7 +12,12 @@ function SubRouter({ onBack }) {
     <div className="relative">
       {currentView === "hub" && <L01HubView onBack={onBack} />}
       {currentView === "learning" && <LearningView />}
-      {currentView === "minigame" && <MiniGameView />}
+      {currentView === "minigame" && (
+        <div className="p-8 text-center rounded-3xl border border-amber-500/20 bg-[var(--card)] space-y-4">
+          <h3 className="text-lg font-black text-amber-400">🎮 มินิเกมทดสอบคำศัพท์ HSK 1</h3>
+          <p className="text-xs text-[var(--muted)]">กำลังอัปเดตไฟล์เกมจับคู่คำศัพท์</p>
+        </div>
+      )}
       {currentView === "practice" && <PracticeView />}
 
       {/* Floating Stop Speech Button */}

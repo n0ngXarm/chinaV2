@@ -41,54 +41,65 @@ export function Grammar1Page({ points = defaultGrammarPoints, speak }) {
 
   return (
     <section className="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[var(--card)] via-[var(--card)] to-amber-950/20 p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)]">
-      <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
-        <h2 className="text-xl font-black text-[var(--fg)] flex items-center gap-2">
-          <Sparkles className="h-6 w-6 text-amber-400" />
-          ไวยากรณ์สำคัญประจำบท (Grammar - 小语讲堂)
-        </h2>
-        <span className="text-xs font-bold text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-          Grammar Points
-        </span>
-      </div>
-
-      <div className="space-y-6">
-        {points.map((g, idx) => (
-          <div key={idx} className="rounded-2xl bg-[var(--control-bg)] p-5 border border-[var(--border)] space-y-3">
-            <h3 className="text-base font-black text-amber-400">{g.title}</h3>
-            
-            <div className="rounded-xl bg-amber-500/10 p-3 border border-amber-500/20 text-xs font-bold text-amber-300">
-              📌 โครงสร้าง: {g.pattern}
-            </div>
-
-            <p className="text-xs text-[var(--muted)] leading-relaxed">
-              {g.desc}
+      <details className="group">
+        <summary className="flex items-center justify-between cursor-pointer list-none">
+          <div className="space-y-1">
+            <span className="text-xs font-black uppercase text-amber-400">
+              ไวยากรณ์ประจำบท (Grammar)
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2">
+              <Sparkles className="h-6 w-6 text-amber-400" />
+              ไวยากรณ์สำคัญประจำบท (Grammar - 小语讲堂)
+            </h2>
+            <p className="text-xs text-[var(--muted)]">
+              (Key grammar points for Lesson 13 / ไวยากรณ์และโครงสร้างประโยคประจำบทเรียน HSK 2)
             </p>
-
-            <div className="space-y-2 pt-2">
-              <span className="text-[11px] font-black uppercase text-[var(--gold)]">
-                ตัวอย่างประโยค:
-              </span>
-              {g.examples.map((ex, exIdx) => (
-                <div key={exIdx} className="flex items-center justify-between rounded-xl bg-[var(--card)] p-3 border border-[var(--border)] text-xs">
-                  <div className="space-y-0.5">
-                    <div className="font-black text-[var(--fg)]">{ex.zh}</div>
-                    <div className="font-semibold text-[var(--gold)]">{ex.pinyin}</div>
-                    <div className="text-[var(--muted)]">{ex.th}</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleSpeak(ex.zh)}
-                    className="p-2 rounded-lg text-amber-400 hover:bg-amber-500/10 transition-colors shrink-0"
-                    title="ฟังเสียงตัวอย่าง"
-                  >
-                    <Volume2 className="h-4 w-4" />
-                  </button>
-                </div>
-              ))}
-            </div>
           </div>
-        ))}
-      </div>
+          <div className="flex items-center gap-2 text-xs font-bold text-[var(--gold)] shrink-0 ml-2">
+            <span>คลิกย่อ/ขยายเนื้อหา</span>
+            <span className="transition-transform group-open:rotate-180">▼</span>
+          </div>
+        </summary>
+
+        <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-6 animate-fade-in">
+          {points.map((g, idx) => (
+            <div key={idx} className="rounded-2xl bg-[var(--control-bg)] p-5 border border-[var(--border)] space-y-3">
+              <h3 className="text-base font-black text-amber-400">{g.title}</h3>
+              
+              <div className="rounded-xl bg-amber-500/10 p-3 border border-amber-500/20 text-xs font-bold text-amber-300">
+                📌 โครงสร้าง: {g.pattern}
+              </div>
+
+              <p className="text-xs text-[var(--muted)] leading-relaxed">
+                {g.desc}
+              </p>
+
+              <div className="space-y-2 pt-2">
+                <span className="text-[11px] font-black uppercase text-[var(--gold)]">
+                  ตัวอย่างประโยค:
+                </span>
+                {g.examples.map((ex, exIdx) => (
+                  <div key={exIdx} className="flex items-center justify-between rounded-xl bg-[var(--card)] p-3 border border-[var(--border)] text-xs">
+                    <div className="space-y-0.5">
+                      <div className="font-black text-[var(--fg)]">{ex.zh}</div>
+                      <div className="font-semibold text-[var(--gold)]">{ex.pinyin}</div>
+                      <div className="text-[var(--muted)]">{ex.th}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSpeak(ex.zh)}
+                      className="p-2 rounded-lg text-amber-400 hover:bg-amber-500/10 transition-colors shrink-0"
+                      title="ฟังเสียงตัวอย่าง"
+                    >
+                      <Volume2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
