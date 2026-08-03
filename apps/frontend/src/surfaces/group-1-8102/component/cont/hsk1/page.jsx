@@ -10,6 +10,9 @@ import {
 import { SubjectL01 } from "./sub/l01.jsx";
 import { SubjectL02 } from "./sub/l02.jsx";
 import { SubjectL03 } from "./sub/l03.jsx";
+import { SubjectL12 } from "./sub/l12.jsx";
+import { SubjectL14 } from "./sub/l14.jsx";
+
 
 export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
   const getSubjectFromUrl = () => {
@@ -159,6 +162,9 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
   if (activeSubjectId === 1) return <SubjectL01 onBack={handleBackFromSubject} />;
   if (activeSubjectId === 2) return <SubjectL02 onBack={handleBackFromSubject} />;
   if (activeSubjectId === 3) return <SubjectL03 onBack={handleBackFromSubject} />;
+  if (activeSubjectId === 12) return <SubjectL12 onBack={handleBackFromSubject} />;
+  if (activeSubjectId === 14) return <SubjectL14 onBack={handleBackFromSubject} />;
+
 
   return (
     <div className="space-y-6 animate-fade-in">

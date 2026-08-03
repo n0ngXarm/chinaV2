@@ -110,16 +110,16 @@ export function L02HubView({ onBack }) {
               <span className="text-3xl p-2 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 group-hover:scale-110 transition-transform">
                 {item.icon}
               </span>
-              <span className="text-xs font-bold text-white/40 group-hover:text-white/80 transition-colors">
+              <span className="text-xs font-bold text-[var(--muted)] group-hover:text-[var(--fg)] transition-colors">
                 คลิกเข้าสู่บทเรียน ➔
               </span>
             </div>
 
             <div>
-              <h3 className="text-base font-black text-white group-hover:text-cyan-200 transition-colors mb-1">
+              <h3 className="text-base font-black text-[var(--fg)] group-hover:text-cyan-600 transition-colors mb-1">
                 {item.title}
               </h3>
-              <p className="text-xs text-slate-300/70 leading-relaxed">
+              <p className="text-xs text-[var(--muted)] leading-relaxed">
                 {item.desc}
               </p>
             </div>
