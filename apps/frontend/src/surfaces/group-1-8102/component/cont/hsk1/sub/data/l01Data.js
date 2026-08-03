@@ -48,6 +48,45 @@ export const MAIN_20_VOCAB = [
   { id: "diannao", word: "电脑", pinyin: "diànnǎo", th: "คอมพิวเตอร์", en: "Computer", emoji: "💻" }
 ];
 
+export const PINYIN_INITIALS = [
+  { id: "b", letter: "b", th: "ป (ไม่มีลม)", desc: "ไม่พ่นลม เหมือน ป", example: { zh: "八", py: "bā", th: "แปด" } },
+  { id: "p", letter: "p", th: "พ (มีลม)", desc: "พ่นลมแรง เหมือน พ/ผ", example: { zh: "朋友", py: "péngyou", th: "เพื่อน" } },
+  { id: "m", letter: "m", th: "ม", desc: "ริมฝีปากทั้งสอง เหมือน ม", example: { zh: "猫", py: "māo", th: "แมว" } },
+  { id: "f", letter: "f", th: "ฟ", desc: "ฟันบนจรดริมฝีปากล่าง เหมือน ฟ", example: { zh: "饭", py: "fàn", th: "ข้าว" } },
+  { id: "d", letter: "d", th: "ต (ไม่มีลม)", desc: "ไม่พ่นลม เหมือน ต", example: { zh: "大", py: "dà", th: "ใหญ่" } },
+  { id: "t", letter: "t", th: "ท (มีลม)", desc: "พ่นลมแรง เหมือน ท/ถ", example: { zh: "他", py: "tā", th: "เขา" } },
+  { id: "n", letter: "n", th: "น", desc: "ปลายลิ้นจรดฟัน เหมือน น", example: { zh: "你", py: "nǐ", th: "คุณ" } },
+  { id: "l", letter: "l", th: "ล", desc: "ปลายลิ้นจรดเพดาน เหมือน ล", example: { zh: "老师", py: "lǎoshī", th: "ครู" } },
+  { id: "g", letter: "g", th: "ก (ไม่มีลม)", desc: "โคนลิ้น ไม่พ่นลม เหมือน ก", example: { zh: "狗", py: "gǒu", th: "สุนัข" } },
+  { id: "k", letter: "k", th: "ค (มีลม)", desc: "โคนลิ้น พ่นลมแรง เหมือน ค", example: { zh: "口", py: "kǒu", th: "ปาก" } },
+  { id: "h", letter: "h", th: "ฮ", desc: "ลมผ่านลำคอเบาๆ เหมือน ฮ", example: { zh: "喝", py: "hē", th: "ดื่ม" } }
+];
+
+export const PINYIN_FINALS = [
+  { id: "a", letter: "a", th: "อา", example: { zh: "阿", py: "ā", th: "คำนำหน้าชื่อ" } },
+  { id: "o", letter: "o", th: "โอ", example: { zh: "哦", py: "ò", th: "อ่อ/อ้อ" } },
+  { id: "e", letter: "e", th: "เออ", example: { zh: "鹅", py: "é", th: "ห่าน" } },
+  { id: "i", letter: "i", th: "อี", example: { zh: "一", py: "yī", th: "หนึ่ง" } },
+  { id: "u", letter: "u", th: "อู", example: { zh: "五", py: "wǔ", th: "ห้า" } },
+  { id: "er", letter: "er", th: "เออ-ร", example: { zh: "二", py: "èr", th: "สอง" } },
+  { id: "ai", letter: "ai", th: "ไอ", example: { zh: "爱", py: "ài", th: "รัก" } },
+  { id: "ei", letter: "ei", th: "เอย", example: { zh: "杯", py: "bēi", th: "แก้ว" } },
+  { id: "ao", letter: "ao", th: "เอา", example: { zh: "好", py: "hǎo", th: "ดี" } },
+  { id: "ou", letter: "ou", th: "โอว", example: { zh: "狗", py: "gǒu", th: "สุนัข" } },
+  { id: "an", letter: "an", th: "อัน", example: { zh: "饭", py: "fàn", th: "ข้าว" } },
+  { id: "en", letter: "en", th: "เอิน", example: { zh: "人", py: "rén", th: "คน" } },
+  { id: "ang", letter: "ang", th: "อัง", example: { zh: "房", py: "fáng", th: "ห้อง" } },
+  { id: "eng", letter: "eng", th: "เอง", example: { zh: "灯", py: "dēng", th: "หลอดไฟ" } },
+  { id: "ong", letter: "ong", th: "โงง", example: { zh: "红", py: "hóng", th: "สีแดง" } }
+];
+
+export const SYLLABLE_BA_EXAMPLES = [
+  { tone: "一声 ˉ", mark: "bā", zh: "八", th: "แปด (Eight)", desc: "เสียงสูงราบ" },
+  { tone: "二声 ˊ", mark: "bá", zh: "拔", th: "ถอน/ดึง (Pull up)", desc: "เสียงขึ้นสูง" },
+  { tone: "三声 ˇ", mark: "bǎ", zh: "把", th: "จับ/ลักษณะนาม (Handle)", desc: "กดลงแล้วขึ้น" },
+  { tone: "四声 ˋ", mark: "bà", zh: "爸", th: "พ่อ (Dad)", desc: "เสียงตกฮวบ" }
+];
+
 export const DIALOGUE_SCENARIOS = [
   {
     id: 1,

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useL01 } from "./L01Context.jsx";
 import { BookOpen, ArrowLeft, Volume2, Sparkles, Flame, MessageSquare, CheckCircle2, X } from "../../../../ui/icon/index.jsx";
-import { ESSENTIAL_20_PHRASES, MAIN_20_VOCAB, DIALOGUE_SCENARIOS } from "../data/l01Data.js";
+import { ESSENTIAL_20_PHRASES, MAIN_20_VOCAB, PINYIN_INITIALS, PINYIN_FINALS, SYLLABLE_BA_EXAMPLES, DIALOGUE_SCENARIOS } from "../data/l01Data.js";
 import { WeChatScenarioView } from "./WeChatScenarioView.jsx";
 
 function Sliders({ className = "h-4 w-4" }) {
@@ -42,6 +42,8 @@ export function LearningView() {
   const [phraseCategory, setPhraseCategory] = useState("all");
   const [dailyQuizAns, setDailyQuizAns] = useState(null);
   const [vQuizAns, setVQuizAns] = useState({});
+  const [initialQuizAns, setInitialQuizAns] = useState(null);
+  const [finalQuizAns, setFinalQuizAns] = useState(null);
 
   const filteredPhrases = ESSENTIAL_20_PHRASES.filter(p => phraseCategory === "all" || p.category === phraseCategory);
   const [wechatScenario, setWechatScenario] = useState(null);
@@ -141,12 +143,128 @@ export function LearningView() {
         </div>
       </section>
 
-      {/* PART 2: Tone Lab */}
+      {/* PART 2: Pinyin Lab — Initials & Finals */}
+      <section className="rounded-3xl border-2 border-stone-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-slate-800 pb-4">
+          <div className="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800"><Sparkles className="h-6 w-6" /></div>
+          <div>
+            <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">2. พินอิน Lab: พยัญชนะต้น & สระ (Initials & Finals)</h3>
+            <p className="text-xs text-stone-500 dark:text-slate-400">ฟังและออกเสียง 11 พยัญชนะต้น 15 สระ และพยางค์ตัวอย่าง b + a ครบ 4 เสียง</p>
+          </div>
+        </div>
+
+        {/* Initials grid */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-black text-sky-900 dark:text-sky-300 uppercase tracking-wider">① พยัญชนะต้น (Initials / 声母) — {PINYIN_INITIALS.length} ตัว</span>
+            <span className="text-[10px] text-stone-500 dark:text-slate-400">จากบทเรียน: b p m f d t n l g k h</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+            {PINYIN_INITIALS.map((ini) => (
+              <div key={ini.id} className="rounded-2xl bg-[#FAF8F5] dark:bg-slate-950 p-3 border border-sky-200 dark:border-sky-800/50 space-y-2 hover:border-sky-500 dark:hover:border-sky-400 transition-all shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-3xl font-black text-sky-900 dark:text-sky-300 font-serif">{ini.letter}</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950/60 text-sky-900 dark:text-sky-300 border border-sky-300 dark:border-sky-700">{ini.th}</span>
+                </div>
+                <p className="text-[10px] text-stone-600 dark:text-slate-400 leading-snug">{ini.desc}</p>
+                <div className="text-[11px] font-bold text-stone-800 dark:text-slate-200">
+                  {ini.example.zh} <span className="text-amber-800 dark:text-amber-300">({ini.example.py})</span> <span className="text-stone-500 dark:text-slate-400">{ini.example.th}</span>
+                </div>
+                <button type="button" onClick={() => speak(ini.example.zh)} className="w-full py-1.5 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-900 dark:text-sky-300 border border-sky-300 dark:border-sky-700 font-bold text-[11px] flex items-center justify-center gap-1 hover:bg-sky-700 hover:text-white dark:hover:bg-sky-600 transition-colors">
+                  <Volume2 className="h-3.5 w-3.5" /> ฟังเสียง
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Finals grid */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-black text-amber-900 dark:text-amber-300 uppercase tracking-wider">② สระ (Finals / 韵母) — {PINYIN_FINALS.length} ตัว</span>
+            <span className="text-[10px] text-stone-500 dark:text-slate-400">สระเดี่ยว + สระประสมในบทนี้</span>
+          </div>
+          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+            {PINYIN_FINALS.map((f) => (
+              <button key={f.id} type="button" onClick={() => speak(f.example.zh)} className="rounded-xl bg-[#FAF8F5] dark:bg-slate-950 p-2.5 border border-amber-200 dark:border-amber-800/50 text-center space-y-1 hover:border-amber-500 dark:hover:border-amber-400 transition-all shadow-sm">
+                <span className="text-xl font-black text-amber-900 dark:text-amber-300 font-serif block">{f.letter}</span>
+                <span className="text-[10px] text-stone-600 dark:text-slate-400 block">{f.th}</span>
+                <span className="text-[10px] font-bold text-stone-800 dark:text-slate-200 block">{f.example.zh} ({f.example.py})</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* b + a syllable table */}
+        <div className="space-y-3">
+          <span className="text-xs font-black text-emerald-900 dark:text-emerald-300 uppercase tracking-wider">③ พยางค์ตัวอย่าง: b + a ครบ 4 เสียง (จากบทเรียน)</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            {SYLLABLE_BA_EXAMPLES.map((s, i) => (
+              <div key={i} className="rounded-2xl bg-[#FAF8F5] dark:bg-slate-950 p-4 border border-emerald-200 dark:border-emerald-800/50 space-y-2 hover:border-emerald-500 dark:hover:border-emerald-400 transition-all shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-black text-emerald-800 dark:text-emerald-300 font-serif">{s.mark}</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">{s.tone}</span>
+                </div>
+                <p className="text-[10px] text-stone-600 dark:text-slate-400">{s.desc}</p>
+                <div className="text-[11px] font-bold text-stone-800 dark:text-slate-200">{s.zh} — {s.th}</div>
+                <button type="button" onClick={() => speak(s.zh)} className="w-full py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 font-bold text-[11px] flex items-center justify-center gap-1 hover:bg-emerald-700 hover:text-white dark:hover:bg-emerald-600 transition-colors">
+                  <Volume2 className="h-3.5 w-3.5" /> ฟังเสียง
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Pinyin Lab Micro-Quizzes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="bg-sky-50 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800 p-4 sm:p-5 rounded-2xl space-y-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-sky-700 dark:text-sky-400" />
+              <span className="text-xs font-black text-sky-900 dark:text-sky-300 uppercase">Micro-Quiz: Initials</span>
+            </div>
+            <p className="text-sm font-bold text-stone-900 dark:text-white">คำว่า "八 (bā)" ขึ้นต้นด้วยพยัญชนะต้นตัวใด?</p>
+            <div className="grid grid-cols-4 gap-2">
+              {["b", "p", "m", "f"].map((opt, idx) => {
+                const isCorrect = idx === 0;
+                const isSelected = initialQuizAns === idx;
+                return (
+                  <button key={idx} type="button" onClick={() => { setInitialQuizAns(idx); isCorrect ? playSuccessSound() : playErrorSound(); }}
+                    className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-600 text-white font-black shadow" : "bg-red-700 text-white font-black shadow") : "bg-white dark:bg-slate-900 border-stone-300 dark:border-slate-700 text-stone-800 dark:text-slate-200 hover:border-sky-600"}`}>
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 p-4 sm:p-5 rounded-2xl space-y-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-amber-700 dark:text-amber-400" />
+              <span className="text-xs font-black text-amber-900 dark:text-amber-300 uppercase">Micro-Quiz: Finals</span>
+            </div>
+            <p className="text-sm font-bold text-stone-900 dark:text-white">"二 (èr)" ใช้สระแบบใด ที่เป็นสระอิสระผสมกับพยัญชนะไม่ได้?</p>
+            <div className="grid grid-cols-4 gap-2">
+              {["a", "i", "er", "ai"].map((opt, idx) => {
+                const isCorrect = idx === 2;
+                const isSelected = finalQuizAns === idx;
+                return (
+                  <button key={idx} type="button" onClick={() => { setFinalQuizAns(idx); isCorrect ? playSuccessSound() : playErrorSound(); }}
+                    className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-600 text-white font-black shadow" : "bg-red-700 text-white font-black shadow") : "bg-white dark:bg-slate-900 border-stone-300 dark:border-slate-700 text-stone-800 dark:text-slate-200 hover:border-amber-600"}`}>
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PART 3: Tone Lab */}
       <section className="rounded-3xl border-2 border-stone-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-sm">
         <div className="flex items-center gap-3 border-b border-stone-200 dark:border-slate-800 pb-4">
           <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"><Flame className="h-6 w-6" /></div>
           <div>
-            <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">2. ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
+            <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">3. ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
             <p className="text-xs text-stone-500 dark:text-slate-400">ฟังระดับเสียงวรรณยุกต์ 4 เสียง + เช็คความเข้าใจ — ปุ่มฟังเสียงส่งตัวอักษรจีนจริงๆ เพื่อให้เสียงต่างกันชัดเจน</p>
           </div>
         </div>
@@ -201,12 +319,12 @@ export function LearningView() {
         </div>
       </section>
 
-      {/* PART 3: Vocabulary Deck */}
+      {/* PART 4: Vocabulary Deck */}
       <section className="rounded-3xl border-2 border-stone-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-sm">
         <div className="flex items-center gap-3 border-b border-stone-200 dark:border-slate-800 pb-4">
           <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"><BookOpen className="h-6 w-6" /></div>
           <div>
-            <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">3. คลังคำศัพท์ 20 คำ (Tian Zi Ge Cards)</h3>
+            <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">4. คลังคำศัพท์ 20 คำ (Tian Zi Ge Cards)</h3>
             <p className="text-xs text-stone-500 dark:text-slate-400">คำศัพท์ 20 คำในกรอบตารางคัดลายมือจีน (田字格) + ควิซย่อย</p>
           </div>
         </div>
@@ -262,7 +380,7 @@ export function LearningView() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────
-          PART 4: 6 DIALOGUE SCENARIOS — CLASSROOM STORY STYLE (REBUILT)
+          PART 5: 6 DIALOGUE SCENARIOS — CLASSROOM STORY STYLE (REBUILT)
           ───────────────────────────────────────────────────────────────── */}
       <section className="rounded-3xl border-2 border-red-200 dark:border-red-900/50 bg-gradient-to-br from-amber-50 via-white to-red-50 dark:from-slate-900 dark:via-slate-900 dark:to-red-950/30 p-6 sm:p-8 space-y-6 shadow-md">
         {/* Section header */}
@@ -272,7 +390,7 @@ export function LearningView() {
           </div>
           <div>
             <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">
-              4. ห้องสนทนาโต้ตอบ 6 สถานการณ์ (WeChat Style Modern Chat)
+              5. ห้องสนทนาโต้ตอบ 6 สถานการณ์ (WeChat Style Modern Chat)
             </h3>
             <p className="text-xs text-stone-500 dark:text-slate-400">
               เลือกสถานการณ์ → แชทอินเตอร์แอคทีฟสไตล์ WeChat → ตอบควิซสนทนาเพื่อคุยต่อ (ต้องตอบถูกถึงไปต่อ)
