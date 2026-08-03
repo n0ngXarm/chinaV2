@@ -806,14 +806,513 @@
    page in the Central surface keeps its original full-page layout.
    ============================================================ */
 
-.game-suite-wrapper.game-suite-embed {
-  min-height: 0;
-  padding: 0;
-  background: none;
+.game-suite-embed {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+  color: #1f2937;
 }
 
 .game-suite-embed .lesson-section-group {
   margin-bottom: 1.5rem;
+}
+
+.game-suite-embed .section-header-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.game-suite-embed .section-badge-tag {
+  font-weight: 800;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.game-suite-embed .section-title {
+  color: #111827;
+}
+
+/* Arcade banner (light) */
+.game-suite-embed .arcade-banner {
+  background: linear-gradient(135deg, #fff8ec 0%, #fff0f6 48%, #eefaff 100%);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(236, 72, 153, 0.1);
+}
+
+.game-suite-embed .arcade-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+
+.game-suite-embed .arcade-kicker {
+  color: #d97706;
+}
+
+.game-suite-embed .arcade-lesson-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  color: #ffffff;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  box-shadow: 0 3px 10px rgba(236, 72, 153, 0.3);
+}
+
+.game-suite-embed .arcade-title {
+  color: #111827;
+}
+
+.game-suite-embed .arcade-subtitle {
+  color: #b45309;
+}
+
+.game-suite-embed .arcade-desc {
+  color: #475569;
+}
+
+/* Hub game cards (light) */
+.game-suite-embed .game-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.game-suite-embed .game-card:hover {
+  transform: translateY(-5px);
+  background: #ffffff;
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.13);
+}
+
+.game-suite-embed .game-card-title {
+  color: #111827;
+}
+
+.game-suite-embed .game-card-desc {
+  color: #475569;
+}
+
+.game-suite-embed .game-card-footer {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+.game-suite-embed .highscore-badge {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.game-suite-embed .btn-play-sm {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.game-suite-embed .game-card:hover .btn-play-sm {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+}
+
+/* Playing screen (light) */
+.game-suite-embed .game-card-container {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+}
+
+.game-suite-embed .game-title {
+  color: #111827;
+}
+
+.game-suite-embed .game-pill {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.game-suite-embed .game-pill strong {
+  color: #111827;
+}
+
+.game-suite-embed .combo-pill {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #b45309;
+}
+
+.game-suite-embed .combo-pill strong {
+  color: #b45309;
+}
+
+.game-suite-embed .game-desc {
+  color: #475569;
+}
+
+/* Memory match (light) */
+.game-suite-embed .memory-card-front {
+  background: linear-gradient(145deg, #f8fafc, #eef2f7);
+  border: 1px solid #dbe2ea;
+  color: #94a3b8;
+}
+
+.game-suite-embed .memory-card-back {
+  background: #ffffff;
+  border: 2px solid rgba(236, 72, 153, 0.55);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.game-suite-embed .memory-card.matched .memory-card-back {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.game-suite-embed .card-main-text {
+  color: #111827;
+}
+
+.game-suite-embed .card-sub-text {
+  color: #64748b;
+}
+
+/* Sentence builder (light) */
+.game-suite-embed .sentence-prompt-card {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.game-suite-embed .prompt-meaning {
+  color: #1e293b;
+}
+
+.game-suite-embed .prompt-pinyin {
+  color: #2563eb;
+}
+
+.game-suite-embed .sentence-drop-zone {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.game-suite-embed .sentence-drop-zone.correct {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.game-suite-embed .sentence-drop-zone.incorrect {
+  background: #fef2f2;
+  border-color: #ef4444;
+}
+
+.game-suite-embed .drop-placeholder {
+  color: #94a3b8;
+}
+
+.game-suite-embed .active-chip {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+.game-suite-embed .pool-chip {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.game-suite-embed .pool-chip:hover {
+  background: #f1f5f9;
+  transform: translateY(-2px);
+}
+
+.game-suite-embed .pool-label {
+  color: #475569;
+}
+
+/* Quiz / fill in the blank (light) */
+.game-suite-embed .quiz-question-box {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.game-suite-embed .question-sentence {
+  color: #111827;
+}
+
+.game-suite-embed .question-pinyin {
+  color: #0369a1;
+}
+
+.game-suite-embed .question-meaning {
+  color: #475569;
+}
+
+.game-suite-embed .quiz-option-btn {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.game-suite-embed .quiz-option-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #9ca3af;
+}
+
+.game-suite-embed .quiz-option-btn.correct {
+  background: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #059669 !important;
+}
+
+.game-suite-embed .quiz-option-btn.wrong {
+  background: #fef2f2 !important;
+  border-color: #ef4444 !important;
+  color: #dc2626 !important;
+}
+
+.game-suite-embed .opt-note {
+  color: #64748b;
+}
+
+/* Speed challenge (light) */
+.game-suite-embed .timer-bar-container {
+  background: #e2e8f0;
+}
+
+.game-suite-embed .speed-target-box {
+  background: linear-gradient(135deg, #fffbeb, #fff7ed);
+  border-color: #fcd34d;
+}
+
+.game-suite-embed .speed-hanzi {
+  color: #b45309;
+}
+
+.game-suite-embed .speed-pinyin {
+  color: #92400e;
+}
+
+.game-suite-embed .speed-question {
+  color: #111827;
+}
+
+.game-suite-embed .speed-option-btn {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.game-suite-embed .speed-option-btn:hover:not(:disabled) {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.game-suite-embed .speed-option-btn.correct {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+
+.game-suite-embed .speed-option-btn.wrong {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* Memory sequence (light) */
+.game-suite-embed .sequence-guide {
+  color: #475569;
+}
+
+.game-suite-embed .sequence-card {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+.game-suite-embed .word-order-badge {
+  color: #7c3aed;
+}
+
+.game-suite-embed .word-hanzi {
+  color: #111827;
+}
+
+.game-suite-embed .word-pinyin {
+  color: #6d28d9;
+}
+
+.game-suite-embed .word-meaning {
+  color: #475569;
+}
+
+.game-suite-embed .sequence-slot {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.game-suite-embed .slot-num {
+  color: #94a3b8;
+}
+
+.game-suite-embed .slot-filled-card {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+
+.game-suite-embed .slot-empty-text {
+  color: #94a3b8;
+}
+
+.game-suite-embed .score-summary-circle {
+  background: #f5f3ff;
+}
+
+.game-suite-embed .score-num {
+  color: #111827;
+}
+
+.game-suite-embed .score-label {
+  color: #6d28d9;
+}
+
+.game-suite-embed .result-row.correct {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.game-suite-embed .result-row.wrong {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* Who Am I (light) */
+.game-suite-embed .whoami-mystery-box {
+  background: linear-gradient(135deg, #ecfeff, #f0f9ff);
+  border-color: #a5f3fc;
+}
+
+.game-suite-embed .mystery-title {
+  color: #111827;
+}
+
+.game-suite-embed .hint-card {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.game-suite-embed .hint-tag {
+  background: #cffafe;
+  color: #0e7490;
+}
+
+.game-suite-embed .hint-text {
+  color: #1e293b;
+}
+
+.game-suite-embed .unlock-hint-btn {
+  background: #ffffff;
+  border-color: #67e8f9;
+  color: #0891b2;
+}
+
+.game-suite-embed .unlock-hint-btn:hover {
+  background: #cffafe;
+}
+
+.game-suite-embed .whoami-option-btn {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.game-suite-embed .whoami-option-btn:hover:not(:disabled) {
+  background: #cffafe;
+  border-color: #06b6d4;
+}
+
+.game-suite-embed .whoami-option-btn.correct {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+
+.game-suite-embed .whoami-option-btn.wrong {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* Buttons + actions (light) */
+.game-suite-embed .game-actions {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+.game-suite-embed .btn-secondary {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+.game-suite-embed .btn-secondary:hover {
+  background: #e2e8f0;
+  color: #111827;
+}
+
+/* Feedback (light, darker text for readability) */
+.game-suite-embed .feedback-banner.success {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #6ee7b7;
+}
+
+.game-suite-embed .feedback-banner.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.game-suite-embed .quiz-explanation .text-green-400 {
+  color: #059669;
+}
+
+.game-suite-embed .quiz-explanation .text-red-400 {
+  color: #dc2626;
+}
+
+.game-suite-embed .quiz-explanation .text-amber-400 {
+  color: #d97706;
+}
+
+.game-suite-embed .quiz-explanation .text-cyan-400 {
+  color: #0e7490;
+}
+
+/* Completion modal (light) */
+.game-suite-embed .completed-modal-card {
+  background: #ffffff !important;
+}
+
+.game-suite-embed .modal-score-box {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.game-suite-embed .modal-score-box .text-4xl {
+  color: #111827;
+}
+
+.game-suite-embed .modal-score-box .text-muted {
+  color: #475569;
 }
 
 /* Group surfaces load group-portal.css, not global.css, so the

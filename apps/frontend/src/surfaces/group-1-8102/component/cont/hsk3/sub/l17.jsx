@@ -181,21 +181,8 @@ export function SubjectL17({ onBack }) {
         </div>
       </header>
       {/* Lesson Games Section */}
-      <section className="rounded-3xl border border-cyan-500/30 bg-[var(--card)] p-4 sm:p-6 shadow-[var(--soft-shadow)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-1 pb-4">
-          <div>
-            <h2 className="text-xl font-black text-[var(--fg)] flex items-center gap-2">
-              <span className="text-2xl">🎮</span>
-              เกมฝึกทักษะประจำบท (Lesson Games)
-            </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
-              เกมตอบไวสปีด จำลำดับคำศัพท์ และทายคำจากคำใบ้ จากเนื้อหา Lesson 17
-            </p>
-          </div>
-        </div>
-        <div className="pt-4">
-          <LessonGameSuite embedded defaultLesson="lesson-17" />
-        </div>
+      <section className="rounded-3xl">
+        <LessonGameSuite embedded defaultLesson="lesson-17" />
       </section>
 
 

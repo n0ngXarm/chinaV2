@@ -67,7 +67,7 @@ export function LessonGameSuite({ onBack, defaultLesson = "all", embedded = fals
   const activeGameObj = allGames.find((g) => g.id === activeGameId);
 
   return (
-    <div className={`${embedded ? "game-suite-embed" : "game-suite-wrapper"} min-h-screen px-4 pb-20 pt-24 md:px-8`}>
+    <div className={embedded ? "game-suite-embed" : "game-suite-wrapper min-h-screen px-4 pb-20 pt-24 md:px-8"}>
       <div className="mx-auto max-w-6xl">
         {/* Navigation Topbar */}
         {!embedded && (
@@ -159,12 +159,33 @@ export function LessonGameSuite({ onBack, defaultLesson = "all", embedded = fals
           <div className="arcade-hub-container animate-fade-up">
             <div className="arcade-banner">
               <div className="arcade-banner-content">
-                <span className="arcade-kicker">HUAYUN CHINESE ARCADE 🏮</span>
-                <h1 className="arcade-title font-serif text-3xl font-black md:text-5xl">
-                  ชุดเกมการเรียนรู้ Lesson 15 & 17
+                <div className="arcade-kicker-row">
+                  <span className="arcade-kicker">HUAYUN CHINESE ARCADE 🏮</span>
+                  {selectedLessonTab !== "all" && (
+                    <span className="arcade-lesson-badge">
+                      บทเรียน {selectedLessonTab === "lesson-15" ? "Lesson 15" : "Lesson 17"}
+                    </span>
+                  )}
+                </div>
+                <h1 className="arcade-title font-serif text-2xl font-black sm:text-3xl md:text-4xl">
+                  {selectedLessonTab === "lesson-15"
+                    ? "ชุดเกมการเรียนรู้ Lesson 15"
+                    : selectedLessonTab === "lesson-17"
+                    ? "ชุดเกมการเรียนรู้ Lesson 17"
+                    : "ชุดเกมการเรียนรู้ Lesson 15 & 17"}
                 </h1>
+                {selectedLessonTab === "lesson-15" && (
+                  <p className="arcade-subtitle mt-1 text-sm font-semibold">{LESSON_15_GAMES.subtitleZh} · {LESSON_15_GAMES.titleTh}</p>
+                )}
+                {selectedLessonTab === "lesson-17" && (
+                  <p className="arcade-subtitle mt-1 text-sm font-semibold">{LESSON_17_GAMES.subtitleZh} · {LESSON_17_GAMES.titleTh}</p>
+                )}
                 <p className="arcade-desc max-w-2xl mt-2 text-sm leading-relaxed text-muted">
-                  มินิเกมฝึกทักษะภาษาจีนครบทุกมิติ: จับคู่คำศัพท์, เรียงประโยค, เติมคำในบริบท, ตอบไวสปีด, จำลำดับคำศัพท์ และทายคำจากคำใบ้!
+                  {selectedLessonTab === "lesson-15"
+                    ? "มินิเกมฝึกทักษะภาษาจีนประจำบท: จับคู่คำศัพท์, เรียงประโยค และเติมคำในบริบท!"
+                    : selectedLessonTab === "lesson-17"
+                    ? "มินิเกมฝึกทักษะภาษาจีนประจำบท: ตอบไวสปีด, จำลำดับคำศัพท์ และทายคำจากคำใบ้!"
+                    : "มินิเกมฝึกทักษะภาษาจีนครบทุกมิติ: จับคู่คำศัพท์, เรียงประโยค, เติมคำในบริบท, ตอบไวสปีด, จำลำดับคำศัพท์ และทายคำจากคำใบ้!"}
                 </p>
               </div>
             </div>
