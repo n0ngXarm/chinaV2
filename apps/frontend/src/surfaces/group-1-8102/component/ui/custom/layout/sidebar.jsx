@@ -74,8 +74,10 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] flex flex-col border-r border-[var(--border)] bg-[var(--card)] backdrop-blur-2xl transition-transform duration-300 h-dvh min-[1300px]:static min-[1300px]:z-auto min-[1300px]:w-64 min-[1300px]:max-w-none min-[1300px]:transform-none min-[1300px]:h-auto ${
-          isOpen ? "translate-x-0" : "-translate-x-full min-[1300px]:translate-x-0"
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] flex flex-col border-r border-[var(--border)] bg-[var(--card)] backdrop-blur-2xl transition-all duration-300 h-dvh min-[1300px]:static min-[1300px]:z-auto min-[1300px]:w-64 min-[1300px]:max-w-none min-[1300px]:transform-none min-[1300px]:h-auto ${
+          isOpen
+            ? "translate-x-0 min-[1300px]:block shrink-0"
+            : "-translate-x-full min-[1300px]:hidden"
         }`}
       >
         {/* Mobile Header with Close Button (Fixed Top) */}

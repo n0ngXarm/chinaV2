@@ -64,9 +64,9 @@ export function Nav({
           <button
             type="button"
             onClick={onToggleSidebar}
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--control-hover)] active:scale-95 min-[1300px]:hidden transition-all"
-            aria-label="เปิดเมนูกลุ่มและผู้พัฒนา"
-            title="ผู้ร่วมพัฒนา & ข้อมูลกลุ่ม"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--control-bg)] text-[var(--fg)] hover:border-[var(--gold)] hover:bg-[var(--card)] active:scale-95 transition-all shadow-sm"
+            aria-label="ย่อ/ขยายแถบข้าง (Sidebar Toggle)"
+            title="ย่อ/ขยายแถบข้าง (Sidebar)"
           >
             <Menu className="h-5 w-5" />
           </button>

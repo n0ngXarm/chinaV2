@@ -65,7 +65,7 @@ export function Group1App() {
   const [activeTab, setActiveTab] = useState(getTabFromUrl); // overview | hsk1 | hsk2 | hsk3 | battle
   const [language, setLanguage] = useState("th");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   const [groupData, setGroupData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
