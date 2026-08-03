@@ -13,24 +13,23 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
   const getSubjectFromUrl = () => {
     try {
       const cleanPath = window.location.pathname.replace(/\/$/, "");
-      const match = cleanPath.match(/(?:\/hsk1|\/home\/hsk1|\/group1\/hsk1)?\/(?:l|lesson-?)(\d+)/i);
+      const match = cleanPath.match(/\/hsk1\/(?:l|lesson-?)(\d+)/i);
       if (match) return Number(match[1]);
     } catch (_) {}
     return null;
   };
 
   const [expandedDialogue, setExpandedDialogue] = useState(null);
-  const [activeSubjectId, setActiveSubjectId] = useState(() => {
-    const urlSub = getSubjectFromUrl();
-    return urlSub !== null ? urlSub : 1;
-  });
+  const [activeSubjectId, setActiveSubjectId] = useState(getSubjectFromUrl);
 
   const handleSelectSubject = (id) => {
     setActiveSubjectId(id);
     try {
       const targetPath = id ? `/hsk1/l${String(id).padStart(2, "0")}/` : "/hsk1/";
-      if (!window.location.pathname.includes(`/hsk1/l${String(id).padStart(2, "0")}`)) {
-        window.history.pushState({}, "", targetPath);
+      const url = new URL(window.location.href);
+      if (url.pathname !== targetPath) {
+        url.pathname = targetPath;
+        window.history.pushState({}, "", url.pathname + url.search + url.hash);
       }
     } catch (_) {}
   };
@@ -38,16 +37,18 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
   const handleBackFromSubject = () => {
     setActiveSubjectId(null);
     try {
-      if (window.location.pathname !== "/hsk1/") {
-        window.history.pushState({}, "", "/hsk1/");
+      const targetPath = "/hsk1/";
+      const url = new URL(window.location.href);
+      if (url.pathname !== targetPath) {
+        url.pathname = targetPath;
+        window.history.pushState({}, "", url.pathname + url.search + url.hash);
       }
     } catch (_) {}
   };
 
   React.useEffect(() => {
     const syncSubjectFromUrl = () => {
-      const urlSub = getSubjectFromUrl();
-      if (urlSub !== null) setActiveSubjectId(urlSub);
+      setActiveSubjectId(getSubjectFromUrl());
     };
     window.addEventListener("popstate", syncSubjectFromUrl);
     return () => window.removeEventListener("popstate", syncSubjectFromUrl);

@@ -30,7 +30,39 @@ import { recordRecentLesson } from "../../shared/features/group-portal/component
 
 export function Group1App() {
   const { theme, toggleTheme, setTheme } = useTheme();
-  const [activeTab, setActiveTab] = useState("overview"); // overview | hsk1 | hsk2 | hsk3 | battle
+  const getTabFromUrl = () => {
+    try {
+      const cleanPath = window.location.pathname.toLowerCase();
+      if (cleanPath.includes("/hsk1") || cleanPath.includes("/lesson-1")) return "hsk1";
+      if (cleanPath.includes("/hsk2") || cleanPath.includes("/lesson-2")) return "hsk2";
+      if (cleanPath.includes("/hsk3") || cleanPath.includes("/lesson-3")) return "hsk3";
+      if (cleanPath.includes("/battle")) return "battle";
+
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab");
+      if (tabParam === "hsk1" || tabParam === "hsk2" || tabParam === "hsk3" || tabParam === "battle") {
+        return tabParam;
+      }
+    } catch (_) {}
+    return "overview";
+  };
+
+  const getPathFromTab = (tab) => {
+    switch (tab) {
+      case "hsk1":
+        return "/hsk1/";
+      case "hsk2":
+        return "/hsk2/";
+      case "hsk3":
+        return "/hsk3/";
+      case "battle":
+        return "/battle/";
+      default:
+        return "/home/";
+    }
+  };
+
+  const [activeTab, setActiveTab] = useState(getTabFromUrl); // overview | hsk1 | hsk2 | hsk3 | battle
   const [language, setLanguage] = useState("th");
   const [searchQuery, setSearchQuery] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -39,6 +71,15 @@ export function Group1App() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedLesson, setSelectedLesson] = useState(null);
+
+  // Sync theme & URL tab changes on popstate
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveTab(getTabFromUrl());
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   // Sync theme with URL query parameter ?theme=dark / ?theme=light on mount and state change
   useEffect(() => {
