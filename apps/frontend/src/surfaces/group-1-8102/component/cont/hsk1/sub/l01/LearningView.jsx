@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useL01 } from "./L01Context.jsx";
-import { BookOpen, ArrowLeft, Volume2, Sparkles, CheckCircle2, Flame, MessageSquare } from "../../../../ui/icon/index.jsx";
-import { MAIN_20_VOCAB, DIALOGUE_SCENARIOS, INITIALS_DATA, FINALS_DATA } from "../data/l01Data.js";
+import { BookOpen, ArrowLeft, Volume2, Sparkles, Flame, MessageSquare, CheckCircle2 } from "../../../../ui/icon/index.jsx";
+import { ESSENTIAL_20_PHRASES, MAIN_20_VOCAB, DIALOGUE_SCENARIOS } from "../data/l01Data.js";
 
 function Sliders({ className = "h-4 w-4" }) {
   return (
@@ -21,12 +21,19 @@ export function LearningView() {
 
   const [audioSpeed, setAudioSpeed] = useState(0.85);
 
-  // Chat Window State
-  const [activeScenarioId, setActiveScenarioId] = useState(1);
-  const activeScenario = DIALOGUE_SCENARIOS.find(s => s.id === activeScenarioId) || DIALOGUE_SCENARIOS[0];
+  // Daily Phrases Category
+  const [phraseCategory, setPhraseCategory] = useState("all");
+  const [dailyQuizAns, setDailyQuizAns] = useState(null);
 
-  // Auto-play state for chat window
+  // Vocab 20 Quiz Answers (4 questions)
+  const [vQuizAns, setVQuizAns] = useState({});
+
+  // Chat Modal State (Group 3 Style Popup Modal)
+  const [selectedChatScenario, setSelectedChatScenario] = useState(null);
+  const [chatQuizAns, setChatQuizAns] = useState({});
   const [autoChatPlaying, setAutoChatPlaying] = useState(false);
+
+  const filteredPhrases = ESSENTIAL_20_PHRASES.filter(p => phraseCategory === "all" || p.category === phraseCategory);
 
   const handlePlayFullChat = (lines) => {
     setAutoChatPlaying(true);
@@ -39,14 +46,14 @@ export function LearningView() {
       const line = lines[index];
       speak(line.zh, null, () => {
         index++;
-        setTimeout(playNext, 800);
+        setTimeout(playNext, 850);
       });
     };
     playNext();
   };
 
   return (
-    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-100">
+    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-100 relative">
       {/* Top Header Navigation */}
       <div className="flex items-center justify-between gap-4 flex-wrap border-b border-red-500/30 pb-4">
         <button
@@ -71,15 +78,75 @@ export function LearningView() {
           Section 1
         </span>
         <h1 className="text-3xl font-black text-white">📖 บทเรียน & ควิซย่อย (Interactive Lesson)</h1>
-        <p className="text-xs text-slate-400">เรียนรู้พินอิน วรรณยุกต์ คำศัพท์ และฝึกบทสนทนาโต้ตอบ 6 สถานการณ์</p>
+        <p className="text-xs text-slate-400">เรียนรู้ประโยคติดปาก, พินอิน, วรรณยุกต์, คลังศัพท์ 20 คำ และ 6 บทสนทนาป็อปอัป</p>
       </div>
 
-      {/* 1. Tone Lab */}
+      {/* PART 1: 20 Everyday Phrases (ประโยคสนทนาติดปากประจำวัน) */}
+      <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
+        <div className="flex items-center justify-between flex-wrap gap-3 border-b border-slate-800 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><BookOpen className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">1. 20 ประโยคสนทนาติดปากประจำวัน (Daily Phrases)</h3>
+              <p className="text-xs text-slate-400">ฝึกฟังและออกเสียง 20 ประโยคจีนที่ใช้บ่อยในชีวิตประจำวัน</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+            {[{id:"all",l:"🌟 ทั้งหมด"},{id:"greeting",l:"👋 ทักทาย"},{id:"courtesy",l:"🙏 มารยาท"},{id:"intro",l:"🙋‍♂️ แนะนำตัว"},{id:"daily",l:"⚡️ ติดปาก"}].map(c => (
+              <button key={c.id} type="button" onClick={() => setPhraseCategory(c.id)} className={`px-2.5 py-1 rounded-lg font-bold transition-all ${phraseCategory === c.id ? "bg-red-600 text-white shadow-md" : "text-slate-400 hover:text-white"}`}>{c.l}</button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+          {filteredPhrases.map((p) => (
+            <div key={p.id} className="rounded-2xl p-4 border border-slate-800 bg-slate-950/80 hover:border-red-500/40 transition-all flex flex-col justify-between space-y-2">
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">#{p.id}</span>
+                  <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors border border-red-500/30 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
+                </div>
+                <div className="text-2xl font-black text-red-400 pt-1">{p.zh}</div>
+                {showPinyin && <div className="text-xs font-bold text-amber-300">{p.pinyin}</div>}
+                {showThai && <div className="text-xs text-slate-200">{p.th}</div>}
+              </div>
+              <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">💡 {p.note}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Quiz 20 Phrases */}
+        <div className="bg-red-950/30 border border-red-500/40 p-4 sm:p-5 rounded-2xl space-y-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-red-400" />
+            <span className="text-xs font-black text-red-300 uppercase">ควิซย่อย: ประโยคติดปากประจำวัน</span>
+          </div>
+          <p className="text-sm font-bold text-white">คำว่า "不客气 (bú kèqi)" แปลว่าอะไรในภาษาไทย?</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {["ขอโทษครับ", "ขอบคุณครับ", "ยินดีครับ / ไม่ต้องเกรงใจ", "ลาก่อนครับ"].map((opt, idx) => {
+              const isCorrect = idx === 2;
+              const isSelected = dailyQuizAns === idx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => { setDailyQuizAns(idx); isCorrect ? playSuccessSound() : playErrorSound(); }}
+                  className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-red-500/40"}`}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* PART 2: Tone Lab */}
       <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
         <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
           <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Flame className="h-6 w-6" /></div>
           <div>
-            <h3 className="text-lg font-black text-white">1. ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
+            <h3 className="text-lg font-black text-white">2. ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
             <p className="text-xs text-slate-400">ฟังระดับเสียงวรรณยุกต์ 4 เสียง + เช็คความเข้าใจ</p>
           </div>
         </div>
@@ -137,13 +204,13 @@ export function LearningView() {
         </div>
       </section>
 
-      {/* 2. Vocabulary Deck */}
+      {/* PART 3: Vocabulary Deck (20 คำ + ควิซย่อย 4 ข้อ) */}
       <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
         <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
           <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><BookOpen className="h-6 w-6" /></div>
           <div>
-            <h3 className="text-lg font-black text-white">2. คลังคำศัพท์ 20 คำ (Vocabulary Deck)</h3>
-            <p className="text-xs text-slate-400">คำศัพท์พื้นฐาน 20 คำ พร้อมรูปภาพและควิซย่อย</p>
+            <h3 className="text-lg font-black text-white">3. คลังคำศัพท์ 20 คำ (Vocabulary Deck)</h3>
+            <p className="text-xs text-slate-400">คำศัพท์ HSK1 บทที่ 1 ครบ 20 คำ + แบบทดสอบย่อย 4 ข้อ</p>
           </div>
         </div>
 
@@ -163,153 +230,164 @@ export function LearningView() {
           ))}
         </div>
 
-        {/* Micro-Quiz 2 */}
-        <div className="bg-emerald-950/30 border border-emerald-500/40 p-4 sm:p-5 rounded-2xl space-y-3">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-emerald-400" />
-            <span className="text-xs font-black text-emerald-300 uppercase">Micro-Quiz 2: Interleaved Vocab Check</span>
-          </div>
-          <p className="text-sm font-bold text-white">คำศัพท์ "学生 (xuéshēng)" แปลว่าอะไร?</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {["คุณครู", "นักเรียน", "เพื่อน", "แก้วน้ำ"].map((opt, idx) => {
-              const isCorrect = idx === 1;
-              const isSelected = quiz2Ans[1] === idx;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => { setQuiz2Ans(p => ({...p, 1: idx})); isCorrect ? playSuccessSound() : playErrorSound(); }}
-                  className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-emerald-500/40"}`}
-                >
-                  {opt}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Culture & Grammar */}
-      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-          <div className="p-3 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"><BookOpen className="h-6 w-6" /></div>
-          <div>
-            <h3 className="text-lg font-black text-white">3. เกร็ดไวยากรณ์ & วัฒนธรรม (Culture & Grammar)</h3>
-            <p className="text-xs text-slate-400">การใช้นัยมารยาท 你好 vs 您好 และคำขอบคุณ</p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
-            <div className="text-amber-400 font-black text-base">1. 你好 (nǐ hǎo)</div>
-            <p className="text-xs text-slate-300">ใช้ทักทายคนทั่วไป เพื่อน หรือคนรุ่นเดียวกัน</p>
-          </div>
-          <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
-            <div className="text-cyan-400 font-black text-base">2. 您好 (nín hǎo)</div>
-            <p className="text-xs text-slate-300">ใช้ทักทายผู้ใหญ่ ครูบาอาจารย์ หรือแสดงความเคารพอย่างสูง</p>
-          </div>
-          <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
-            <div className="text-emerald-400 font-black text-base">3. 谢谢 / 不客气</div>
-            <p className="text-xs text-slate-300">เมื่อมีคนกล่าว 谢谢 (ขอบคุณ) ควรตอบด้วย 不客气 (ยินดี/ไม่ต้องเกรงใจ)</p>
-          </div>
-        </div>
-
-        {/* Micro-Quiz 3 */}
-        <div className="bg-cyan-950/30 border border-cyan-500/40 p-4 sm:p-5 rounded-2xl space-y-3">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-cyan-400" />
-            <span className="text-xs font-black text-cyan-300 uppercase">Micro-Quiz 3: Quick Context Check</span>
-          </div>
-          <p className="text-sm font-bold text-white">หากต้องการทักทาย "คุณครู" ควรใช้คำใดเพื่อความสุภาพถูกต้องที่สุด?</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {["你好！ (Nǐ hǎo!)", "您好！ (Nín hǎo!)", "再见！ (Zàijiàn!)"].map((opt, idx) => {
-              const isCorrect = idx === 1;
-              const isSelected = quiz3Ans === idx;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => { setQuiz3Ans(idx); isCorrect ? playSuccessSound() : playErrorSound(); }}
-                  className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-cyan-500/40"}`}
-                >
-                  {opt}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Full Extended AI Chat Window (6 Multi-turn Scenarios - Group 3 Chat Style) */}
-      <section className="rounded-3xl border border-red-500/40 bg-slate-900/90 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
-          <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20">
-              <MessageSquare className="h-6 w-6" />
-            </div>
-            <div>
-              <h3 className="text-lg font-black text-white">4. ห้องสนทนาโต้ตอบ 6 สถานการณ์ (Extended AI Chat Window)</h3>
-              <p className="text-xs text-slate-400">ฟีลลิ่งห้องแชทบทสนทนาจริง 8 Turns โต้ตอบต่อเนื่องระหว่าง AI เสี่ยวอวี่ กับ ผู้เรียน</p>
-            </div>
+        {/* 4 Vocab Micro-Quizzes */}
+        <div className="bg-emerald-950/30 border border-emerald-500/40 p-4 sm:p-6 rounded-2xl space-y-4">
+          <div className="flex items-center gap-2 border-b border-emerald-500/20 pb-2">
+            <Sparkles className="h-5 w-5 text-emerald-400" />
+            <span className="text-sm font-black text-emerald-300 uppercase">ควิซย่อยวัดความแม่นยำคำศัพท์ 4 ข้อ</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => handlePlayFullChat(activeScenario.lines)}
-            disabled={autoChatPlaying}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white font-black text-xs shadow-md hover:brightness-110 flex items-center gap-2 disabled:opacity-50"
-          >
-            <Volume2 className="h-4 w-4" /> {autoChatPlaying ? "กำลังอ่านแชทอัตโนมัติ..." : "▶️ เล่นบทสนทนาอัตโนมัติ"}
-          </button>
-        </div>
-
-        {/* 6 Scenario Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
-          {DIALOGUE_SCENARIOS.map(s => {
-            const isActive = activeScenarioId === s.id;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => { stopSpeech(); setActiveScenarioId(s.id); }}
-                className={`py-2.5 px-3 rounded-2xl font-bold text-xs border text-center transition-all ${isActive ? "bg-red-600 text-white border-red-400 shadow-md ring-2 ring-red-500/40" : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-red-500/30"}`}
-              >
-                <div className="truncate font-black">{s.title}</div>
-                <div className="text-[9px] opacity-80 mt-0.5 truncate">{s.desc}</div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Chat Thread Container (Left/Right Bubbles) */}
-        <div className="rounded-2xl bg-slate-950 p-4 sm:p-6 border border-slate-800 space-y-4 max-h-[500px] overflow-y-auto">
-          <div className="text-center text-xs font-bold text-amber-400 border-b border-slate-900 pb-2">
-            💬 {activeScenario.title} — ({activeScenario.desc})
-          </div>
-
-          {activeScenario.lines.map((line, idx) => {
-            const isAI = line.speaker === "A";
-            return (
-              <div key={idx} className={`flex items-start gap-3 ${isAI ? "justify-start" : "justify-end flex-row-reverse"}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs shrink-0 ${isAI ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-red-500/20 text-red-300 border border-red-500/40"}`}>
-                  {isAI ? "🤖" : "👤"}
-                </div>
-                <div className={`max-w-[80%] rounded-2xl p-3.5 border space-y-1 ${isAI ? "bg-slate-900 border-slate-800 rounded-tl-none" : "bg-red-950/40 border-red-500/30 rounded-tr-none text-right"}`}>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-black text-white">{line.zh}</span>
-                    <button type="button" onClick={() => speak(line.zh)} className="p-1 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors">
-                      <Volume2 className="h-3.5 w-3.5" />
+          {[
+            { id: 1, q: "1. คำว่า '茶 (chá)' แปลว่าอะไร?", opts: ["กาแฟ", "ชา", "น้ำเปล่า", "นมสด"], ans: 1 },
+            { id: 2, q: "2. คำว่า '学生 (xuéshēng)' แปลว่าอะไร?", opts: ["คุณครู", "นักเรียน", "ผู้ปกครอง", "เพื่อน"], ans: 1 },
+            { id: 3, q: "3. คำว่า '杯子 (bēizi)' แปลว่าอะไร?", opts: ["จาน", "แก้วน้ำ", "ชาม", "ช้อน"], ans: 1 },
+            { id: 4, q: "4. คำว่า '电脑 (diànnǎo)' แปลว่าอะไร?", opts: ["โทรศัพท์", "คอมพิวเตอร์", "วิทยุ", "โทรทัศน์"], ans: 1 }
+          ].map((quiz) => (
+            <div key={quiz.id} className="space-y-2 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+              <p className="text-xs sm:text-sm font-bold text-white">{quiz.q}</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {quiz.opts.map((opt, idx) => {
+                  const isCorrect = idx === quiz.ans;
+                  const isSelected = vQuizAns[quiz.id] === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => { setVQuizAns(p => ({...p, [quiz.id]: idx})); isCorrect ? playSuccessSound() : playErrorSound(); }}
+                      className={`py-1.5 px-3 rounded-lg font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-emerald-500/40"}`}
+                    >
+                      {opt}
                     </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PART 4: 6 Dialogue Scenarios ( popup modal สไตล์กลุ่ม 3 + Quiz ระหว่างสนทนา ) */}
+      <section className="rounded-3xl border border-red-500/40 bg-slate-900/90 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-2xl">
+        <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+          <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><MessageSquare className="h-6 w-6" /></div>
+          <div>
+            <h3 className="text-lg font-black text-white">4. ห้องสนทนาโต้ตอบ 6 สถานการณ์ (Dialogue Scenarios Pop-up)</h3>
+            <p className="text-xs text-slate-400">เลือกสถานการณ์เพื่อเปิดหน้าต่างป็อปอัปสนทนาฉบับเต็ม พร้อมคำถามวัดความเข้าใจระหว่างเรียน</p>
+          </div>
+        </div>
+
+        {/* 6 Scenario Cards to open Popup Modal */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {DIALOGUE_SCENARIOS.map((s) => (
+            <div
+              key={s.id}
+              onClick={() => { stopSpeech(); setSelectedChatScenario(s); }}
+              className="group rounded-2xl bg-slate-950 p-5 border border-slate-800 hover:border-red-500/50 hover:scale-[1.02] cursor-pointer transition-all space-y-3 flex flex-col justify-between"
+            >
+              <div className="space-y-1">
+                <div className="text-xs font-black text-amber-400">{s.title}</div>
+                <p className="text-xs text-slate-400 line-clamp-2">{s.desc}</p>
+                <div className="text-[10px] text-red-300 pt-1 font-bold">💬 ความยาว 8 Turns + 1 Quiz ข้อสอบ</div>
+              </div>
+              <button type="button" className="w-full py-2 rounded-xl bg-red-600/20 text-red-300 group-hover:bg-red-600 group-hover:text-white font-bold text-xs flex items-center justify-center gap-2 border border-red-500/30 transition-all">
+                🎭 เปิดห้องแชทป็อปอัป →
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* POPUP MODAL FOR CHAT DIALOGUE (Group 3 Style) */}
+      {selectedChatScenario && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fade-in">
+          <div className="bg-slate-900 border-2 border-red-500/50 rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            {/* Modal Header */}
+            <div className="p-4 sm:p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-white">{selectedChatScenario.title}</h3>
+                <p className="text-xs text-slate-400">{selectedChatScenario.desc}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handlePlayFullChat(selectedChatScenario.lines)}
+                  disabled={autoChatPlaying}
+                  className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs shadow hover:bg-red-500 flex items-center gap-1.5 disabled:opacity-50"
+                >
+                  <Volume2 className="h-4 w-4" /> {autoChatPlaying ? "กำลังอ่าน..." : "▶️ อ่านออโต้"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { stopSpeech(); setSelectedChatScenario(null); }}
+                  className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white font-black text-sm"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Body: Left/Right Chat Bubbles */}
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4 bg-slate-950/60">
+              {selectedChatScenario.lines.map((line, idx) => {
+                const isAI = line.speaker === "A";
+                return (
+                  <div key={idx} className={`flex items-start gap-3 ${isAI ? "justify-start" : "justify-end flex-row-reverse"}`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs shrink-0 ${isAI ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-red-500/20 text-red-300 border border-red-500/40"}`}>
+                      {isAI ? "🤖" : "👤"}
+                    </div>
+                    <div className={`max-w-[80%] rounded-2xl p-3.5 border space-y-1 ${isAI ? "bg-slate-900 border-slate-800 rounded-tl-none" : "bg-red-950/40 border-red-500/30 rounded-tr-none text-right"}`}>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-black text-white">{line.zh}</span>
+                        <button type="button" onClick={() => speak(line.zh)} className="p-1 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors">
+                          <Volume2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      {showPinyin && <div className="text-[11px] font-bold text-amber-300">{line.pinyin}</div>}
+                      {showThai && <div className="text-[10px] text-slate-300">{line.th}</div>}
+                    </div>
                   </div>
-                  {showPinyin && <div className="text-[11px] font-bold text-amber-300">{line.pinyin}</div>}
-                  {showThai && <div className="text-[10px] text-slate-300">{line.th}</div>}
-                  {showEnglish && <div className="text-[10px] text-cyan-300">{line.en}</div>}
+                );
+              })}
+
+              {/* Interactive Quiz Inside Chat Modal */}
+              <div className="mt-6 bg-red-950/50 border border-red-500/50 p-4 rounded-2xl space-y-3">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-red-400" />
+                  <span className="text-xs font-black text-red-300 uppercase">ควิซทดสอบความเข้าใจระหว่างบทสนทนา</span>
+                </div>
+                <p className="text-xs sm:text-sm font-bold text-white">{selectedChatScenario.quizQuestion}</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {selectedChatScenario.quizOptions.map((opt, idx) => {
+                    const isCorrect = idx === selectedChatScenario.quizAnswer;
+                    const isSelected = chatQuizAns[selectedChatScenario.id] === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => { setChatQuizAns(p => ({...p, [selectedChatScenario.id]: idx})); isCorrect ? playSuccessSound() : playErrorSound(); }}
+                        className={`py-2 px-3 rounded-xl font-bold text-xs border text-left transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-red-500/40"}`}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
-            );
-          })}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="p-4 bg-slate-950 border-t border-slate-800 flex justify-end">
+              <button
+                type="button"
+                onClick={() => { stopSpeech(); setSelectedChatScenario(null); }}
+                className="px-5 py-2 rounded-xl bg-red-600 text-white font-bold text-xs hover:bg-red-500 shadow-md"
+              >
+                เสร็จสิ้น / ปิดหน้าต่างแชท
+              </button>
+            </div>
+          </div>
         </div>
-      </section>
+      )}
     </div>
   );
 }
