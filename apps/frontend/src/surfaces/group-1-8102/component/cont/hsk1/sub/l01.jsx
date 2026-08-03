@@ -3,15 +3,19 @@ import { L01Provider, useL01 } from "./l01/L01Context.jsx";
 import { L01HubView } from "./l01/L01HubView.jsx";
 import { LearningView } from "./l01/LearningView.jsx";
 import { PracticeView } from "./l01/PracticeView.jsx";
+import { VirtualChatRoom } from "./chat/VirtualChatRoom.jsx";
 import { Square } from "../../../ui/icon/index.jsx";
 
 function SubRouter({ onBack }) {
-  const { currentView, activeSpeechText, stopSpeech } = useL01();
+  const { currentView, setCurrentView, activeSpeechText, stopSpeech, speak } = useL01();
 
   return (
     <div className="relative">
       {currentView === "hub" && <L01HubView onBack={onBack} />}
       {currentView === "learning" && <LearningView />}
+      {currentView === "chat" && (
+        <VirtualChatRoom speak={speak} onBack={() => setCurrentView("hub")} />
+      )}
       {currentView === "minigame" && (
         <div className="p-8 text-center rounded-3xl border border-amber-500/20 bg-[var(--card)] space-y-4">
           <h3 className="text-lg font-black text-amber-400">🎮 มินิเกมทดสอบคำศัพท์ HSK 1</h3>
