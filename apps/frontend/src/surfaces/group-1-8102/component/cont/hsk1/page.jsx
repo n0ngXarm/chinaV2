@@ -8,6 +8,8 @@ import {
   CheckCircle2,
 } from "../../ui/icon/index.jsx";
 import { SubjectL01 } from "./sub/l01.jsx";
+import { SubjectL02 } from "./sub/l02.jsx";
+import { SubjectL03 } from "./sub/l03.jsx";
 
 export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
   const getSubjectFromUrl = () => {
@@ -155,6 +157,8 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
   });
 
   if (activeSubjectId === 1) return <SubjectL01 onBack={handleBackFromSubject} />;
+  if (activeSubjectId === 2) return <SubjectL02 onBack={handleBackFromSubject} />;
+  if (activeSubjectId === 3) return <SubjectL03 onBack={handleBackFromSubject} />;
 
   return (
     <div className="space-y-6 animate-fade-in">
