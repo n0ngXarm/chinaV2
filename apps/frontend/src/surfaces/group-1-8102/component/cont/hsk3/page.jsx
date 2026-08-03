@@ -7,6 +7,9 @@ import {
   Sparkles,
   CheckCircle2,
 } from "../../ui/icon/index.jsx";
+import { SubjectL15 } from "./sub/l15.jsx";
+import { SubjectL17 } from "./sub/l17.jsx";
+
 export function Hsk3Page({ lessons, searchQuery, onSelectLesson, language }) {
   const getSubjectFromUrl = () => {
     try {
@@ -97,7 +100,8 @@ export function Hsk3Page({ lessons, searchQuery, onSelectLesson, language }) {
     );
   });
 
-  // Subject detail views can be added when sub files are created
+  if (activeSubjectId === 15) return <SubjectL15 onBack={handleBackFromSubject} />;
+  if (activeSubjectId === 17) return <SubjectL17 onBack={handleBackFromSubject} />;
 
   return (
     <div className="space-y-6 animate-fade-in">
