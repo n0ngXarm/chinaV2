@@ -1,0 +1,190 @@
+import React from "react";
+import { useL01 } from "./L01Context.jsx";
+import { ArrowLeft, Volume2, CheckCircle2 } from "../../../../ui/icon/index.jsx";
+import { MAIN_20_VOCAB, HAS_IMAGE } from "../data/l01Data.js";
+
+function Gamepad2({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 5M9 5m6 0a3 3 0 013 3v8a3 3 0 01-3 3H9a3 3 0 01-3-3V8a3 3 0 013-3h6zM6 11h4m-2-2v4m7-2h.01M17 13h.01" />
+    </svg>
+  );
+}
+
+export function MiniGameView() {
+  const {
+    setCurrentView, speak, stopSpeech,
+    g1Ans, setG1Ans, g2Ans, setG2Ans,
+    g3Match, setG3Match, selMatch, setSelMatch,
+    playSuccessSound, playErrorSound
+  } = useL01();
+
+  // Game 1 Questions
+  const g1Q = [
+    { id:1, target:"bā", audio:"八", opts:["bā","pá","mǎ","fà"] },
+    { id:2, target:"máo", audio:"毛", opts:["mā","máo","mǎo","mào"] },
+    { id:3, target:"gǒu", audio:"狗", opts:["gōu","góu","gǒu","gòu"] },
+    { id:4, target:"chá", audio:"茶", opts:["chā","chá","chǎ","chà"] },
+    { id:5, target:"xué", audio:"学", opts:["xiē","xué","xǔe","xuè"] }
+  ];
+
+  // Game 2 Questions
+  const g2Q = [
+    { id:1, audio:"八", fin:"ā", tgt:"b", opts:["b","p","m","f"] },
+    { id:2, audio:"他", fin:"ā", tgt:"t", opts:["d","t","n","l"] },
+    { id:3, audio:"狗", fin:"ǒu", tgt:"g", opts:["g","k","h","j"] },
+    { id:4, audio:"茶", fin:"á", tgt:"ch", opts:["zh","ch","sh","r"] },
+    { id:5, audio:"喝", fin:"ē", tgt:"h", opts:["g","k","h","f"] }
+  ];
+
+  // Game 3 Vocabulary
+  const MATCH_5 = MAIN_20_VOCAB.filter(v => HAS_IMAGE.includes(v.id));
+
+  const g1Score = g1Q.filter(q => g1Ans[q.id] === q.target).length;
+  const g2Score = g2Q.filter(q => g2Ans[q.id] === q.tgt).length;
+  const g3Score = Object.keys(g3Match).filter(k => g3Match[k] === k).length;
+  const totalGameScore = g1Score + g2Score + g3Score;
+
+  return (
+    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-100">
+      {/* Header Bar */}
+      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-amber-500/30 pb-4">
+        <button
+          type="button"
+          onClick={() => { stopSpeech(); setCurrentView("hub"); }}
+          className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-slate-900/90 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all shadow-md"
+        >
+          <ArrowLeft className="h-4 w-4" /> ← กลับสู่หน้ารวมบทเรียน 1
+        </button>
+
+        <div className="text-xs font-bold text-amber-300 bg-amber-950/60 px-4 py-1.5 rounded-xl border border-amber-500/30">
+          คะแนนเกมรวม: {totalGameScore} / 15
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <span className="px-3.5 py-1 rounded-xl bg-amber-500 text-black font-black text-xs uppercase tracking-wider shadow-md">
+          Section 2
+        </span>
+        <h1 className="text-3xl font-black text-white">🎮 ศูนย์รวมมินิเกม (Playground Zone)</h1>
+        <p className="text-xs text-slate-400">ฝึกทักษะความแม่นยำผ่านมินิเกม 3 โหมด สนุกและท้าทาย</p>
+      </div>
+
+      {/* Game 1 */}
+      <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Gamepad2 className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">เกม 1: เลือกพยางค์จากเสียง (5 ข้อ)</h3>
+              <p className="text-xs text-slate-400">กดฟังเสียงแล้วคลิกพยางค์ที่ถูกต้อง</p>
+            </div>
+          </div>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">{g1Score}/5</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {g1Q.map(q => (
+            <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-400">ข้อ {q.id}</span>
+                <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-amber-500 text-black font-black text-xs flex items-center gap-1 shadow-md hover:bg-amber-400"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {q.opts.map(o => {
+                  const sel = g1Ans[q.id] === o, cor = o === q.target;
+                  return (
+                    <button key={o} type="button" onClick={() => { setG1Ans(p => ({...p, [q.id]: o})); cor ? playSuccessSound() : playErrorSound(); }}
+                      className={`py-3 rounded-2xl border text-center font-bold text-sm transition-all ${sel ? (cor ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 ring-4 ring-emerald-500/40 font-black" : "bg-red-500/20 border-red-500 text-red-300 ring-4 ring-red-500/40") : "bg-slate-900 border-slate-800 text-slate-200 hover:border-amber-500/40"}`}>
+                      {o}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Game 2 */}
+      <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><Gamepad2 className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">เกม 2: เติมพยัญชนะต้น Initials (5 ข้อ)</h3>
+              <p className="text-xs text-slate-400">ฟังเสียงเต็มแล้วเลือกพยัญชนะต้น</p>
+            </div>
+          </div>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">{g2Score}/5</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {g2Q.map(q => (
+            <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-slate-400">ข้อ {q.id}:</span>
+                  <div className="text-xl font-black text-amber-400 bg-slate-900 px-3 py-1 rounded-xl border border-slate-800">
+                    <span className="text-red-400 underline decoration-wavy underline-offset-4">{g2Ans[q.id] || "_"}</span><span>{q.fin}</span>
+                  </div>
+                </div>
+                <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-1 shadow-md hover:bg-red-500"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {q.opts.map(o => {
+                  const sel = g2Ans[q.id] === o, cor = o === q.tgt;
+                  return (
+                    <button key={o} type="button" onClick={() => { setG2Ans(p => ({...p, [q.id]: o})); cor ? playSuccessSound() : playErrorSound(); }}
+                      className={`py-2.5 rounded-xl border text-center font-bold text-sm transition-all ${sel ? (cor ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/20 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-200 hover:border-red-500/40"}`}>
+                      {o}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Game 3 */}
+      <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><Gamepad2 className="h-6 w-6" /></div>
+            <div>
+              <h3 className="text-lg font-black text-white">เกม 3: จับคู่คำศัพท์กับรูปภาพ (5 ข้อ)</h3>
+              <p className="text-xs text-slate-400">คลิกเลือกคำศัพท์ → คลิกจับคู่รูป</p>
+            </div>
+          </div>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">{g3Score}/5</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-amber-400 block mb-2">คลิกเลือกคำศัพท์</span>
+            {MATCH_5.map(v => {
+              const matched = g3Match[v.id] === v.id;
+              return (
+                <button key={v.id} type="button" onClick={() => setSelMatch(v)}
+                  className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all ${matched ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black" : selMatch?.id === v.id ? "bg-amber-500/20 border-amber-500 text-amber-300 ring-2 ring-amber-500/50" : "bg-slate-950 border-slate-800 text-slate-200 hover:border-emerald-500/40"}`}>
+                  <div className="flex items-center gap-3"><span className="text-lg font-black text-red-400">{v.word}</span><span className="text-xs font-bold text-amber-300">({v.pinyin})</span></div>
+                  {matched && <CheckCircle2 className="h-5 w-5 text-emerald-400" />}
+                </button>
+              );
+            })}
+          </div>
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-emerald-400 block mb-2">คลิกจับคู่รูปภาพ</span>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {[MATCH_5[2], MATCH_5[0], MATCH_5[4], MATCH_5[1], MATCH_5[3]].map(img => (
+                <button key={img.id} type="button" onClick={() => { if (selMatch) { setG3Match(p => ({...p, [selMatch.id]: img.id})); selMatch.id === img.id ? playSuccessSound() : playErrorSound(); setSelMatch(null); } }}
+                  className="group relative aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-emerald-500 transition-all p-3 flex flex-col items-center justify-center">
+                  <span className="text-5xl">{img.emoji}</span>
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs">คลิกจับคู่</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
