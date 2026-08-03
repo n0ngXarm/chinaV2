@@ -75,8 +75,11 @@ export function L01HubView({ onBack }) {
             onClick={() => speak("你好！我是AI小语，欢迎来到智能中文课堂！让我们开始学习吧！")}
             title="คลิกฟังเสียงต้อนรับ!"
           >
-            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-slate-950 border-2 border-amber-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-red-500/20">
-              <span className="text-5xl">🤖</span>
+            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-slate-950 border-2 border-cyan-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform relative">
+              <img src="/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/ai_xiaoyu.png" alt="AI เสี่ยวอวี่" className="w-full h-full object-cover" />
+              <div className="absolute bottom-1 right-1 px-2 py-0.5 rounded-md bg-cyan-950/90 text-[10px] font-black text-cyan-300 border border-cyan-400">
+                🔊 AI 小语
+              </div>
             </div>
           </div>
           <div className="space-y-2 text-center sm:text-left flex-1">
