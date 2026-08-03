@@ -34,7 +34,7 @@ export function Vocabulary1Page({ items = defaultVocabulary, speak }) {
 
   return (
     <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)]">
-      <details className="group" open>
+      <details className="group">
         <summary className="flex items-center justify-between cursor-pointer list-none">
           <div className="space-y-1">
             <span className="text-xs font-black uppercase text-amber-400">
