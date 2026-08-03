@@ -14,6 +14,9 @@ export function SubjectL13({ onBack }) {
       if (cleanPath.endsWith("/hsk2/l13/1") || cleanPath.endsWith("/hsk2/l13/warmup/1")) {
         return "warmup1";
       }
+      if (cleanPath.endsWith("/hsk2/l13/chat") || cleanPath.endsWith("/hsk2/l13/chat1") || cleanPath.endsWith("/hsk2/l13/2")) {
+        return "chat1";
+      }
     } catch (_) {}
     return null;
   };
@@ -24,6 +27,18 @@ export function SubjectL13({ onBack }) {
     setActiveSubView("warmup1");
     try {
       const targetPath = "/hsk2/l13/1";
+      const url = new URL(window.location.href);
+      if (url.pathname !== targetPath) {
+        url.pathname = targetPath;
+        window.history.pushState({}, "", url.pathname + url.search + url.hash);
+      }
+    } catch (_) {}
+  };
+
+  const handleOpenChat1 = () => {
+    setActiveSubView("chat1");
+    try {
+      const targetPath = "/hsk2/l13/chat";
       const url = new URL(window.location.href);
       if (url.pathname !== targetPath) {
         url.pathname = targetPath;
@@ -64,6 +79,10 @@ export function SubjectL13({ onBack }) {
 
   if (activeSubView === "warmup1") {
     return <Warmup1Page onBack={handleCloseSubView} />;
+  }
+
+  if (activeSubView === "chat1") {
+    return <Dialogue1Page onBack={handleCloseSubView} speak={speak} />;
   }
 
   return (
@@ -243,8 +262,47 @@ export function SubjectL13({ onBack }) {
       {/* Sub Component 2: Vocabulary Section (sub/vocabulary/1.jsx) */}
       <Vocabulary1Page speak={speak} />
 
-      {/* Sub Component 3: Dialogue Section (sub/dialogue/1.jsx) */}
-      <Dialogue1Page speak={speak} onOpenWarmup1={handleOpenWarmup1} />
+      {/* Sub Component 3: Dialogue Section (Virtual Chat Preview Card) */}
+      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)]">
+        <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
+          <div>
+            <h2 className="text-xl font-black text-[var(--fg)] flex items-center gap-2">
+              <BookOpen className="h-6 w-6 text-amber-500" />
+              เนื้อหาบทสนทนาประจำบท (Texts / 课文)
+            </h2>
+            <p className="text-xs text-[var(--muted)] mt-1">
+              ฝึกอ่านและฟังบทสนทนาโต้ตอบ 4 บทเรียน ในรูปแบบ Virtual Chat
+            </p>
+          </div>
+          <span className="text-xs font-bold text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20 shadow-sm">
+            Virtual Chat Section
+          </span>
+        </div>
+
+        {/* Card for Opening Virtual Chat (styled like Warm-Up 1) */}
+        <div className="rounded-2xl bg-[var(--control-bg)] p-5 border border-amber-500/30 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <span className="text-[10px] font-black uppercase text-amber-400">บทสนทนาที่ 1 (Dialogue 1)</span>
+              <h3 className="text-base font-black text-[var(--fg)]">
+                课文 1: 在教室，白家月和陈天中在聊天
+              </h3>
+              <p className="text-xs text-[var(--muted)]">
+                (บทสนทนาที่ 1: ในห้องเรียน - คุยเรื่องของขวัญปีใหม่อาจารย์หวัง)
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleOpenChat1}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-emerald-600 px-4 py-2 text-xs font-bold text-white shadow hover:scale-[1.02] active:scale-95 transition-all shrink-0 ml-auto"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-amber-200" />
+              <span>เปิด Virtual Chat (1.jsx)</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Sub Component 4: Grammar Section (sub/grammar/1.jsx) */}
       <Grammar1Page speak={speak} />
