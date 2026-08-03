@@ -326,25 +326,66 @@ export function LearningView() {
               </div>
             </div>
 
-            {/* Modal Body: Left/Right Chat Bubbles */}
-            <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4 bg-slate-950/60">
+            {/* Modal Body: Left/Right Chat Bubbles with Avatars & Mid-Chat Quiz */}
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4 bg-slate-950/80">
               {selectedChatScenario.lines.map((line, idx) => {
                 const isAI = line.speaker === "A";
                 return (
-                  <div key={idx} className={`flex items-start gap-3 ${isAI ? "justify-start" : "justify-end flex-row-reverse"}`}>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs shrink-0 ${isAI ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-red-500/20 text-red-300 border border-red-500/40"}`}>
-                      {isAI ? "🤖" : "👤"}
-                    </div>
-                    <div className={`max-w-[80%] rounded-2xl p-3.5 border space-y-1 ${isAI ? "bg-slate-900 border-slate-800 rounded-tl-none" : "bg-red-950/40 border-red-500/30 rounded-tr-none text-right"}`}>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-black text-white">{line.zh}</span>
-                        <button type="button" onClick={() => speak(line.zh)} className="p-1 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white transition-colors">
-                          <Volume2 className="h-3.5 w-3.5" />
-                        </button>
+                  <div key={idx} className="space-y-3">
+                    <div className={`flex items-start gap-3 ${isAI ? "justify-start" : "justify-end flex-row-reverse"}`}>
+                      {/* Avatar Image */}
+                      {isAI ? (
+                        <div className="w-10 h-10 rounded-xl overflow-hidden border-2 border-cyan-400 shrink-0 shadow-md">
+                          <img src="/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/ai_xiaoyu.png" alt="AI เสี่ยวอวี่" className="w-full h-full object-cover" />
+                        </div>
+                      ) : (
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-red-600 border-2 border-amber-400 shrink-0 flex items-center justify-center text-lg shadow-md">
+                          👤
+                        </div>
+                      )}
+
+                      <div className={`max-w-[80%] rounded-2xl p-3.5 border space-y-1 ${isAI ? "bg-slate-900 border-slate-800 rounded-tl-none" : "bg-red-950/40 border-red-500/30 rounded-tr-none text-right"}`}>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-xs font-bold text-slate-400">{line.name}</span>
+                          <button type="button" onClick={() => speak(line.zh)} className="p-1 rounded-lg bg-cyan-600/20 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-colors">
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        <div className="text-sm font-black text-white">{line.zh}</div>
+                        {showPinyin && <div className="text-[11px] font-bold text-amber-300">{line.pinyin}</div>}
+                        {showThai && <div className="text-[10px] text-slate-300">{line.th}</div>}
                       </div>
-                      {showPinyin && <div className="text-[11px] font-bold text-amber-300">{line.pinyin}</div>}
-                      {showThai && <div className="text-[10px] text-slate-300">{line.th}</div>}
                     </div>
+
+                    {/* Mid-Chat Quiz Triggered at Turn 4 */}
+                    {idx === 3 && (
+                      <div className="my-4 bg-gradient-to-r from-red-950/80 via-slate-900 to-amber-950/80 border-2 border-amber-400 p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <Sparkles className="h-5 w-5 text-amber-400" />
+                            <span className="text-xs font-black text-amber-300 uppercase tracking-wider">⚡️ ควิซทดสอบความเข้าใจระหว่างสนทนา</span>
+                          </div>
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-500 text-black">ท้าทายกลางคัน</span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-bold text-white">{selectedChatScenario.quizQuestion}</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {selectedChatScenario.quizOptions.map((opt, qIdx) => {
+                            const isCorrect = qIdx === selectedChatScenario.quizAnswer;
+                            const isSelected = chatQuizAns[selectedChatScenario.id] === qIdx;
+                            return (
+                              <button
+                                key={qIdx}
+                                type="button"
+                                onClick={() => { setChatQuizAns(p => ({...p, [selectedChatScenario.id]: qIdx})); isCorrect ? playSuccessSound() : playErrorSound(); }}
+                                className={`py-2 px-3 rounded-xl font-bold text-xs border text-left transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-amber-400/50"}`}
+                              >
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 );
               })}
