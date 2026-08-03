@@ -81,14 +81,25 @@ export function PracticeView() {
         <div className="space-y-3">
           {TONE_DRILL.map(group => (
             <div key={group.id} className={`bg-[#FAF8F5] dark:bg-slate-950 p-4 rounded-2xl border transition-all ${toneDone[group.id] ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20" : "border-stone-300 dark:border-slate-800"}`}>
+              {/* Group label */}
+              {group.label && (
+                <div className="text-[10px] font-black text-purple-700 dark:text-purple-400 uppercase tracking-wider mb-2 px-1">
+                  {group.label}
+                </div>
+              )}
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-3 flex-wrap">
                   <span className="text-xs font-bold text-stone-600 dark:text-slate-400">กลุ่ม {group.id}:</span>
                   {group.tones.map((tone, idx) => (
-                    <button key={idx} type="button" onClick={() => speak(group.audioTexts ? group.audioTexts[idx] : group.chars[idx])} className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-purple-300 dark:border-purple-800 hover:bg-purple-700 hover:text-white transition-colors text-center shadow-sm flex flex-col items-center gap-0.5">
-                      <div className="text-base font-black text-purple-900 dark:text-purple-300 font-serif">{tone}</div>
+                    <button key={idx} type="button"
+                      onClick={() => speak(group.audioTexts ? group.audioTexts[idx] : group.chars[idx])}
+                      className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-purple-300 dark:border-purple-800 hover:bg-purple-700 hover:text-white transition-colors text-center shadow-sm flex flex-col items-center gap-0.5">
+                      <div className="text-lg font-black text-purple-900 dark:text-purple-300">{tone}</div>
                       <div className="text-[11px] font-bold text-stone-700 dark:text-slate-300 flex items-center gap-1">
-                        <Volume2 className="h-3 w-3 text-purple-500" /> {group.chars[idx]}
+                        <Volume2 className="h-3 w-3 text-purple-500" />
+                        <span className="font-serif text-red-800 dark:text-red-400">
+                          {group.audioTexts ? group.audioTexts[idx] : group.chars[idx]}
+                        </span>
                       </div>
                     </button>
                   ))}
@@ -102,6 +113,7 @@ export function PracticeView() {
           ))}
         </div>
       </section>
+
 
       {/* Exercise 2 (WITH AUDIO BUTTONS) */}
       <section className="rounded-3xl border-2 border-stone-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-sm">
