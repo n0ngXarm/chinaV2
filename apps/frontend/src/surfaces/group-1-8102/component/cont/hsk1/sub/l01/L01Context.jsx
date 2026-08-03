@@ -89,7 +89,36 @@ export function L01Provider({ children }) {
     u.voice = chineseVoiceRef.current;
     u.lang = chineseVoiceRef.current.lang;
     u.rate = rate;
-    u.pitch = 1.12;
+    u.pitch = 1.15; // เสียงเสี่ยวอวี่ (สดใส สูงเล็กน้อย)
+    u.onstart = () => setActiveSpeechText(chineseText);
+    u.onend = () => {
+      setActiveSpeechText(null);
+      if (onEndCallback) onEndCallback();
+    };
+    u.onerror = () => {
+      setActiveSpeechText(null);
+      if (onEndCallback) onEndCallback();
+    };
+    window.speechSynthesis.speak(u);
+  }, [voicePaceMode]);
+
+  const speakRole = useCallback((chineseText, speakerRole = "A", customRate = null, onEndCallback = null) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (!chineseVoiceRef.current) {
+      setActiveSpeechText("⚠️ ไม่พบเสียงภาษาจีน");
+      setTimeout(() => setActiveSpeechText(null), 2000);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const rate = customRate || (voicePaceMode === "slow" ? 0.65 : 0.88);
+    const u = new SpeechSynthesisUtterance(chineseText);
+    u.voice = chineseVoiceRef.current;
+    u.lang = chineseVoiceRef.current.lang;
+    u.rate = speakerRole === "A" ? rate : rate * 0.95;
+    // 2 เสียงผู้หญิงแยกกันชัดเจน:
+    // เสียง A (เสี่ยวอวี่): Pitch 1.25 (สดใส สูงเล็กน้อย Cyber AI)
+    // เสียง B (ผู้เรียนหญิง/เพื่อน): Pitch 0.92 (เสียงนุ่ม ทุ้มฟีลธรรมชาติ)
+    u.pitch = speakerRole === "A" ? 1.25 : 0.92;
     u.onstart = () => setActiveSpeechText(chineseText);
     u.onend = () => {
       setActiveSpeechText(null);
@@ -149,7 +178,7 @@ export function L01Provider({ children }) {
       g1Ans, setG1Ans, g2Ans, setG2Ans, g3Match, setG3Match, selMatch, setSelMatch,
       toneDone, setToneDone, transAns, setTransAns, selDlgQ, setSelDlgQ, dlgMatch, setDlgMatch,
       quiz1Ans, setQuiz1Ans, quiz2Ans, setQuiz2Ans, quiz3Ans, setQuiz3Ans,
-      speak, stopSpeech, playSuccessSound, playErrorSound, resetAll
+      speak, speakRole, stopSpeech, playSuccessSound, playErrorSound, resetAll
     }}>
       {children}
     </L01Context.Provider>
