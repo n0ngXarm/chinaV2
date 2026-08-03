@@ -1,6 +1,6 @@
 import React from "react";
 import { useL01 } from "./L01Context.jsx";
-import { BookOpen, Award, Flame, ArrowLeft, Volume2 } from "../../../../ui/icon/index.jsx";
+import { BookOpen, ArrowLeft, Volume2 } from "../../../../ui/icon/index.jsx";
 import { TRANSLATION_QUIZ, DIALOGUE_MATCH } from "../data/l01Data.js";
 
 function Gamepad2({ className = "h-4 w-4" }) {
@@ -40,157 +40,175 @@ export function L01HubView({ onBack }) {
   const progressPercent = Math.round((totalScore / maxScore) * 100);
 
   return (
-    <div className="space-y-8 animate-fade-in max-w-5xl mx-auto pb-16 px-2 sm:px-4 text-slate-100">
+    <div className="space-y-8 animate-fade-in max-w-5xl mx-auto pb-16 px-2 sm:px-4 text-slate-800 bg-[#FAF7F2] min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 shadow-xl">
       {/* Back button */}
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-red-500/20 transition-all shadow-md backdrop-blur-md"
+          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white/90 px-4 py-2 text-xs font-bold text-amber-900 hover:bg-stone-100 transition-all shadow-sm"
         >
-          <ArrowLeft className="h-4 w-4" /> กลับสู่รายการบทเรียน HSK 1
+          <ArrowLeft className="h-4 w-4" /> กลับสู่สารบัญหลัก HSK 1
         </button>
       )}
 
-      {/* Hero Welcome Banner */}
-      <header className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-gradient-to-br from-red-950/90 via-slate-900/95 to-slate-950 p-6 sm:p-10 backdrop-blur-xl shadow-[0_0_40px_rgba(239,68,68,0.18)] space-y-6">
+      {/* Textbook Cover / Hero Banner */}
+      <header className="relative overflow-hidden rounded-3xl border-2 border-red-800/30 bg-[#F5F0E6] p-6 sm:p-10 shadow-md space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
-          <span className="rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> AI System: Online
+          <span className="rounded-full bg-red-800/10 px-3.5 py-1 text-xs font-black text-red-900 border border-red-800/20 flex items-center gap-1.5 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-red-700 animate-pulse" /> 📖 หนังสือเรียนภาษาจีนดิจิทัล
           </span>
           {voiceStatus === "ready" ? (
-            <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-[10px] font-black text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Voice: 中文 Ready ✓
+            <span className="rounded-full bg-emerald-800/10 px-3 py-1 text-[10px] font-black text-emerald-800 border border-emerald-800/20 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" /> เสียงภาษาจีน พร้อมใช้งาน ✓
             </span>
           ) : (
-            <span className="rounded-full bg-red-500/20 px-3 py-1 text-[10px] font-bold text-red-300 border border-red-500/40 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-400" /> ⚠️ No Chinese Voice
+            <span className="rounded-full bg-amber-800/10 px-3 py-1 text-[10px] font-bold text-amber-900 border border-amber-800/20 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-600" /> ⚠️ ไม่มีเสียงภาษาจีน
             </span>
           )}
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-6 relative z-10 pt-2">
+          {/* Avatar Container */}
           <div
-            className="relative group cursor-pointer"
+            className="relative group cursor-pointer shrink-0"
             onClick={() => speak("你好！我是AI小语，欢迎来到智能中文课堂！让我们开始学习吧！")}
-            title="คลิกฟังเสียงต้อนรับ!"
+            title="คลิกฟังเสียงต้อนรับเสี่ยวอวี่!"
           >
-            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-slate-950 border-2 border-cyan-400/80 shrink-0 shadow-2xl group-hover:scale-105 transition-transform relative">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-white border-2 border-red-800/40 shadow-md group-hover:scale-105 transition-transform relative">
               <img src="/src/surfaces/group-1-8102/doc/HSK1/lesson-01/assets/vocabulary/ai_xiaoyu.png" alt="AI เสี่ยวอวี่" className="w-full h-full object-cover" />
-              <div className="absolute bottom-1 right-1 px-2 py-0.5 rounded-md bg-cyan-950/90 text-[10px] font-black text-cyan-300 border border-cyan-400">
-                🔊 AI 小语
+              <div className="absolute bottom-1 right-1 px-2 py-0.5 rounded bg-red-900 text-[10px] font-black text-amber-100 border border-red-700 flex items-center gap-1 shadow">
+                <Volume2 className="h-3 w-3" /> AI 小语
               </div>
             </div>
           </div>
+
           <div className="space-y-2 text-center sm:text-left flex-1">
-            <div className="inline-block px-3 py-1 rounded-xl bg-red-500/20 border border-red-500/30 text-xs font-bold text-red-300 mb-1">
-              🤖 HSK 1 Lesson 01 Hub
+            <div className="inline-block px-3 py-1 rounded-lg bg-red-800/10 border border-red-800/20 text-xs font-black text-red-900 mb-1">
+              📕 HSK 1 · LESSON 01 (บทที่ 1)
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md">
+            <h1 className="text-3xl sm:text-5xl font-black text-stone-900 tracking-tight font-serif">
               AI 小语，你好！
             </h1>
-            <p className="text-sm sm:text-base font-bold text-amber-300">
+            <p className="text-sm sm:text-base font-bold text-red-900">
               AI Xiǎoyǔ, nǐ hǎo! (สวัสดี AI เสี่ยวอวี่!)
+            </p>
+            <p className="text-xs text-stone-600 italic">
+              "สมุดเรียนและแบบฝึกหัดภาษาจีนระดับพรีเมียม ถนอมสายตา พร้อมระบบโต้ตอบอัจฉริยะ"
             </p>
           </div>
         </div>
 
-        {/* Progress Bar */}
-        <div className="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-slate-300">ความก้าวหน้าการเรียนรู้รวม:</span>
-            <span className="text-amber-400">{totalScore} / {maxScore} คะแนน ({progressPercent}%)</span>
+        {/* Progress Bar inside Textbook Cover */}
+        <div className="bg-white/80 p-4 rounded-2xl border border-stone-300 space-y-2 shadow-inner">
+          <div className="flex items-center justify-between text-xs font-bold text-stone-700">
+            <span className="flex items-center gap-1.5">
+              <span>📊 สรุปความก้าวหน้าในบทเรียนนี้:</span>
+            </span>
+            <span className="text-red-800 font-black">{totalScore} / {maxScore} คะแนน ({progressPercent}%)</span>
           </div>
-          <div className="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-slate-800 p-0.5">
+          <div className="w-full h-3 rounded-full bg-stone-200 overflow-hidden border border-stone-300 p-0.5">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-red-600 via-amber-500 to-emerald-400 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-red-700 via-amber-600 to-emerald-600 transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
         </div>
       </header>
 
-      {/* 3 Main Action Cards */}
+      {/* Table of Contents Header */}
+      <div className="border-b-2 border-dashed border-stone-300 pb-2 pt-2 flex items-center justify-between">
+        <h2 className="text-xl font-black text-stone-900 font-serif flex items-center gap-2">
+          <span>📋 สารบัญประจำบทเรียน (Table of Contents)</span>
+        </h2>
+        <span className="text-xs font-bold text-stone-500">เลือกบทเรียนที่ต้องการคัดและฝึกฝน</span>
+      </div>
+
+      {/* 3 Main Action Cards (Table of Contents Style) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Card 1: Learning */}
         <div
           onClick={() => setCurrentView("learning")}
-          className="group relative rounded-3xl border border-red-500/40 bg-gradient-to-b from-slate-900/90 to-red-950/30 p-6 sm:p-8 space-y-5 cursor-pointer hover:border-red-400 hover:scale-[1.02] transition-all shadow-xl backdrop-blur-md flex flex-col justify-between"
+          className="group relative rounded-2xl border-2 border-stone-300 bg-white p-6 space-y-5 cursor-pointer hover:border-red-700 hover:shadow-lg transition-all flex flex-col justify-between"
         >
           <div className="space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
-              <BookOpen className="h-7 w-7" />
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-black uppercase tracking-wider text-red-800 px-2.5 py-1 rounded bg-red-50 border border-red-200">
+                PAGE 01
+              </span>
+              <span className="text-xs font-bold text-stone-400">หมวดตำรา</span>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-red-100 text-red-800 border border-red-200 flex items-center justify-center group-hover:bg-red-700 group-hover:text-white transition-colors">
+              <BookOpen className="h-6 w-6" />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-red-400 px-2.5 py-1 rounded-full bg-red-500/10 border border-red-500/20">
-                ส่วนที่ 1
-              </span>
-              <h2 className="text-xl sm:text-2xl font-black text-white mt-2 group-hover:text-red-400 transition-colors">
-                📖 บทเรียน & ควิซย่อย
+              <h2 className="text-xl font-black text-stone-900 font-serif group-hover:text-red-700 transition-colors">
+                📖 1. บทเรียน & ควิซย่อย
               </h2>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                Tone Lab (ฝึก 4 เสียง), คลังศัพท์ 20 คำ, เกร็ดไวยากรณ์ และห้องแชทบทสนทนา 6 สถานการณ์ฉบับเต็ม
+              <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                Tone Lab (ฝึก 4 เสียง), คลังศัพท์ 20 คำ (สมุดคัด Tianzige), เกร็ดไวยากรณ์ และแชท 6 สถานการณ์สไตล์ WeChat
               </p>
             </div>
           </div>
-          <button className="w-full py-3 rounded-2xl bg-red-600/30 text-red-300 border border-red-500/40 font-bold text-xs flex items-center justify-center gap-2 group-hover:bg-red-600 group-hover:text-white transition-all shadow-md">
-            เข้าสู่ห้องเรียน →
+          <button className="w-full py-2.5 rounded-xl bg-stone-100 text-stone-800 border border-stone-300 font-bold text-xs flex items-center justify-center gap-2 group-hover:bg-red-700 group-hover:text-white group-hover:border-red-700 transition-all shadow-sm">
+            เปิดอ่านหน้า 01 →
           </button>
         </div>
 
         {/* Card 2: MiniGames */}
         <div
           onClick={() => setCurrentView("minigame")}
-          className="group relative rounded-3xl border border-amber-500/40 bg-gradient-to-b from-slate-900/90 to-amber-950/30 p-6 sm:p-8 space-y-5 cursor-pointer hover:border-amber-400 hover:scale-[1.02] transition-all shadow-xl backdrop-blur-md flex flex-col justify-between"
+          className="group relative rounded-2xl border-2 border-stone-300 bg-white p-6 space-y-5 cursor-pointer hover:border-amber-600 hover:shadow-lg transition-all flex flex-col justify-between"
         >
           <div className="space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-black transition-colors">
-              <Gamepad2 className="h-7 w-7" />
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-black uppercase tracking-wider text-amber-800 px-2.5 py-1 rounded bg-amber-50 border border-amber-200">
+                PAGE 02
+              </span>
+              <span className="text-xs font-bold text-amber-800">
+                {g1Score + g2Score + g3Score} / 15 คะแนน
+              </span>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-colors">
+              <Gamepad2 className="h-6 w-6" />
             </div>
             <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-                  ส่วนที่ 2
-                </span>
-                <span className="text-xs font-bold text-amber-300">
-                  {g1Score + g2Score + g3Score} / 15 คะแนน
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white mt-2 group-hover:text-amber-400 transition-colors">
-                🎮 ศูนย์รวมมินิเกม
+              <h2 className="text-xl font-black text-stone-900 font-serif group-hover:text-amber-700 transition-colors">
+                🎮 2. ศูนย์รวมมินิเกม
               </h2>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p className="text-xs text-stone-600 mt-2 leading-relaxed">
                 ฝึกฟังพยางค์, เติมพยัญชนะต้น Initials และจับคู่คำศัพท์กับภาพ (15 คะแนนเต็ม)
               </p>
             </div>
           </div>
-          <button className="w-full py-3 rounded-2xl bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-xs flex items-center justify-center gap-2 group-hover:bg-amber-500 group-hover:text-black transition-all shadow-md">
-            เริ่มเล่นมินิเกม →
+          <button className="w-full py-2.5 rounded-xl bg-stone-100 text-stone-800 border border-stone-300 font-bold text-xs flex items-center justify-center gap-2 group-hover:bg-amber-600 group-hover:text-white group-hover:border-amber-600 transition-all shadow-sm">
+            เปิดเล่นหน้า 02 →
           </button>
         </div>
 
         {/* Card 3: Practice & Diagnostic */}
         <div
           onClick={() => setCurrentView("practice")}
-          className="group relative rounded-3xl border border-emerald-500/40 bg-gradient-to-b from-slate-900/90 to-emerald-950/30 p-6 sm:p-8 space-y-5 cursor-pointer hover:border-emerald-400 hover:scale-[1.02] transition-all shadow-xl backdrop-blur-md flex flex-col justify-between"
+          className="group relative rounded-2xl border-2 border-stone-300 bg-white p-6 space-y-5 cursor-pointer hover:border-emerald-700 hover:shadow-lg transition-all flex flex-col justify-between"
         >
           <div className="space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <ClipboardList className="h-7 w-7" />
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200">
+                PAGE 03
+              </span>
+              <span className="text-xs font-bold text-emerald-800">
+                {toneScore + transScore + dlgScore} / 15 คะแนน
+              </span>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center justify-center group-hover:bg-emerald-700 group-hover:text-white transition-colors">
+              <ClipboardList className="h-6 w-6" />
             </div>
             <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                  ส่วนที่ 3
-                </span>
-                <span className="text-xs font-bold text-emerald-300">
-                  {toneScore + transScore + dlgScore} / 15 คะแนน
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white mt-2 group-hover:text-emerald-400 transition-colors">
-                ✍️ แบบฝึกหัด & AI Diagnostic
+              <h2 className="text-xl font-black text-stone-900 font-serif group-hover:text-emerald-700 transition-colors">
+                ✍️ 3. สมุดแบบฝึกหัด & AI สรุปผล
               </h2>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p className="text-xs text-stone-600 mt-2 leading-relaxed">
                 ฝึกอ่านออกเสียง, จับคู่บทสนทนา, แปลคำศัพท์ และรับรายงานวิเคราะห์จาก AI เสี่ยวอวี่
               </p>
             </div>

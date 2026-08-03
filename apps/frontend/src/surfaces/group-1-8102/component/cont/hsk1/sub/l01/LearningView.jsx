@@ -54,75 +54,75 @@ export function LearningView() {
   };
 
   return (
-    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-100 relative">
+    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-800 bg-[#FAF7F2] min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 shadow-xl relative">
       {/* Top Header Navigation */}
-      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-emerald-500/30 pb-4">
+      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-stone-300 pb-4">
         <button
           type="button"
           onClick={() => { stopSpeech(); setCurrentView("hub"); }}
-          className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-slate-900/90 px-4 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-all shadow-md"
+          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-800 hover:bg-stone-100 transition-all shadow-sm"
         >
-          <ArrowLeft className="h-4 w-4" /> ← กลับสู่หน้ารวมบทเรียน 1
+          <ArrowLeft className="h-4 w-4" /> ← กลับสู่สารบัญหลัก HSK 1
         </button>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-            <button type="button" onClick={() => setShowPinyin(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showPinyin ? "bg-emerald-500 text-black" : "text-slate-500 hover:text-white"}`}>Pinyin</button>
-            <button type="button" onClick={() => setShowThai(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showThai ? "bg-emerald-600 text-white" : "text-slate-500 hover:text-white"}`}>ไทย</button>
-            <button type="button" onClick={() => setShowEnglish(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showEnglish ? "bg-cyan-600 text-white" : "text-slate-500 hover:text-white"}`}>EN</button>
+          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-stone-300 text-xs shadow-sm">
+            <button type="button" onClick={() => setShowPinyin(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showPinyin ? "bg-red-700 text-white" : "text-stone-500 hover:text-stone-900"}`}>Pinyin</button>
+            <button type="button" onClick={() => setShowThai(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showThai ? "bg-amber-700 text-white" : "text-stone-500 hover:text-stone-900"}`}>ไทย</button>
+            <button type="button" onClick={() => setShowEnglish(v => !v)} className={`px-2.5 py-1 rounded-lg font-bold ${showEnglish ? "bg-cyan-700 text-white" : "text-stone-500 hover:text-stone-900"}`}>EN</button>
           </div>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <span className="px-3.5 py-1 rounded-xl bg-emerald-600 text-white font-black text-xs uppercase tracking-wider shadow-md">
-          Section 1
+      <div className="space-y-2 border-l-4 border-red-700 pl-4">
+        <span className="px-3 py-1 rounded bg-red-100 text-red-900 font-black text-xs uppercase tracking-wider border border-red-200">
+          PAGE 01 · ตำราเรียน
         </span>
-        <h1 className="text-3xl font-black text-white">📖 บทเรียน & ควิซย่อย (Interactive Lesson)</h1>
-        <p className="text-xs text-slate-400">เรียนรู้ประโยคติดปาก, พินอิน, วรรณยุกต์, คลังศัพท์ 20 คำ และ 6 บทสนทนาป็อปอัปสไตล์ WeChat</p>
+        <h1 className="text-3xl font-black text-stone-900 font-serif">📖 บทเรียน & ควิซย่อย (Interactive Lesson)</h1>
+        <p className="text-xs text-stone-600">เรียนรู้ประโยคติดปาก, พินอิน, วรรณยุกต์, คลังศัพท์ 20 คำ และ 6 บทสนทนาป็อปอัป</p>
       </div>
 
       {/* PART 1: 20 Everyday Phrases */}
-      <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
-        <div className="flex items-center justify-between flex-wrap gap-3 border-b border-slate-800 pb-4">
+      <section className="rounded-3xl border-2 border-stone-300 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="flex items-center justify-between flex-wrap gap-3 border-b border-stone-200 pb-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><BookOpen className="h-6 w-6" /></div>
+            <div className="p-3 rounded-2xl bg-red-50 text-red-800 border border-red-200"><BookOpen className="h-6 w-6" /></div>
             <div>
-              <h3 className="text-lg font-black text-white">1. 20 ประโยคสนทนาติดปากประจำวัน (Daily Phrases)</h3>
-              <p className="text-xs text-slate-400">ฝึกฟังและออกเสียง 20 ประโยคจีนที่ใช้บ่อยในชีวิตประจำวัน</p>
+              <h3 className="text-lg font-black text-stone-900 font-serif">1. 20 ประโยคสนทนาติดปากประจำวัน (Daily Phrases)</h3>
+              <p className="text-xs text-stone-500">ฝึกฟังและออกเสียง 20 ประโยคจีนที่ใช้บ่อยในชีวิตประจำวัน</p>
             </div>
           </div>
-          <div className="flex flex-wrap gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+          <div className="flex flex-wrap gap-1 bg-stone-100 p-1 rounded-xl border border-stone-300 text-xs">
             {[{id:"all",l:"🌟 ทั้งหมด"},{id:"greeting",l:"👋 ทักทาย"},{id:"courtesy",l:"🙏 มารยาท"},{id:"intro",l:"🙋‍♂️ แนะนำตัว"},{id:"daily",l:"⚡️ ติดปาก"}].map(c => (
-              <button key={c.id} type="button" onClick={() => setPhraseCategory(c.id)} className={`px-2.5 py-1 rounded-lg font-bold transition-all ${phraseCategory === c.id ? "bg-emerald-600 text-white shadow-md" : "text-slate-400 hover:text-white"}`}>{c.l}</button>
+              <button key={c.id} type="button" onClick={() => setPhraseCategory(c.id)} className={`px-2.5 py-1 rounded-lg font-bold transition-all ${phraseCategory === c.id ? "bg-red-700 text-white shadow-sm" : "text-stone-600 hover:text-stone-900"}`}>{c.l}</button>
             ))}
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {filteredPhrases.map((p) => (
-            <div key={p.id} className="rounded-2xl p-4 border border-slate-800 bg-slate-950/80 hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-2">
+            <div key={p.id} className="rounded-2xl p-4 border border-stone-300 bg-[#FAF8F5] hover:border-red-600 transition-all flex flex-col justify-between space-y-2 shadow-sm">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">#{p.id}</span>
-                  <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-500/30 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-stone-200 text-stone-700">#{p.id}</span>
+                  <button type="button" onClick={() => speak(p.zh)} className="p-1.5 rounded-lg bg-red-100 text-red-800 hover:bg-red-700 hover:text-white transition-colors border border-red-200 flex items-center gap-1 text-[11px] font-bold"><Volume2 className="h-3.5 w-3.5" />ฟัง</button>
                 </div>
-                <div className="text-2xl font-black text-emerald-400 pt-1">{p.zh}</div>
-                {showPinyin && <div className="text-xs font-bold text-amber-300">{p.pinyin}</div>}
-                {showThai && <div className="text-xs text-slate-200">{p.th}</div>}
+                <div className="text-2xl font-black text-red-900 font-serif pt-1">{p.zh}</div>
+                {showPinyin && <div className="text-xs font-bold text-amber-800">{p.pinyin}</div>}
+                {showThai && <div className="text-xs text-stone-700">{p.th}</div>}
               </div>
-              <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-800/80 italic">💡 {p.note}</div>
+              <div className="text-[10px] text-stone-500 pt-2 border-t border-stone-200 italic">💡 {p.note}</div>
             </div>
           ))}
         </div>
 
         {/* Quiz 20 Phrases */}
-        <div className="bg-emerald-950/30 border border-emerald-500/40 p-4 sm:p-5 rounded-2xl space-y-3">
+        <div className="bg-red-50/80 border border-red-200 p-4 sm:p-5 rounded-2xl space-y-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-emerald-400" />
-            <span className="text-xs font-black text-emerald-300 uppercase">ควิซย่อย: ประโยคติดปากประจำวัน</span>
+            <Sparkles className="h-4 w-4 text-red-700" />
+            <span className="text-xs font-black text-red-900 uppercase">ควิซย่อย: ประโยคติดปากประจำวัน</span>
           </div>
-          <p className="text-sm font-bold text-white">คำว่า "不客气 (bú kèqi)" แปลว่าอะไรในภาษาไทย?</p>
+          <p className="text-sm font-bold text-stone-900">คำว่า "不客气 (bú kèqi)" แปลว่าอะไรในภาษาไทย?</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {["ขอโทษครับ", "ขอบคุณครับ", "ยินดีครับ / ไม่ต้องเกรงใจ", "ลาก่อนครับ"].map((opt, idx) => {
               const isCorrect = idx === 2;
@@ -132,7 +132,7 @@ export function LearningView() {
                   key={idx}
                   type="button"
                   onClick={() => { setDailyQuizAns(idx); isCorrect ? playSuccessSound() : playErrorSound(); }}
-                  className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-emerald-500/40"}`}
+                  className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-600 text-white font-black shadow" : "bg-red-700 text-white font-black shadow") : "bg-white border-stone-300 text-stone-800 hover:border-red-600"}`}
                 >
                   {opt}
                 </button>
@@ -143,18 +143,18 @@ export function LearningView() {
       </section>
 
       {/* PART 2: Tone Lab */}
-      <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-          <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Flame className="h-6 w-6" /></div>
+      <section className="rounded-3xl border-2 border-stone-300 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="flex items-center gap-3 border-b border-stone-200 pb-4">
+          <div className="p-3 rounded-2xl bg-amber-50 text-amber-800 border border-amber-200"><Flame className="h-6 w-6" /></div>
           <div>
-            <h3 className="text-lg font-black text-white">2. ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
-            <p className="text-xs text-slate-400">ฟังระดับเสียงวรรณยุกต์ 4 เสียง + เช็คความเข้าใจ</p>
+            <h3 className="text-lg font-black text-stone-900 font-serif">2. ห้องปฏิบัติการวรรณยุกต์ (Tone Lab)</h3>
+            <p className="text-xs text-stone-500">ฟังระดับเสียงวรรณยุกต์ 4 เสียง + เช็คความเข้าใจ</p>
           </div>
         </div>
 
-        <div className="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-300"><Sliders className="h-4 w-4" /> ความเร็วเสียง: {audioSpeed}x</div>
-          <input type="range" min="0.5" max="1.5" step="0.1" value={audioSpeed} onChange={e => setAudioSpeed(parseFloat(e.target.value))} className="w-full sm:w-64 accent-amber-500 cursor-pointer" />
+        <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-stone-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-900"><Sliders className="h-4 w-4" /> ความเร็วเสียง: {audioSpeed}x</div>
+          <input type="range" min="0.5" max="1.5" step="0.1" value={audioSpeed} onChange={e => setAudioSpeed(parseFloat(e.target.value))} className="w-full sm:w-64 accent-amber-700 cursor-pointer" />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
@@ -164,15 +164,15 @@ export function LearningView() {
             { tone:"三声 (เสียง 3)", mark:"ǎ", pitch:"214", desc:"กดต่ำทุ้มลึก", sample:"mǎ (马 ม้า)", text:"马" },
             { tone:"四声 (เสียง 4)", mark:"à", pitch:"51", desc:"ตกจากสูงลงต่ำ", sample:"mà (骂 ด่า)", text:"骂" }
           ].map((t,i) => (
-            <div key={i} className="rounded-2xl bg-slate-950/90 p-4 border border-amber-500/20 space-y-3 hover:border-amber-500/50 transition-all">
+            <div key={i} className="rounded-2xl bg-[#FAF8F5] p-4 border border-amber-200 space-y-3 hover:border-amber-500 transition-all shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-400">{t.tone}</span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">Pitch {t.pitch}</span>
+                <span className="text-xs font-bold text-amber-900">{t.tone}</span>
+                <span className="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">Pitch {t.pitch}</span>
               </div>
-              <div className="text-4xl font-black text-amber-400 my-2">{t.mark}</div>
-              <p className="text-xs text-slate-400">{t.desc}</p>
-              <div className="text-xs font-semibold text-amber-300">ตัวอย่าง: {t.sample}</div>
-              <button type="button" onClick={() => speak(t.text, audioSpeed)} className="w-full py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-500/30 transition-colors">
+              <div className="text-4xl font-black text-red-800 font-serif my-2">{t.mark}</div>
+              <p className="text-xs text-stone-600">{t.desc}</p>
+              <div className="text-xs font-semibold text-amber-900">ตัวอย่าง: {t.sample}</div>
+              <button type="button" onClick={() => speak(t.text, audioSpeed)} className="w-full py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-700 hover:text-white transition-colors">
                 <Volume2 className="h-4 w-4" /> ฟังเสียง
               </button>
             </div>
@@ -180,12 +180,12 @@ export function LearningView() {
         </div>
 
         {/* Micro-Quiz 1 */}
-        <div className="bg-amber-950/30 border border-amber-500/40 p-4 sm:p-5 rounded-2xl space-y-3">
+        <div className="bg-amber-50/80 border border-amber-200 p-4 sm:p-5 rounded-2xl space-y-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-amber-400" />
-            <span className="text-xs font-black text-amber-300 uppercase">Micro-Quiz 1: Quick Tone Check</span>
+            <Sparkles className="h-4 w-4 text-amber-700" />
+            <span className="text-xs font-black text-amber-900 uppercase">Micro-Quiz 1: Quick Tone Check</span>
           </div>
-          <p className="text-sm font-bold text-white">คำว่า "mǎ (马)" ในภาษาจีนคือวรรณยุกต์เสียงใด?</p>
+          <p className="text-sm font-bold text-stone-900">คำว่า "mǎ (马)" ในภาษาจีนคือวรรณยุกต์เสียงใด?</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {["เสียง 1 (ā)", "เสียง 2 (á)", "เสียง 3 (ǎ)", "เสียง 4 (à)"].map((opt, idx) => {
               const isCorrect = idx === 2;
@@ -195,7 +195,7 @@ export function LearningView() {
                   key={idx}
                   type="button"
                   onClick={() => { setQuiz1Ans(idx); isCorrect ? playSuccessSound() : playErrorSound(); }}
-                  className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-amber-500/40"}`}
+                  className={`py-2 rounded-xl font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-600 text-white font-black shadow" : "bg-red-700 text-white font-black shadow") : "bg-white border-stone-300 text-stone-800 hover:border-amber-600"}`}
                 >
                   {opt}
                 </button>
@@ -205,37 +205,38 @@ export function LearningView() {
         </div>
       </section>
 
-      {/* PART 3: Vocabulary Deck */}
-      <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
-        <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-          <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><BookOpen className="h-6 w-6" /></div>
+      {/* PART 3: Vocabulary Deck (20 คำ สไตล์กรอบตารางคัดลายมือ 田字格 Tianzige) */}
+      <section className="rounded-3xl border-2 border-stone-300 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="flex items-center gap-3 border-b border-stone-200 pb-4">
+          <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200"><BookOpen className="h-6 w-6" /></div>
           <div>
-            <h3 className="text-lg font-black text-white">3. คลังคำศัพท์ 20 คำ (Vocabulary Deck)</h3>
-            <p className="text-xs text-slate-400">คำศัพท์ HSK1 บทที่ 1 ครบ 20 คำ + แบบทดสอบย่อย 4 ข้อ</p>
+            <h3 className="text-lg font-black text-stone-900 font-serif">3. คลังคำศัพท์ 20 คำ (Tian Zi Ge Writing Flashcards)</h3>
+            <p className="text-xs text-stone-500">คำศัพท์ 20 คำในกรอบตารางคัดลายมือจีน (田字格) + ควิซย่อย</p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
           {MAIN_20_VOCAB.map(item => (
-            <div key={item.id} className="rounded-2xl border border-slate-800 bg-slate-950/80 hover:border-emerald-500/40 transition-all p-3 flex flex-col items-center gap-1.5">
-              <div className="w-full aspect-square rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 flex items-center justify-center relative">
-                <span className="text-4xl">{item.emoji}</span>
-                <button type="button" onClick={() => speak(item.word)} className="absolute top-1 right-1 p-1 rounded-lg bg-slate-950/80 text-amber-300 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-500/30" title="ฟังเสียง">
+            <div key={item.id} className="rounded-2xl border border-stone-300 bg-[#FAF8F5] hover:border-emerald-600 transition-all p-3 flex flex-col items-center gap-2 shadow-sm">
+              {/* Tianzige Grid Box */}
+              <div className="w-full aspect-square rounded-xl bg-white border-2 border-dashed border-red-300 flex flex-col items-center justify-center relative p-1 shadow-inner">
+                <span className="text-3xl font-serif font-black text-red-900">{item.word}</span>
+                <span className="text-xs font-bold text-amber-800 mt-1">{item.emoji}</span>
+                <button type="button" onClick={() => speak(item.word)} className="absolute top-1 right-1 p-1 rounded-md bg-stone-100 text-stone-700 hover:bg-emerald-700 hover:text-white transition-colors border border-stone-300" title="ฟังเสียง">
                   <Volume2 className="h-3 w-3" />
                 </button>
               </div>
-              <div className="text-lg font-black text-emerald-400">{item.word}</div>
-              {showPinyin && <div className="text-[11px] font-bold text-amber-300">{item.pinyin}</div>}
-              {showThai && <div className="text-[10px] text-slate-300">{item.th}</div>}
+              {showPinyin && <div className="text-xs font-bold text-amber-900">{item.pinyin}</div>}
+              {showThai && <div className="text-[11px] text-stone-700 font-semibold">{item.th}</div>}
             </div>
           ))}
         </div>
 
         {/* 4 Vocab Micro-Quizzes */}
-        <div className="bg-emerald-950/30 border border-emerald-500/40 p-4 sm:p-6 rounded-2xl space-y-4">
-          <div className="flex items-center gap-2 border-b border-emerald-500/20 pb-2">
-            <Sparkles className="h-5 w-5 text-emerald-400" />
-            <span className="text-sm font-black text-emerald-300 uppercase">ควิซย่อยวัดความแม่นยำคำศัพท์ 4 ข้อ</span>
+        <div className="bg-emerald-50/80 border border-emerald-200 p-4 sm:p-6 rounded-2xl space-y-4">
+          <div className="flex items-center gap-2 border-b border-emerald-200 pb-2">
+            <Sparkles className="h-5 w-5 text-emerald-700" />
+            <span className="text-sm font-black text-emerald-900 uppercase">ควิซย่อยวัดความแม่นยำคำศัพท์ 4 ข้อ</span>
           </div>
 
           {[
@@ -244,8 +245,8 @@ export function LearningView() {
             { id: 3, q: "3. คำว่า '杯子 (bēizi)' แปลว่าอะไร?", opts: ["จาน", "แก้วน้ำ", "ชาม", "ช้อน"], ans: 1 },
             { id: 4, q: "4. คำว่า '电脑 (diànnǎo)' แปลว่าอะไร?", opts: ["โทรศัพท์", "คอมพิวเตอร์", "วิทยุ", "โทรทัศน์"], ans: 1 }
           ].map((quiz) => (
-            <div key={quiz.id} className="space-y-2 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
-              <p className="text-xs sm:text-sm font-bold text-white">{quiz.q}</p>
+            <div key={quiz.id} className="space-y-2 bg-white p-3.5 rounded-xl border border-stone-200 shadow-sm">
+              <p className="text-xs sm:text-sm font-bold text-stone-900">{quiz.q}</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {quiz.opts.map((opt, idx) => {
                   const isCorrect = idx === quiz.ans;
@@ -255,7 +256,7 @@ export function LearningView() {
                       key={idx}
                       type="button"
                       onClick={() => { setVQuizAns(p => ({...p, [quiz.id]: idx})); isCorrect ? playSuccessSound() : playErrorSound(); }}
-                      className={`py-1.5 px-3 rounded-lg font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-500/30 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/30 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-300 hover:border-emerald-500/40"}`}
+                      className={`py-1.5 px-3 rounded-lg font-bold text-xs border transition-all ${isSelected ? (isCorrect ? "bg-emerald-600 text-white font-black shadow" : "bg-red-700 text-white font-black shadow") : "bg-stone-50 border-stone-300 text-stone-800 hover:border-emerald-600"}`}
                     >
                       {opt}
                     </button>

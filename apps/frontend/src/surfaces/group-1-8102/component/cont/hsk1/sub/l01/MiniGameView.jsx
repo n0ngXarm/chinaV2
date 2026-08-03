@@ -46,55 +46,55 @@ export function MiniGameView() {
   const totalGameScore = g1Score + g2Score + g3Score;
 
   return (
-    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-100">
+    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto pb-24 px-2 sm:px-4 text-slate-800 bg-[#FAF7F2] min-h-screen p-4 sm:p-6 rounded-3xl border border-stone-300 shadow-xl">
       {/* Header Bar */}
-      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-amber-500/30 pb-4">
+      <div className="flex items-center justify-between gap-4 flex-wrap border-b border-stone-300 pb-4">
         <button
           type="button"
           onClick={() => { stopSpeech(); setCurrentView("hub"); }}
-          className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-slate-900/90 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all shadow-md"
+          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-800 hover:bg-stone-100 transition-all shadow-sm"
         >
-          <ArrowLeft className="h-4 w-4" /> ← กลับสู่หน้ารวมบทเรียน 1
+          <ArrowLeft className="h-4 w-4" /> ← กลับสู่สารบัญหลัก HSK 1
         </button>
 
-        <div className="text-xs font-bold text-amber-300 bg-amber-950/60 px-4 py-1.5 rounded-xl border border-amber-500/30">
+        <div className="text-xs font-bold text-amber-900 bg-amber-100 px-4 py-1.5 rounded-xl border border-amber-300 shadow-sm">
           คะแนนเกมรวม: {totalGameScore} / 15
         </div>
       </div>
 
-      <div className="space-y-2">
-        <span className="px-3.5 py-1 rounded-xl bg-amber-500 text-black font-black text-xs uppercase tracking-wider shadow-md">
-          Section 2
+      <div className="space-y-2 border-l-4 border-amber-600 pl-4">
+        <span className="px-3 py-1 rounded bg-amber-100 text-amber-900 font-black text-xs uppercase tracking-wider border border-amber-200">
+          PAGE 02 · โซนกิจกรรม
         </span>
-        <h1 className="text-3xl font-black text-white">🎮 ศูนย์รวมมินิเกม (Playground Zone)</h1>
-        <p className="text-xs text-slate-400">ฝึกทักษะความแม่นยำผ่านมินิเกม 3 โหมด สนุกและท้าทาย</p>
+        <h1 className="text-3xl font-black text-stone-900 font-serif">🎮 ศูนย์รวมมินิเกม (Playground Zone)</h1>
+        <p className="text-xs text-stone-600">ฝึกทักษะความแม่นยำผ่านมินิเกม 3 โหมด สนุกและท้าทาย</p>
       </div>
 
       {/* Game 1 */}
-      <section className="rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <section className="rounded-3xl border-2 border-stone-300 bg-white p-6 sm:p-8 space-y-5 shadow-sm">
+        <div className="flex items-center justify-between border-b border-stone-200 pb-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20"><Gamepad2 className="h-6 w-6" /></div>
+            <div className="p-3 rounded-2xl bg-amber-50 text-amber-800 border border-amber-200"><Gamepad2 className="h-6 w-6" /></div>
             <div>
-              <h3 className="text-lg font-black text-white">เกม 1: เลือกพยางค์จากเสียง (5 ข้อ)</h3>
-              <p className="text-xs text-slate-400">กดฟังเสียงแล้วคลิกพยางค์ที่ถูกต้อง</p>
+              <h3 className="text-lg font-black text-stone-900 font-serif">เกม 1: เลือกพยางค์จากเสียง (5 ข้อ)</h3>
+              <p className="text-xs text-stone-500">กดฟังเสียงแล้วคลิกพยางค์ที่ถูกต้อง</p>
             </div>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">{g1Score}/5</span>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">{g1Score}/5</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {g1Q.map(q => (
-            <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+            <div key={q.id} className="bg-[#FAF8F5] p-4 rounded-2xl border border-stone-300 space-y-3 shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-400">ข้อ {q.id}</span>
-                <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-amber-500 text-black font-black text-xs flex items-center gap-1 shadow-md hover:bg-amber-400"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
+                <span className="text-xs font-bold text-stone-600">ข้อ {q.id}</span>
+                <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-amber-700 text-white font-black text-xs flex items-center gap-1 shadow hover:bg-amber-800"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
               </div>
               <div className="grid grid-cols-4 gap-2">
                 {q.opts.map(o => {
                   const sel = g1Ans[q.id] === o, cor = o === q.target;
                   return (
                     <button key={o} type="button" onClick={() => { setG1Ans(p => ({...p, [q.id]: o})); cor ? playSuccessSound() : playErrorSound(); }}
-                      className={`py-3 rounded-2xl border text-center font-bold text-sm transition-all ${sel ? (cor ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 ring-4 ring-emerald-500/40 font-black" : "bg-red-500/20 border-red-500 text-red-300 ring-4 ring-red-500/40") : "bg-slate-900 border-slate-800 text-slate-200 hover:border-amber-500/40"}`}>
+                      className={`py-3 rounded-2xl border text-center font-bold text-sm transition-all ${sel ? (cor ? "bg-emerald-600 text-white font-black shadow" : "bg-red-700 text-white font-black shadow") : "bg-white border-stone-300 text-stone-800 hover:border-amber-600"}`}>
                       {o}
                     </button>
                   );
@@ -106,35 +106,35 @@ export function MiniGameView() {
       </section>
 
       {/* Game 2 */}
-      <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <section className="rounded-3xl border-2 border-stone-300 bg-white p-6 sm:p-8 space-y-5 shadow-sm">
+        <div className="flex items-center justify-between border-b border-stone-200 pb-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-red-500/10 text-red-400 border border-red-500/20"><Gamepad2 className="h-6 w-6" /></div>
+            <div className="p-3 rounded-2xl bg-red-50 text-red-800 border border-red-200"><Gamepad2 className="h-6 w-6" /></div>
             <div>
-              <h3 className="text-lg font-black text-white">เกม 2: เติมพยัญชนะต้น Initials (5 ข้อ)</h3>
-              <p className="text-xs text-slate-400">ฟังเสียงเต็มแล้วเลือกพยัญชนะต้น</p>
+              <h3 className="text-lg font-black text-stone-900 font-serif">เกม 2: เติมพยัญชนะต้น Initials (5 ข้อ)</h3>
+              <p className="text-xs text-stone-500">ฟังเสียงเต็มแล้วเลือกพยัญชนะต้น</p>
             </div>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">{g2Score}/5</span>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-900 border border-red-300">{g2Score}/5</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {g2Q.map(q => (
-            <div key={q.id} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+            <div key={q.id} className="bg-[#FAF8F5] p-4 rounded-2xl border border-stone-300 space-y-3 shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-400">ข้อ {q.id}:</span>
-                  <div className="text-xl font-black text-amber-400 bg-slate-900 px-3 py-1 rounded-xl border border-slate-800">
-                    <span className="text-red-400 underline decoration-wavy underline-offset-4">{g2Ans[q.id] || "_"}</span><span>{q.fin}</span>
+                  <span className="text-xs font-bold text-stone-600">ข้อ {q.id}:</span>
+                  <div className="text-xl font-black text-red-900 bg-white px-3 py-1 rounded-xl border border-stone-300 font-serif">
+                    <span className="text-red-700 underline decoration-dashed underline-offset-4">{g2Ans[q.id] || "_"}</span><span>{q.fin}</span>
                   </div>
                 </div>
-                <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs flex items-center gap-1 shadow-md hover:bg-red-500"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
+                <button type="button" onClick={() => speak(q.audio)} className="px-3 py-1.5 rounded-xl bg-red-700 text-white font-bold text-xs flex items-center gap-1 shadow hover:bg-red-800"><Volume2 className="h-4 w-4" /> ฟัง 🔊</button>
               </div>
               <div className="grid grid-cols-4 gap-2">
                 {q.opts.map(o => {
                   const sel = g2Ans[q.id] === o, cor = o === q.tgt;
                   return (
                     <button key={o} type="button" onClick={() => { setG2Ans(p => ({...p, [q.id]: o})); cor ? playSuccessSound() : playErrorSound(); }}
-                      className={`py-2.5 rounded-xl border text-center font-bold text-sm transition-all ${sel ? (cor ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black" : "bg-red-500/20 border-red-500 text-red-300 font-black") : "bg-slate-900 border-slate-800 text-slate-200 hover:border-red-500/40"}`}>
+                      className={`py-2.5 rounded-xl border text-center font-bold text-sm transition-all ${sel ? (cor ? "bg-emerald-600 text-white font-black shadow" : "bg-red-700 text-white font-black shadow") : "bg-white border-stone-300 text-stone-800 hover:border-red-600"}`}>
                       {o}
                     </button>
                   );
@@ -146,39 +146,39 @@ export function MiniGameView() {
       </section>
 
       {/* Game 3 */}
-      <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <section className="rounded-3xl border-2 border-stone-300 bg-white p-6 sm:p-8 space-y-5 shadow-sm">
+        <div className="flex items-center justify-between border-b border-stone-200 pb-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><Gamepad2 className="h-6 w-6" /></div>
+            <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200"><Gamepad2 className="h-6 w-6" /></div>
             <div>
-              <h3 className="text-lg font-black text-white">เกม 3: จับคู่คำศัพท์กับรูปภาพ (5 ข้อ)</h3>
-              <p className="text-xs text-slate-400">คลิกเลือกคำศัพท์ → คลิกจับคู่รูป</p>
+              <h3 className="text-lg font-black text-stone-900 font-serif">เกม 3: จับคู่คำศัพท์กับรูปภาพ (5 ข้อ)</h3>
+              <p className="text-xs text-stone-500">คลิกเลือกคำศัพท์ → คลิกจับคู่รูป</p>
             </div>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">{g3Score}/5</span>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">{g3Score}/5</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <span className="text-xs font-bold text-amber-400 block mb-2">คลิกเลือกคำศัพท์</span>
+            <span className="text-xs font-bold text-amber-900 block mb-2">คลิกเลือกคำศัพท์</span>
             {MATCH_5.map(v => {
               const matched = g3Match[v.id] === v.id;
               return (
                 <button key={v.id} type="button" onClick={() => setSelMatch(v)}
-                  className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all ${matched ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-black" : selMatch?.id === v.id ? "bg-amber-500/20 border-amber-500 text-amber-300 ring-2 ring-amber-500/50" : "bg-slate-950 border-slate-800 text-slate-200 hover:border-emerald-500/40"}`}>
-                  <div className="flex items-center gap-3"><span className="text-lg font-black text-red-400">{v.word}</span><span className="text-xs font-bold text-amber-300">({v.pinyin})</span></div>
-                  {matched && <CheckCircle2 className="h-5 w-5 text-emerald-400" />}
+                  className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all ${matched ? "bg-emerald-100 border-emerald-400 text-emerald-900 font-black" : selMatch?.id === v.id ? "bg-amber-100 border-amber-500 text-amber-900 ring-2 ring-amber-400" : "bg-[#FAF8F5] border-stone-300 text-stone-800 hover:border-emerald-600"}`}>
+                  <div className="flex items-center gap-3"><span className="text-lg font-black text-red-900 font-serif">{v.word}</span><span className="text-xs font-bold text-amber-800">({v.pinyin})</span></div>
+                  {matched && <CheckCircle2 className="h-5 w-5 text-emerald-600" />}
                 </button>
               );
             })}
           </div>
           <div className="space-y-2">
-            <span className="text-xs font-bold text-emerald-400 block mb-2">คลิกจับคู่รูปภาพ</span>
+            <span className="text-xs font-bold text-emerald-900 block mb-2">คลิกจับคู่รูปภาพ</span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {[MATCH_5[2], MATCH_5[0], MATCH_5[4], MATCH_5[1], MATCH_5[3]].map(img => (
                 <button key={img.id} type="button" onClick={() => { if (selMatch) { setG3Match(p => ({...p, [selMatch.id]: img.id})); selMatch.id === img.id ? playSuccessSound() : playErrorSound(); setSelMatch(null); } }}
-                  className="group relative aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-emerald-500 transition-all p-3 flex flex-col items-center justify-center">
+                  className="group relative aspect-square rounded-2xl overflow-hidden bg-[#FAF8F5] border-2 border-stone-300 hover:border-emerald-600 transition-all p-3 flex flex-col items-center justify-center shadow-sm">
                   <span className="text-5xl">{img.emoji}</span>
-                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs">คลิกจับคู่</div>
+                  <div className="absolute inset-0 bg-stone-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs">คลิกจับคู่</div>
                 </button>
               ))}
             </div>
