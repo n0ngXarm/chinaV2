@@ -68,6 +68,48 @@ export function LearningView({ mq1Score, mq2Score, mq3Score }) {
   const [aiImgError, setAiImgError] = useState(false);
   const aiAvatarSrc = aiImgError ? AI_XIAOYU_FALLBACK : getAssetPath("ai_xiaoyu.png");
 
+  // Roleplay Interactive Modal States
+  const [selectedScenario, setSelectedScenario] = useState(null);
+  const [lineIndex, setLineIndex] = useState(0);
+  const [showQteModal, setShowQteModal] = useState(false);
+  const [qteStatus, setQteStatus] = useState("active");
+  const [qteChoice, setQteChoice] = useState(null);
+  const [isAutoPlay, setIsAutoPlay] = useState(true); // Default to Auto-Play Mode
+
+  const chatContainerRef = useRef(null);
+  const currentMsg = selectedScenario ? selectedScenario.messages[lineIndex] : null;
+
+  // Auto-scroll chat body to bottom when messages update
+  useEffect(() => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
+  }, [lineIndex, selectedScenario]);
+
+  // Auto-Play Chat Loop: Speaks current message, then advances after audio/delay
+  useEffect(() => {
+    if (!selectedScenario || !isAutoPlay || showQteModal) return;
+
+    const line = selectedScenario.messages[lineIndex];
+    if (line) {
+      // Speak current line automatically
+      speakAs(line.zh, line.isAI);
+    }
+
+    // Timer to auto-advance to next line or trigger QTE
+    const timer = setTimeout(() => {
+      if (selectedScenario.qteAtLine !== undefined && lineIndex === selectedScenario.qteAtLine) {
+        setShowQteModal(true);
+      } else if (lineIndex < selectedScenario.messages.length - 1) {
+        setLineIndex(prev => prev + 1);
+      } else {
+        setIsAutoPlay(false); // Stop autoplay when finished
+      }
+    }, 3800); // 3.8s per turn for natural chat rhythm
+
+    return () => clearTimeout(timer);
+  }, [selectedScenario, lineIndex, isAutoPlay, showQteModal]);
+
   // Micro-Quiz Questions Data
   const mq1Questions = [
     { id: 1, text: "bā (八)", speechText: "八", question: "คำนี้เป็นเสียงวรรณยุกต์ใด?", target: "เสียง 1 (一声)", options: ["เสียง 1 (一声)", "เสียง 2 (二声)", "เสียง 3 (三声)", "เสียง 4 (四声)"] },
@@ -365,7 +407,7 @@ export function LearningView({ mq1Score, mq2Score, mq3Score }) {
         </div>
       </section>
 
-      {/* S1.5: Extended AI Chat Window */}
+      {/* S1.5: Interactive Roleplay Scenarios */}
       <section className="rounded-3xl border border-red-500/30 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-800 pb-4 flex-wrap gap-3">
           <div className="flex items-center gap-3">
