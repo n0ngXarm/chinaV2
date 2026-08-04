@@ -8,12 +8,13 @@ import {
   homeIcon,
   languageIcon,
   moonIcon,
+  playIcon,
   sunIcon,
 } from "../../../components/ui/iconPaths.js";
 import { GROUP_MENU, GROUP_TEXT } from "../data/group-content.js";
 import { surfaceAssetPath, surfaceHref } from "../../../lib/surface-url.js";
 
-export function GroupHeader({ groupId, meta, onGroupHome, onCentralHome, theme, onToggleTheme, language, onToggleLanguage }) {
+export function GroupHeader({ groupId, meta, onGroupHome, onCentralHome, theme, onToggleTheme, language, onToggleLanguage, onOpenGames, gamesActive, gamesLabel }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const disclosureRef = useRef(null);
   const triggerRef = useRef(null);
@@ -90,6 +91,18 @@ export function GroupHeader({ groupId, meta, onGroupHome, onCentralHome, theme, 
         <span><strong>{text.openNow}</strong><small>{text.noLogin}</small></span>
       </div>
       <nav className="group-header-actions" aria-label={text.navigation}>
+        {onOpenGames && (
+          <button
+            className={`group-games-button ${gamesActive ? "is-active" : ""}`}
+            type="button"
+            onClick={onOpenGames}
+            aria-label={gamesLabel || "Games"}
+            title={gamesLabel || "Games"}
+          >
+            <Icon paths={playIcon} />
+            <span>{gamesLabel || "Games"}</span>
+          </button>
+        )}
         <button className="group-theme-button" type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? text.lightTheme : text.darkTheme}>
           <Icon paths={theme === "dark" ? sunIcon : moonIcon} />
         </button>

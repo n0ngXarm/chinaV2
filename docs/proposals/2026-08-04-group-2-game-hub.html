@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Proposal · Game Hub Group 2 (8103) · HSK 1–3 Vocab Practice</title>
+  <style>
+    :root {
+      --ink: #2b241c;
+      --muted: #7c7264;
+      --paper: #faf7f1;
+      --card: #fffdf9;
+      --line: #e7dfd0;
+      --gold: #c79646;
+      --gold-fill: #86693b;
+      --red: #bd6e5c;
+      --green: #4e6440;
+      --blue: #4c6478;
+      --shadow: 0 16px 45px rgba(43, 36, 28, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Prompt", system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: auto; }
+    .hero {
+      padding: 60px 0 40px;
+      background: linear-gradient(135deg, #1d211e, #2b241c);
+      color: #fdfbf6;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 80% 20%, rgba(199, 150, 70, 0.18), transparent 50%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: #c9aa74;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201, 170, 116, 0.3);
+      padding-bottom: 4px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .hero h1 { max-width: 880px; margin: 0.5rem 0 1rem; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.25; }
+    .hero p { max-width: 760px; color: #d9d2c4; }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin-top: 1.25rem; font-size: 0.8rem; color: #c9aa74;
+    }
+    .meta-bar span b { color: #fff; font-weight: 600; }
+    .pill {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .pill.draft { background: rgba(199,150,70,.15); color: #e0b06a; border: 1px solid rgba(199,150,70,.4); }
+    nav.tabs {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250,247,241,.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav.tabs .shell { display: flex; gap: 0.25rem; overflow-x: auto; padding: 8px 0; }
+    nav.tabs a {
+      white-space: nowrap; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; color: var(--muted);
+    }
+    nav.tabs a:hover { background: var(--hover); }
+    section { padding: 44px 0 8px; scroll-margin-top: 60px; }
+    h2 {
+      font-size: 1.4rem; margin: 0 0 6px;
+      display: flex; align-items: baseline; gap: 10px;
+    }
+    h2 .no { color: var(--gold-fill); font-size: 0.85rem; letter-spacing: 0.1em; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .card p { margin: 0 0 10px; font-size: 0.88rem; color: var(--muted); }
+    .card ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+    .card li { margin: 3px 0; }
+    .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
+    .tag.gold { background: rgba(199,150,70,.14); color: var(--gold-fill); }
+    .tag.blue { background: rgba(76,100,120,.12); color: var(--blue); }
+    .tag.green { background: rgba(78,100,64,.12); color: var(--green); }
+    .tag.red { background: rgba(189,110,92,.12); color: var(--red); }
+    .callout {
+      border-left: 3px solid var(--gold); background: rgba(199,150,70,.07);
+      padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 16px 0; font-size: 0.88rem;
+    }
+    .callout.warn { border-color: var(--red); background: rgba(189,110,92,.07); }
+    .file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; background: #f1ede4; border: 1px solid var(--line);
+      padding: 1px 6px; border-radius: 5px; word-break: break-all;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: var(--card); }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1ede4; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    code { background: #f1ede4; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 0.8em; }
+    .design-brief {
+      background: #1d211e; color: #eae4d7; border-radius: 14px; padding: 20px 22px;
+      font-size: 0.88rem; line-height: 1.7;
+    }
+    .design-brief b { color: #c9aa74; }
+    .btn {
+      display: inline-block; margin-top: 18px; padding: 10px 18px;
+      background: var(--gold); color: #fff; border: 0; border-radius: 10px;
+      font: 600 0.85rem inherit; cursor: pointer;
+    }
+    .btn:active { transform: translateY(1px); }
+    .flow-svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    footer { padding: 40px 0 60px; color: var(--muted); font-size: 0.8rem; }
+    .kv { display: grid; grid-template-columns: 120px 1fr; gap: 4px 12px; font-size: 0.85rem; }
+    .kv b { color: var(--gold-fill); }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .kv { grid-template-columns: 100px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="shell">
+      <span class="eyebrow">HuaYun · Complex Task Proposal · Stage 2</span>
+      <h1>Game Hub สำหรับ Group 2 — ฝึกคำศัพท์ HSK 1–3 จากบทเรียนของกลุ่มเท่านั้น (8 บท · 49 คำ)</h1>
+      <p>เพิ่มโหมดเกมแยกในพอร์ทัลเดิมของ surface <span class="file">group-2-8103</span> (เก็บ <span class="file">GroupPortalApp</span> ไว้ตามเดิม) ประกอบด้วยเกม 3 ระดับ + กระดานฝึกเขียน 米字格 โดยข้อมูลคำศัพท์ดึงสดจาก API ทุกรอบการเข้าโหมดเกม</p>
+      <div class="meta-bar">
+        <span><b>Date:</b> 2026-08-04</span>
+        <span><b>Author:</b> Agent (open)</span>
+        <span><b>Status:</b> <span class="pill draft">Draft for Review</span></span>
+        <span><b>Scope:</b> group-2-8103 เท่านั้น (shared portal แก้แบบ backward-compatible)</span>
+      </div>
+      <button class="btn" id="copy-prompt">Copy as prompt</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="shell">
+      <a href="#objective">1. เป้าหมาย</a>
+      <a href="#design-brief">2. Design brief</a>
+      <a href="#data">3. ข้อมูลจริง (API)</a>
+      <a href="#architecture">4. สถาปัตยกรรม</a>
+      <a href="#games">5. เกมแต่ละระดับ</a>
+      <a href="#files">6. ไฟล์สร้าง/แก้</a>
+      <a href="#governance">7. Governance</a>
+    </div>
+  </nav>
+
+  <div class="shell">
+
+    <section id="objective">
+      <h2><span class="no">01</span>เป้าหมาย (จากคำขอ + คำตอบผู้ใช้)</h2>
+      <p class="sub">สร้างเกมฝึกคำศัพท์เฉพาะบทเรียนที่กลุ่ม 2 รับผิดชอบ ผ่านโหมดเกมที่เพิ่มเข้าไปในพอร์ทัลเดิมโดยไม่ทิ้งโครงสร้างปัจจุบัน</p>
+      <div class="grid">
+        <div class="card">
+          <h3>สิ่งที่ผู้ใช้เลือกไว้แล้ว</h3>
+          <ul>
+            <li><b>Integration:</b> เพิ่มโหมดเกมแยกในพอร์ทัลเดิม — เก็บ <span class="file">GroupPortalApp</span> และเพิ่มแท็บ/โหมดเกม</li>
+            <li><b>มินิเกม:</b> แต่ละระดับ HSK เป็นเกมคนละประเภท (ไม่ซ้ำกัน)</li>
+            <li><b>ฝึกเขียน:</b> กระดาน 米字格 พร้อมรอยตาม (trace-over) จำนวนขีด พินอิน และเสียงอ่าน</li>
+            <li><b>แหล่งข้อมูล:</b> ดึงจาก API แบบสด (ไม่มีข้อมูล hardcode)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>ขอบเขตที่ชัดเจน</h3>
+          <ul>
+            <li>เฉพาะคำศัพท์ 8 บทของกลุ่ม 2 (HSK1: บท 4/5/8 · HSK2: บท 6/14 · HSK3: บท 3/13/18)</li>
+            <li>ไม่เพิ่ม npm dependency ใหม่ (เขียน canvas + WebAudio/TTS เอง)</li>
+            <li>ไม่แตะ surface อื่น (group 1/3/4/5, central) และไม่แก้ shared core ที่ Locked</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-brief">
+      <h2><span class="no">02</span>Design brief (DESIGN.md §10 Step 5 — ข้อบังคับ)</h2>
+      <p class="sub">3 บรรทัด ตามรูปแบบของ DESIGN.md — ต้องผ่านก่อนเขียนโค้ด</p>
+      <div class="design-brief">
+        <b>Type:</b> editorial learning platform (เกมฝึกคำศัพท์จีนระดับ HSK 1–3 ของกลุ่ม "ครอบครัวและชีวิตประจำวัน")<br>
+        <b>Density:</b> balanced · <b>Hierarchy:</b> typography-first (hanzi/พินอินเป็นตัวเอกของการ์ด) · <b>Motion:</b> functional (การ์ดพลิก/ตอบถูก-ผิด สั้นๆ ไม่รบกวนสมาธิ)<br>
+        <b>Patterns:</b> functional hero (hub เกม), card grid (เลือกเกม/ระดับ), overlay (โหมดเขียน) · <b>Accent:</b> primary action (ปุ่มเล่น) + data highlight (คะแนน/ระดับ) — ใช้ gold <code>#c79646</code> ประจำกลุ่ม 2<br>
+        <b>Raw moment:</b> กระดาน 米字格 เป็นองค์ประกอบเอกลักษณ์เดียวของหน้า (ไม่ใช้ raw texture อื่น)<br>
+        <b>Note:</b> เกมต้องแสดงพินอินกำกับทุกใบการ์ดเสมอ (กลุ่มนี้คือผู้เรียน HSK1-3 พินอินสำคัญกว่าความสวยงาม), ใช้ไวยากรณ์/SVG จากระบบที่มีอยู่ ไม่เพิ่มของใหม่
+      </div>
+    </section>
+
+    <section id="data">
+      <h2><span class="no">03</span>ข้อมูลจริงจาก API (verified 2026-08-04)</h2>
+      <p class="sub">รวมคำศัพท์ 49 คำ จาก 8 บท — ทุกรายการมี <code>hanzi / pinyin / thai / example</code> ครบ</p>
+      <table>
+        <thead>
+          <tr><th>ระดับ</th><th>บท (id)</th><th>คำศัพท์</th><th>จำนวน</th><th>หมายเหตุ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag gold">HSK1</span></td><td>hsk1-l4 我有两个孩子</td><td>有 个 两 孩子 家 口</td><td>6</td><td rowspan="3"><b>16 คำ</b> — เกมจับคู่ (ง่าย)</td></tr>
+          <tr><td><span class="tag gold">HSK1</span></td><td>hsk1-l5 今天我休息</td><td>今天 休息 工作 星期 天</td><td>5</td><td></td></tr>
+          <tr><td><span class="tag gold">HSK1</span></td><td>hsk1-l8 我爸爸也在医院工作</td><td>爸爸 妈妈 也 医院 医生</td><td>5</td><td></td></tr>
+          <tr><td><span class="tag blue">HSK2</span></td><td>hsk2-l6 小雪，生日快乐！</td><td>生日 快乐 送 礼物 蛋糕 祝</td><td>6</td><td rowspan="2"><b>18 คำ</b> — เกมฟังเสียง + เติมคำ</td></tr>
+          <tr><td><span class="tag blue">HSK2</span></td><td>hsk2-l14 一个人过年多没意思啊</td><td>站 包 过年 没意思 位 前面 房子 小孩儿 女孩儿 姓 眼睛 跳舞</td><td>12</td><td></td></tr>
+          <tr><td><span class="tag green">HSK3</span></td><td>hsk3-l3 这个小区挺好的</td><td>小区 挺 环境 干净 安全</td><td>5</td><td rowspan="3"><b>15 คำ</b> — เกมตอบไว (ยากขึ้น)</td></tr>
+          <tr><td><span class="tag green">HSK3</span></td><td>hsk3-l13 我的新邻居来自英国</td><td>邻居 来自 英国 认识 热情</td><td>5</td><td></td></tr>
+          <tr><td><span class="tag green">HSK3</span></td><td>hsk3-l18 我学会了包饺子</td><td>学会 包 饺子 容易 手艺</td><td>5</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <b>วิธีโหลด:</b> <code>GET /api/groups/group-2</code> ให้รายการบท (ไม่มี vocab) แล้วจึง <code>GET /api/lessons/:id</code> ทีละบท (Promise.all 8 บท) เพื่อรวมคำศัพท์แยกตาม <code>book_id</code> — จำลองด้วย 2 รอบ fetch (กลุ่มมีชุด 3 บท/2 บท/3 บท) เพื่อไม่ยิง 8 request พร้อมกันจนเกินไป
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2><span class="no">04</span>สถาปัตยกรรม</h2>
+      <p class="sub">เพิ่มโหมดเกมเป็น <b>optional prop</b> ใน shared portal → กลุ่ม 4/5 ไม่ส่ง prop พฤติกรรมเดิม 100%</p>
+
+      <svg class="flow-svg" viewBox="0 0 900 420" role="img" aria-label="Architecture diagram: Group2App -> GroupPortalApp + GameHub">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#86693b"/>
+          </marker>
+          <style>
+            .box { fill:#fffdf9; stroke:#e7dfd0; stroke-width:1.5; rx:12; }
+            .box:hover { stroke:#c79646; }
+            .t { fill:#2b241c; font:600 14px "Prompt",system-ui,sans-serif; }
+            .ts { fill:#7c7264; font:11px "Prompt",system-ui,sans-serif; }
+            .edge { stroke:#86693b; stroke-width:1.5; fill:none; marker-end:url(#arrow); }
+            .dash { stroke:#bd6e5c; stroke-width:1.5; stroke-dasharray:5 4; fill:none; marker-end:url(#arrow); }
+          </style>
+        </defs>
+
+        <rect class="box" x="20" y="20" width="200" height="70" rx="12"/>
+        <text class="t" x="120" y="48" text-anchor="middle">Group2App.jsx</text>
+        <text class="ts" x="120" y="70" text-anchor="middle">wrapper ปัจจุบัน (owner pisitpong)</text>
+
+        <rect class="box" x="330" y="20" width="250" height="70" rx="12"/>
+        <text class="t" x="455" y="48" text-anchor="middle">GroupPortalApp (shared)</text>
+        <text class="ts" x="455" y="70" text-anchor="middle">+ prop optional <b>gameHub</b> / header tabs</text>
+
+        <path class="edge" d="M220,55 L330,55"/>
+        <text class="ts" x="275" y="46" text-anchor="middle">render + prop</text>
+
+        <rect class="box" x="660" y="20" width="220" height="70" rx="12"/>
+        <text class="t" x="770" y="48" text-anchor="middle">GameHub (surface)</text>
+        <text class="ts" x="770" y="70" text-anchor="middle">กลุ่ม 2 เท่านั้น · /home/games</text>
+        <path class="edge" d="M580,55 L660,55"/>
+        <text class="ts" x="620" y="46" text-anchor="middle">ถ้ามี prop</text>
+
+        <rect class="box" x="330" y="150" width="250" height="60" rx="12"/>
+        <text class="t" x="455" y="178" text-anchor="middle">useGroup2Lessons hook</text>
+        <text class="ts" x="455" y="198" text-anchor="middle">fetch group-2 + 8 บท (Promise.all)</text>
+        <path class="edge" d="M455,90 L455,150"/>
+
+        <rect class="box" x="20" y="150" width="200" height="60" rx="12"/>
+        <text class="t" x="120" y="178" text-anchor="middle">gameData.js</text>
+        <text class="ts" x="120" y="198" text-anchor="middle">รวม/แยก vocab ตาม book_id</text>
+        <path class="edge" d="M330,180 L220,180"/>
+
+        <rect class="box" x="20" y="270" width="200" height="56" rx="12"/>
+        <text class="t" x="120" y="292" text-anchor="middle">Hsk1MatchGame</text>
+        <text class="ts" x="120" y="312" text-anchor="middle">HSK1 · จับคู่ (16 คำ)</text>
+        <path class="edge" d="M120,210 L120,270"/>
+
+        <rect class="box" x="240" y="270" width="200" height="56" rx="12"/>
+        <text class="t" x="340" y="292" text-anchor="middle">Hsk2ListenFillGame</text>
+        <text class="ts" x="340" y="312" text-anchor="middle">HSK2 · ฟัง+เติม (18 คำ)</text>
+        <path class="edge" d="M340,210 L340,270"/>
+
+        <rect class="box" x="460" y="270" width="200" height="56" rx="12"/>
+        <text class="t" x="560" y="292" text-anchor="middle">Hsk3SpeedQuizGame</text>
+        <text class="ts" x="560" y="312" text-anchor="middle">HSK3 · ตอบไว (15 คำ)</text>
+        <path class="edge" d="M560,210 L560,270"/>
+
+        <rect class="box" x="680" y="270" width="200" height="56" rx="12"/>
+        <text class="t" x="780" y="292" text-anchor="middle">WritingPractice</text>
+        <text class="ts" x="780" y="312" text-anchor="middle">米字格 · trace-over</text>
+        <path class="edge" d="M780,210 L780,270"/>
+
+        <rect class="box" x="330" y="350" width="250" height="50" rx="12"/>
+        <text class="t" x="455" y="378" text-anchor="middle">group2-games.css (surface)</text>
+        <text class="ts" x="455" y="393" text-anchor="middle">scoped · ไม่รบกวน games.css เดิม</text>
+        <path class="dash" d="M160,326 L120,350 M380,326 L455,350 M600,326 L560,350 M820,326 L780,350"/>
+        <text class="ts" x="700" y="372" text-anchor="middle">reuse gameSound.js (shared) TTS/SFX</text>
+      </svg>
+
+      <div class="callout warn">
+        <b>ระวัง:</b> <span class="file">GroupPortalApp.jsx</span>, <span class="file">group.routes.js</span>, <span class="file">components/navigation.jsx</span> เป็น <b>shared ใช้ร่วมกับ group 4/5</b> — ต้องเพิ่มเป็น optional เท่านั้น (ไม่มี prop = ไม่มีปุ่มเกม/ไม่รู้จัก route games) และเทสต์ 60/60 ต้องผ่านก่อน deploy
+      </div>
+    </section>
+
+    <section id="games">
+      <h2><span class="no">05</span>เกมแต่ละระดับ + ฝึกเขียน</h2>
+      <p class="sub">ทั้ง 4 โหมดใช้ข้อมูลจาก hook เดียว (fetch สด) — ความยากไล่จาก HSK1 → HSK3</p>
+      <div class="grid">
+        <div class="card">
+          <h3><span class="tag gold">HSK1</span>เกมจับคู่ (Matching)</h3>
+          <p>โหมดง่ายที่สุด เหมาะกับผู้เริ่มต้น</p>
+          <ul>
+            <li>ไพ่ 2 กลุ่ม: hanzi ↔ ความหมายภาษาไทย (บางใบเป็น pinyin)</li>
+            <li>เลือกคู่ที่ถูกต้อง, พลิกผิดคืนตำแหน่ง, จับคู่ครบ = ชนะ</li>
+            <li>SFX flip/match + เสียงอ่านคำเมื่อจับคู่สำเร็จ</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="tag blue">HSK2</span>ฟังเสียง + เติมคำ (Listen &amp; Fill)</h3>
+          <p>เน้นการฟังแล้วเข้าใจความหมาย</p>
+          <ul>
+            <li>กดเล่นเสียงคำ (TTS zh-CN) → เลือกความหมายไทย / พิมพ์ pinyin ที่ถูกต้อง</li>
+            <li>มีปุ่มฟังซ้ำ จำกัดครั้งต่อข้อ</li>
+            <li>คะแนนขึ้นอยู่กับความแม่น ไม่มีเวลาเร่ง (เหมาะ HSK2)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="tag green">HSK3</span>ตอบไว / ทายคำ (Speed Quiz)</h3>
+          <p>ความยากสูงสุด — ฝึกความเร็วและความจำ</p>
+          <ul>
+            <li>เห็นความหมายไทย → เลือก hanzi ให้เร็วที่สุด (จับเวลา)</li>
+            <li>ตอบเร็วได้คะแนนมากขึ้น, ตอบผิดเสียคะแนน</li>
+            <li>มี leaderboard ระดับ (localStorage คะแนนสูงสุด)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="tag red">เขียน</span>米字格 Trace-over</h3>
+          <p>ฝึกเขียนตัวอักษรด้วยมือ</p>
+          <ul>
+            <li>Canvas วาดตาราง 米字格 + รอยตัวอักษรจางๆ ให้ลากตาม (trace)</li>
+            <li>แสดง จำนวนขีด + พินอิน + ปุ่มฟังเสียง + ประโยคตัวอย่าง</li>
+            <li>เช็คความถูกต้องด้วยการเทียบ pixel coverage / เคลียร์แล้วเริ่มใหม่</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <b>เสียง:</b> ใช้ <span class="file">shared/features/games/gameSound.js</span> (playChineseTTS + playSynthSound) ที่มีอยู่แล้ว — ไม่เขียน TTS engine ใหม่, ไม่โหลด mp3 (ตรงกับ performance brief: fetch audio หลัง intent ของ user เท่านั้น)
+      </div>
+    </section>
+
+    <section id="files">
+      <h2><span class="no">06</span>ไฟล์จะสร้าง / จะแก้</h2>
+      <p class="sub">สร้างทั้งหมดภายใน surface group-2-8103; shared แก้แบบ optional เท่านั้น</p>
+      <table>
+        <thead><tr><th>สถานะ</th><th>ไฟล์</th><th>รายละเอียด</th></tr></thead>
+        <tbody>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/GameHub.jsx</td><td>Hub เลือกโหมด 4 รายการ + แสดงสรุปคำศัพท์แต่ละระดับ</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/useGroup2Lessons.js</td><td>Hook fetch /api/groups/group-2 + 8 บท, cache ใน session</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/gameData.js</td><td>pure functions: groupByLevel, buildMatchPairs, buildQuizOptions (เทสต์ได้)</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/Hsk1MatchGame.jsx</td><td>เกมจับคู่ HSK1</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/Hsk2ListenFillGame.jsx</td><td>เกมฟัง+เติม HSK2</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/Hsk3SpeedQuizGame.jsx</td><td>เกมตอบไว HSK3 + localStorage high score</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/WritingPractice.jsx</td><td>กระดาน 米字格 canvas + trace-over + จำนวนขีด</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">surfaces/group-2-8103/games/group2-games.css</td><td>สไตล์เฉพาะ surface (scoped class <code>g2-game-*</code>)</td></tr>
+          <tr><td>✚ สร้าง</td><td class="file">tests/unit/group2-games.test.js</td><td>เทสต์ gameData/buildMatchPairs/buildQuizOptions (node:test ไม่มี DOM)</td></tr>
+          <tr><td>✏ แก้</td><td class="file">surfaces/group-2-8103/Group2App.jsx</td><td>ส่ง prop <code>gameHub</code> ให้ GroupPortalApp</td></tr>
+          <tr><td>✏ แก้</td><td class="file">shared/features/group-portal/GroupPortalApp.jsx</td><td>optional prop: เมื่อมี gameHub → เพิ่ม screen "games" + ปุ่มใน header + route /home/games</td></tr>
+          <tr><td>✏ แก้</td><td class="file">shared/features/group-portal/group.routes.js</td><td>optional: รู้จัก <code>/home/games</code> เมื่อ prop เปิด (group 4/5 ไม่กระทบ)</td></tr>
+          <tr><td>✏ แก้</td><td class="file">shared/features/group-portal/components/navigation.jsx</td><td>optional: ปุ่ม "เกม" ใน header ถ้ามี prop</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="governance">
+      <h2><span class="no">07</span>Governance</h2>
+      <div class="kv">
+        <b>Hard constraints</b><span>[OK] ไม่ละเมิด — ไม่เพิ่ม library ใหม่, ไม่แก้ Locked paths, ไม่ fabricate ข้อมูล (ทุกคำดึงจาก API จริง)</span>
+        <b>Scope</b><span>[OK] จำกัดที่ group-2-8103; shared แก้แบบ optional ไม่กระทบ group 4/5</span>
+        <b>Guardrails</b><span>[OK] ไม่ใช้ git add -A; commit ด้วย explicit paths; ตรวจ git status ระหว่างทาง</span>
+        <b>Performance</b><span>[OK] ไม่โหลดเสียงก่อน intent; เกมโหลดแบบ lazy ผ่าน surface chunk</span>
+        <b>Quality gates</b><span><code>cd apps/frontend && npm run build</code> → <code>npm test</code> (60/60) → verify CDP/pixel หน้าเกม → deploy container group2-frontend (8103)</span>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="shell">
+      HuaYun China-v2 · Proposal (Stage 2) — ส่งเพื่อขอความเห็นก่อนเริ่มเขียนโค้ด · ตาม .agent/WORKFLOW.md Section 4 (Complex task → HTML proposal) + DESIGN.md §10 Step 5 (design brief)
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copy-prompt").addEventListener("click", async () => {
+      const text = `สร้าง Game Hub สำหรับ group-2-8103: เพิ่มโหมดเกมแยกในพอร์ทัลเดิม (เก็บ GroupPortalApp, เพิ่ม optional prop gameHub + ปุ่มเกมใน header + route /home/games แบบ backward-compatible ไม่กระทบ group 4/5)
+
+เกม 3 ระดับ (ข้อมูลดึงสดจาก API /api/groups/group-2 + /api/lessons/:id ทั้ง 8 บท = 49 คำ):
+- HSK1 (16 คำ): เกมจับคู่ hanzi↔ไทย/pinyin (Hsk1MatchGame)
+- HSK2 (18 คำ): ฟังเสียง TTS + เติม/เลือกคำตอบ (Hsk2ListenFillGame)
+- HSK3 (15 คำ): ตอบไวจับเวลา + high score (Hsk3SpeedQuizGame)
+
+ฝึกเขียน: 米字格 canvas + trace-over + จำนวนขีด + พินอิน + เสียง (WritingPractice)
+
+ไฟล์ใหม่ใน surfaces/group-2-8103/games/: GameHub, useGroup2Lessons, gameData, 3 เกม, WritingPractice, group2-games.css
+shared แก้ optional เท่านั้น: GroupPortalApp.jsx, group.routes.js, navigation.jsx
+เทสต์: tests/unit/group2-games.test.js (node:test)
+เสียง: reuse shared gameSound.js (TTS zh-CN + SFX)
+ไม่เพิ่ม dependency ใหม่. Quality gates: npm run build + npm test (60/60) + verify หน้าเกม + deploy group2-frontend.`;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copy-prompt");
+        btn.textContent = "Copied ✓";
+        setTimeout(() => { btn.textContent = "Copy as prompt"; }, 1800);
+      } catch (e) { alert(text); }
+    });
+  </script>
+</body>
+</html>

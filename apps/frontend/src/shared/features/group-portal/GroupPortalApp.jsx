@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-
+import { cloneElement, useEffect, useState } from "react";
 import { Footer } from "../../components/layout/index.js";
 import { ScrollReveal } from "../../components/ui/index.js";
 import { useTheme } from "../../hooks/index.js";
@@ -9,7 +8,7 @@ import { GROUP_META, GROUP_TEXT, LESSON_COVER_META } from "./data/group-content.
 import { locationForScreen, screenFromLocation } from "./group.routes.js";
 import { GroupHeader, GroupOverview, LessonDetail, LessonList } from "./components/index.js";
 
-export default function GroupApp({ groupId, config }) {
+export default function GroupApp({ groupId, config, gameHub }) {
   const meta = { ...(GROUP_META[groupId] || GROUP_META[1]), ...(config || {}) };
   const [group, setGroup] = useState(null);
   const [screen, setScreen] = useState({ name: "overview" });
@@ -17,6 +16,7 @@ export default function GroupApp({ groupId, config }) {
   const { theme, toggleTheme } = useTheme();
   const [language, setLanguage] = useState("th");
   const text = GROUP_TEXT[language];
+  const routeOptions = { games: Boolean(gameHub) };
 
   const centralHome = () => {
     window.location.href = surfaceHref("central", "/", {
@@ -33,7 +33,7 @@ export default function GroupApp({ groupId, config }) {
     request(`/api/groups/group-${groupId}`)
       .then((loadedGroup) => {
         setGroup(loadedGroup);
-        setScreen(screenFromLocation(loadedGroup));
+        setScreen(screenFromLocation(loadedGroup, routeOptions));
       })
       .catch((loadError) => setError(loadError.message));
   }, [groupId]);
@@ -41,15 +41,15 @@ export default function GroupApp({ groupId, config }) {
   useEffect(() => {
     if (!group) return undefined;
 
-    const syncScreen = () => setScreen(screenFromLocation(group));
-    const initialScreen = screenFromLocation(group);
+    const syncScreen = () => setScreen(screenFromLocation(group, routeOptions));
+    const initialScreen = screenFromLocation(group, routeOptions);
     const currentDepth = history.state?.huayunGroup ? Number(history.state.depth || 0) : 0;
 
     setScreen(initialScreen);
     history.replaceState(
       { ...(history.state || {}), huayunGroup: true, depth: currentDepth },
       "",
-      locationForScreen(initialScreen, groupId, theme),
+      locationForScreen(initialScreen, groupId, theme, routeOptions),
     );
     window.addEventListener("popstate", syncScreen);
     return () => window.removeEventListener("popstate", syncScreen);
@@ -114,7 +114,7 @@ export default function GroupApp({ groupId, config }) {
     history[replace ? "replaceState" : "pushState"](
       { ...(history.state || {}), huayunGroup: true, depth: nextDepth },
       "",
-      locationForScreen(nextScreen, groupId, theme),
+      locationForScreen(nextScreen, groupId, theme, routeOptions),
     );
     setScreen(nextScreen);
   };
@@ -144,11 +144,19 @@ export default function GroupApp({ groupId, config }) {
           if (current === "zh") return "en";
           return "th";
         })}
+        onOpenGames={gameHub ? () => navigateScreen({ name: "games" }) : undefined}
+        gamesActive={screen.name === "games"}
+        gamesLabel={{ th: "เกม", zh: "游戏", en: "Games" }[language]}
       />
       <div id="group-main-content" tabIndex="-1">
         <ScrollReveal animation="animate-fade-up">{screen.name === "overview" && <GroupOverview group={group} groupId={groupId} meta={meta} onSelectLevel={(level) => navigateScreen({ name: "level", level })} onSelectLesson={(lesson) => navigateScreen({ name: "lesson", level: lesson.book_id, lesson })} language={language} />}</ScrollReveal>
         <ScrollReveal animation="animate-fade-up">{screen.name === "level" && <LessonList level={screen.level} lessons={levelLessons} onBack={() => backTo({ name: "overview" })} onSelect={(lesson) => navigateScreen({ name: "lesson", level: screen.level, lesson })} language={language} />}</ScrollReveal>
         <ScrollReveal animation="animate-fade-up">{screen.name === "lesson" && <LessonDetail summary={screen.lesson} groupId={groupId} onBack={() => backTo({ name: "level", level: screen.level })} language={language} />}</ScrollReveal>
+        {screen.name === "games" && gameHub && (
+          <ScrollReveal animation="animate-fade-up">
+            {cloneElement(gameHub, { onExit: () => navigateScreen({ name: "overview" }, { replace: false }) })}
+          </ScrollReveal>
+        )}
       </div>
       <Footer language={language} unitId={groupId} />
     </div>

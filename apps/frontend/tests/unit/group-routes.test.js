@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
-import { locationForScreen } from "../../src/shared/features/group-portal/group.routes.js";
+import { locationForScreen, screenFromLocation } from "../../src/shared/features/group-portal/group.routes.js";
 
 /*
 Test cases:
@@ -54,5 +54,59 @@ test("locationForScreen keeps the gateway mount and live theme for lessons", () 
       lesson: { lesson_number: 17 },
     }, 5, "light"),
     "/group5/home/hsk3/lesson-17/?theme=light#quiz",
+  );
+});
+
+const SAMPLE_GROUP = {
+  lessons: [
+    { id: "hsk1-l4", book_id: "HSK1", lesson_number: 4 },
+    { id: "hsk2-l6", book_id: "HSK2", lesson_number: 6 },
+  ],
+};
+
+test("screenFromLocation maps /home/games/ to the games screen when enabled", () => {
+  globalThis.window = {
+    location: {
+      pathname: "/group2/home/games/",
+      search: "",
+      hash: "",
+    },
+  };
+  assert.deepEqual(screenFromLocation(SAMPLE_GROUP, { games: true }), { name: "games" });
+});
+
+test("screenFromLocation falls back to overview when games route is disabled", () => {
+  globalThis.window = {
+    location: {
+      pathname: "/group2/home/games/",
+      search: "",
+      hash: "",
+    },
+  };
+  assert.deepEqual(screenFromLocation(SAMPLE_GROUP), { name: "overview" });
+  assert.deepEqual(screenFromLocation(SAMPLE_GROUP, { games: false }), { name: "overview" });
+});
+
+test("locationForScreen emits /home/games/ for the games screen", () => {
+  globalThis.window = {
+    location: {
+      hash: "",
+      search: "",
+    },
+  };
+  assert.equal(locationForScreen({ name: "games" }, 2, "dark"), "/home/games/?theme=dark");
+});
+
+test("screenFromLocation still resolves lesson routes with options enabled", () => {
+  globalThis.window = {
+    location: {
+      pathname: "/group2/home/hsk1/lesson-4/",
+      search: "",
+      hash: "",
+    },
+  };
+  assert.deepEqual(
+    screenFromLocation(SAMPLE_GROUP, { games: true }),
+    { name: "lesson", level: "HSK1", lesson: SAMPLE_GROUP.lessons[0] },
   );
 });

@@ -20,6 +20,20 @@ Status: In progress
 
 ---
 
+## Active plan: Build Game Hub for Group 2 (Port 8103)
+Initiated: 2026-08-04
+Status: Completed
+
+| Step | Agent | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | Agent | Propose Game Hub in HTML (Stage 2-4 Task Intake) | done | `docs/proposals/2026-08-04-group-2-game-hub.html` (user approved "yes") |
+| 2 | Agent | Create game components + data layer under group-2 surface | done | `apps/frontend/src/surfaces/group-2-8103/games/` (GameHub, Hsk1MatchGame, Hsk2ListenFillGame, Hsk3SpeedQuizGame, WritingPractice, gameData, strokeCount, useGroup2Lessons, group2-games.css) |
+| 3 | Agent | Add optional `gameHub` prop to shared GroupPortalApp + games route + nav button (backward-compatible) | done | `GroupPortalApp.jsx`, `navigation.jsx`, `group.routes.js`, `group-portal.css`; `Group2App.jsx` passes `<GameHub/>` |
+| 4 | Agent | Unit tests for gameData/strokeCount + games route; run all quality gates | done | `group2-games.test.js` + games route tests in `group-routes.test.js`; 74/74 pass, `npm run build` clean |
+| 5 | Agent | Deploy + headless verify | done | `china-v2-group2-frontend` rebuilt (8103); CDP: HUB 4 cards, HSK1 match 16, writing 49 chips/canvas, HSK2 1/18 4 options, HSK3 +100; PIL: both pages non-blank |
+
+---
+
 ## Active plan: Implement custom design for Group 1 (Port 8102)
 Initiated: 2026-07-30
 Status: Completed

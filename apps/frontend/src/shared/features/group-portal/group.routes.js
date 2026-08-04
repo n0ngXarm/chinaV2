@@ -5,7 +5,7 @@ export function getInitialTheme() {
   return params.get("theme") === "light" ? "light" : "dark";
 }
 
-export function screenFromLocation(group) {
+export function screenFromLocation(group, options = {}) {
   const path = window.location.pathname
     .split("/")
     .filter(Boolean)
@@ -16,6 +16,12 @@ export function screenFromLocation(group) {
   }
 
   if (path[0]?.toLowerCase() === "home") {
+    const isGames = path[1]?.toLowerCase() === "games";
+
+    if (isGames) {
+      return options.games ? { name: "games" } : { name: "overview" };
+    }
+
     const level = path[1]?.toUpperCase();
     const hasLevel = level && group.lessons?.some((item) => item.book_id === level);
 
@@ -36,8 +42,9 @@ export function screenFromLocation(group) {
   return { name: "overview" };
 }
 
-export function locationForScreen(screen, groupId, theme) {
+export function locationForScreen(screen, groupId, theme, options = {}) {
   let targetPath = "/home/";
+  if (screen.name === "games") targetPath = "/home/games/";
   if (screen.name === "level") targetPath = `/home/${screen.level.toLowerCase()}/`;
   if (screen.name === "lesson") {
     targetPath = `/home/${screen.level.toLowerCase()}/lesson-${screen.lesson.lesson_number}/`;

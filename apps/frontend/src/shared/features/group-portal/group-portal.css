@@ -100,7 +100,8 @@
 .group-brand,
 .group-home-button,
 .group-theme-button,
-.group-language-button {
+.group-language-button,
+.group-games-button {
   min-height: 44px;
   border: 0;
   color: var(--fg);
@@ -270,9 +271,31 @@
   transition: transform 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
+.group-games-button {
+  display: flex;
+  min-width: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--group-accent) 55%, transparent);
+  border-radius: 999px;
+  color: var(--group-accent);
+  background: color-mix(in srgb, var(--group-accent) 12%, var(--control-bg));
+  font-size: 0.75rem;
+  font-weight: 800;
+  transition: transform 180ms ease, color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.group-games-button.is-active {
+  color: #fff;
+  background: var(--group-accent);
+  border-color: var(--group-accent);
+}
+
 .group-theme-button:hover,
 .group-language-button:hover,
-.group-home-button:hover {
+.group-home-button:hover,
+.group-games-button:hover {
   border-color: var(--gold);
   color: var(--fg);
   background: var(--control-hover);
@@ -2437,11 +2460,13 @@
 }
 
 @media (max-width: 1100px) {
-  .group-home-button span {
+  .group-home-button span,
+  .group-games-button span {
     display: none;
   }
 
-  .group-home-button {
+  .group-home-button,
+  .group-games-button {
     width: 44px;
     min-width: 44px;
     justify-content: center;
@@ -2590,7 +2615,8 @@
   }
 
   .group-brand small,
-  .group-home-button span {
+  .group-home-button span,
+  .group-games-button span {
     display: none;
   }
 
