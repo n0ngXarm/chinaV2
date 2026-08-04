@@ -13,7 +13,7 @@ import { GROUP_MENU } from "../../../shared/features/group-portal/data/group-con
 import { COPY } from "../data/copy.js";
 import { FEATURED_LESSON } from "../data/lessons.js";
 import { SOURCE } from "../data/story.js";
-import { FRONT_MATTER_ROUTES } from "../group-3.routes.js";
+import { frontMatterRoutes } from "../group-3.routes.js";
 import { surfaceAssetPath, surfaceHref } from "../../../shared/lib/surface-url.js";
 
 export function SourceStamp({ compact = false }) {
@@ -173,7 +173,7 @@ export function MarketIllustration({ language, lowData = false }) {
 }
 
 
-export function FrontMatterIndex({ current, language, navigate }) {
+export function FrontMatterIndex({ current, language, navigate, lesson }) {
   const text = COPY[language];
   const labels = {
     preface: text.prefaceTitle,
@@ -182,7 +182,7 @@ export function FrontMatterIndex({ current, language, navigate }) {
   };
   return (
     <nav className="g3-front-index" aria-label={text.frontMatterNavigation}>
-      {FRONT_MATTER_ROUTES.map((item) => (
+      {frontMatterRoutes(lesson).map((item) => (
         <button className={current === item.name ? "is-current" : ""} type="button" key={item.name} onClick={() => navigate(item.path)} aria-current={current === item.name ? "page" : undefined}>
           <span>{item.number}</span>{labels[item.name]}
         </button>

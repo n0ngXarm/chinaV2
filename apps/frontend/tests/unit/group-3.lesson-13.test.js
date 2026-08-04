@@ -7,10 +7,71 @@ import { FEATURED_LESSON, GROUP3_LESSONS, findLesson } from "../../src/surfaces/
 const LOCAL_PDF = /^docs\/references\/hsk\/sources\/hsk1-2\.pdf#printed-pages=.+&pdf-pages=.+$/;
 
 test("Group 3 registry preserves Lesson 10 and features Lesson 13", () => {
-  assert.deepEqual(GROUP3_LESSONS.map((lesson) => lesson.slug), ["lesson-10", "lesson-13"]);
+  assert.deepEqual(GROUP3_LESSONS.map((lesson) => lesson.slug), [
+    "lesson-10",
+    "lesson-13",
+    "lesson-1",
+    "lesson-4",
+    "lesson-9",
+    "lesson-11",
+    "lesson-2",
+    "lesson-7",
+  ]);
+  assert.deepEqual(GROUP3_LESSONS.map((lesson) => lesson.level), [
+    "hsk1",
+    "hsk1",
+    "hsk2",
+    "hsk2",
+    "hsk2",
+    "hsk2",
+    "hsk3",
+    "hsk3",
+  ]);
   assert.equal(FEATURED_LESSON, LESSON_13);
   assert.equal(findLesson("hsk1", "lesson-10")?.number, 10);
   assert.equal(findLesson("hsk1", "lesson-13"), LESSON_13);
+  assert.ok(findLesson("hsk2", "lesson-1") && findLesson("hsk2", "lesson-11"));
+  assert.ok(findLesson("hsk3", "lesson-2") && findLesson("hsk3", "lesson-7"));
+});
+
+test("every Group 3 lesson carries the shared content contract", () => {
+  const legacy = findLesson("hsk1", "lesson-10");
+  assert.ok(legacy.vocabulary.length > 0 && legacy.scenes.length > 0, "legacy Lesson 10 stays readable");
+  for (const lesson of GROUP3_LESSONS.filter((item) => item.level !== "hsk1")) {
+    assert.equal(lesson.vocabulary.length, 20, `${lesson.id} vocabulary count`);
+    assert.equal(lesson.grammarFocus.length, 3, `${lesson.id} grammar focus count`);
+    assert.equal(lesson.scenes.length, 3, `${lesson.id} scene count`);
+    assert.equal(lesson.translationPolicy.kind, "editorial-aid", `${lesson.id} translation policy`);
+    for (const [index, scene] of lesson.scenes.entries()) {
+      assert.ok(
+        scene.lines.length >= 4 && scene.lines.length <= 8,
+        `${lesson.id} scene ${index + 1} has ${scene.lines.length} lines (4–8)`,
+      );
+    }
+    assert.ok(lesson.source.file, `${lesson.id} source file`);
+  }
+});
+
+test("every Group 3 learning row carries a local PDF source reference", () => {
+  const pdfByLevel = {
+    hsk1: /^docs\/references\/hsk\/sources\/hsk1-2\.pdf#printed-pages=.+&pdf-pages=.+$/,
+    hsk2: /^docs\/references\/hsk\/sources\/hsk2\.pdf#printed-pages=.+&pdf-pages=.+$/,
+    hsk3: /^docs\/references\/hsk\/sources\/hsk3\.pdf#printed-pages=.+&pdf-pages=.+$/,
+  };
+  for (const lesson of GROUP3_LESSONS.filter((item) => item.level !== "hsk1")) {
+    const pattern = pdfByLevel[lesson.level];
+    assert.ok(pattern, `${lesson.id} has a known level`);
+    const rows = [
+      lesson,
+      ...lesson.objectives,
+      ...lesson.contents,
+      ...lesson.vocabulary,
+      ...lesson.grammarFocus,
+      ...lesson.scenes,
+      ...lesson.scenes.flatMap((scene) => [scene.qte, scene.builder, ...scene.lines]),
+    ];
+    for (const row of rows) assert.match(row.sourceRef, pattern);
+  }
 });
 
 test("Lesson 13 matches the verified PDF content contract", () => {

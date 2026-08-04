@@ -1,4 +1,4 @@
-import { findLesson } from "./data/lessons.js";
+import { findLesson, lessonPath } from "./data/lessons.js";
 
 export function getInitialTheme() {
   const queryTheme = new URLSearchParams(window.location.search).get("theme");
@@ -73,9 +73,11 @@ export function locationForRoute(path, { hash = "", location = window.location, 
   return `${targetPath}${searchStr}${hashStr}`;
 }
 
-export const FRONT_MATTER_ROUTES = [
-  { name: "preface", path: "/home/hsk1/lesson-10/preface/", number: "I" },
-  { name: "contents", path: "/home/hsk1/lesson-10/contents/", number: "II" },
-  { name: "vocabulary", path: "/home/hsk1/lesson-10/vocabulary/", number: "III" },
-];
+export function frontMatterRoutes(lesson) {
+  return [
+    { name: "preface", path: lessonPath(lesson, "preface"), number: "I" },
+    { name: "contents", path: lessonPath(lesson, "contents"), number: "II" },
+    { name: "vocabulary", path: lessonPath(lesson, "vocabulary"), number: "III" },
+  ];
+}
 

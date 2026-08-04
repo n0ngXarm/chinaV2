@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  frontMatterRoutes,
   locationForRoute,
   normalizeSceneIndex,
   routeFromLocation,
 } from "../../src/surfaces/group-3-8104/group-3.routes.js";
+import { findLesson } from "../../src/surfaces/group-3-8104/data/lessons.js";
 
 /*
 Route theme cases:
@@ -56,6 +58,26 @@ test("routeFromLocation sends an unknown lesson to the catalog", () => {
     routeFromLocation({ pathname: "/home/hsk1/lesson-999/", search: "" }),
     { name: "catalog" },
   );
+});
+
+test("routeFromLocation resolves HSK2 and HSK3 lessons", () => {
+  assert.deepEqual(
+    routeFromLocation({ pathname: "/home/hsk2/lesson-9/", search: "?scene=2" }),
+    { level: "hsk2", lessonSlug: "lesson-9", name: "reader", scene: 1 },
+  );
+  assert.deepEqual(
+    routeFromLocation({ pathname: "/home/hsk3/lesson-7/vocabulary/", search: "" }),
+    { level: "hsk3", lessonSlug: "lesson-7", name: "vocabulary" },
+  );
+});
+
+test("frontMatterRoutes follow the lesson level and slug", () => {
+  const lesson = findLesson("hsk3", "lesson-2");
+  assert.deepEqual(frontMatterRoutes(lesson).map((item) => item.path), [
+    "/home/hsk3/lesson-2/preface/",
+    "/home/hsk3/lesson-2/contents/",
+    "/home/hsk3/lesson-2/vocabulary/",
+  ]);
 });
 
 test("locationForRoute preserves the live theme, scene, hash, and gateway mount", () => {

@@ -11,7 +11,7 @@ import {
 } from "../../../shared/components/ui/iconPaths.js";
 import { useDeferredMedia } from "../../../shared/hooks/index.js";
 import { COPY } from "../data/copy.js";
-import { FEATURED_LESSON, GROUP3_LESSONS, lessonPath } from "../data/lessons.js";
+import { FEATURED_LESSON, GROUP3_CATALOG_PATH, GROUP3_LESSONS, lessonPath } from "../data/lessons.js";
 import { GROUP3_VOICE_PROFILES } from "../data/voices.js";
 import { MarketIllustration, SourceStamp } from "./layout.jsx";
 
@@ -65,7 +65,7 @@ export function StoryHome({ language, navigate, lowData = false }) {
           <p className="g3-hero-body">{text.heroBody}</p>
           <div className="g3-hero-actions">
             <button className="g3-primary-action" type="button" onClick={() => navigate(lessonPath(featured, "preface"))}>{text.start}<i aria-hidden="true">↗</i></button>
-            <button className="g3-text-action" type="button" onClick={() => navigate("/home/hsk1/")}>{text.browse}<i aria-hidden="true">→</i></button>
+            <button className="g3-text-action" type="button" onClick={() => navigate(GROUP3_CATALOG_PATH)}>{text.browse}<i aria-hidden="true">→</i></button>
           </div>
           <p className="g3-privacy-note"><Icon paths={eyeSlashIcon} />{text.noStorage}</p>
         </div>
@@ -88,7 +88,7 @@ export function StoryHome({ language, navigate, lowData = false }) {
           {[1, 2, 3].map((number) => {
             const active = number === 1;
             return (
-              <button key={number} type="button" className={active ? "is-ready" : "is-waiting"} onClick={() => active && navigate("/home/hsk1/")} disabled={!active}>
+              <button key={number} type="button" className={active ? "is-ready" : "is-waiting"} onClick={() => active && navigate(GROUP3_CATALOG_PATH)} disabled={!active}>
                 <span className="g3-book-number">0{number}</span>
                 <span className="g3-book-name"><small>NEW HSK COURSE</small><strong>HSK {number}</strong></span>
                 <span className="g3-book-status">{active ? text.ready : text.awaiting}</span>

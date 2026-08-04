@@ -57,6 +57,48 @@ export const GROUP3_VOICE_PROFILES = {
     fallbackPitch: 0.9,
     browserHints: ["yunxi", "yun", "male"],
   },
+  annie: {
+    label: "Xiaoyan",
+    character: "安妮",
+    fallbackRate: 0.82,
+    fallbackPitch: 1.18,
+    browserHints: ["xiaoyan", "xiaoxiao", "female"],
+  },
+  bikeShop: {
+    label: "Yunyang",
+    character: "自行车店老板",
+    fallbackRate: 0.78,
+    fallbackPitch: 0.84,
+    browserHints: ["yunyang", "kangkang", "male"],
+  },
+  chen: {
+    label: "Yunjian",
+    character: "陈天中",
+    fallbackRate: 0.76,
+    fallbackPitch: 0.86,
+    browserHints: ["yunjian", "yunyang", "male"],
+  },
+  liWen: {
+    label: "Yunhao",
+    character: "李文",
+    fallbackRate: 0.84,
+    fallbackPitch: 1.06,
+    browserHints: ["yunhao", "yunxi", "male"],
+  },
+  liuXiaoxue: {
+    label: "Xiaomeng",
+    character: "刘小雪",
+    fallbackRate: 0.82,
+    fallbackPitch: 1.14,
+    browserHints: ["xiaomeng", "xiaoxiao", "female"],
+  },
+  shopServer: {
+    label: "Xiaohan",
+    character: "服务员",
+    fallbackRate: 0.84,
+    fallbackPitch: 0.98,
+    browserHints: ["xiaohan", "xiaoyi", "female"],
+  },
 };
 
 
