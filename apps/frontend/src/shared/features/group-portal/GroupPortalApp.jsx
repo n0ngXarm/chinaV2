@@ -149,7 +149,16 @@ export default function GroupApp({ groupId, config, gameHub }) {
         gamesLabel={{ th: "เกม", zh: "游戏", en: "Games" }[language]}
       />
       <div id="group-main-content" tabIndex="-1">
-        <ScrollReveal animation="animate-fade-up">{screen.name === "overview" && <GroupOverview group={group} groupId={groupId} meta={meta} onSelectLevel={(level) => navigateScreen({ name: "level", level })} onSelectLesson={(lesson) => navigateScreen({ name: "lesson", level: lesson.book_id, lesson })} language={language} />}</ScrollReveal>
+        {screen.name === "overview" && gameHub && (
+          <ScrollReveal animation="animate-fade-up">
+            {cloneElement(gameHub, { onExit: () => navigateScreen({ name: "overview" }, { replace: false }) })}
+          </ScrollReveal>
+        )}
+        {screen.name === "overview" && !gameHub && (
+          <ScrollReveal animation="animate-fade-up">
+            <GroupOverview group={group} groupId={groupId} meta={meta} onSelectLevel={(level) => navigateScreen({ name: "level", level })} onSelectLesson={(lesson) => navigateScreen({ name: "lesson", level: lesson.book_id, lesson })} language={language} />
+          </ScrollReveal>
+        )}
         <ScrollReveal animation="animate-fade-up">{screen.name === "level" && <LessonList level={screen.level} lessons={levelLessons} onBack={() => backTo({ name: "overview" })} onSelect={(lesson) => navigateScreen({ name: "lesson", level: screen.level, lesson })} language={language} />}</ScrollReveal>
         <ScrollReveal animation="animate-fade-up">{screen.name === "lesson" && <LessonDetail summary={screen.lesson} groupId={groupId} onBack={() => backTo({ name: "level", level: screen.level })} language={language} />}</ScrollReveal>
         {screen.name === "games" && gameHub && (
