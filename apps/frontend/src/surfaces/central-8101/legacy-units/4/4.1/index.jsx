@@ -57,7 +57,7 @@ const CHAPTER_1_DIALOGUE = [
   },
   {
     speaker: "ลี่ฮวา (Li Hua)",
-    zh: "好的，那เรา星期一见面吧！",
+    zh: "好的，那我们星期一见面吧！",
     pinyin: "Hǎo de, nà wǒmen xīngqīyī jiànmiàn ba!",
     th: "โอเค งั้นพวกเราเจอกันวันจันทร์นะ!",
     expression: "happy"
