@@ -69,15 +69,15 @@ export function Hsk2ListenFillGame({ words, onExit }) {
     <section className="g2-game-panel g2-listen-game" aria-label="เกมฟังแล้วเติม HSK2">
       <header className="g2-game-topbar">
         <div>
-          <p className="g2-game-kicker">HSK 2 · ฟังเสียง + เติมคำ</p>
-          <h2 className="g2-game-title">ฟังแล้วเลือกพินอิน</h2>
+          <p className="g2-game-kicker">HSK 2 · ฟังเสียง + ความหมาย</p>
+          <h2 className="g2-game-title">ฟังแล้วเลือกคำแปลไทย</h2>
         </div>
         <div className="g2-game-stats">
           <span>ข้อ <b>{index + 1}/{questions.length}</b></span>
           <span>คะแนน <b>{score}</b></span>
         </div>
       </header>
-      <p className="g2-game-desc">ฟังเสียงคำศัพท์ แล้วเลือกพินอินที่ถูกต้อง (ฟังซ้ำได้อีก {Math.max(0, MAX_REPLAYS - replays)} ครั้ง)</p>
+      <p className="g2-game-desc">ฟังเสียงคำศัพท์ แล้วเลือกความหมายภาษาไทยที่ถูกต้อง (ฟังซ้ำได้อีก {Math.max(0, MAX_REPLAYS - replays)} ครั้ง)</p>
 
       <div className="g2-listen-stage">
         <button type="button" className="g2-listen-button" onClick={handleReplay} aria-label="เล่นเสียงคำศัพท์">
@@ -108,7 +108,7 @@ export function Hsk2ListenFillGame({ words, onExit }) {
         <div className={`g2-feedback ${answered.isCorrect ? "is-correct" : "is-wrong"}`}>
           <b>{answered.isCorrect ? "ถูกต้อง!" : "ยังไม่ถูก"}</b>
           <span>
-            คำตอบที่ถูกคือ <b>{question.answer}</b> ({question.word.thai})
+            คำตอบที่ถูกคือ <b>{question.answer}</b> (พินอิน: <i>{question.word.pinyin}</i>)
             {answered.isCorrect && (
               <button type="button" className="g2-inline-listen" onClick={() => playChineseTTS(question.word.hanzi)}>
                 ฟังอีกครั้ง 🔊

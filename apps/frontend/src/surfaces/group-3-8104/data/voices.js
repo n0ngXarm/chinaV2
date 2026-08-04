@@ -99,6 +99,27 @@ export const GROUP3_VOICE_PROFILES = {
     fallbackPitch: 1.14,
     browserHints: ["xiaomeng", "xiaoxiao", "female"],
   },
+  liuXiaoming: {
+    label: "Xiaoxiao",
+    character: "刘小明",
+    fallbackRate: 0.85,
+    fallbackPitch: 1.22,
+    browserHints: ["xiaoxiao", "xiaomeng", "female"],
+  },
+  hu: {
+    label: "Yunyang",
+    character: "胡医生",
+    fallbackRate: 0.74,
+    fallbackPitch: 0.8,
+    browserHints: ["yunyang", "yunxi", "male"],
+  },
+  yifei: {
+    label: "Yunjian",
+    character: "王一飞",
+    fallbackRate: 0.8,
+    fallbackPitch: 0.92,
+    browserHints: ["yunjian", "yunyang", "male"],
+  },
   shopServer: {
     label: "Xiaohan",
     character: "服务员",

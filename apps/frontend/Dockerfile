@@ -27,7 +27,7 @@ RUN if [ "$VITE_GROUP_ID" = "0" ]; then direct_entry="/central/"; else direct_en
     -e "s|__DIRECT_ENTRY_PATH__|${direct_entry}|g" \
     /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html${VITE_BASE_PATH}
-RUN chmod -R a+rX /usr/share/nginx/html
+RUN cp /usr/share/nginx/html${VITE_BASE_PATH}/index.html /usr/share/nginx/html/index.html && chmod -R a+rX /usr/share/nginx/html
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=5 \
   CMD wget -q -O /dev/null "http://127.0.0.1${APP_BASE_PATH}/" || exit 1
 EXPOSE 80

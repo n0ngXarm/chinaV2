@@ -17,6 +17,9 @@ import {
 import { request } from "../group.api.js";
 import { contentCount, localizedLesson } from "../group.utils.js";
 
+import { Hsk2Lesson6Game } from "../../../../surfaces/group-2-8103/games/Hsk2Lesson6Game.jsx";
+import "../../../../surfaces/group-2-8103/games/group2-games.css";
+
 const SpeechBattle = lazy(() => import("./SpeechBattle.jsx").then((module) => ({
   default: module.SpeechBattle,
 })));
@@ -279,6 +282,8 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
   const activeUtteranceRef = useRef(null);
   const playbackTokenRef = useRef(0);
 
+  const displayLesson = useMemo(() => lesson ? localizedLesson(lesson, language) : null, [lesson, language]);
+
   const tabs = [
     ["vocabulary", text.vocabulary, "字"],
     ["grammar", text.grammar, "法"],
@@ -288,8 +293,6 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
   if (Number(groupId) === 1) {
     tabs.push(["speechBattle", text.speechBattle, "声"]);
   }
-
-  const displayLesson = useMemo(() => lesson ? localizedLesson(lesson, language) : null, [lesson, language]);
 
   const stopAudio = useCallback((resetPlaying = true) => {
     playbackTokenRef.current += 1;
@@ -395,6 +398,16 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
 
   useEffect(() => () => stopAudio(false), [stopAudio]);
 
+  const gameWords = useMemo(() => {
+    if (!displayLesson?.vocabulary) return [];
+    return displayLesson.vocabulary.map((v) => ({
+      hanzi: v?.hanzi || "",
+      pinyin: v?.pinyin || "",
+      thai: v?.meaning || v?.thai || "ไม่มีคำแปล",
+      example: v?.example || "ไม่มีประโยคตัวอย่าง",
+    }));
+  }, [displayLesson?.vocabulary]);
+
   if (loading) return <main className="group-main group-state" aria-live="polite"><span className="group-spinner" />{text.loadingLesson}</main>;
   if (loadError || !displayLesson) return <main className="group-main group-state is-error"><b>{text.lessonLoadFailed}</b><span>{loadError}</span><button type="button" onClick={onBack}>{text.back}</button></main>;
 
@@ -404,58 +417,69 @@ export function LessonDetail({ summary, groupId, onBack, language }) {
     zh: LESSON_COVER_META[displayLesson.id]?.subtitleZh || text.practicalLesson,
     en: text.educationalUnavailable,
   }[language];
+
   return (
     <main className="group-main group-inner-main">
       <button className="group-back" type="button" onClick={onBack}>← {text.backLessons}</button>
-      {showCover ? <LessonCover lesson={displayLesson} groupId={groupId} hasAny={hasAny} onOpen={() => setShowCover(false)} language={language} /> : <article className="lesson-detail">
-        <header className="lesson-detail-header">
-          <span>{displayLesson.book_id} · LESSON {displayLesson.lesson_number}</span>
-          <h1>{displayLesson.title_zh || text.lessonFallback(displayLesson.lesson_number)}</h1>
-          <p>{localizedLessonSubtitle}</p>
-          {hasAny && <p className="lesson-private-note"><Icon paths={shieldHalvedIcon} /> {text.privacy}</p>}
-          <button className="lesson-cover-return" type="button" onClick={() => setShowCover(true)}><span aria-hidden="true">←</span> {text.cover}</button>
-        </header>
-        {!hasAny ? <EmptyContent title={text.lessonContent} language={language} /> : (
-          <>
-            <nav className="lesson-tabs" aria-label={text.lessonSections}>
-              {tabs.map(([id, label, glyph]) => <button type="button" key={id} className={tab === id ? "active" : ""} onClick={() => setTab(id)}><span>{glyph}</span>{label}</button>)}
-            </nav>
-            <section className="lesson-content">
-              {tab === "vocabulary" && (displayLesson.vocabulary.length ? <div className="vocab-table">{displayLesson.vocabulary.map((item) => <article key={item.id}><span>{item.hanzi}</span><div><strong>{item.pinyin}</strong><p>{item.meaning}</p><small>{item.example}</small></div></article>)}</div> : <EmptyContent title={text.vocabulary} language={language} />)}
-              {tab === "grammar" && (displayLesson.grammar.length ? <div className="grammar-list">{displayLesson.grammar.map((item, index) => <article key={item.id}><span>{index + 1}</span><div><h3>{item.pattern}</h3><p>{item.explanation}</p><small>{item.example}</small></div></article>)}</div> : <EmptyContent title={text.grammar} language={language} />)}
-              {tab === "dialogues" && (displayLesson.dialogues.length ? (
-                <div className="dialogue-list">
-                  {displayLesson.dialogues.map((line, index) => (
-                    <article key={line.id} className={playingIndex === index ? "is-playing" : ""}>
-                      <span>{line.speaker}</span>
-                      <div>
-                        <strong>{line.hanzi}</strong>
-                        <em>{line.pinyin}</em>
-                        {line.translation && <p>{line.translation}</p>}
-                      </div>
-                      <button
-                        type="button"
-                        className="dialogue-play-btn"
-                        onClick={() => playLine(line, index)}
-                        aria-label={text.playDialogue}
-                      >
-                        <Icon paths={playingIndex === index ? volumeHighIcon : volumeUpIcon} className={playingIndex === index ? "animate-pulse" : ""} />
-                      </button>
-                    </article>
-                  ))}
-                </div>
-              ) : <EmptyContent title={text.dialogue} language={language} />)}
-              {tab === "quiz" && <Quiz lesson={displayLesson} language={language} />}
-              {tab === "speechBattle" && (
-                <Suspense fallback={<div className="empty-content" role="status"><span>声</span><h3>{text.loadingSpeechBattle}</h3></div>}>
-                  <SpeechBattle lesson={displayLesson} language={language} />
-                </Suspense>
-              )}
-            </section>
-
-          </>
-        )}
-      </article>}
+      {showCover ? (
+        <LessonCover lesson={displayLesson} groupId={groupId} hasAny={hasAny} onOpen={() => setShowCover(false)} language={language} />
+      ) : (
+        Number(groupId) === 2 && displayLesson?.id === "hsk2-l6" ? (
+          <Hsk2Lesson6Game
+            words={gameWords}
+            onExit={onBack}
+          />
+        ) : (
+          <article className="lesson-detail">
+            <header className="lesson-detail-header">
+              <span>{displayLesson.book_id} · LESSON {displayLesson.lesson_number}</span>
+              <h1>{displayLesson.title_zh || text.lessonFallback(displayLesson.lesson_number)}</h1>
+              <p>{localizedLessonSubtitle}</p>
+              {hasAny && <p className="lesson-private-note"><Icon paths={shieldHalvedIcon} /> {text.privacy}</p>}
+              <button className="lesson-cover-return" type="button" onClick={() => setShowCover(true)}><span aria-hidden="true">←</span> {text.cover}</button>
+            </header>
+            {!hasAny ? <EmptyContent title={text.lessonContent} language={language} /> : (
+              <>
+                <nav className="lesson-tabs" aria-label={text.lessonSections}>
+                  {tabs.map(([id, label, glyph]) => <button type="button" key={id} className={tab === id ? "active" : ""} onClick={() => setTab(id)}><span>{glyph}</span>{label}</button>)}
+                </nav>
+                <section className="lesson-content">
+                  {tab === "vocabulary" && (displayLesson.vocabulary.length ? <div className="vocab-table">{displayLesson.vocabulary.map((item) => <article key={item.id}><span>{item.hanzi}</span><div><strong>{item.pinyin}</strong><p>{item.meaning}</p><small>{item.example}</small></div></article>)}</div> : <EmptyContent title={text.vocabulary} language={language} />)}
+                  {tab === "grammar" && (displayLesson.grammar.length ? <div className="grammar-list">{displayLesson.grammar.map((item, index) => <article key={item.id}><span>{index + 1}</span><div><h3>{item.pattern}</h3><p>{item.explanation}</p><small>{item.example}</small></div></article>)}</div> : <EmptyContent title={text.grammar} language={language} />)}
+                  {tab === "dialogues" && (displayLesson.dialogues.length ? (
+                    <div className="dialogue-list">
+                      {displayLesson.dialogues.map((line, index) => (
+                        <article key={line.id} className={playingIndex === index ? "is-playing" : ""}>
+                          <span>{line.speaker}</span>
+                          <div>
+                            <strong>{line.hanzi}</strong>
+                            <em>{line.pinyin}</em>
+                            {line.translation && <p>{line.translation}</p>}
+                          </div>
+                          <button
+                            type="button"
+                            className="dialogue-play-btn"
+                            onClick={() => playLine(line, index)}
+                            aria-label={text.playDialogue}
+                          >
+                            <Icon paths={playingIndex === index ? volumeHighIcon : volumeUpIcon} className={playingIndex === index ? "animate-pulse" : ""} />
+                          </button>
+                        </article>
+                      ))}
+                    </div>
+                  ) : <EmptyContent title={text.dialogue} language={language} />)}
+                  {tab === "quiz" && <Quiz lesson={displayLesson} language={language} />}
+                  {tab === "speechBattle" && (
+                    <Suspense fallback={<div className="empty-content" role="status"><span>声</span><h3>{text.loadingSpeechBattle}</h3></div>}>
+                      <SpeechBattle lesson={displayLesson} language={language} />
+                    </Suspense>
+                  )}
+                </section>
+              </>
+            )}
+          </article>
+        )
+      )}
     </main>
   );
 }

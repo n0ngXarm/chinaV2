@@ -90,23 +90,25 @@ test("buildMatchPairs produces paired hanzi + meaning cards", () => {
   assert.ok(hanziCards.every((card) => card.text && card.sub));
 });
 
-test("buildListenQuestions offers 4 pinyin options including the answer", () => {
+test("buildListenQuestions offers 4 thai options including the answer", () => {
   const questions = buildListenQuestions(groupVocabByLevel(LESSONS).HSK2, seededRng());
   assert.equal(questions.length, 5);
   for (const question of questions) {
     assert.equal(question.options.length, 4);
     assert.ok(question.options.includes(question.answer));
-    assert.ok(question.word.thai);
+    assert.equal(question.answer, question.word.thai);
+    assert.ok(question.word.pinyin);
   }
 });
 
-test("buildSpeedQuestions offers 4 hanzi options including the answer", () => {
+test("buildSpeedQuestions offers 4 options including the answer across 3 question types", () => {
   const questions = buildSpeedQuestions(groupVocabByLevel(LESSONS).HSK2, seededRng());
   assert.equal(questions.length, 5);
   for (const question of questions) {
     assert.equal(question.options.length, 4);
     assert.ok(question.options.includes(question.answer));
-    assert.equal(question.answer, question.word.hanzi);
+    assert.ok(question.promptText);
+    assert.ok(question.answer);
   }
 });
 

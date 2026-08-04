@@ -15,6 +15,11 @@ test("Group 3 registry preserves Lesson 10 and features Lesson 13", () => {
     "lesson-3",
     "lesson-4",
     "lesson-5",
+    "lesson-6",
+    "lesson-7",
+    "lesson-8",
+    "lesson-9",
+    "lesson-11",
     "lesson-1",
     "lesson-4",
     "lesson-9",
@@ -23,6 +28,11 @@ test("Group 3 registry preserves Lesson 10 and features Lesson 13", () => {
     "lesson-7",
   ]);
   assert.deepEqual(GROUP3_LESSONS.map((lesson) => lesson.level), [
+    "hsk1",
+    "hsk1",
+    "hsk1",
+    "hsk1",
+    "hsk1",
     "hsk1",
     "hsk1",
     "hsk1",
@@ -40,13 +50,15 @@ test("Group 3 registry preserves Lesson 10 and features Lesson 13", () => {
   assert.equal(FEATURED_LESSON, LESSON_13);
   assert.equal(findLesson("hsk1", "lesson-10")?.number, 10);
   assert.equal(findLesson("hsk1", "lesson-13"), LESSON_13);
-  for (const n of [1, 2, 3, 4, 5]) assert.ok(findLesson("hsk1", `lesson-${n}`), `hsk1 lesson-${n} registered`);
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]) assert.ok(findLesson("hsk1", `lesson-${n}`), `hsk1 lesson-${n} registered`);
   assert.ok(findLesson("hsk2", "lesson-1") && findLesson("hsk2", "lesson-11"));
   assert.ok(findLesson("hsk3", "lesson-2") && findLesson("hsk3", "lesson-7"));
 });
 
+const NEW_HSK1 = (item) => item.level === "hsk1" && item.number <= 9 && item.number !== 10;
+
 test("every new HSK1 lesson carries the HSK1 content contract", () => {
-  for (const lesson of GROUP3_LESSONS.filter((item) => item.level === "hsk1" && item.number <= 5)) {
+  for (const lesson of GROUP3_LESSONS.filter(NEW_HSK1)) {
     assert.ok(lesson.vocabulary.length >= 10, `${lesson.id} vocabulary count`);
     assert.ok(lesson.grammarFocus.length >= 2, `${lesson.id} grammar focus count`);
     assert.equal(lesson.scenes.length, 3, `${lesson.id} scene count`);
@@ -66,7 +78,7 @@ test("every new HSK1 lesson carries the HSK1 content contract", () => {
 test("every Group 3 lesson carries the shared content contract", () => {
   const legacy = findLesson("hsk1", "lesson-10");
   assert.ok(legacy.vocabulary.length > 0 && legacy.scenes.length > 0, "legacy Lesson 10 stays readable");
-  const hsk1New = GROUP3_LESSONS.filter((item) => item.level === "hsk1" && item.number <= 5);
+  const hsk1New = GROUP3_LESSONS.filter(NEW_HSK1);
   for (const lesson of GROUP3_LESSONS.filter((item) => item.level !== "hsk1")) {
     assert.equal(lesson.vocabulary.length, 20, `${lesson.id} vocabulary count`);
     assert.equal(lesson.grammarFocus.length, 3, `${lesson.id} grammar focus count`);
@@ -93,7 +105,7 @@ test("every Group 3 learning row carries a local PDF source reference", () => {
   };
   for (const lesson of [
     ...GROUP3_LESSONS.filter((item) => item.level !== "hsk1"),
-    ...GROUP3_LESSONS.filter((item) => item.level === "hsk1" && item.number <= 5),
+    ...GROUP3_LESSONS.filter(NEW_HSK1),
   ]) {
     const pattern = pdfByLevel[lesson.level];
     assert.ok(pattern, `${lesson.id} has a known level`);

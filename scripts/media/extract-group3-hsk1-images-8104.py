@@ -35,6 +35,21 @@ SCENES = [
     (44, "hsk1-l5", "home"),
     (46, "hsk1-l5", "cooking"),
     (48, "hsk1-l5", "computer"),
+    (52, "hsk1-l6", "number"),
+    (53, "hsk1-l6", "supermarket"),
+    (55, "hsk1-l6", "family"),
+    (62, "hsk1-l7", "time"),
+    (65, "hsk1-l7", "cinema"),
+    (67, "hsk1-l7", "evening"),
+    (71, "hsk1-l8", "cat"),
+    (73, "hsk1-l8", "bookstore"),
+    (75, "hsk1-l8", "hospital"),
+    (78, "hsk1-l9", "front"),
+    (81, "hsk1-l9", "book"),
+    (82, "hsk1-l9", "saturday"),
+    (95, "hsk1-l11", "taxi"),
+    (97, "hsk1-l11", "restaurant"),
+    (99, "hsk1-l11", "brother"),
 ]
 
 BAND_W = 1636

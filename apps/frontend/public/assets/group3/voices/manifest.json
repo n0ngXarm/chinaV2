@@ -120,6 +120,27 @@
       "rate": "-4%",
       "pitch": "+8Hz",
       "character": "杨同乐"
+    },
+    "liuXiaoming": {
+      "name": "Liu Xiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "+18Hz",
+      "character": "刘小明"
+    },
+    "hu": {
+      "name": "Dr. Hu",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": "-8%",
+      "pitch": "-12Hz",
+      "character": "胡医生"
+    },
+    "yifei": {
+      "name": "Wang Yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "-4%",
+      "pitch": "-6Hz",
+      "character": "王一飞"
     }
   },
   "files": [
@@ -1522,6 +1543,496 @@
       "voice": "zh-CN-YunxiNeural",
       "text": "我也很喜欢它。",
       "bytes": 12816
+    },
+    {
+      "file": "h1l6-number-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "家月，你的手机号是多少？",
+      "bytes": 20160
+    },
+    {
+      "file": "h1l6-number-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我的手机号是33601493190。",
+      "bytes": 29376
+    },
+    {
+      "file": "h1l6-number-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我的手机号是8613552721160。",
+      "bytes": 29376
+    },
+    {
+      "file": "h1l6-number-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好的。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l6-supermarket-01.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "家月，明天你去哪儿？",
+      "bytes": 17712
+    },
+    {
+      "file": "h1l6-supermarket-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我想去超市买东西。",
+      "bytes": 15120
+    },
+    {
+      "file": "h1l6-supermarket-03.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "你去超市买什么？",
+      "bytes": 14544
+    },
+    {
+      "file": "h1l6-supermarket-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我想买些牛奶。",
+      "bytes": 13248
+    },
+    {
+      "file": "h1l6-family-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "星期天我们去哪儿吃晚饭？",
+      "bytes": 18432
+    },
+    {
+      "file": "h1l6-family-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我还想去西安饭店。",
+      "bytes": 14112
+    },
+    {
+      "file": "h1l6-family-03.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那边的包子非常好吃，我想吃包子。",
+      "bytes": 23040
+    },
+    {
+      "file": "h1l6-family-04.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "妈妈，我想吃米饭，不想吃包子。",
+      "bytes": 22032
+    },
+    {
+      "file": "h1l6-family-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好的。我们怎么去？",
+      "bytes": 18000
+    },
+    {
+      "file": "h1l6-family-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "坐出租车去。",
+      "bytes": 12384
+    },
+    {
+      "file": "h1l7-time-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "现在几点？",
+      "bytes": 11088
+    },
+    {
+      "file": "h1l7-time-02.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "早上八点四十。",
+      "bytes": 14112
+    },
+    {
+      "file": "h1l7-time-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我上午十点十分有课。",
+      "bytes": 16704
+    },
+    {
+      "file": "h1l7-time-04.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "好的，我们下午两点见吧。",
+      "bytes": 19296
+    },
+    {
+      "file": "h1l7-cinema-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "下午我想去电影院看电影，你去吗？",
+      "bytes": 23472
+    },
+    {
+      "file": "h1l7-cinema-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我不想去，下午还有事。",
+      "bytes": 18720
+    },
+    {
+      "file": "h1l7-cinema-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "好的。明天呢？",
+      "bytes": 16704
+    },
+    {
+      "file": "h1l7-cinema-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我明天下午两点还上课呢，四点半下课。",
+      "bytes": 27936
+    },
+    {
+      "file": "h1l7-evening-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "喂，你在哪儿呢？",
+      "bytes": 13536
+    },
+    {
+      "file": "h1l7-evening-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我在家里呢。",
+      "bytes": 12096
+    },
+    {
+      "file": "h1l7-evening-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我晚上六点半下班。",
+      "bytes": 14976
+    },
+    {
+      "file": "h1l7-evening-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我八点去医院上班。",
+      "bytes": 15840
+    },
+    {
+      "file": "h1l7-evening-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好的，你去店里买些菜吧。",
+      "bytes": 19008
+    },
+    {
+      "file": "h1l7-evening-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好，我十分钟后去。",
+      "bytes": 16560
+    },
+    {
+      "file": "h1l8-cat-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "房间外有一只小猫。",
+      "bytes": 15408
+    },
+    {
+      "file": "h1l8-cat-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我没看见，它在哪儿呢？",
+      "bytes": 18432
+    },
+    {
+      "file": "h1l8-cat-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "它在桌子下呢。",
+      "bytes": 12384
+    },
+    {
+      "file": "h1l8-cat-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这只小猫真漂亮！",
+      "bytes": 16272
+    },
+    {
+      "file": "h1l8-bookstore-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我们在哪儿见呢？",
+      "bytes": 12096
+    },
+    {
+      "file": "h1l8-bookstore-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "在学校书店前见吧。",
+      "bytes": 16416
+    },
+    {
+      "file": "h1l8-bookstore-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好的。下午两点你能到吗？",
+      "bytes": 23472
+    },
+    {
+      "file": "h1l8-bookstore-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我能到。我在学校吃午饭。",
+      "bytes": 22176
+    },
+    {
+      "file": "h1l8-hospital-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "小胡，还没吃饭呢？",
+      "bytes": 17856
+    },
+    {
+      "file": "h1l8-hospital-02.mp3",
+      "profile": "hu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "没吃呢。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l8-hospital-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "大医院病人多，医生非常忙。",
+      "bytes": 21312
+    },
+    {
+      "file": "h1l8-hospital-04.mp3",
+      "profile": "hu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "是的。我爸爸也在医院工作，他也非常忙。",
+      "bytes": 27216
+    },
+    {
+      "file": "h1l8-hospital-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你家有两个医生？",
+      "bytes": 14544
+    },
+    {
+      "file": "h1l8-hospital-06.mp3",
+      "profile": "hu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "对。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l9-front-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "学校前边有一家电影院。",
+      "bytes": 19296
+    },
+    {
+      "file": "h1l9-front-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对。我们晚上去那个电影院看电影吧。",
+      "bytes": 28224
+    },
+    {
+      "file": "h1l9-front-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "好！我们七点在电影院外边见，好吗？",
+      "bytes": 29088
+    },
+    {
+      "file": "h1l9-front-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好的，晚上七点见！",
+      "bytes": 16416
+    },
+    {
+      "file": "h1l9-book-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "椅子上有一本中文书，那是谁的书？",
+      "bytes": 23904
+    },
+    {
+      "file": "h1l9-book-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "是我的书，谢谢。这是我的第二本中文书。",
+      "bytes": 30240
+    },
+    {
+      "file": "h1l9-book-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "不客气。你明天上午在哪儿？",
+      "bytes": 22464
+    },
+    {
+      "file": "h1l9-book-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我明天上午在学校学习。",
+      "bytes": 17568
+    },
+    {
+      "file": "h1l9-saturday-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "明天星期六，你做什么？",
+      "bytes": 18144
+    },
+    {
+      "file": "h1l9-saturday-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我白天在家里读书，晚上和朋友们去外边唱歌。",
+      "bytes": 27360
+    },
+    {
+      "file": "h1l9-saturday-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你唱歌很好听。",
+      "bytes": 13536
+    },
+    {
+      "file": "h1l9-saturday-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "谢谢！您星期六做什么？",
+      "bytes": 20304
+    },
+    {
+      "file": "h1l9-saturday-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我在家里做饭、看电视，和孩子们、小狗玩。",
+      "bytes": 32544
+    },
+    {
+      "file": "h1l9-saturday-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我也有一只小狗。",
+      "bytes": 13536
+    },
+    {
+      "file": "h1l11-taxi-01.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "喂，李文，你什么时候能到饭店？",
+      "bytes": 23040
+    },
+    {
+      "file": "h1l11-taxi-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "还不知道，正在找呢。它是不是在超市后边？",
+      "bytes": 31968
+    },
+    {
+      "file": "h1l11-taxi-03.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "是的。你开车没开车？",
+      "bytes": 20448
+    },
+    {
+      "file": "h1l11-taxi-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我没开车，坐车呢。",
+      "bytes": 16560
+    },
+    {
+      "file": "h1l11-restaurant-01.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "你还在读大学吗？",
+      "bytes": 14688
+    },
+    {
+      "file": "h1l11-restaurant-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "对，我读大学呢，还是大学生。",
+      "bytes": 22320
+    },
+    {
+      "file": "h1l11-restaurant-03.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "你们学习忙不忙？",
+      "bytes": 14256
+    },
+    {
+      "file": "h1l11-restaurant-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "非常忙，我学医，我们的课很多。",
+      "bytes": 24192
+    },
+    {
+      "file": "h1l11-brother-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "弟弟起床没起床呢？",
+      "bytes": 15120
+    },
+    {
+      "file": "h1l11-brother-02.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没起床呢，还在睡觉。",
+      "bytes": 16992
+    },
+    {
+      "file": "h1l11-brother-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "还睡呢？他今天去不去那里？",
+      "bytes": 21600
+    },
+    {
+      "file": "h1l11-brother-04.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "去哪里？",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l11-brother-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "去超市。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l11-brother-06.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我昨天问他，他对我说，他不去，他今天要和小朋友玩。",
+      "bytes": 35136
     }
   ]
 }
