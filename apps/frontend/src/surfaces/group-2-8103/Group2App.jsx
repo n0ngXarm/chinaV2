@@ -371,7 +371,62 @@ export const GROUP2_LESSONS_DATA = {
   }
 };
 
-// Speech Synthesis Helper
+// ============================================================================
+// LOCAL STORAGE & LEADERBOARD RANKING SYSTEM MANAGER
+// ============================================================================
+const LEADERBOARD_KEY = "huayun_g2_leaderboard_v2";
+
+const DEFAULT_LEADERBOARD = [
+  { name: "จตุพล หัวนา (ปาล์ม)", score: 1450, gameName: "HSK2 All-Star", rankTitle: "👑 Master (大师)", date: "2026-08-04" },
+  { name: "นภดล ชัยยา (หนึ่ง)", score: 1200, gameName: "Grammar Builder", rankTitle: "🥇 Gold Scholar (金牌)", date: "2026-08-04" },
+  { name: "ทยากร อินตานอน (เคเบิ้ล)", score: 1050, gameName: "Dialogue Listening", rankTitle: "🥇 Gold Scholar (金牌)", date: "2026-08-04" },
+  { name: "小雪 (เสี่ยวเสวี่ย)", score: 850, gameName: "Vocabulary Match", rankTitle: "🥈 Silver Explorer (银牌)", date: "2026-08-03" },
+  { name: "李明 (หลี่หมิง)", score: 620, gameName: "Grammar Builder", rankTitle: "🥈 Silver Explorer (银牌)", date: "2026-08-02" }
+];
+
+export const getRankTitle = (score) => {
+  if (score >= 1200) return { title: "👑 HSK2 Master (大师)", badgeBg: "linear-gradient(135deg, #fbbf24, #d97706)", color: "#78350f" };
+  if (score >= 800) return { title: "🥇 Gold Scholar (金牌学者)", badgeBg: "linear-gradient(135deg, #fef08a, #ca8a04)", color: "#713f12" };
+  if (score >= 400) return { title: "🥈 Silver Explorer (银牌探索者)", badgeBg: "linear-gradient(135deg, #e2e8f0, #94a3b8)", color: "#334155" };
+  return { title: "🥉 Bronze Learner (铜牌学习者)", badgeBg: "linear-gradient(135deg, #ffedd5, #ea580c)", color: "#7c2d12" };
+};
+
+export const getLeaderboard = () => {
+  if (typeof window === "undefined") return DEFAULT_LEADERBOARD;
+  try {
+    const raw = localStorage.getItem(LEADERBOARD_KEY);
+    if (!raw) {
+      localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(DEFAULT_LEADERBOARD));
+      return DEFAULT_LEADERBOARD;
+    }
+    return JSON.parse(raw);
+  } catch (e) {
+    return DEFAULT_LEADERBOARD;
+  }
+};
+
+export const saveScoreToLeaderboard = (playerName, score, gameName) => {
+  if (typeof window === "undefined" || !playerName || score <= 0) return;
+  try {
+    const current = getLeaderboard();
+    const rankInfo = getRankTitle(score);
+    const dateStr = new Date().toISOString().split("T")[0];
+    const newEntry = {
+      name: playerName.trim(),
+      score: score,
+      gameName: gameName || "HSK2 Game",
+      rankTitle: rankInfo.title,
+      date: dateStr
+    };
+    const updated = [...current, newEntry].sort((a, b) => b.score - a.score).slice(0, 15);
+    localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(updated));
+    return updated;
+  } catch (e) {
+    console.error("Failed to save score", e);
+  }
+};
+
+// Speech Helper
 const speakZh = (text) => {
   if (typeof window === "undefined" || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
@@ -380,6 +435,140 @@ const speakZh = (text) => {
   u.rate = 0.85;
   window.speechSynthesis.speak(u);
 };
+
+// ============================================================================
+// SCORE SAVE MODAL COMPONENT
+// ============================================================================
+export function SaveScoreModal({ score, gameName, onSaved, onClose }) {
+  const [playerName, setPlayerName] = useState(() => {
+    return localStorage.getItem("huayun_g2_last_player") || "ผู้เรียน HSK2";
+  });
+  const [saved, setSaved] = useState(false);
+
+  const rankInfo = getRankTitle(score);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!playerName.trim()) return;
+    localStorage.setItem("huayun_g2_last_player", playerName.trim());
+    saveScoreToLeaderboard(playerName, score, gameName);
+    setSaved(true);
+    setTimeout(() => {
+      onSaved();
+    }, 1200);
+  };
+
+  return (
+    <div style={{
+      position: "fixed",
+      inset: 0,
+      background: "rgba(15, 23, 42, 0.75)",
+      backdropFilter: "blur(8px)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      zIndex: 9999,
+      padding: "1rem"
+    }}>
+      <div style={{
+        background: "#ffffff",
+        borderRadius: "1.25rem",
+        padding: "2rem",
+        maxWidth: "440px",
+        width: "100%",
+        boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+        border: "1px solid rgba(226, 232, 240, 0.8)",
+        textAlign: "center",
+        animation: "g2Pop 0.3s ease-out"
+      }}>
+        <div style={{ fontSize: "3rem", marginBottom: "0.5rem" }}>🏆</div>
+        <h2 style={{ margin: "0 0 0.5rem 0", color: "#1e293b", fontSize: "1.6rem" }}>บันทึกผลคะแนนเข้าสู่อันดับ!</h2>
+        <p style={{ color: "#64748b", margin: "0 0 1.25rem 0", fontSize: "0.95rem" }}>
+          คุณทำคะแนนใน <b>{gameName}</b> ได้ถึง <span style={{ color: "#d97706", fontWeight: "bold", fontSize: "1.2rem" }}>{score}</span> คะแนน
+        </p>
+
+        <div style={{
+          background: rankInfo.badgeBg,
+          color: rankInfo.color,
+          padding: "0.6rem 1.2rem",
+          borderRadius: "9999px",
+          fontWeight: "bold",
+          fontSize: "1rem",
+          display: "inline-block",
+          marginBottom: "1.5rem",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
+        }}>
+          ฉายาของคุณ: {rankInfo.title}
+        </div>
+
+        {saved ? (
+          <div style={{ background: "#f0fdf4", color: "#166534", padding: "1rem", borderRadius: "0.75rem", fontWeight: "bold" }}>
+            ✅ บันทึกคะแนนเข้าสู่ Ranking เรียบร้อย!
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            <div style={{ marginBottom: "1.25rem", textAlign: "left" }}>
+              <label style={{ display: "block", fontSize: "0.875rem", fontWeight: "bold", color: "#475569", marginBottom: "0.4rem" }}>
+                ป้อนชื่อของคุณเพื่อบันทึกแรงค์กิ้ง:
+              </label>
+              <input
+                type="text"
+                value={playerName}
+                onChange={(e) => setPlayerName(e.target.value)}
+                placeholder="เช่น ปาล์ม, หนึ่ง, เคเบิ้ล"
+                required
+                style={{
+                  width: "100%",
+                  padding: "0.75rem 1rem",
+                  borderRadius: "0.6rem",
+                  border: "2px solid #cbd5e1",
+                  fontSize: "1rem",
+                  outline: "none",
+                  boxSizing: "border-box"
+                }}
+              />
+            </div>
+            <div style={{ display: "flex", gap: "0.75rem" }}>
+              <button
+                type="button"
+                onClick={onClose}
+                style={{
+                  flex: 1,
+                  padding: "0.75rem",
+                  borderRadius: "0.6rem",
+                  border: "1px solid #cbd5e1",
+                  background: "#f8fafc",
+                  color: "#64748b",
+                  fontWeight: "bold",
+                  cursor: "pointer"
+                }}
+              >
+                ข้าม
+              </button>
+              <button
+                type="submit"
+                style={{
+                  flex: 2,
+                  padding: "0.75rem",
+                  borderRadius: "0.6rem",
+                  border: "none",
+                  background: "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
+                  color: "#ffffff",
+                  fontWeight: "bold",
+                  fontSize: "1rem",
+                  cursor: "pointer",
+                  boxShadow: "0 4px 12px rgba(217, 119, 6, 0.3)"
+                }}
+              >
+                บันทึกเข้า Leaderboard 🚀
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
 
 // ============================================================================
 // GAME 1: HSK2 CARD MATCHING GAME (จับคู่คำศัพท์ HSK2 & HSK2-2)
@@ -400,9 +589,9 @@ export function Hsk2MatchGame({ onExit }) {
   const [streak, setStreak] = useState(0);
   const [moves, setMoves] = useState(0);
   const [isDone, setIsDone] = useState(false);
+  const [showSaveModal, setShowSaveModal] = useState(false);
 
   const initGame = () => {
-    // Pick 6 random vocab items
     const shuffledVocab = [...allVocab].sort(() => 0.5 - Math.random()).slice(0, 6);
     const deck = [];
     shuffledVocab.forEach((item, idx) => {
@@ -416,6 +605,7 @@ export function Hsk2MatchGame({ onExit }) {
     setStreak(0);
     setMoves(0);
     setIsDone(false);
+    setShowSaveModal(false);
   };
 
   useEffect(() => {
@@ -436,18 +626,19 @@ export function Hsk2MatchGame({ onExit }) {
       setMoves((m) => m + 1);
       const [firstIdx, secondIdx] = newFlipped;
       if (cards[firstIdx].pairId === cards[secondIdx].pairId) {
-        // Match success!
         const pairId = cards[firstIdx].pairId;
         setMatched((prev) => {
           const next = [...prev, pairId];
-          if (next.length === 6) setIsDone(true);
+          if (next.length === 6) {
+            setIsDone(true);
+            setTimeout(() => setShowSaveModal(true), 600);
+          }
           return next;
         });
         setStreak((s) => s + 1);
         setScore((s) => s + 100 + (streak + 1) * 20);
         setTimeout(() => setFlipped([]), 400);
       } else {
-        // Match fail
         setStreak(0);
         setTimeout(() => setFlipped([]), 900);
       }
@@ -455,30 +646,48 @@ export function Hsk2MatchGame({ onExit }) {
   };
 
   return (
-    <div className="g2-game-box" style={{ background: "#faf8f5", padding: "1.5rem", borderRadius: "1rem", border: "2px solid #e2d8c3" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+    <div style={{
+      background: "linear-gradient(135deg, #1e293b 0%, #0f172a 100%)",
+      color: "#f8fafc",
+      padding: "2rem",
+      borderRadius: "1.25rem",
+      border: "1px solid rgba(255, 255, 255, 0.1)",
+      boxShadow: "0 20px 40px rgba(0, 0, 0, 0.3)"
+    }}>
+      {showSaveModal && (
+        <SaveScoreModal
+          score={score}
+          gameName="HSK2 Match Master"
+          onSaved={() => { setShowSaveModal(false); }}
+          onClose={() => setShowSaveModal(false)}
+        />
+      )}
+
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "1rem" }}>
         <div>
-          <span style={{ background: "#c79646", color: "#fff", padding: "0.2rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.85rem", fontWeight: "bold" }}>GAME 1 · HSK2 MATCH</span>
-          <h2 style={{ margin: "0.3rem 0 0 0", color: "#2d3748" }}>🧩 เกมจับคู่คำศัพท์ HSK2 & HSK2-2</h2>
+          <span style={{ background: "linear-gradient(135deg, #d97706, #b45309)", color: "#fff", padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem", fontWeight: "bold", letterSpacing: "1px" }}>GAME 1 · HSK2 MATCH</span>
+          <h2 style={{ margin: "0.4rem 0 0 0", fontSize: "1.75rem", color: "#fbbf24" }}>🧩 เกมจับคู่คำศัพท์ HSK2 & HSK2-2</h2>
         </div>
         <div style={{ textAlign: "right" }}>
-          <div style={{ fontSize: "1.2rem", fontWeight: "bold", color: "#c79646" }}>คะแนน: {score}</div>
-          <div style={{ fontSize: "0.85rem", color: "#718096" }}>เปิด: {moves} ครั้ง | คอมโบ: {streak}x</div>
+          <div style={{ fontSize: "1.6rem", fontWeight: "bold", color: "#f59e0b" }}>{score} <span style={{ fontSize: "0.9rem", color: "#94a3b8" }}>คะแนน</span></div>
+          <div style={{ fontSize: "0.85rem", color: "#cbd5e1" }}>การเปิด: <b>{moves}</b> ครั้ง | คอมโบ: <b style={{ color: "#38bdf8" }}>{streak}x</b></div>
         </div>
       </header>
 
       {isDone ? (
-        <div style={{ textAlign: "center", padding: "2rem", background: "#fff", borderRadius: "0.8rem", boxShadow: "0 4px 12px rgba(0,0,0,0.05)" }}>
-          <h3 style={{ color: "#38a169", fontSize: "1.8rem" }}>🎉 ยินดีด้วย! จับคู่ครบทุกคำสำเร็จ!</h3>
-          <p>คุณทำได้ {score} คะแนน (เปิด {moves} ครั้ง)</p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", marginTop: "1.5rem" }}>
-            <button onClick={initGame} style={{ background: "#c79646", color: "#fff", border: "none", padding: "0.6rem 1.4rem", borderRadius: "0.5rem", cursor: "pointer", fontWeight: "bold" }}>เล่นอีกรอบ 🔄</button>
-            <button onClick={onExit} style={{ background: "#edf2f7", color: "#4a5568", border: "none", padding: "0.6rem 1.4rem", borderRadius: "0.5rem", cursor: "pointer" }}>กลับสู่เมนู</button>
+        <div style={{ textAlign: "center", padding: "2.5rem 1.5rem", background: "rgba(30, 41, 59, 0.8)", borderRadius: "1rem", border: "1px solid rgba(251, 191, 36, 0.3)", backdropFilter: "blur(12px)" }}>
+          <div style={{ fontSize: "3.5rem", marginBottom: "0.5rem" }}>🎉</div>
+          <h3 style={{ color: "#34d399", fontSize: "2rem", margin: "0 0 0.5rem 0" }}>จับคู่ครบทุกคำสำเร็จ!</h3>
+          <p style={{ color: "#cbd5e1", fontSize: "1.1rem", marginBottom: "1.5rem" }}>คุณได้รับคะแนน <b style={{ color: "#fbbf24" }}>{score}</b> คะแนน (ใช้การเปิดทั้งหมด {moves} ครั้ง)</p>
+          <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
+            <button onClick={initGame} style={{ background: "linear-gradient(135deg, #d97706, #b45309)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.6rem", cursor: "pointer", fontWeight: "bold", fontSize: "1rem" }}>เล่นอีกรอบ 🔄</button>
+            <button onClick={() => setShowSaveModal(true)} style={{ background: "linear-gradient(135deg, #059669, #047857)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.6rem", cursor: "pointer", fontWeight: "bold", fontSize: "1rem" }}>บันทึกแรงค์กิ้ง 🏆</button>
+            <button onClick={onExit} style={{ background: "rgba(255, 255, 255, 0.1)", color: "#f8fafc", border: "none", padding: "0.75rem 1.5rem", borderRadius: "0.6rem", cursor: "pointer" }}>← เมนูหลัก</button>
           </div>
         </div>
       ) : (
         <>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: "0.8rem", marginTop: "1rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "1rem", marginTop: "1rem" }}>
             {cards.map((card, idx) => {
               const isFlipped = flipped.includes(idx) || matched.includes(card.pairId);
               const isMatchedPair = matched.includes(card.pairId);
@@ -487,37 +696,42 @@ export function Hsk2MatchGame({ onExit }) {
                   key={card.id}
                   onClick={() => handleCardClick(idx)}
                   style={{
-                    height: "110px",
-                    background: isMatchedPair ? "#f0fff4" : isFlipped ? "#fff" : "#4c6478",
-                    color: isFlipped ? "#2d3748" : "#fff",
-                    border: isMatchedPair ? "2px solid #38a169" : "2px solid #cbd5e0",
-                    borderRadius: "0.6rem",
+                    height: "120px",
+                    background: isMatchedPair
+                      ? "linear-gradient(135deg, #065f46 0%, #047857 100%)"
+                      : isFlipped
+                      ? "#ffffff"
+                      : "linear-gradient(135deg, #334155 0%, #1e293b 100%)",
+                    color: isFlipped && !isMatchedPair ? "#0f172a" : "#ffffff",
+                    border: isMatchedPair ? "2px solid #34d399" : isFlipped ? "2px solid #fbbf24" : "1px solid rgba(255,255,255,0.15)",
+                    borderRadius: "0.75rem",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "center",
                     alignItems: "center",
                     cursor: isMatchedPair ? "default" : "pointer",
-                    transition: "all 0.2s ease",
-                    boxShadow: "0 2px 5px rgba(0,0,0,0.08)",
-                    padding: "0.5rem",
+                    transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                    transform: isFlipped ? "scale(1.02)" : "scale(1)",
+                    boxShadow: isFlipped ? "0 10px 25px -5px rgba(0, 0, 0, 0.3)" : "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                    padding: "0.6rem",
                     textAlign: "center"
                   }}
                 >
                   {isFlipped ? (
                     <>
-                      <span style={{ fontSize: card.type === "zh" ? "1.4rem" : "1.0rem", fontWeight: "bold" }}>{card.text}</span>
-                      <span style={{ fontSize: "0.75rem", color: "#718096", marginTop: "0.2rem" }}>{card.sub}</span>
+                      <span style={{ fontSize: card.type === "zh" ? "1.5rem" : "1.05rem", fontWeight: "bold" }}>{card.text}</span>
+                      <span style={{ fontSize: "0.75rem", color: isMatchedPair ? "#a7f3d0" : "#64748b", marginTop: "0.3rem" }}>{card.sub}</span>
                     </>
                   ) : (
-                    <span style={{ fontSize: "1.8rem" }}>🎴</span>
+                    <span style={{ fontSize: "2rem", opacity: 0.7 }}>🎴</span>
                   )}
                 </button>
               );
             })}
           </div>
-          <div style={{ marginTop: "1.5rem", display: "flex", justifyContent: "space-between" }}>
-            <button onClick={initGame} style={{ background: "#e2e8f0", border: "none", padding: "0.5rem 1rem", borderRadius: "0.4rem", cursor: "pointer" }}>รีเซ็ตเกม 🔄</button>
-            <button onClick={onExit} style={{ background: "transparent", border: "1px solid #cbd5e0", padding: "0.5rem 1rem", borderRadius: "0.4rem", cursor: "pointer" }}>← เมนูเกม</button>
+          <div style={{ marginTop: "1.75rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <button onClick={initGame} style={{ background: "rgba(255, 255, 255, 0.1)", color: "#cbd5e1", border: "none", padding: "0.6rem 1.2rem", borderRadius: "0.5rem", cursor: "pointer" }}>รีเซ็ตเกม 🔄</button>
+            <button onClick={onExit} style={{ background: "transparent", color: "#94a3b8", border: "1px solid rgba(255, 255, 255, 0.2)", padding: "0.6rem 1.2rem", borderRadius: "0.5rem", cursor: "pointer" }}>← เมนูเกม</button>
           </div>
         </>
       )}
@@ -582,11 +796,11 @@ export function Hsk2GrammarBuilderGame({ onExit }) {
 
   const [pool, setPool] = useState([]);
   const [selected, setSelected] = useState([]);
-  const [status, setStatus] = useState("idle"); // idle, correct, wrong
+  const [status, setStatus] = useState("idle");
   const [score, setScore] = useState(0);
+  const [showSaveModal, setShowSaveModal] = useState(false);
 
   useEffect(() => {
-    // Shuffle words for current sentence
     const shuffled = [...currentSentence.words].sort(() => 0.5 - Math.random());
     setPool(shuffled);
     setSelected([]);
@@ -622,49 +836,67 @@ export function Hsk2GrammarBuilderGame({ onExit }) {
       setCurrentIdx((c) => c + 1);
     } else {
       setStatus("completed");
+      setShowSaveModal(true);
     }
   };
 
   return (
-    <div className="g2-game-box" style={{ background: "#f7fafc", padding: "1.5rem", borderRadius: "1rem", border: "2px solid #cbd5e0" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+    <div style={{
+      background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)",
+      color: "#f8fafc",
+      padding: "2rem",
+      borderRadius: "1.25rem",
+      border: "1px solid rgba(255, 255, 255, 0.1)",
+      boxShadow: "0 20px 40px rgba(0, 0, 0, 0.3)"
+    }}>
+      {showSaveModal && (
+        <SaveScoreModal
+          score={score}
+          gameName="Grammar Builder"
+          onSaved={() => { setShowSaveModal(false); }}
+          onClose={() => setShowSaveModal(false)}
+        />
+      )}
+
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "1rem" }}>
         <div>
-          <span style={{ background: "#4c6478", color: "#fff", padding: "0.2rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.85rem", fontWeight: "bold" }}>GAME 2 · GRAMMAR BUILDER</span>
-          <h2 style={{ margin: "0.3rem 0 0 0", color: "#2d3748" }}>🏗️ เกมเรียงประโยคไวยากรณ์ HSK2 & HSK2-2</h2>
+          <span style={{ background: "linear-gradient(135deg, #6366f1, #4f46e5)", color: "#fff", padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem", fontWeight: "bold" }}>GAME 2 · GRAMMAR BUILDER</span>
+          <h2 style={{ margin: "0.4rem 0 0 0", fontSize: "1.75rem", color: "#a5b4fc" }}>🏗️ เกมเรียงประโยคไวยากรณ์ HSK2 & HSK2-2</h2>
         </div>
         <div style={{ textAlign: "right" }}>
-          <div style={{ fontSize: "1.2rem", fontWeight: "bold", color: "#4c6478" }}>คะแนน: {score}</div>
-          <div style={{ fontSize: "0.85rem", color: "#718096" }}>ข้อที่ {currentIdx + 1} / {HSK2_GRAMMAR_SENTENCES.length}</div>
+          <div style={{ fontSize: "1.6rem", fontWeight: "bold", color: "#818cf8" }}>{score} <span style={{ fontSize: "0.9rem", color: "#94a3b8" }}>คะแนน</span></div>
+          <div style={{ fontSize: "0.85rem", color: "#cbd5e1" }}>ข้อที่ <b>{currentIdx + 1}</b> / {HSK2_GRAMMAR_SENTENCES.length}</div>
         </div>
       </header>
 
       {status === "completed" ? (
-        <div style={{ textAlign: "center", padding: "2rem", background: "#fff", borderRadius: "0.8rem" }}>
-          <h3 style={{ color: "#38a169", fontSize: "1.8rem" }}>🏆 ฝึกเรียงประโยคไวยากรณ์ครบถ้วน!</h3>
-          <p>คะแนนรวมของคุณ: <b>{score}</b> คะแนน</p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", marginTop: "1.5rem" }}>
-            <button onClick={() => { setCurrentIdx(0); setScore(0); }} style={{ background: "#4c6478", color: "#fff", border: "none", padding: "0.6rem 1.4rem", borderRadius: "0.5rem", cursor: "pointer" }}>เล่นอีกครั้ง 🔄</button>
-            <button onClick={onExit} style={{ background: "#edf2f7", border: "none", padding: "0.6rem 1.4rem", borderRadius: "0.5rem", cursor: "pointer" }}>กลับสู่เมนู</button>
+        <div style={{ textAlign: "center", padding: "2.5rem 1.5rem", background: "rgba(30, 41, 59, 0.8)", borderRadius: "1rem", border: "1px solid rgba(129, 140, 248, 0.3)", backdropFilter: "blur(12px)" }}>
+          <div style={{ fontSize: "3.5rem", marginBottom: "0.5rem" }}>🏆</div>
+          <h3 style={{ color: "#818cf8", fontSize: "2rem", margin: "0 0 0.5rem 0" }}>ฝึกเรียงประโยคไวยากรณ์ครบถ้วน!</h3>
+          <p style={{ color: "#cbd5e1", fontSize: "1.1rem", marginBottom: "1.5rem" }}>คะแนนรวมที่คุณได้: <b style={{ color: "#a5b4fc" }}>{score}</b> คะแนน</p>
+          <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
+            <button onClick={() => { setCurrentIdx(0); setScore(0); setStatus("idle"); }} style={{ background: "linear-gradient(135deg, #6366f1, #4f46e5)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.6rem", cursor: "pointer", fontWeight: "bold", fontSize: "1rem" }}>เล่นอีกครั้ง 🔄</button>
+            <button onClick={() => setShowSaveModal(true)} style={{ background: "linear-gradient(135deg, #059669, #047857)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.6rem", cursor: "pointer", fontWeight: "bold", fontSize: "1rem" }}>บันทึกแรงค์กิ้ง 🏆</button>
+            <button onClick={onExit} style={{ background: "rgba(255, 255, 255, 0.1)", color: "#f8fafc", border: "none", padding: "0.75rem 1.5rem", borderRadius: "0.6rem", cursor: "pointer" }}>← เมนูหลัก</button>
           </div>
         </div>
       ) : (
         <>
-          <div style={{ background: "#fff", padding: "1.2rem", borderRadius: "0.8rem", border: "1px solid #e2e8f0", marginBottom: "1rem" }}>
-            <div style={{ color: "#718096", fontSize: "0.9rem" }}>คำแปลภาษาไทย:</div>
-            <div style={{ fontSize: "1.2rem", fontWeight: "bold", color: "#2b6cb0", margin: "0.3rem 0" }}>"{currentSentence.thai}"</div>
-            <div style={{ fontSize: "0.85rem", color: "#a0aec0" }}>บทเรียน: {currentSentence.lesson}</div>
+          <div style={{ background: "rgba(255, 255, 255, 0.05)", padding: "1.25rem", borderRadius: "0.85rem", border: "1px solid rgba(255, 255, 255, 0.1)", marginBottom: "1.25rem" }}>
+            <div style={{ color: "#94a3b8", fontSize: "0.875rem" }}>คำแปลภาษาไทย:</div>
+            <div style={{ fontSize: "1.3rem", fontWeight: "bold", color: "#38bdf8", margin: "0.4rem 0" }}>"{currentSentence.thai}"</div>
+            <div style={{ fontSize: "0.8rem", color: "#cbd5e1" }}>อ้างอิงบทเรียน: {currentSentence.lesson}</div>
           </div>
 
-          {/* Answer Dropzone */}
-          <div style={{ minHeight: "70px", background: "#edf2f7", borderRadius: "0.6rem", padding: "0.8rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center", border: status === "wrong" ? "2px red solid" : status === "correct" ? "2px green solid" : "2px dashed #cbd5e0" }}>
+          <div style={{ minHeight: "80px", background: "rgba(15, 23, 42, 0.6)", borderRadius: "0.85rem", padding: "1rem", display: "flex", flexWrap: "wrap", gap: "0.6rem", alignItems: "center", border: status === "wrong" ? "2px solid #ef4444" : status === "correct" ? "2px solid #10b981" : "2px dashed rgba(255, 255, 255, 0.2)" }}>
             {selected.length === 0 ? (
-              <span style={{ color: "#a0aec0", fontSize: "0.9rem" }}>แตะชิปคำศัพท์ด้านล่างเพื่อเรียงประโยคที่นี่...</span>
+              <span style={{ color: "#64748b", fontSize: "0.95rem" }}>แตะชิปคำศัพท์ด้านล่างเพื่อสร้างประโยค...</span>
             ) : (
               selected.map((w, idx) => (
                 <button
                   key={idx}
                   onClick={() => unselectWord(w, idx)}
-                  style={{ background: "#3182ce", color: "#fff", border: "none", padding: "0.5rem 1rem", borderRadius: "0.4rem", fontSize: "1.1rem", fontWeight: "bold", cursor: "pointer" }}
+                  style={{ background: "linear-gradient(135deg, #3b82f6, #1d4ed8)", color: "#fff", border: "none", padding: "0.6rem 1.2rem", borderRadius: "0.5rem", fontSize: "1.2rem", fontWeight: "bold", cursor: "pointer", boxShadow: "0 4px 10px rgba(59, 130, 246, 0.3)" }}
                 >
                   {w}
                 </button>
@@ -672,15 +904,14 @@ export function Hsk2GrammarBuilderGame({ onExit }) {
             )}
           </div>
 
-          {/* Word Pool */}
-          <div style={{ marginTop: "1.2rem" }}>
-            <div style={{ fontSize: "0.85rem", color: "#718096", marginBottom: "0.5rem" }}>คลังคำศัพท์:</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+          <div style={{ marginTop: "1.5rem" }}>
+            <div style={{ fontSize: "0.875rem", color: "#94a3b8", marginBottom: "0.6rem" }}>คลังตัวอักษรและคำศัพท์:</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
               {pool.map((w, idx) => (
                 <button
                   key={idx}
                   onClick={() => selectWord(w, idx)}
-                  style={{ background: "#fff", color: "#2d3748", border: "1px solid #cbd5e0", padding: "0.5rem 1rem", borderRadius: "0.4rem", fontSize: "1.1rem", cursor: "pointer", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}
+                  style={{ background: "#ffffff", color: "#0f172a", border: "none", padding: "0.6rem 1.2rem", borderRadius: "0.5rem", fontSize: "1.2rem", fontWeight: "bold", cursor: "pointer", boxShadow: "0 2px 6px rgba(0,0,0,0.15)" }}
                 >
                   {w}
                 </button>
@@ -688,41 +919,40 @@ export function Hsk2GrammarBuilderGame({ onExit }) {
             </div>
           </div>
 
-          {/* Feedback & Actions */}
           {status === "wrong" && (
-            <div style={{ marginTop: "1rem", color: "#e53e3e", background: "#fff5f5", padding: "0.8rem", borderRadius: "0.5rem", fontSize: "0.95rem" }}>
-              ❌ ลำดับคำยังไม่ถูกต้อง ลองใหม่อีกครั้ง!
+            <div style={{ marginTop: "1.25rem", color: "#fca5a5", background: "rgba(239, 68, 68, 0.15)", border: "1px solid rgba(239, 68, 68, 0.3)", padding: "0.85rem", borderRadius: "0.6rem", fontSize: "0.95rem" }}>
+              ❌ ลำดับคำยังไม่ถูกต้อง ลองเรียงใหม่อีกครั้ง!
             </div>
           )}
 
           {status === "correct" && (
-            <div style={{ marginTop: "1rem", background: "#f0fff4", border: "1px solid #c6f6d5", padding: "1rem", borderRadius: "0.5rem" }}>
-              <div style={{ color: "#2f855a", fontWeight: "bold", fontSize: "1.1rem" }}>✅ ถูกต้อง! {currentSentence.targetZh}</div>
-              <div style={{ color: "#4a5568", fontSize: "0.9rem", marginTop: "0.3rem" }}>{currentSentence.pinyin}</div>
-              <div style={{ background: "#ebf8ff", color: "#2b6cb0", padding: "0.5rem", borderRadius: "0.4rem", fontSize: "0.85rem", marginTop: "0.5rem" }}>
+            <div style={{ marginTop: "1.25rem", background: "rgba(16, 185, 129, 0.15)", border: "1px solid rgba(16, 185, 129, 0.3)", padding: "1.2rem", borderRadius: "0.6rem" }}>
+              <div style={{ color: "#34d399", fontWeight: "bold", fontSize: "1.2rem" }}>✅ Correct! {currentSentence.targetZh}</div>
+              <div style={{ color: "#cbd5e1", fontSize: "0.95rem", marginTop: "0.3rem" }}>{currentSentence.pinyin}</div>
+              <div style={{ background: "rgba(59, 130, 246, 0.2)", color: "#7dd3fc", padding: "0.6rem", borderRadius: "0.5rem", fontSize: "0.9rem", marginTop: "0.6rem" }}>
                 💡 <b>คำอธิบายไวยากรณ์:</b> {currentSentence.grammarRule}
               </div>
             </div>
           )}
 
-          <div style={{ marginTop: "1.5rem", display: "flex", justifyContent: "space-between" }}>
+          <div style={{ marginTop: "1.75rem", display: "flex", justifyContent: "space-between" }}>
             <button
               onClick={() => {
                 setPool([...currentSentence.words].sort(() => 0.5 - Math.random()));
                 setSelected([]);
                 setStatus("idle");
               }}
-              style={{ background: "#e2e8f0", border: "none", padding: "0.5rem 1rem", borderRadius: "0.4rem", cursor: "pointer" }}
+              style={{ background: "rgba(255, 255, 255, 0.1)", color: "#cbd5e1", border: "none", padding: "0.6rem 1.2rem", borderRadius: "0.5rem", cursor: "pointer" }}
             >
               ล้างกระดาน 🔄
             </button>
 
             {status === "correct" ? (
-              <button onClick={nextSentence} style={{ background: "#38a169", color: "#fff", border: "none", padding: "0.6rem 1.5rem", borderRadius: "0.4rem", fontWeight: "bold", cursor: "pointer" }}>
+              <button onClick={nextSentence} style={{ background: "linear-gradient(135deg, #10b981, #047857)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.5rem", fontWeight: "bold", cursor: "pointer" }}>
                 ข้อถัดไป ➔
               </button>
             ) : (
-              <button onClick={checkAnswer} disabled={selected.length === 0} style={{ background: selected.length === 0 ? "#cbd5e0" : "#4c6478", color: "#fff", border: "none", padding: "0.6rem 1.5rem", borderRadius: "0.4rem", fontWeight: "bold", cursor: "pointer" }}>
+              <button onClick={checkAnswer} disabled={selected.length === 0} style={{ background: selected.length === 0 ? "rgba(255,255,255,0.1)" : "linear-gradient(135deg, #6366f1, #4f46e5)", color: selected.length === 0 ? "#64748b" : "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.5rem", fontWeight: "bold", cursor: "pointer" }}>
                 ตรวจคำตอบ ✔️
               </button>
             )}
@@ -788,6 +1018,7 @@ export function Hsk2DialogueQuizGame({ onExit }) {
   const [selectedOpt, setSelectedOpt] = useState(null);
   const [score, setScore] = useState(0);
   const [isAnswered, setIsAnswered] = useState(false);
+  const [showSaveModal, setShowSaveModal] = useState(false);
 
   const handleSelect = (opt) => {
     if (isAnswered) return;
@@ -806,68 +1037,88 @@ export function Hsk2DialogueQuizGame({ onExit }) {
       setIsAnswered(false);
     } else {
       setIsAnswered("finished");
+      setShowSaveModal(true);
     }
   };
 
   return (
-    <div className="g2-game-box" style={{ background: "#fffaf0", padding: "1.5rem", borderRadius: "1rem", border: "2px solid #fbd38d" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+    <div style={{
+      background: "linear-gradient(135deg, #1c1917 0%, #451a03 100%)",
+      color: "#f8fafc",
+      padding: "2rem",
+      borderRadius: "1.25rem",
+      border: "1px solid rgba(255, 255, 255, 0.1)",
+      boxShadow: "0 20px 40px rgba(0, 0, 0, 0.3)"
+    }}>
+      {showSaveModal && (
+        <SaveScoreModal
+          score={score}
+          gameName="Dialogue Listening"
+          onSaved={() => { setShowSaveModal(false); }}
+          onClose={() => setShowSaveModal(false)}
+        />
+      )}
+
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "1rem" }}>
         <div>
-          <span style={{ background: "#dd6b20", color: "#fff", padding: "0.2rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.85rem", fontWeight: "bold" }}>GAME 3 · DIALOGUE QUIZ</span>
-          <h2 style={{ margin: "0.3rem 0 0 0", color: "#2d3748" }}>🎧 เกมฟังและเติมคำบทสนทนา HSK2 & HSK2-2</h2>
+          <span style={{ background: "linear-gradient(135deg, #ea580c, #c2410c)", color: "#fff", padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem", fontWeight: "bold" }}>GAME 3 · DIALOGUE QUIZ</span>
+          <h2 style={{ margin: "0.4rem 0 0 0", fontSize: "1.75rem", color: "#fdba74" }}>🎧 เกมฟังและเติมคำบทสนทนา HSK2 & HSK2-2</h2>
         </div>
         <div style={{ textAlign: "right" }}>
-          <div style={{ fontSize: "1.2rem", fontWeight: "bold", color: "#dd6b20" }}>คะแนน: {score}</div>
-          <div style={{ fontSize: "0.85rem", color: "#718096" }}>ข้อที่ {currentIdx + 1} / {HSK2_DIALOGUE_QUIZZES.length}</div>
+          <div style={{ fontSize: "1.6rem", fontWeight: "bold", color: "#f97316" }}>{score} <span style={{ fontSize: "0.9rem", color: "#cbd5e1" }}>คะแนน</span></div>
+          <div style={{ fontSize: "0.85rem", color: "#fed7aa" }}>ข้อที่ <b>{currentIdx + 1}</b> / {HSK2_DIALOGUE_QUIZZES.length}</div>
         </div>
       </header>
 
       {isAnswered === "finished" ? (
-        <div style={{ textAlign: "center", padding: "2rem", background: "#fff", borderRadius: "0.8rem" }}>
-          <h3 style={{ color: "#dd6b20", fontSize: "1.8rem" }}>🌟 ทดสอบบทสนทนาสำเร็จครบทุกข้อ!</h3>
-          <p>คะแนนที่คุณได้: <b>{score}</b> คะแนน</p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", marginTop: "1.5rem" }}>
-            <button onClick={() => { setCurrentIdx(0); setSelectedOpt(null); setIsAnswered(false); setScore(0); }} style={{ background: "#dd6b20", color: "#fff", border: "none", padding: "0.6rem 1.4rem", borderRadius: "0.5rem", cursor: "pointer" }}>เล่นอีกครั้ง 🔄</button>
-            <button onClick={onExit} style={{ background: "#edf2f7", border: "none", padding: "0.6rem 1.4rem", borderRadius: "0.5rem", cursor: "pointer" }}>กลับสู่เมนู</button>
+        <div style={{ textAlign: "center", padding: "2.5rem 1.5rem", background: "rgba(44, 19, 9, 0.8)", borderRadius: "1rem", border: "1px solid rgba(249, 115, 22, 0.3)", backdropFilter: "blur(12px)" }}>
+          <div style={{ fontSize: "3.5rem", marginBottom: "0.5rem" }}>🌟</div>
+          <h3 style={{ color: "#fdba74", fontSize: "2rem", margin: "0 0 0.5rem 0" }}>ทดสอบบทสนทนาสำเร็จครบทุกข้อ!</h3>
+          <p style={{ color: "#ffedd5", fontSize: "1.1rem", marginBottom: "1.5rem" }}>คะแนนที่คุณได้: <b style={{ color: "#f97316" }}>{score}</b> คะแนน</p>
+          <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
+            <button onClick={() => { setCurrentIdx(0); setSelectedOpt(null); setIsAnswered(false); setScore(0); }} style={{ background: "linear-gradient(135deg, #ea580c, #c2410c)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.6rem", cursor: "pointer", fontWeight: "bold", fontSize: "1rem" }}>เล่นอีกครั้ง 🔄</button>
+            <button onClick={() => setShowSaveModal(true)} style={{ background: "linear-gradient(135deg, #059669, #047857)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.6rem", cursor: "pointer", fontWeight: "bold", fontSize: "1rem" }}>บันทึกแรงค์กิ้ง 🏆</button>
+            <button onClick={onExit} style={{ background: "rgba(255, 255, 255, 0.1)", color: "#f8fafc", border: "none", padding: "0.75rem 1.5rem", borderRadius: "0.6rem", cursor: "pointer" }}>← เมนูหลัก</button>
           </div>
         </div>
       ) : (
         <>
-          <div style={{ background: "#fff", padding: "1rem", borderRadius: "0.8rem", border: "1px solid #feebc8", marginBottom: "1rem" }}>
-            <h4 style={{ margin: "0 0 0.4rem 0", color: "#744210" }}>{quiz.title}</h4>
-            <p style={{ margin: 0, fontSize: "0.85rem", color: "#718096" }}>บริบท: {quiz.context}</p>
+          <div style={{ background: "rgba(255, 255, 255, 0.05)", padding: "1rem 1.25rem", borderRadius: "0.75rem", border: "1px solid rgba(255, 255, 255, 0.1)", marginBottom: "1.25rem" }}>
+            <h4 style={{ margin: "0 0 0.3rem 0", color: "#fdba74", fontSize: "1.1rem" }}>{quiz.title}</h4>
+            <p style={{ margin: 0, fontSize: "0.875rem", color: "#cbd5e1" }}>สถานการณ์: {quiz.context}</p>
           </div>
 
-          <div style={{ background: "#fff", padding: "1.2rem", borderRadius: "0.8rem", border: "1px solid #e2e8f0" }}>
+          <div style={{ background: "rgba(15, 23, 42, 0.6)", padding: "1.25rem", borderRadius: "0.85rem", border: "1px solid rgba(255, 255, 255, 0.1)" }}>
             {quiz.dialogue.map((line, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.8rem", marginBottom: "0.8rem" }}>
-                <span style={{ width: "32px", height: "32px", borderRadius: "50%", background: i === 0 ? "#4299e1" : "#ed8936", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", fontSize: "0.9rem" }}>
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1rem" }}>
+                <span style={{ width: "36px", height: "36px", borderRadius: "50%", background: i === 0 ? "#3b82f6" : "#f97316", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", fontSize: "1rem", flexShrink: 0 }}>
                   {line.speaker}
                 </span>
-                <span style={{ fontSize: "1.2rem", color: "#2d3748" }}>{line.text}</span>
-                <button onClick={() => speakZh(line.text.replace("___", quiz.targetBlank))} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "1.2rem" }} title="ฟังเสียง">🔊</button>
+                <span style={{ fontSize: "1.3rem", color: "#f8fafc", fontWeight: "bold" }}>{line.text}</span>
+                <button onClick={() => speakZh(line.text.replace("___", quiz.targetBlank))} style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: "36px", height: "36px", cursor: "pointer", fontSize: "1.2rem", display: "flex", alignItems: "center", justifyContent: "center" }} title="ฟังเสียง">🔊</button>
               </div>
             ))}
           </div>
 
-          <div style={{ marginTop: "1.2rem" }}>
-            <div style={{ fontSize: "0.9rem", color: "#4a5568", marginBottom: "0.5rem" }}>เลือกคำศัพท์เติมในช่องว่าง ___ :</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.8rem" }}>
+          <div style={{ marginTop: "1.5rem" }}>
+            <div style={{ fontSize: "0.95rem", color: "#fed7aa", marginBottom: "0.75rem" }}>เลือกคำศัพท์เติมในช่องว่าง ___ :</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.85rem" }}>
               {quiz.options.map((opt, i) => {
                 const isSelected = selectedOpt === opt;
                 const isCorrect = opt === quiz.targetBlank;
-                let bg = "#fff";
-                let borderColor = "#cbd5e0";
+                let bg = "#ffffff";
+                let color = "#0f172a";
+                let borderColor = "#cbd5e1";
                 if (isAnswered) {
-                  if (isCorrect) { bg = "#c6f6d5"; borderColor = "#38a169"; }
-                  else if (isSelected) { bg = "#fed7d7"; borderColor = "#e53e3e"; }
+                  if (isCorrect) { bg = "#059669"; color = "#ffffff"; borderColor = "#34d399"; }
+                  else if (isSelected) { bg = "#dc2626"; color = "#ffffff"; borderColor = "#fca5a5"; }
                 }
                 return (
                   <button
                     key={i}
                     onClick={() => handleSelect(opt)}
                     disabled={isAnswered}
-                    style={{ background: bg, border: `2px solid ${borderColor}`, padding: "0.8rem", borderRadius: "0.6rem", fontSize: "1.2rem", fontWeight: "bold", cursor: isAnswered ? "default" : "pointer", textAlign: "center" }}
+                    style={{ background: bg, color: color, border: `2px solid ${borderColor}`, padding: "1rem", borderRadius: "0.75rem", fontSize: "1.3rem", fontWeight: "bold", cursor: isAnswered ? "default" : "pointer", textAlign: "center", transition: "all 0.2s ease" }}
                   >
                     {opt}
                   </button>
@@ -877,26 +1128,94 @@ export function Hsk2DialogueQuizGame({ onExit }) {
           </div>
 
           {isAnswered && (
-            <div style={{ marginTop: "1rem", background: selectedOpt === quiz.targetBlank ? "#f0fff4" : "#fff5f5", padding: "1rem", borderRadius: "0.6rem", border: selectedOpt === quiz.targetBlank ? "1px solid #9ae6b4" : "1px solid #feb2b2" }}>
-              <div style={{ fontWeight: "bold", color: selectedOpt === quiz.targetBlank ? "#2f855a" : "#c53030" }}>
+            <div style={{ marginTop: "1.25rem", background: selectedOpt === quiz.targetBlank ? "rgba(5, 150, 105, 0.2)" : "rgba(220, 38, 38, 0.2)", padding: "1.25rem", borderRadius: "0.75rem", border: selectedOpt === quiz.targetBlank ? "1px solid #059669" : "1px solid #dc2626" }}>
+              <div style={{ fontWeight: "bold", fontSize: "1.1rem", color: selectedOpt === quiz.targetBlank ? "#34d399" : "#fca5a5" }}>
                 {selectedOpt === quiz.targetBlank ? "✅ ถูกต้อง!" : `❌ ยังไม่ถูกต้อง (คำตอบคือ: ${quiz.targetBlank})`}
               </div>
-              <div style={{ marginTop: "0.4rem", fontSize: "0.9rem", color: "#2d3748" }}><b>ประโยคเต็ม:</b> {quiz.pinyinFull}</div>
-              <div style={{ fontSize: "0.85rem", color: "#718096" }}><b>คำแปล:</b> {quiz.thaiFull}</div>
-              <div style={{ fontSize: "0.85rem", color: "#2b6cb0", marginTop: "0.3rem" }}>💡 {quiz.explanation}</div>
+              <div style={{ marginTop: "0.5rem", fontSize: "1rem", color: "#f8fafc" }}><b>ประโยคเต็ม:</b> {quiz.pinyinFull}</div>
+              <div style={{ fontSize: "0.9rem", color: "#cbd5e1", marginTop: "0.2rem" }}><b>คำแปล:</b> {quiz.thaiFull}</div>
+              <div style={{ fontSize: "0.9rem", color: "#7dd3fc", marginTop: "0.4rem" }}>💡 {quiz.explanation}</div>
             </div>
           )}
 
-          <div style={{ marginTop: "1.5rem", display: "flex", justifyContent: "space-between" }}>
-            <button onClick={onExit} style={{ background: "transparent", border: "1px solid #cbd5e0", padding: "0.5rem 1rem", borderRadius: "0.4rem", cursor: "pointer" }}>← เมนูเกม</button>
+          <div style={{ marginTop: "1.75rem", display: "flex", justifyContent: "space-between" }}>
+            <button onClick={onExit} style={{ background: "transparent", color: "#cbd5e1", border: "1px solid rgba(255, 255, 255, 0.2)", padding: "0.6rem 1.2rem", borderRadius: "0.5rem", cursor: "pointer" }}>← เมนูเกม</button>
             {isAnswered && (
-              <button onClick={nextQuiz} style={{ background: "#dd6b20", color: "#fff", border: "none", padding: "0.6rem 1.5rem", borderRadius: "0.4rem", fontWeight: "bold", cursor: "pointer" }}>
+              <button onClick={nextQuiz} style={{ background: "linear-gradient(135deg, #ea580c, #c2410c)", color: "#fff", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.5rem", fontWeight: "bold", cursor: "pointer" }}>
                 ข้อถัดไป ➔
               </button>
             )}
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+// ============================================================================
+// RANKING LEADERBOARD VIEW COMPONENT (ระบบตารางคะแนนและอันดับ)
+// ============================================================================
+export function Group2LeaderboardView({ onExit }) {
+  const [leaderboard, setLeaderboard] = useState([]);
+
+  useEffect(() => {
+    setLeaderboard(getLeaderboard());
+  }, []);
+
+  const handleReset = () => {
+    if (confirm("ต้องการรีเซ็ตตารางอันดับคะแนนกลับเป็นค่าเริ่มต้นหรือไม่?")) {
+      localStorage.removeItem(LEADERBOARD_KEY);
+      setLeaderboard(getLeaderboard());
+    }
+  };
+
+  return (
+    <div style={{ background: "#ffffff", borderRadius: "1.25rem", padding: "2rem", border: "1px solid #e2e8f0", boxShadow: "0 10px 30px rgba(0,0,0,0.06)" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", borderBottom: "2px solid #f1f5f9", paddingBottom: "1rem" }}>
+        <div>
+          <span style={{ background: "linear-gradient(135deg, #d97706, #b45309)", color: "#fff", padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem", fontWeight: "bold" }}>GLOBAL RANKING</span>
+          <h2 style={{ margin: "0.4rem 0 0 0", color: "#0f172a", fontSize: "1.8rem" }}>🏆 ตารางอันดับคะแนนผู้เล่น HSK2 & HSK2-2</h2>
+        </div>
+        <div style={{ display: "flex", gap: "0.75rem" }}>
+          <button onClick={handleReset} style={{ background: "#f1f5f9", color: "#64748b", border: "none", padding: "0.5rem 1rem", borderRadius: "0.5rem", cursor: "pointer", fontSize: "0.85rem" }}>รีเซ็ต 🔄</button>
+          <button onClick={onExit} style={{ background: "#0f172a", color: "#fff", border: "none", padding: "0.5rem 1.25rem", borderRadius: "0.5rem", cursor: "pointer", fontWeight: "bold" }}>← กลับเมนู</button>
+        </div>
+      </div>
+
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
+          <thead>
+            <tr style={{ background: "#f8fafc", borderBottom: "2px solid #e2e8f0", color: "#475569", fontSize: "0.9rem" }}>
+              <th style={{ padding: "0.85rem 1rem" }}>อันดับ</th>
+              <th style={{ padding: "0.85rem 1rem" }}>ชื่อผู้เล่น</th>
+              <th style={{ padding: "0.85rem 1rem" }}>คะแนนรวม</th>
+              <th style={{ padding: "0.85rem 1rem" }}>ยศ/ระดับแรงค์</th>
+              <th style={{ padding: "0.85rem 1rem" }}>เกมที่เล่นล่าสุด</th>
+              <th style={{ padding: "0.85rem 1rem" }}>วันที่</th>
+            </tr>
+          </thead>
+          <tbody>
+            {leaderboard.map((item, idx) => {
+              const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}`;
+              const rankStyle = getRankTitle(item.score);
+              return (
+                <tr key={idx} style={{ borderBottom: "1px solid #f1f5f9", background: idx < 3 ? "rgba(254, 243, 199, 0.2)" : "transparent" }}>
+                  <td style={{ padding: "1rem", fontWeight: "bold", fontSize: "1.2rem", textAlign: "center" }}>{medal}</td>
+                  <td style={{ padding: "1rem", fontWeight: "bold", color: "#1e293b" }}>{item.name}</td>
+                  <td style={{ padding: "1rem", fontWeight: "bold", color: "#d97706", fontSize: "1.15rem" }}>{item.score} pts</td>
+                  <td style={{ padding: "1rem" }}>
+                    <span style={{ background: rankStyle.badgeBg, color: rankStyle.color, padding: "0.3rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem", fontWeight: "bold" }}>
+                      {item.rankTitle || rankStyle.title}
+                    </span>
+                  </td>
+                  <td style={{ padding: "1rem", color: "#64748b", fontSize: "0.9rem" }}>{item.gameName}</td>
+                  <td style={{ padding: "1rem", color: "#94a3b8", fontSize: "0.85rem" }}>{item.date}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -927,37 +1246,34 @@ export function Group2VerificationPanel({ onExit }) {
   const scoreInfo = calculateScore();
 
   return (
-    <div style={{ background: "#fff", borderRadius: "1rem", border: "1px solid #e2e8f0", padding: "1.5rem", boxShadow: "0 4px 16px rgba(0,0,0,0.06)" }}>
-      {/* Header & Status */}
-      <div style={{ borderBottom: "2px solid #edf2f7", pb: "1rem", marginBottom: "1rem" }}>
+    <div style={{ background: "#ffffff", borderRadius: "1.25rem", border: "1px solid #e2e8f0", padding: "2rem", boxShadow: "0 10px 30px rgba(0,0,0,0.06)" }}>
+      <div style={{ borderBottom: "2px solid #f1f5f9", paddingBottom: "1.25rem", marginBottom: "1.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            <span style={{ background: "#2b6cb0", color: "#fff", padding: "0.2rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.8rem", fontWeight: "bold" }}>UNIT 2_2 VERIFICATION</span>
-            <h2 style={{ margin: "0.3rem 0 0 0", color: "#1a202c" }}>📋 ตรวจสอบเนื้อหาและสถานะ Definition of Done (กลุ่มที่ 2)</h2>
+            <span style={{ background: "linear-gradient(135deg, #2563eb, #1d4ed8)", color: "#fff", padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem", fontWeight: "bold" }}>UNIT 2_2 VERIFICATION</span>
+            <h2 style={{ margin: "0.4rem 0 0 0", color: "#0f172a", fontSize: "1.8rem" }}>📋 ตรวจสอบเนื้อหาและสถานะ Definition of Done (กลุ่มที่ 2)</h2>
           </div>
-          <button onClick={onExit} style={{ background: "#edf2f7", border: "none", padding: "0.5rem 1rem", borderRadius: "0.4rem", cursor: "pointer" }}>← กลับเมนู</button>
+          <button onClick={onExit} style={{ background: "#f1f5f9", border: "none", padding: "0.6rem 1.2rem", borderRadius: "0.5rem", cursor: "pointer", fontWeight: "bold" }}>← กลับเมนู</button>
         </div>
 
-        {/* Team Members & QA Sign-off Badge */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.8rem", marginTop: "1rem", background: "#f7fafc", padding: "0.8rem", borderRadius: "0.6rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem", marginTop: "1.25rem", background: "#f8fafc", padding: "1rem", borderRadius: "0.85rem", border: "1px solid #e2e8f0" }}>
           <div><b>👤 Content Owner:</b> จตุพล หัวนา (ปาล์ม)</div>
           <div><b>💻 Developer:</b> นภดล ชัยยา (หนึ่ง)</div>
           <div><b>✅ QA Verified:</b> ทยากร อินตานอน (เคเบิ้ล)</div>
         </div>
       </div>
 
-      {/* Lesson Selector Chips */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1.2rem" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginBottom: "1.5rem" }}>
         {Object.values(GROUP2_LESSONS_DATA).map((l) => (
           <button
             key={l.id}
             onClick={() => { setSelectedLessonId(l.id); setQuizAnswers({}); }}
             style={{
-              padding: "0.5rem 0.9rem",
-              borderRadius: "0.5rem",
-              border: selectedLessonId === l.id ? "2px solid #c79646" : "1px solid #cbd5e0",
-              background: selectedLessonId === l.id ? "#fffaf0" : "#fff",
-              color: selectedLessonId === l.id ? "#c79646" : "#4a5568",
+              padding: "0.6rem 1.1rem",
+              borderRadius: "0.6rem",
+              border: selectedLessonId === l.id ? "2px solid #d97706" : "1px solid #cbd5e1",
+              background: selectedLessonId === l.id ? "#fffbeb" : "#ffffff",
+              color: selectedLessonId === l.id ? "#b45309" : "#475569",
               fontWeight: selectedLessonId === l.id ? "bold" : "normal",
               cursor: "pointer"
             }}
@@ -967,18 +1283,16 @@ export function Group2VerificationPanel({ onExit }) {
         ))}
       </div>
 
-      {/* Selected Lesson Card */}
       {lesson && (
-        <div style={{ background: "#faf8f5", borderRadius: "0.8rem", padding: "1.2rem", border: "1px solid #e2d8c3" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1rem" }}>
+        <div style={{ background: "#fefce8", borderRadius: "1rem", padding: "1.5rem", border: "1px solid #fef08a" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.25rem" }}>
             <div>
-              <h3 style={{ margin: 0, color: "#2d3748" }}>{lesson.book_id} บทที่ {lesson.lesson_number}: {lesson.title_zh} ({lesson.title_th})</h3>
-              <div style={{ fontSize: "0.85rem", color: "#718096", marginTop: "0.2rem" }}>📖 อ้างอิงไฟล์: {lesson.refSource}</div>
+              <h3 style={{ margin: 0, color: "#713f12", fontSize: "1.4rem" }}>{lesson.book_id} บทที่ {lesson.lesson_number}: {lesson.title_zh} ({lesson.title_th})</h3>
+              <div style={{ fontSize: "0.9rem", color: "#854d0e", marginTop: "0.3rem" }}>📖 อ้างอิงไฟล์: {lesson.refSource}</div>
             </div>
           </div>
 
-          {/* 4 Tabs Header */}
-          <div style={{ display: "flex", gap: "0.5rem", borderBottom: "2px solid #e2e8f0", marginBottom: "1rem" }}>
+          <div style={{ display: "flex", gap: "0.6rem", borderBottom: "2px solid #fef08a", marginBottom: "1.25rem" }}>
             {[
               { id: "vocab", label: `📚 Vocabulary (${lesson.vocab.length})` },
               { id: "grammar", label: `📐 Grammar (${lesson.grammar.length})` },
@@ -989,13 +1303,14 @@ export function Group2VerificationPanel({ onExit }) {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 style={{
-                  padding: "0.6rem 1rem",
+                  padding: "0.75rem 1.25rem",
                   border: "none",
-                  borderBottom: activeTab === tab.id ? "3px solid #c79646" : "none",
+                  borderBottom: activeTab === tab.id ? "3px solid #d97706" : "none",
                   background: "transparent",
-                  color: activeTab === tab.id ? "#c79646" : "#718096",
+                  color: activeTab === tab.id ? "#b45309" : "#a16207",
                   fontWeight: activeTab === tab.id ? "bold" : "normal",
-                  cursor: "pointer"
+                  cursor: "pointer",
+                  fontSize: "0.95rem"
                 }}
               >
                 {tab.label}
@@ -1003,30 +1318,28 @@ export function Group2VerificationPanel({ onExit }) {
             ))}
           </div>
 
-          {/* Tab 1: Vocab */}
           {activeTab === "vocab" && (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "0.8rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
               {lesson.vocab.map((v, i) => (
-                <div key={i} style={{ background: "#fff", padding: "0.8rem", borderRadius: "0.5rem", border: "1px solid #e2e8f0" }}>
-                  <div style={{ fontSize: "1.3rem", fontWeight: "bold", color: "#2d3748" }}>{v.hanzi} <span style={{ fontSize: "0.9rem", color: "#718096", fontWeight: "normal" }}>({v.pinyin})</span></div>
-                  <div style={{ color: "#3182ce", fontSize: "0.95rem", margin: "0.2rem 0" }}>แปล: {v.thai}</div>
-                  <div style={{ fontSize: "0.8rem", color: "#718096" }}>ตัวอย่าง: {v.example}</div>
+                <div key={i} style={{ background: "#ffffff", padding: "1rem", borderRadius: "0.75rem", border: "1px solid #fef08a", boxShadow: "0 2px 4px rgba(0,0,0,0.02)" }}>
+                  <div style={{ fontSize: "1.4rem", fontWeight: "bold", color: "#1e293b" }}>{v.hanzi} <span style={{ fontSize: "0.95rem", color: "#64748b", fontWeight: "normal" }}>({v.pinyin})</span></div>
+                  <div style={{ color: "#2563eb", fontSize: "1rem", margin: "0.3rem 0", fontWeight: "bold" }}>แปล: {v.thai}</div>
+                  <div style={{ fontSize: "0.85rem", color: "#475569" }}>ตัวอย่าง: {v.example}</div>
                 </div>
               ))}
             </div>
           )}
 
-          {/* Tab 2: Grammar */}
           {activeTab === "grammar" && (
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               {lesson.grammar.map((g, i) => (
-                <div key={i} style={{ background: "#fff", padding: "1rem", borderRadius: "0.5rem", border: "1px solid #e2e8f0" }}>
-                  <h4 style={{ margin: "0 0 0.3rem 0", color: "#2b6cb0" }}>{g.title}</h4>
-                  <div style={{ background: "#edf2f7", padding: "0.4rem 0.8rem", borderRadius: "0.4rem", fontFamily: "monospace", fontSize: "0.9rem", margin: "0.4rem 0" }}>
+                <div key={i} style={{ background: "#ffffff", padding: "1.25rem", borderRadius: "0.75rem", border: "1px solid #fef08a" }}>
+                  <h4 style={{ margin: "0 0 0.4rem 0", color: "#1d4ed8", fontSize: "1.15rem" }}>{g.title}</h4>
+                  <div style={{ background: "#f1f5f9", padding: "0.5rem 1rem", borderRadius: "0.5rem", fontFamily: "monospace", fontSize: "0.95rem", margin: "0.5rem 0", color: "#0f172a" }}>
                     รูปแบบ: {g.pattern}
                   </div>
-                  <p style={{ margin: "0.4rem 0", fontSize: "0.9rem", color: "#4a5568" }}>{g.explanation}</p>
-                  <div style={{ fontSize: "0.85rem", color: "#2f855a", background: "#f0fff4", padding: "0.4rem 0.6rem", borderRadius: "0.3rem" }}>
+                  <p style={{ margin: "0.5rem 0", fontSize: "0.95rem", color: "#334155" }}>{g.explanation}</p>
+                  <div style={{ fontSize: "0.9rem", color: "#15803d", background: "#f0fdf4", padding: "0.5rem 0.75rem", borderRadius: "0.4rem", fontWeight: "bold" }}>
                     ตัวอย่าง: {g.example}
                   </div>
                 </div>
@@ -1034,43 +1347,41 @@ export function Group2VerificationPanel({ onExit }) {
             </div>
           )}
 
-          {/* Tab 3: Dialogue */}
           {activeTab === "dialogue" && (
-            <div style={{ background: "#fff", padding: "1rem", borderRadius: "0.5rem", border: "1px solid #e2e8f0" }}>
+            <div style={{ background: "#ffffff", padding: "1.25rem", borderRadius: "0.75rem", border: "1px solid #fef08a" }}>
               {lesson.dialogue.map((d, i) => (
-                <div key={i} style={{ marginBottom: "0.8rem", borderBottom: i < lesson.dialogue.length - 1 ? "1px dashed #e2e8f0" : "none", pb: "0.5rem" }}>
-                  <span style={{ fontWeight: "bold", color: "#c79646", marginRight: "0.5rem" }}>{d.speaker}:</span>
-                  <span style={{ fontSize: "1.1rem", fontWeight: "bold" }}>{d.zh}</span>
-                  <div style={{ fontSize: "0.85rem", color: "#718096", marginLeft: "1.5rem" }}>{d.pinyin}</div>
-                  <div style={{ fontSize: "0.85rem", color: "#3182ce", marginLeft: "1.5rem" }}>{d.th}</div>
+                <div key={i} style={{ marginBottom: "1rem", borderBottom: i < lesson.dialogue.length - 1 ? "1px dashed #e2e8f0" : "none", paddingBottom: "0.75rem" }}>
+                  <span style={{ fontWeight: "bold", color: "#d97706", marginRight: "0.6rem", fontSize: "1.1rem" }}>{d.speaker}:</span>
+                  <span style={{ fontSize: "1.2rem", fontWeight: "bold", color: "#0f172a" }}>{d.zh}</span>
+                  <div style={{ fontSize: "0.9rem", color: "#64748b", marginLeft: "1.75rem" }}>{d.pinyin}</div>
+                  <div style={{ fontSize: "0.9rem", color: "#2563eb", marginLeft: "1.75rem" }}>{d.th}</div>
                 </div>
               ))}
             </div>
           )}
 
-          {/* Tab 4: Quiz */}
           {activeTab === "quiz" && (
-            <div style={{ background: "#fff", padding: "1rem", borderRadius: "0.5rem", border: "1px solid #e2e8f0" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-                <h4 style={{ margin: 0 }}>แบบทดสอบประเมินผล ({scoreInfo.correct} / {scoreInfo.total} คะแนน)</h4>
+            <div style={{ background: "#ffffff", padding: "1.25rem", borderRadius: "0.75rem", border: "1px solid #fef08a" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
+                <h4 style={{ margin: 0, fontSize: "1.2rem", color: "#0f172a" }}>แบบทดสอบประเมินผล ({scoreInfo.correct} / {scoreInfo.total} คะแนน)</h4>
               </div>
               {lesson.quiz.map((q, qIdx) => (
-                <div key={qIdx} style={{ marginBottom: "1.2rem", background: "#f7fafc", padding: "0.8rem", borderRadius: "0.5rem" }}>
-                  <div style={{ fontWeight: "bold", color: "#2d3748" }}>ข้อ {qIdx + 1}: {q.question}</div>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem", marginTop: "0.5rem" }}>
+                <div key={qIdx} style={{ marginBottom: "1.5rem", background: "#f8fafc", padding: "1rem", borderRadius: "0.75rem", border: "1px solid #e2e8f0" }}>
+                  <div style={{ fontWeight: "bold", color: "#0f172a", fontSize: "1.05rem" }}>ข้อ {qIdx + 1}: {q.question}</div>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginTop: "0.75rem" }}>
                     {q.options.map((opt, optIdx) => {
                       const isSel = quizAnswers[qIdx] === optIdx;
                       const isAns = optIdx === q.answerIndex;
-                      let bg = "#fff";
+                      let bg = "#ffffff";
                       if (quizAnswers[qIdx] !== undefined) {
-                        if (isAns) bg = "#c6f6d5";
-                        else if (isSel) bg = "#fed7d7";
+                        if (isAns) bg = "#dcfce7";
+                        else if (isSel) bg = "#fee2e2";
                       }
                       return (
                         <button
                           key={optIdx}
                           onClick={() => handleQuizSelect(qIdx, optIdx)}
-                          style={{ background: bg, border: isSel ? "2px solid #3182ce" : "1px solid #cbd5e0", padding: "0.5rem", borderRadius: "0.4rem", cursor: "pointer", textAlign: "left" }}
+                          style={{ background: bg, border: isSel ? "2px solid #2563eb" : "1px solid #cbd5e1", padding: "0.75rem", borderRadius: "0.5rem", cursor: "pointer", textAlign: "left", fontWeight: isSel ? "bold" : "normal" }}
                         >
                           {opt}
                         </button>
@@ -1078,7 +1389,7 @@ export function Group2VerificationPanel({ onExit }) {
                     })}
                   </div>
                   {quizAnswers[qIdx] !== undefined && (
-                    <div style={{ fontSize: "0.8rem", color: "#718096", marginTop: "0.5rem" }}>
+                    <div style={{ fontSize: "0.85rem", color: "#475569", marginTop: "0.75rem", background: "#eff6ff", padding: "0.5rem 0.75rem", borderRadius: "0.4rem" }}>
                       💡 คำอธิบาย: {q.explanation}
                     </div>
                   )}
@@ -1102,74 +1413,100 @@ export function Group2CustomGameHub({ onExit }) {
   if (activeGame === "builder") return <Hsk2GrammarBuilderGame onExit={() => setActiveGame(null)} />;
   if (activeGame === "dialogue") return <Hsk2DialogueQuizGame onExit={() => setActiveGame(null)} />;
   if (activeGame === "inspector") return <Group2VerificationPanel onExit={() => setActiveGame(null)} />;
+  if (activeGame === "leaderboard") return <Group2LeaderboardView onExit={() => setActiveGame(null)} />;
 
   return (
-    <main style={{ maxWidth: "1100px", margin: "0 auto", padding: "1.5rem" }}>
-      <section style={{ background: "linear-gradient(135deg, #c79646 0%, #8c5b16 100%)", color: "#fff", padding: "2rem", borderRadius: "1rem", marginBottom: "1.5rem", boxShadow: "0 6px 20px rgba(199,150,70,0.25)" }}>
-        <p style={{ margin: 0, letterSpacing: "2px", fontSize: "0.85rem", opacity: 0.9, fontWeight: "bold" }}>GROUP 2 GAME SUITE & VERIFICATION · ครอบครัวและชีวิตประจำวัน</p>
-        <h1 style={{ margin: "0.4rem 0", fontSize: "2.2rem" }}>ศูนย์รวมเกมภาษาจีนและใบงาน HSK2 & HSK2-2</h1>
-        <p style={{ margin: 0, opacity: 0.95, maxWidth: "750px" }}>
-          รวม 3 เกมฝึกทักษะภาษาจีนที่ออกแบบมาสำหรับ HSK2 และ HSK2-2 พร้อมแผงตรวจเนื้อหาบทเรียน 8 บทแบบละเอียด 4 Tab ตรงตามข้อกำหนด Definition of Done
-        </p>
+    <main style={{ maxWidth: "1150px", margin: "0 auto", padding: "2rem 1rem" }}>
+      {/* Hero Banner */}
+      <section style={{
+        background: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)",
+        color: "#ffffff",
+        padding: "2.5rem 2rem",
+        borderRadius: "1.5rem",
+        marginBottom: "2rem",
+        boxShadow: "0 20px 40px rgba(15, 23, 42, 0.4)",
+        border: "1px solid rgba(255, 255, 255, 0.1)",
+        position: "relative",
+        overflow: "hidden"
+      }}>
+        <div style={{ position: "relative", zIndex: 2 }}>
+          <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "0.5rem" }}>
+            <span style={{ background: "linear-gradient(135deg, #fbbf24, #d97706)", color: "#78350f", padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem", fontWeight: "bold", letterSpacing: "1px" }}>GROUP 02 · 家</span>
+            <span style={{ background: "rgba(255,255,255,0.1)", color: "#cbd5e1", padding: "0.25rem 0.75rem", borderRadius: "9999px", fontSize: "0.8rem" }}>HSK2 & HSK2-2 LEADERBOARD</span>
+          </div>
+          <h1 style={{ margin: "0.4rem 0", fontSize: "2.5rem", letterSpacing: "-0.5px" }}>ศูนย์รวมเกมภาษาจีนและใบงาน HSK2</h1>
+          <p style={{ margin: "0 0 1.5rem 0", color: "#94a3b8", maxWidth: "800px", fontSize: "1.1rem", lineHeight: 1.6 }}>
+            รวบรวม 3 เกมฝึกทักษะภาษาจีนที่ออกแบบพิเศษสำหรับ HSK2 และ HSK2-2 พร้อมระบบเก็บคะแนนแรงค์กิ้ง (Global Leaderboard) และแผงตรวจเนื้อหา 8 บทแบบ 4 Tab สมบูรณ์แบบ
+          </p>
+
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <button onClick={() => setActiveGame("leaderboard")} style={{ background: "linear-gradient(135deg, #fbbf24 0%, #d97706 100%)", color: "#78350f", border: "none", padding: "0.75rem 1.75rem", borderRadius: "0.75rem", fontWeight: "bold", fontSize: "1rem", cursor: "pointer", boxShadow: "0 4px 15px rgba(217, 119, 6, 0.4)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              🏆 ดูตารางแรงค์กิ้ง (Leaderboard)
+            </button>
+            <button onClick={() => setActiveGame("inspector")} style={{ background: "rgba(255, 255, 255, 0.1)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.2)", padding: "0.75rem 1.5rem", borderRadius: "0.75rem", fontWeight: "bold", fontSize: "1rem", cursor: "pointer" }}>
+              📋 ตรวจสอบใบงาน 8 บท
+            </button>
+          </div>
+        </div>
       </section>
 
-      {/* 4 Cards Grid */}
-      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.2rem" }}>
+      {/* 4 Main Cards Grid */}
+      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
         {/* Game 1 */}
-        <div style={{ background: "#fff", borderRadius: "0.8rem", border: "1px solid #e2e8f0", padding: "1.2rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "#ffffff", borderRadius: "1.25rem", border: "1px solid #e2e8f0", padding: "1.75rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.05)", transition: "transform 0.2s ease" }}>
           <div>
-            <div style={{ fontSize: "2rem" }}>🧩</div>
-            <span style={{ background: "#feebc8", color: "#744210", padding: "0.2rem 0.5rem", borderRadius: "0.3rem", fontSize: "0.75rem", fontWeight: "bold" }}>HSK2 & HSK2-2</span>
-            <h3 style={{ margin: "0.5rem 0 0.2rem 0" }}>จับคู่คำศัพท์</h3>
-            <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 1rem 0" }}>จับคู่ตัวอักษรจีนกับพินอินและความหมายไทย พร้อมระบบคะแนนสะสมและคอมโบ</p>
+            <div style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>🧩</div>
+            <span style={{ background: "#fef3c7", color: "#92400e", padding: "0.25rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.75rem", fontWeight: "bold" }}>GAME 1 · MATCH</span>
+            <h3 style={{ margin: "0.6rem 0 0.3rem 0", color: "#0f172a", fontSize: "1.3rem" }}>จับคู่คำศัพท์ HSK2</h3>
+            <p style={{ fontSize: "0.9rem", color: "#64748b", margin: "0 0 1.25rem 0", lineHeight: 1.5 }}>จับคู่ตัวอักษรจีนกับพินอินและความหมายไทย พร้อมสะสมคะแนนทำคอมโบ</p>
           </div>
-          <button onClick={() => setActiveGame("match")} style={{ background: "#c79646", color: "#fff", border: "none", padding: "0.6rem 1rem", borderRadius: "0.5rem", fontWeight: "bold", cursor: "pointer" }}>
-            เล่นเกมจับคู่ ➔
+          <button onClick={() => setActiveGame("match")} style={{ background: "linear-gradient(135deg, #d97706 0%, #b45309 100%)", color: "#ffffff", border: "none", padding: "0.75rem 1.25rem", borderRadius: "0.65rem", fontWeight: "bold", cursor: "pointer", boxShadow: "0 4px 12px rgba(217, 119, 6, 0.25)" }}>
+            เริ่มเล่นจับคู่ ➔
           </button>
         </div>
 
         {/* Game 2 */}
-        <div style={{ background: "#fff", borderRadius: "0.8rem", border: "1px solid #e2e8f0", padding: "1.2rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "#ffffff", borderRadius: "1.25rem", border: "1px solid #e2e8f0", padding: "1.75rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.05)", transition: "transform 0.2s ease" }}>
           <div>
-            <div style={{ fontSize: "2rem" }}>🏗️</div>
-            <span style={{ background: "#e2e8f0", color: "#2d3748", padding: "0.2rem 0.5rem", borderRadius: "0.3rem", fontSize: "0.75rem", fontWeight: "bold" }}>GRAMMAR BUILDER</span>
-            <h3 style={{ margin: "0.5rem 0 0.2rem 0" }}>เรียงประโยคไวยากรณ์</h3>
-            <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 1rem 0" }}>ฝึกเรียงโครงสร้างไวยากรณ์ HSK2 (比, 离...远, 多...啊, 送给, 应该) พร้อมเสียงพูด</p>
+            <div style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>🏗️</div>
+            <span style={{ background: "#e0e7ff", color: "#3730a3", padding: "0.25rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.75rem", fontWeight: "bold" }}>GAME 2 · GRAMMAR</span>
+            <h3 style={{ margin: "0.6rem 0 0.3rem 0", color: "#0f172a", fontSize: "1.3rem" }}>เรียงประโยคไวยากรณ์</h3>
+            <p style={{ fontSize: "0.9rem", color: "#64748b", margin: "0 0 1.25rem 0", lineHeight: 1.5 }}>ฝึกเรียงโครงสร้างไวยากรณ์ HSK2 (比, 离...远, 多...啊, 送给, 应该) พร้อมเสียงพูด</p>
           </div>
-          <button onClick={() => setActiveGame("builder")} style={{ background: "#4c6478", color: "#fff", border: "none", padding: "0.6rem 1rem", borderRadius: "0.5rem", fontWeight: "bold", cursor: "pointer" }}>
-            เล่นเกมเรียงประโยค ➔
+          <button onClick={() => setActiveGame("builder")} style={{ background: "linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)", color: "#ffffff", border: "none", padding: "0.75rem 1.25rem", borderRadius: "0.65rem", fontWeight: "bold", cursor: "pointer", boxShadow: "0 4px 12px rgba(79, 70, 229, 0.25)" }}>
+            เริ่มเล่นเรียงประโยค ➔
           </button>
         </div>
 
         {/* Game 3 */}
-        <div style={{ background: "#fff", borderRadius: "0.8rem", border: "1px solid #e2e8f0", padding: "1.2rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "#ffffff", borderRadius: "1.25rem", border: "1px solid #e2e8f0", padding: "1.75rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.05)", transition: "transform 0.2s ease" }}>
           <div>
-            <div style={{ fontSize: "2rem" }}>🎧</div>
-            <span style={{ background: "#feebc8", color: "#9c4221", padding: "0.2rem 0.5rem", borderRadius: "0.3rem", fontSize: "0.75rem", fontWeight: "bold" }}>DIALOGUE QUIZ</span>
-            <h3 style={{ margin: "0.5rem 0 0.2rem 0" }}>ฟัง & เติมคำบทสนทนา</h3>
-            <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 1rem 0" }}>ฟังเสียงบทสนทนาสถานการณ์จริงชีวิตประจำวัน แล้วเลือกเติมคำที่ถูกต้องในช่องว่าง</p>
+            <div style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>🎧</div>
+            <span style={{ background: "#ffedd5", color: "#9a3412", padding: "0.25rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.75rem", fontWeight: "bold" }}>GAME 3 · LISTENING</span>
+            <h3 style={{ margin: "0.6rem 0 0.3rem 0", color: "#0f172a", fontSize: "1.3rem" }}>ฟัง & เติมคำบทสนทนา</h3>
+            <p style={{ fontSize: "0.9rem", color: "#64748b", margin: "0 0 1.25rem 0", lineHeight: 1.5 }}>ฟังเสียงตัวละครในสถานการณ์จริงชีวิตประจำวัน แล้วเติมคำในช่องว่างให้ถูกต้อง</p>
           </div>
-          <button onClick={() => setActiveGame("dialogue")} style={{ background: "#dd6b20", color: "#fff", border: "none", padding: "0.6rem 1rem", borderRadius: "0.5rem", fontWeight: "bold", cursor: "pointer" }}>
-            เล่นเกมฟัง & เติมคำ ➔
+          <button onClick={() => setActiveGame("dialogue")} style={{ background: "linear-gradient(135deg, #ea580c 0%, #c2410c 100%)", color: "#ffffff", border: "none", padding: "0.75rem 1.25rem", borderRadius: "0.65rem", fontWeight: "bold", cursor: "pointer", boxShadow: "0 4px 12px rgba(234, 88, 12, 0.25)" }}>
+            เริ่มเล่นเกมฟังเสียง ➔
           </button>
         </div>
 
-        {/* Inspection Panel */}
-        <div style={{ background: "#fff", borderRadius: "0.8rem", border: "1px solid #cbd5e0", padding: "1.2rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+        {/* Leaderboard Card */}
+        <div style={{ background: "#ffffff", borderRadius: "1.25rem", border: "1px solid #cbd5e1", padding: "1.75rem", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.05)", transition: "transform 0.2s ease" }}>
           <div>
-            <div style={{ fontSize: "2rem" }}>📋</div>
-            <span style={{ background: "#ebf8ff", color: "#2b6cb0", padding: "0.2rem 0.5rem", borderRadius: "0.3rem", fontSize: "0.75rem", fontWeight: "bold" }}>VERIFICATION & 4 TABS</span>
-            <h3 style={{ margin: "0.5rem 0 0.2rem 0" }}>ตรวจใบงาน 8 บทครบถ้วน</h3>
-            <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 1rem 0" }}>เปิดดู Vocab, Grammar, Dialogue, Quiz ทั้ง 8 บทของกลุ่มที่ 2 พร้อมตรวจการอ้างอิง</p>
+            <div style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>🏆</div>
+            <span style={{ background: "#fef3c7", color: "#92400e", padding: "0.25rem 0.6rem", borderRadius: "0.4rem", fontSize: "0.75rem", fontWeight: "bold" }}>LEADERBOARD</span>
+            <h3 style={{ margin: "0.6rem 0 0.3rem 0", color: "#0f172a", fontSize: "1.3rem" }}>อันดับแรงค์กิ้งผู้เล่น</h3>
+            <p style={{ fontSize: "0.9rem", color: "#64748b", margin: "0 0 1.25rem 0", lineHeight: 1.5 }}>ตรวจสอบอันดับ ยศ Master/Gold/Silver และคะแนนสะสมสูงสุดของผู้เล่นทุกคน</p>
           </div>
-          <button onClick={() => setActiveGame("inspector")} style={{ background: "#2b6cb0", color: "#fff", border: "none", padding: "0.6rem 1rem", borderRadius: "0.5rem", fontWeight: "bold", cursor: "pointer" }}>
-            เปิดหน้าตรวจเนื้อหา ➔
+          <button onClick={() => setActiveGame("leaderboard")} style={{ background: "linear-gradient(135deg, #0f172a 0%, #334155 100%)", color: "#ffffff", border: "none", padding: "0.75rem 1.25rem", borderRadius: "0.65rem", fontWeight: "bold", cursor: "pointer", boxShadow: "0 4px 12px rgba(15, 23, 42, 0.25)" }}>
+            ดูอันดับตารางคะแนน ➔
           </button>
         </div>
       </section>
 
-      <footer style={{ marginTop: "2rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <button onClick={onExit} style={{ background: "transparent", border: "1px solid #cbd5e0", padding: "0.5rem 1.2rem", borderRadius: "0.4rem", cursor: "pointer" }}>
+      <footer style={{ marginTop: "2.5rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <button onClick={onExit} style={{ background: "#ffffff", border: "1px solid #cbd5e1", color: "#475569", padding: "0.75rem 1.5rem", borderRadius: "0.65rem", cursor: "pointer", fontWeight: "bold" }}>
           ← กลับสู่พอร์ทัลหลัก กลุ่ม 2
         </button>
       </footer>
