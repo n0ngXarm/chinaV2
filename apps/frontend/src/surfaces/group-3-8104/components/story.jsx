@@ -145,7 +145,7 @@ export function StoryCatalog({ language, navigate, lowData = false }) {
       <section className="g3-catalog-intro">
         <button className="g3-back-link" type="button" onClick={() => navigate("/home/")}>← {text.back}</button>
         <div className="g3-catalog-intro-copy">
-          <p className="g3-kicker">{text.catalogKicker}</p>
+          <p className="g3-kicker">{text.catalogKicker.replace("{count}", String(GROUP3_LESSONS.length))}</p>
           <h1 tabIndex="-1">{text.catalogTitle}</h1>
           <p>{text.catalogBody}</p>
         </div>

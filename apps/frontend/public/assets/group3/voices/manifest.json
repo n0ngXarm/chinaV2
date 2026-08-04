@@ -99,6 +99,27 @@
       "rate": "-8%",
       "pitch": "-10Hz",
       "character": "自行车店老板"
+    },
+    "xiaoyu": {
+      "name": "AI Xiaoyu",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-4%",
+      "pitch": "+6Hz",
+      "character": "小语"
+    },
+    "students": {
+      "name": "The Students",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-8%",
+      "pitch": "+8Hz",
+      "character": "学生们"
+    },
+    "yang": {
+      "name": "Yang Tongle",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": "-4%",
+      "pitch": "+8Hz",
+      "character": "杨同乐"
     }
   },
   "files": [
@@ -1081,6 +1102,426 @@
       "voice": "zh-CN-XiaoxiaoNeural",
       "text": "好，就买这个了。",
       "bytes": 14544
+    },
+    {
+      "file": "h1l1-office-01.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "AI小语，你好！",
+      "bytes": 15984
+    },
+    {
+      "file": "h1l1-office-02.mp3",
+      "profile": "xiaoyu",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "王老师，你好！",
+      "bytes": 14112
+    },
+    {
+      "file": "h1l1-classroom-01.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "大家好！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l1-classroom-02.mp3",
+      "profile": "students",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "老师，您好！",
+      "bytes": 12096
+    },
+    {
+      "file": "h1l1-classroom-03.mp3",
+      "profile": "xiaoyu",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你们好！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l1-classroom-04.mp3",
+      "profile": "students",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你好，小语！",
+      "bytes": 12384
+    },
+    {
+      "file": "h1l1-farewell-01.mp3",
+      "profile": "students",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l1-farewell-02.mp3",
+      "profile": "xiaoyu",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "不客气！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l1-farewell-03.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "同学们，再见！",
+      "bytes": 13392
+    },
+    {
+      "file": "h1l1-farewell-04.mp3",
+      "profile": "students",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "老师，再见！",
+      "bytes": 12528
+    },
+    {
+      "file": "h1l2-classroom-01.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "请问，你叫什么名字？",
+      "bytes": 16992
+    },
+    {
+      "file": "h1l2-classroom-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我叫陈天中。",
+      "bytes": 13248
+    },
+    {
+      "file": "h1l2-campus-01.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "你好，安妮！",
+      "bytes": 13680
+    },
+    {
+      "file": "h1l2-campus-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你好，陈天中！我不是安妮，我是白家月。",
+      "bytes": 32400
+    },
+    {
+      "file": "h1l2-campus-03.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "对不起！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l2-campus-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没关系！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l2-firstmeet-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你好！我叫李文。",
+      "bytes": 17424
+    },
+    {
+      "file": "h1l2-firstmeet-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你好！我叫白家月。",
+      "bytes": 19152
+    },
+    {
+      "file": "h1l2-firstmeet-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "很高兴认识你。",
+      "bytes": 14256
+    },
+    {
+      "file": "h1l2-firstmeet-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "认识你我也很高兴。",
+      "bytes": 14976
+    },
+    {
+      "file": "h1l3-campus-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我是中国人。",
+      "bytes": 12672
+    },
+    {
+      "file": "h1l3-campus-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我是法国人。我的中文老师也是中国人。",
+      "bytes": 31248
+    },
+    {
+      "file": "h1l3-photos-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "这是谁？",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l3-photos-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这是我女朋友。",
+      "bytes": 14256
+    },
+    {
+      "file": "h1l3-photos-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你女朋友是哪国人？",
+      "bytes": 15696
+    },
+    {
+      "file": "h1l3-photos-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "她也是泰国人。",
+      "bytes": 13824
+    },
+    {
+      "file": "h1l3-videocall-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "喂，一飞！",
+      "bytes": 11808
+    },
+    {
+      "file": "h1l3-videocall-02.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "姐姐！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l3-videocall-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你工作还忙吗？",
+      "bytes": 12240
+    },
+    {
+      "file": "h1l3-videocall-04.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "对，还很忙。你也很忙吗？",
+      "bytes": 21600
+    },
+    {
+      "file": "h1l3-videocall-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我不太忙。我们很想你。",
+      "bytes": 21024
+    },
+    {
+      "file": "h1l3-videocall-06.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我也想你们。",
+      "bytes": 11376
+    },
+    {
+      "file": "h1l4-home-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "一飞忙吗？",
+      "bytes": 11664
+    },
+    {
+      "file": "h1l4-home-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "她很忙。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l4-home-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "她有多少个学生？",
+      "bytes": 13968
+    },
+    {
+      "file": "h1l4-home-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "她有二十个学生。",
+      "bytes": 13392
+    },
+    {
+      "file": "h1l4-company-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我有两个哥哥，你呢？",
+      "bytes": 16272
+    },
+    {
+      "file": "h1l4-company-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我没有哥哥。",
+      "bytes": 11520
+    },
+    {
+      "file": "h1l4-company-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你家有几口人？",
+      "bytes": 12960
+    },
+    {
+      "file": "h1l4-company-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我家有四口人，爸爸、妈妈、妹妹和我。",
+      "bytes": 29088
+    },
+    {
+      "file": "h1l4-street-01.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "这是您儿子吗？",
+      "bytes": 12240
+    },
+    {
+      "file": "h1l4-street-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是的。我有两个孩子，一个儿子，一个女儿。",
+      "bytes": 32976
+    },
+    {
+      "file": "h1l4-street-03.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "您儿子几岁？",
+      "bytes": 12672
+    },
+    {
+      "file": "h1l4-street-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "他今年五岁。",
+      "bytes": 12096
+    },
+    {
+      "file": "h1l4-street-05.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "您女儿多大？",
+      "bytes": 12528
+    },
+    {
+      "file": "h1l4-street-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "她今年十二。",
+      "bytes": 11664
+    },
+    {
+      "file": "h1l5-home-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "今天几号？",
+      "bytes": 10800
+    },
+    {
+      "file": "h1l5-home-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "今天9月8号。",
+      "bytes": 14256
+    },
+    {
+      "file": "h1l5-home-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "星期几？",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l5-home-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "星期日。今天我休息。",
+      "bytes": 20304
+    },
+    {
+      "file": "h1l5-cooking-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你会做饭吗？",
+      "bytes": 11376
+    },
+    {
+      "file": "h1l5-cooking-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我会做。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l5-cooking-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你会做什么？",
+      "bytes": 11232
+    },
+    {
+      "file": "h1l5-cooking-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我会做面条儿、饺子，也会做一些菜。星期天我也做饭。",
+      "bytes": 36288
+    },
+    {
+      "file": "h1l5-computer-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "同乐，下班吗？",
+      "bytes": 13968
+    },
+    {
+      "file": "h1l5-computer-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "下班。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l5-computer-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这是你的新电脑吗？",
+      "bytes": 14544
+    },
+    {
+      "file": "h1l5-computer-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "是的，是我的新电脑。",
+      "bytes": 17568
+    },
+    {
+      "file": "h1l5-computer-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "真好看！",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l5-computer-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我也很喜欢它。",
+      "bytes": 12816
     }
   ]
 }

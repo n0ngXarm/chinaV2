@@ -57,6 +57,13 @@ export const GROUP3_VOICE_PROFILES = {
     fallbackPitch: 0.9,
     browserHints: ["yunxi", "yun", "male"],
   },
+  yang: {
+    label: "Yunyang",
+    character: "杨同乐",
+    fallbackRate: 0.8,
+    fallbackPitch: 0.88,
+    browserHints: ["yunyang", "yunjian", "male"],
+  },
   annie: {
     label: "Xiaoyan",
     character: "安妮",

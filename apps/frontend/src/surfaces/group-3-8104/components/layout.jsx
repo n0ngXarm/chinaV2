@@ -12,15 +12,15 @@ import {
 import { GROUP_MENU } from "../../../shared/features/group-portal/data/group-content.js";
 import { COPY } from "../data/copy.js";
 import { FEATURED_LESSON } from "../data/lessons.js";
-import { SOURCE } from "../data/story.js";
 import { frontMatterRoutes } from "../group-3.routes.js";
 import { surfaceAssetPath, surfaceHref } from "../../../shared/lib/surface-url.js";
 
-export function SourceStamp({ compact = false }) {
+export function SourceStamp({ compact = false, lesson = FEATURED_LESSON }) {
+  const source = lesson.source;
   return (
-    <span className={`g3-source-stamp${compact ? " is-compact" : ""}`} data-source-ref={SOURCE.sourceRef}>
+    <span className={`g3-source-stamp${compact ? " is-compact" : ""}`} data-source-ref={lesson.sourceRef}>
       <i aria-hidden="true">PDF</i>
-      <span><b>{SOURCE.title}</b><small>{SOURCE.lesson} · pp. {SOURCE.printedPages}</small></span>
+      <span><b>{source.title}</b><small>{source.lesson} · pp. {source.printedPages}</small></span>
     </span>
   );
 }
