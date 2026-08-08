@@ -149,12 +149,7 @@ export default function GroupApp({ groupId, config, gameHub }) {
         gamesLabel={{ th: "เกม", zh: "游戏", en: "Games" }[language]}
       />
       <div id="group-main-content" tabIndex="-1">
-        {screen.name === "overview" && gameHub && (
-          <ScrollReveal animation="animate-fade-up">
-            {cloneElement(gameHub, { onExit: () => navigateScreen({ name: "overview" }, { replace: false }) })}
-          </ScrollReveal>
-        )}
-        {screen.name === "overview" && !gameHub && (
+        {screen.name === "overview" && (
           <ScrollReveal animation="animate-fade-up">
             <GroupOverview group={group} groupId={groupId} meta={meta} onSelectLevel={(level) => navigateScreen({ name: "level", level })} onSelectLesson={(lesson) => navigateScreen({ name: "lesson", level: lesson.book_id, lesson })} language={language} />
           </ScrollReveal>
