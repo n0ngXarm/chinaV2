@@ -127,7 +127,7 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
       </div>
 
       {/* Lesson Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
         {filteredLessons.map((lesson) => {
           const isExpanded = expandedDialogue === lesson.id;
           const vocabList = lesson.vocabulary || [];
@@ -136,139 +136,131 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
           return (
             <div
               key={lesson.id}
-              className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-[var(--soft-shadow)] hover:border-amber-500/50 transition-all duration-300 group"
+              className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 shadow-sm hover:border-amber-500/50 transition-all duration-300 group flex flex-col justify-between"
             >
               <div
-                className="absolute inset-0 z-0 bg-cover bg-center opacity-20 dark:opacity-30 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                className="absolute inset-0 z-0 bg-cover bg-center opacity-15 dark:opacity-25 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
                 style={{ backgroundImage: `url(${bgL13})` }}
               />
               <div className="absolute inset-0 z-0 bg-gradient-to-b from-[var(--card)]/85 via-[var(--card)]/92 to-[var(--card)] pointer-events-none" />
 
-              <div className="relative z-10 space-y-4">
-              {/* Top Meta */}
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-black text-amber-800 dark:text-amber-300 border border-amber-500/30">
-                  Lesson {String(lesson.lesson_number).padStart(2, "0")}
-                </span>
-                <span className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                  <CheckCircle2 className="h-3 w-3" />
-                  พร้อมเรียน
-                </span>
-              </div>
-
-              {/* Chinese & Thai Titles */}
-              <div>
-                <h3 className="text-xl font-black text-[var(--fg)] tracking-wide">
-                  {lesson.title_zh}
-                </h3>
-                <div className="text-xs font-bold text-amber-700 dark:text-amber-300 mt-0.5">
-                  {lesson.title_pinyin}
+              <div className="relative z-10 space-y-3">
+                {/* Top Meta */}
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-black text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                    Lesson {String(lesson.lesson_number).padStart(2, "0")}
+                  </span>
+                  <span className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                    <CheckCircle2 className="h-3 w-3" />
+                    พร้อมเรียน
+                  </span>
                 </div>
-                <p className="text-xs text-[var(--muted)] mt-1 font-medium">
-                  {lesson.title_th}
-                </p>
-              </div>
 
-              {/* Vocab Showcase - Styled exactly like Warm-Up 2 Collapsible Box */}
-              {vocabList.length > 0 && (
-                <div className="rounded-2xl bg-[var(--control-bg)] p-4 border border-[var(--border)] shadow-sm">
-                  <details className="group">
-                    <summary className="flex items-center justify-between cursor-pointer list-none">
-                      <div className="space-y-0.5">
-                        <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
-                          คำศัพท์ประจำบท (Vocabulary)
+                {/* Chinese & Thai Titles */}
+                <div>
+                  <h3 className="text-lg font-black text-[var(--fg)] tracking-wide">
+                    {lesson.title_zh}
+                  </h3>
+                  <div className="text-xs font-bold text-amber-700 dark:text-amber-300">
+                    {lesson.title_pinyin}
+                  </div>
+                  <p className="text-xs text-[var(--muted)] font-medium mt-0.5">
+                    {lesson.title_th}
+                  </p>
+                </div>
+
+                {/* Vocab Showcase - Compact Accordion */}
+                {vocabList.length > 0 && (
+                  <div className="rounded-xl bg-[var(--control-bg)] p-3 border border-[var(--border)] text-xs">
+                    <details className="group">
+                      <summary className="flex items-center justify-between cursor-pointer list-none">
+                        <span className="font-black text-xs text-[var(--fg)]">
+                          คำศัพท์สำคัญ ({vocabList.length} คำ)
                         </span>
-                        <h3 className="text-base font-black text-[var(--fg)] flex items-center gap-2">
-                          คำศัพท์สำคัญในบท ({vocabList.length} คำ)
-                        </h3>
-                        <p className="text-xs text-[var(--muted)] font-medium">
-                          (Key vocabulary items for this lesson / คำศัพท์พื้นฐานประจำบทเรียน)
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300 shrink-0 ml-2">
-                        <span>คลิกย่อ/ขยายเนื้อหา</span>
-                        <span className="transition-transform group-open:rotate-180">▼</span>
-                      </div>
-                    </summary>
+                        <div className="flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                          <span>ดูคำศัพท์</span>
+                          <span className="transition-transform group-open:rotate-180">▼</span>
+                        </div>
+                      </summary>
 
-                    <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-3 animate-fade-in">
-                      <div className="flex items-center justify-between text-[10px] text-[var(--muted)] px-1 font-semibold">
-                        <span className="font-bold text-amber-700 dark:text-amber-400">คำศัพท์ภาษาจีน & ความหมาย:</span>
-                        <span className="flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold">
-                          <Volume2 className="h-3 w-3 text-amber-500" /> กดเพื่อฟังเสียงออกเสียง
-                        </span>
-                      </div>
+                      <div className="mt-3 pt-3 border-t border-[var(--border)] space-y-2 animate-fade-in">
+                        <div className="flex items-center justify-between text-[10px] text-[var(--muted)] font-semibold">
+                          <span>รายการคำศัพท์</span>
+                          <span className="flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold">
+                            <Volume2 className="h-3 w-3" /> กดฟังเสียง
+                          </span>
+                        </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        {vocabList.map((v, i) => (
-                          <div
-                            key={i}
-                            className="flex items-center justify-between rounded-xl bg-[var(--card)] p-3 border border-[var(--border)] hover:border-amber-500/40 transition-all shadow-sm group/item"
-                          >
-                            <div className="space-y-0.5 min-w-0 pr-2">
-                              <div className="font-black text-base text-[var(--fg)] group-hover/item:text-amber-600 dark:group-hover/item:text-amber-300 transition-colors">
-                                {v.word} <span className="text-xs font-bold text-amber-700 dark:text-amber-400">({v.pinyin})</span>
-                              </div>
-                              <div className="text-xs text-[var(--muted)] truncate font-medium">
-                                {v.th}
-                              </div>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                speak(v.word);
-                              }}
-                              className="text-amber-800 dark:text-amber-300 p-2 hover:bg-amber-500/20 rounded-lg transition-colors shrink-0 cursor-pointer border border-amber-500/20"
-                              title={`ฟังเสียง ${v.word}`}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                          {vocabList.map((v, i) => (
+                            <div
+                              key={i}
+                              className="flex items-center justify-between rounded-lg bg-[var(--card)] p-2 border border-[var(--border)] hover:border-amber-500/40 transition-all group/item"
                             >
-                              <Volume2 className="h-4 w-4" />
-                            </button>
+                              <div className="min-w-0 pr-1">
+                                <div className="font-bold text-xs text-[var(--fg)] truncate">
+                                  {v.word} <span className="text-[10px] text-amber-700 dark:text-amber-400">({v.pinyin})</span>
+                                </div>
+                                <div className="text-[10px] text-[var(--muted)] truncate">
+                                  {v.th}
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  speak(v.word);
+                                }}
+                                className="text-amber-700 dark:text-amber-300 p-1.5 hover:bg-amber-500/20 rounded-md transition-colors shrink-0 cursor-pointer border border-amber-500/20"
+                                title={`ฟังเสียง ${v.word}`}
+                              >
+                                <Volume2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                )}
+
+                {/* Dialogue Expander */}
+                {dialogues.length > 0 && (
+                  <div className="pt-1.5 border-t border-[var(--border)] text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedDialogue(isExpanded ? null : lesson.id)}
+                      className="flex items-center justify-between w-full text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
+                    >
+                      <span className="flex items-center gap-1">
+                        <MessageSquare className="h-3.5 w-3.5" />
+                        {isExpanded ? "ซ่อนบทสนทนา" : "ตัวอย่างบทสนทนา"}
+                      </span>
+                      <span>{isExpanded ? "▲" : "▼"}</span>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="mt-2 space-y-1.5 rounded-xl bg-[var(--control-bg)] p-2.5 border border-[var(--border)] text-xs animate-fade-in shadow-inner">
+                        {dialogues.map((d, idx) => (
+                          <div key={idx} className="space-y-0.5">
+                            <div className="flex items-center gap-1 flex-wrap">
+                              <span className="font-black text-amber-700 dark:text-amber-400">{d.speaker_name || "A"}:</span>
+                              <span className="font-black text-[var(--fg)]">{d.text_zh}</span>
+                              <span className="text-[10px] text-stone-600 dark:text-stone-400 font-bold">({d.text_pinyin})</span>
+                            </div>
+                            <p className="text-[10px] text-[var(--muted)] pl-3 font-medium">
+                              {d.translation_th}
+                            </p>
                           </div>
                         ))}
                       </div>
-                    </div>
-                  </details>
-                </div>
-              )}
-
-              {/* Interactive Dialogue Expander */}
-              {dialogues.length > 0 && (
-                <div className="pt-2 border-t border-[var(--border)]">
-                  <button
-                    type="button"
-                    onClick={() => setExpandedDialogue(isExpanded ? null : lesson.id)}
-                    className="flex items-center justify-between w-full text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
-                  >
-                    <span className="flex items-center gap-1">
-                      <MessageSquare className="h-3.5 w-3.5" />
-                      {isExpanded ? "ซ่อนตัวอย่างบทสนทนา" : "ดูตัวอย่างบทสนทนาในบทนี้"}
-                    </span>
-                    <span>{isExpanded ? "▲" : "▼"}</span>
-                  </button>
-
-                  {isExpanded && (
-                    <div className="mt-3 space-y-2 rounded-2xl bg-[var(--control-bg)] p-3 border border-[var(--border)] text-xs animate-fade-in shadow-inner">
-                      {dialogues.map((d, idx) => (
-                        <div key={idx} className="space-y-0.5">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-black text-amber-700 dark:text-amber-400">{d.speaker_name || "A"}:</span>
-                            <span className="font-black text-[var(--fg)]">{d.text_zh}</span>
-                            <span className="text-[10px] text-stone-600 dark:text-stone-400 font-bold">({d.text_pinyin})</span>
-                          </div>
-                          <p className="text-[11px] text-[var(--muted)] pl-4 font-medium">
-                            {d.translation_th}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                )}
 
                 {/* Action Open Button */}
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -279,10 +271,10 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
                         onSelectLesson(lesson);
                       }
                     }}
-                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-600 px-4 py-3 text-xs font-black text-slate-950 shadow-md hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-600 px-3.5 py-2 text-xs font-black text-slate-950 shadow-md hover:scale-[1.01] active:scale-95 transition-all cursor-pointer"
                   >
                     <span>เข้าสู่บทเรียนฉบับเต็ม</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>

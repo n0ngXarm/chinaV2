@@ -6,6 +6,7 @@ import {
   MessageSquare,
   Sparkles,
   CheckCircle2,
+  Volume2,
 } from "../../ui/icon/index.jsx";
 import { SubjectL15 } from "./sub/l15.jsx";
 import { SubjectL17 } from "./sub/l17.jsx";
@@ -40,6 +41,18 @@ export function Hsk3Page({ lessons, searchQuery, onSelectLesson, language }) {
 
   const [expandedDialogue, setExpandedDialogue] = useState(null);
   const [activeSubjectId, setActiveSubjectId] = useState(getSubjectFromUrl);
+
+  const speak = (text) => {
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "zh-CN";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    } catch (_) {}
+  };
 
   const handleSelectSubject = (num) => {
     setActiveSubjectId(num);
@@ -162,7 +175,7 @@ export function Hsk3Page({ lessons, searchQuery, onSelectLesson, language }) {
       </div>
 
       {/* Lesson Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
         {filteredLessons.map((lesson) => {
           const isExpanded = expandedDialogue === lesson.id;
           const vocabList = lesson.vocabulary || [];
@@ -173,87 +186,124 @@ export function Hsk3Page({ lessons, searchQuery, onSelectLesson, language }) {
           return (
             <div
               key={lesson.id}
-              className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-slate-900/90 p-6 space-y-4 shadow-xl hover:border-emerald-400/60 transition-all duration-300 group flex flex-col justify-between"
+              className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-slate-900/90 p-5 space-y-3 shadow-lg hover:border-emerald-400/60 transition-all duration-300 group flex flex-col justify-between"
             >
               {bgImg && (
                 <>
                   <div
-                    className="absolute inset-0 z-0 bg-cover bg-center opacity-30 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                    className="absolute inset-0 z-0 bg-cover bg-center opacity-25 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
                     style={{ backgroundImage: `url(${bgImg})` }}
                   />
                   <div className="absolute inset-0 z-0 bg-gradient-to-b from-slate-950/90 via-slate-950/95 to-slate-950 pointer-events-none" />
                 </>
               )}
 
-              <div className="relative z-10 space-y-4">
+              <div className="relative z-10 space-y-3">
                 {/* Top Meta */}
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-black text-emerald-300 border border-emerald-400/30 backdrop-blur-md">
+                  <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-black text-emerald-300 border border-emerald-400/30 backdrop-blur-md">
                     Lesson {String(lesson.lesson_number).padStart(2, "0")}
                   </span>
-                  <span className="text-[11px] font-bold text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-400/30 backdrop-blur-md flex items-center gap-1">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <span className="text-[10px] font-bold text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-400/30 backdrop-blur-md flex items-center gap-1">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-400" />
                     พร้อมเรียน
                   </span>
                 </div>
 
-                {/* Chinese & Thai Titles with High Contrast */}
+                {/* Chinese & Thai Titles */}
                 <div>
-                  <h3 className="text-xl font-black text-slate-100 tracking-wide drop-shadow-sm">
+                  <h3 className="text-lg font-black text-slate-100 tracking-wide drop-shadow-sm">
                     {lesson.title_zh}
                   </h3>
-                  <div className="text-xs font-bold text-amber-300 mt-1">
+                  <div className="text-xs font-bold text-amber-300">
                     {lesson.title_pinyin}
                   </div>
-                  <p className="text-xs text-slate-200 mt-1 font-medium leading-relaxed">
+                  <p className="text-xs text-slate-200 font-medium mt-0.5">
                     {lesson.title_th}
                   </p>
                 </div>
 
-                {/* Vocab Pills Showcase */}
+                {/* Vocab Showcase - Compact Accordion */}
                 {vocabList.length > 0 && (
-                  <div className="space-y-1.5 pt-2">
-                    <span className="text-[10px] font-black uppercase text-emerald-300 tracking-wider">
-                      คำศัพท์สำคัญในบท:
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {vocabList.slice(0, 4).map((v, i) => (
-                        <span
-                          key={i}
-                          className="rounded-lg bg-slate-950/80 backdrop-blur-sm px-2.5 py-1 text-xs font-semibold border border-emerald-500/30 text-slate-200 shadow-sm"
-                        >
-                          <b className="text-amber-300 font-bold">{v.word}</b> ({v.pinyin}) - <span className="text-slate-200">{v.th}</span>
+                  <div className="rounded-xl bg-slate-950/70 p-3 border border-emerald-500/30 text-xs">
+                    <details className="group">
+                      <summary className="flex items-center justify-between cursor-pointer list-none">
+                        <span className="font-black text-xs text-slate-100">
+                          คำศัพท์สำคัญ ({vocabList.length} คำ)
                         </span>
-                      ))}
-                    </div>
+                        <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-300">
+                          <span>ดูคำศัพท์</span>
+                          <span className="transition-transform group-open:rotate-180">▼</span>
+                        </div>
+                      </summary>
+
+                      <div className="mt-3 pt-3 border-t border-slate-800 space-y-2 animate-fade-in">
+                        <div className="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+                          <span>รายการคำศัพท์</span>
+                          <span className="flex items-center gap-1 text-emerald-300 font-bold">
+                            <Volume2 className="h-3 w-3" /> กดฟังเสียง
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                          {vocabList.map((v, i) => (
+                            <div
+                              key={i}
+                              className="flex items-center justify-between rounded-lg bg-slate-900 p-2 border border-slate-800 hover:border-emerald-500/40 transition-all group/item"
+                            >
+                              <div className="min-w-0 pr-1">
+                                <div className="font-bold text-xs text-slate-100 truncate">
+                                  {v.word} <span className="text-[10px] text-amber-300">({v.pinyin})</span>
+                                </div>
+                                <div className="text-[10px] text-slate-400 truncate">
+                                  {v.th}
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  speak(v.word);
+                                }}
+                                className="text-emerald-300 p-1.5 hover:bg-emerald-500/20 rounded-md transition-colors shrink-0 cursor-pointer border border-emerald-500/20"
+                                title={`ฟังเสียง ${v.word}`}
+                              >
+                                <Volume2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </details>
                   </div>
                 )}
 
-                {/* Interactive Dialogue Expander */}
+                {/* Dialogue Expander */}
                 {dialogues.length > 0 && (
-                  <div className="pt-2 border-t border-slate-800">
+                  <div className="pt-1.5 border-t border-slate-800 text-xs">
                     <button
                       type="button"
                       onClick={() => setExpandedDialogue(isExpanded ? null : lesson.id)}
-                      className="flex items-center justify-between w-full text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors"
+                      className="flex items-center justify-between w-full text-xs font-bold text-emerald-300 hover:text-emerald-200 transition-colors"
                     >
-                      <span className="flex items-center gap-1.5">
-                        <MessageSquare className="h-3.5 w-3.5 text-amber-300" />
-                        {isExpanded ? "ซ่อนตัวอย่างบทสนทนา" : "ดูตัวอย่างบทสนทนาในบทนี้"}
+                      <span className="flex items-center gap-1">
+                        <MessageSquare className="h-3.5 w-3.5 text-emerald-300" />
+                        {isExpanded ? "ซ่อนบทสนทนา" : "ตัวอย่างบทสนทนา"}
                       </span>
                       <span>{isExpanded ? "▲" : "▼"}</span>
                     </button>
 
                     {isExpanded && (
-                      <div className="mt-3 space-y-2 rounded-2xl bg-slate-950/95 backdrop-blur-md p-3.5 border border-emerald-500/30 text-xs animate-fade-in">
+                      <div className="mt-2 space-y-1.5 rounded-xl bg-slate-950/90 p-2.5 border border-emerald-500/30 text-xs animate-fade-in">
                         {dialogues.map((d, idx) => (
-                          <div key={idx} className="space-y-0.5 border-b border-slate-800/80 pb-2 last:border-0 last:pb-0">
-                            <div className="flex items-center gap-1.5">
+                          <div key={idx} className="space-y-0.5 border-b border-slate-800/80 pb-1.5 last:border-0 last:pb-0">
+                            <div className="flex items-center gap-1 flex-wrap">
                               <span className="font-bold text-emerald-300">{d.speaker_name || "A"}:</span>
                               <span className="font-black text-slate-100">{d.text_zh}</span>
                               <span className="text-[10px] text-amber-300">({d.text_pinyin})</span>
                             </div>
-                            <p className="text-[11px] text-slate-200 pl-4 font-medium">
+                            <p className="text-[10px] text-slate-300 pl-3">
                               {d.translation_th}
                             </p>
                           </div>
@@ -265,7 +315,7 @@ export function Hsk3Page({ lessons, searchQuery, onSelectLesson, language }) {
               </div>
 
               {/* Action Open Button */}
-              <div className="relative z-10 pt-4 mt-auto">
+              <div className="relative z-10 pt-1 mt-auto">
                 <button
                   type="button"
                   onClick={() => {
@@ -275,10 +325,10 @@ export function Hsk3Page({ lessons, searchQuery, onSelectLesson, language }) {
                       onSelectLesson(lesson);
                     }
                   }}
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-cyan-600 px-4 py-3 text-xs font-black text-white shadow-lg hover:from-emerald-500 hover:to-cyan-500 hover:scale-[1.02] active:scale-95 transition-all"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 px-3.5 py-2 text-xs font-black text-white shadow-lg hover:from-emerald-500 hover:to-cyan-500 hover:scale-[1.01] active:scale-95 transition-all"
                 >
                   <span>เข้าสู่บทเรียนฉบับเต็ม</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
