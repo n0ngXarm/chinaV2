@@ -242,46 +242,49 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
           const vocabList = lesson.vocabulary || [];
           const dialogues = lesson.dialogues || [];
           const isExpanded = expandedDialogue === lesson.id;
-          const coverImg = LESSON_COVER_MAP[lesson.lesson_number];
+          const bgImg = LESSON_BG_MAP[lesson.lesson_number] || LESSON_COVER_MAP[lesson.lesson_number];
 
           return (
             <div
               key={lesson.id}
-              className="relative overflow-hidden rounded-3xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 group flex flex-col"
+              className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-[var(--soft-shadow)] hover:border-red-500/50 transition-all duration-300 group"
             >
-              {/* Cover Image */}
-              {coverImg && (
-                <div className="relative h-44 w-full overflow-hidden">
-                  <img
-                    src={coverImg}
-                    alt={lesson.title_zh}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              {bgImg && (
+                <>
+                  <div
+                    className="absolute inset-0 z-0 bg-cover bg-center opacity-20 dark:opacity-30 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                    style={{ backgroundImage: `url(${bgImg})` }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-black border border-white/20">
-                    Lesson {String(lesson.lesson_number).padStart(2, "0")}
-                  </div>
-                </div>
+                  <div className="absolute inset-0 z-0 bg-gradient-to-b from-[var(--card)]/85 via-[var(--card)]/92 to-[var(--card)] pointer-events-none" />
+                </>
               )}
 
-              <div className="p-6 flex-1 flex flex-col space-y-4">
-                {/* Titles */}
-                <div>
-                  {!coverImg && (
-                    <h3 className="text-xl font-black text-stone-900 dark:text-white tracking-wide">
-                      {lesson.title_zh}
-                    </h3>
-                  )}
+              <div className="relative z-10 space-y-4">
+                {/* Top Meta */}
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-red-500/15 px-3 py-1 text-xs font-black text-red-700 dark:text-red-300 border border-red-500/30">
+                    Lesson {String(lesson.lesson_number).padStart(2, "0")}
+                  </span>
+                  <span className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                    <CheckCircle2 className="h-3 w-3" />
+                    พร้อมเรียน
+                  </span>
+                </div>
 
-                  <div className="text-xs font-black text-amber-700 dark:text-amber-300 mt-0.5">
+                {/* Chinese & Thai Titles */}
+                <div>
+                  <h3 className="text-xl font-black text-[var(--fg)] tracking-wide">
+                    {lesson.title_zh}
+                  </h3>
+                  <div className="text-xs font-bold text-amber-700 dark:text-amber-300 mt-0.5">
                     {lesson.title_pinyin}
                   </div>
-                  <p className="text-xs font-bold text-stone-700 dark:text-slate-300 mt-1">
+                  <p className="text-xs text-[var(--muted)] mt-1 font-medium">
                     {lesson.title_th}
                   </p>
                 </div>
 
-                {/* Vocab Showcase - Styled exactly like HSK 2 Collapsible Box */}
+                {/* Vocab Showcase - Collapsible Box like HSK2 */}
                 {vocabList.length > 0 && (
                   <div className="rounded-2xl bg-[var(--control-bg)] p-4 border border-[var(--border)] shadow-sm">
                     <details className="group">
@@ -347,11 +350,11 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
 
                 {/* Interactive Dialogue Expander */}
                 {dialogues.length > 0 && (
-                  <div className="pt-2 border-t border-stone-100 dark:border-slate-800">
+                  <div className="pt-2 border-t border-[var(--border)]">
                     <button
                       type="button"
                       onClick={() => setExpandedDialogue(isExpanded ? null : lesson.id)}
-                      className="flex items-center justify-between w-full text-xs font-extrabold text-amber-800 dark:text-amber-300 hover:underline"
+                      className="flex items-center justify-between w-full text-xs font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
                     >
                       <span className="flex items-center gap-1">
                         <MessageSquare className="h-3.5 w-3.5" />
@@ -361,15 +364,15 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
                     </button>
 
                     {isExpanded && (
-                      <div className="mt-3 space-y-2 rounded-2xl bg-stone-50 dark:bg-slate-950 p-3 border border-stone-200 dark:border-slate-800 text-xs animate-fade-in">
+                      <div className="mt-3 space-y-2 rounded-2xl bg-[var(--control-bg)] p-3 border border-[var(--border)] text-xs animate-fade-in shadow-inner">
                         {dialogues.map((d, idx) => (
                           <div key={idx} className="space-y-0.5">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-extrabold text-red-700 dark:text-red-400">{d.speaker_name || "A"}:</span>
-                              <span className="font-black text-stone-900 dark:text-white">{d.text_zh}</span>
-                              <span className="text-[10px] text-stone-500 dark:text-slate-400 font-medium">({d.text_pinyin})</span>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="font-black text-red-700 dark:text-red-400">{d.speaker_name || "A"}:</span>
+                              <span className="font-black text-[var(--fg)]">{d.text_zh}</span>
+                              <span className="text-[10px] text-stone-600 dark:text-stone-400 font-bold">({d.text_pinyin})</span>
                             </div>
-                            <p className="text-[11px] text-stone-600 dark:text-slate-300 font-medium pl-4">
+                            <p className="text-[11px] text-[var(--muted)] pl-4 font-medium">
                               {d.translation_th}
                             </p>
                           </div>
@@ -391,7 +394,7 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
                         onSelectLesson(lesson);
                       }
                     }}
-                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:scale-[1.02] transition-transform"
+                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:scale-[1.02] transition-transform cursor-pointer"
                   >
                     <span>เข้าสู่บทเรียนฉบับเต็ม</span>
                     <ArrowRight className="h-4 w-4" />
