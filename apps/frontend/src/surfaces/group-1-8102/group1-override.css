@@ -528,17 +528,27 @@
 }
 
 /* ── Responsive & Full-Page Edge Alignment ──────────────────── */
-.group-shell {
-  width: 100%;
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden;
+}
+
+#root, .group-shell {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
   min-height: 100vh;
   min-height: 100dvh;
-  margin: 0;
-  padding: 0;
   overflow-x: clip;
 }
 
 .group-shell main {
-  width: 100%;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 @media (max-width: 900px) {

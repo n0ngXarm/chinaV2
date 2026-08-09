@@ -88,7 +88,7 @@ export function NavNormal({
       {/* Decorative Top Gold Accent Line */}
       <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-500/60 to-transparent pointer-events-none" />
 
-      <div className="mx-auto flex w-full max-w-[1920px] 2xl:max-w-full items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-3 gap-3 lg:gap-5">
+      <div className="w-full flex max-w-full items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 py-3 gap-3 lg:gap-5">
         
         {/* Left: Imperial Brand Logo Seal */}
         <a

@@ -157,7 +157,7 @@ export function Group1App() {
       />
 
       {/* Main Container */}
-      <div className="mx-auto flex w-full max-w-[1920px] 2xl:max-w-full gap-6 sm:gap-8 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-6 pb-24 lg:pb-12">
+      <div className="w-full flex max-w-full gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8 xl:px-10 py-6 pb-24 lg:pb-12">
 
         {/* Primary Content View */}
         <main className="flex-1 min-w-0 space-y-6">
