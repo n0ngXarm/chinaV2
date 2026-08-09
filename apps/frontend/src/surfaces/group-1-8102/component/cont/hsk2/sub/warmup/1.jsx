@@ -1,42 +1,51 @@
 import React, { useState } from "react";
 import { ArrowLeft, Volume2, CheckCircle2, Sparkles, RefreshCw } from "../../../../ui/icon/index.jsx";
+import {
+  warmupClassroomImg,
+  warmupWritingImg,
+  warmupReadingImg,
+  warmupDoorImg,
+  warmupSchoolImg,
+  warmupStudyImg,
+} from "../../../../ui/assets/photos/index.js";
+
 
 const baseWarmupItems = [
   {
     word: "教",
     pinyin: "jiào",
     th: "สอน / ห้องเรียน",
-    img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+    img: warmupClassroomImg,
   },
   {
     word: "花",
     pinyin: "huā",
     th: "ดอกไม้",
-    img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=800&q=80",
+    img: warmupWritingImg,
   },
   {
     word: "新年",
     pinyin: "xīnnián",
     th: "วันปีใหม่",
-    img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+    img: warmupReadingImg,
   },
   {
     word: "希望",
     pinyin: "xīwàng",
     th: "ความหวัง / อ่านหนังสือ",
-    img: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=800&q=80",
+    img: warmupDoorImg,
   },
   {
     word: "告诉",
     pinyin: "gàosu",
     th: "บอก / เรียนออนไลน์",
-    img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    img: warmupSchoolImg,
   },
   {
     word: "洗手间",
     pinyin: "xǐshǒujiān",
     th: "ห้องน้ำ / ประตูเปิด",
-    img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
+    img: warmupStudyImg,
   },
 ];
 

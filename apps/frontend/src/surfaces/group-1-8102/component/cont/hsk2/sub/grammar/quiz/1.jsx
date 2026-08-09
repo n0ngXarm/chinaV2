@@ -1,5 +1,11 @@
 import React, { useState } from "react";
 import { Sparkles, Volume2, CheckCircle2, RotateCcw, ArrowLeft } from "../../../../../ui/icon/index.jsx";
+import {
+  grammarMusicImg,
+  grammarBooksImg,
+  grammarExamImg,
+} from "../../../../../ui/assets/photos/index.js";
+
 
 export const grammarQuizQuestions = [
   {
@@ -7,7 +13,7 @@ export const grammarQuizQuestions = [
     title: "ข้อที่ 1: จัดเรียงประโยคกรรมสองตัว (Double-Object Sentence)",
     pattern: "Subject + Verb + 给 + Target Person + Object",
     targetTh: "แอนนี่มอบสมุดเล่มใหม่ให้ฉันเล่มหนึ่ง",
-    img: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+    img: grammarMusicImg,
     availableWords: ["安妮", "给", "送", "我", "一个", "新本子"],
     correct: ["安妮", "送", "给", "我", "一个", "新本子"],
     fullZh: "安妮送给我一个新本子。",
@@ -18,7 +24,7 @@ export const grammarQuizQuestions = [
     title: "ข้อที่ 2: จัดเรียงประโยคเปรียบเทียบ (Comparative Sentence)",
     pattern: "A + 比 + B + Adjective + 数量短语",
     targetTh: "คำศัพท์วันนี้เยอะกว่าเมื่อวาน 10 คำ",
-    img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80",
+    img: grammarBooksImg,
     availableWords: ["比", "今天的词", "昨天", "多了", "十个"],
     correct: ["今天的词", "比", "昨天", "多了", "十个"],
     fullZh: "今天的词比昨天多了十个。",
@@ -29,7 +35,7 @@ export const grammarQuizQuestions = [
     title: "ข้อที่ 3: จัดเรียงประโยคเปรียบเทียบ (Comparative Sentence)",
     pattern: "A + 比 + B + Adjective + 一点儿",
     targetTh: "สมุดเล่มนี้แพงกว่าเล่มที่เราซื้อนิดหน่อย",
-    img: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80",
+    img: grammarExamImg,
     availableWords: ["这个本子", "比", "我们买的那本", "贵", "一点儿"],
     correct: ["这个本子", "比", "我们买的那本", "贵", "一点儿"],
     fullZh: "这个本子比我们买的那本贵一点儿。",

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useL02 } from "./L02Context.jsx";
 import { L02_SCENARIOS } from "../data/l02Data.js";
 import { Volume2, ArrowLeft, CheckCircle2, Sparkles, MessageSquare } from "../../../../ui/icon/index.jsx";
+import "./l02-theme.css";
 
 export function ScenarioView() {
   const {
@@ -25,7 +26,7 @@ export function ScenarioView() {
   };
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="l02-view space-y-6 pb-12">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
         <button

@@ -19,6 +19,14 @@ import bgL2 from "../../ui/assets/hsk1_l2_bg.jpg";
 import bgL3 from "../../ui/assets/hsk1_l3_bg.jpg";
 import bgL12 from "../../ui/assets/hsk1_l12_bg.jpg";
 import bgL14 from "../../ui/assets/hsk1_l14_bg.jpg";
+import {
+  coverL1WorkspaceImg,
+  coverL2PortraitImg,
+  coverL3NatureImg,
+  coverL12SnowImg,
+  coverL14CinemaImg,
+} from "../../ui/assets/photos/index.js";
+
 
 const LESSON_BG_MAP = {
   1: bgL1,
@@ -29,11 +37,11 @@ const LESSON_BG_MAP = {
 };
 
 const LESSON_COVER_MAP = {
-  1: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80",
-  2: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80",
-  3: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600&auto=format&fit=crop&q=80",
-  12: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=600&auto=format&fit=crop&q=80",
-  14: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&auto=format&fit=crop&q=80",
+  1: coverL1WorkspaceImg,
+  2: coverL2PortraitImg,
+  3: coverL3NatureImg,
+  12: coverL12SnowImg,
+  14: coverL14CinemaImg,
 };
 
 export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {

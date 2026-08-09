@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useL03 } from "./L03Context.jsx";
 import { L03_RETROFLEX_INITIALS, L03_DENTAL_INITIALS, L03_PINYIN_RULES, L03_VOCAB_GROUPS, L03_GRAMMAR } from "../data/l03Data.js";
 import { Volume2, ArrowLeft, Sparkles, BookOpen } from "../../../../ui/icon/index.jsx";
+import "./l03-theme.css";
 
 export function LearningView() {
   const {
@@ -10,7 +11,8 @@ export function LearningView() {
   } = useL03();
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="l03-view">
+      <div className="space-y-6 pb-12">
       {/* Top Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
         <button
@@ -245,6 +247,7 @@ export function LearningView() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

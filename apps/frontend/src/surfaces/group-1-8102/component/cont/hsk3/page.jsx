@@ -11,11 +11,16 @@ import { SubjectL15 } from "./sub/l15.jsx";
 import { SubjectL17 } from "./sub/l17.jsx";
 import bgL15 from "../../ui/assets/hsk3_l15_bg.jpg";
 import bgL17 from "../../ui/assets/hsk3_l17_bg.jpg";
+import {
+  bannerNanjingImg,
+  bannerLibrary2Img,
+} from "../../ui/assets/photos/index.js";
 
-// HTTPS Unsplash Online Images for Scenarios & Cards
+
+// Local photo assets for Scenarios & Cards
 const LESSON_BG_MAP = {
-  15: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80", // Nanjing city landmark
-  17: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80", // Diligent study library
+  15: bannerNanjingImg,
+  17: bannerLibrary2Img,
 };
 
 const LOCAL_FALLBACK_BG = {

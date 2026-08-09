@@ -45,6 +45,35 @@ import coverHsk1L1Img from "./cover_hsk1_l1.jpg";
 import coverHsk1L2Img from "./cover_hsk1_l2.jpg";
 import coverHsk1L3Img from "./cover_hsk1_l3.jpg";
 
+// Lesson cover cards (hsk1/page.jsx, hsk3/page.jsx)
+import coverL1WorkspaceImg from "./cover_l1_workspace.jpg";
+import coverL2PortraitImg from "./cover_l2_portrait.jpg";
+import coverL3NatureImg from "./cover_l3_nature.jpg";
+import coverL12SnowImg from "./cover_l12_snow.jpg";
+import coverL14CinemaImg from "./cover_l14_cinema.jpg";
+
+// HSK2 warmup matching cards
+import warmupClassroomImg from "./warmup_classroom.jpg";
+import warmupWritingImg from "./warmup_writing.jpg";
+import warmupReadingImg from "./warmup_reading.jpg";
+import warmupDoorImg from "./warmup_door.jpg";
+import warmupSchoolImg from "./warmup_school.jpg";
+import warmupStudyImg from "./warmup_study.jpg";
+
+// HSK2 grammar quiz
+import grammarMusicImg from "./grammar_music.jpg";
+import grammarBooksImg from "./grammar_books.jpg";
+import grammarExamImg from "./grammar_exam.jpg";
+
+// HSK3 scene banners (l15.jsx, l17.jsx, hsk3/page.jsx)
+import bannerNanjingImg from "./banner_nanjing.jpg";
+import bannerLibrary2Img from "./banner_library2.jpg";
+import bannerApartmentsImg from "./banner_apartments.jpg";
+import bannerRiverImg from "./banner_river.jpg";
+import bannerLanternImg from "./banner_lantern.jpg";
+import bannerStudyClassImg from "./banner_study_class.jpg";
+import bannerCampusImg from "./banner_campus.jpg";
+
 export {
   yesterdayImg,
   snowImg,
@@ -88,4 +117,30 @@ export {
   coverHsk1L1Img,
   coverHsk1L2Img,
   coverHsk1L3Img,
+  // lesson covers
+  coverL1WorkspaceImg,
+  coverL2PortraitImg,
+  coverL3NatureImg,
+  coverL12SnowImg,
+  coverL14CinemaImg,
+  // warmup
+  warmupClassroomImg,
+  warmupWritingImg,
+  warmupReadingImg,
+  warmupDoorImg,
+  warmupSchoolImg,
+  warmupStudyImg,
+  // grammar quiz
+  grammarMusicImg,
+  grammarBooksImg,
+  grammarExamImg,
+  // banners
+  bannerNanjingImg,
+  bannerLibrary2Img,
+  bannerApartmentsImg,
+  bannerRiverImg,
+  bannerLanternImg,
+  bannerStudyClassImg,
+  bannerCampusImg,
 };
+

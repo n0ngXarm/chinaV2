@@ -23,7 +23,7 @@ function WeChatAvatar({ student = false, sm = false }) {
   return (
     <div className={`${box} rounded-full overflow-hidden border-2 border-cyan-300 bg-cyan-950 flex items-center justify-center shrink-0 shadow-md`}>
       <img
-        src={new URL("../../doc/HSK1/lesson-01/assets/xiaoyu.png", import.meta.url).href}
+        src={new URL("../../../../ui/assets/mascot.png", import.meta.url).href}
         alt="AI เสี่ยวอวี่"
         className="w-full h-full object-cover"
         onError={(e) => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }}

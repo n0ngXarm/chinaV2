@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useL02 } from "./L02Context.jsx";
 import { L02_PINYIN_JQX, L02_PINYIN_RULES, L02_VOCAB_GROUPS, L02_GRAMMAR } from "../data/l02Data.js";
 import { Volume2, ArrowLeft, BookOpen, Sparkles, CheckCircle2 } from "../../../../ui/icon/index.jsx";
+import "./l02-theme.css";
 
 export function LearningView() {
   const {
@@ -12,7 +13,7 @@ export function LearningView() {
   const [activeMagicDemo, setActiveMagicDemo] = useState(null); // 'ju' | 'qu' | 'xu'
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="l02-view space-y-6 pb-12">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
         <button

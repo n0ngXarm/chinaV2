@@ -221,7 +221,7 @@ export function PracticeView() {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full overflow-hidden border border-red-700 dark:border-cyan-400 shrink-0 shadow bg-slate-900 flex items-center justify-center">
               <img
-                src={new URL("../../doc/HSK1/lesson-01/assets/xiaoyu.png", import.meta.url).href}
+                src={new URL("../../../../ui/assets/mascot.png", import.meta.url).href}
                 alt="AI Xiaoyu"
                 className="w-full h-full object-cover"
                 onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}

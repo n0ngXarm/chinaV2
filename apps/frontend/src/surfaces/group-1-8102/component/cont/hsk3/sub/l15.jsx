@@ -108,7 +108,7 @@ export const lesson15Dialogues = [
     title: "课文 1: 在办公室里，王一雪和杨同乐在聊天儿",
     sub: "บทสนทนาที่ 1: ในห้องทำงาน (คุยเรื่องการย้ายไปอยู่หมู่บ้านหลันเทียน)",
     scenarioTag: "Blue Sky Apartments (蓝天小区)",
-    bannerImage: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerApartmentsImg,
     lines: [
       { speaker: "杨同乐", role: "left", avatar: "杨", zh: "您搬到蓝天小区一段时间了，觉得怎么样？", pinyin: "Nín bān dào Lántiān xiǎoqū yí duàn shíjiān le, juéde zěnmeyàng?", th: "คุณย้ายมาอยู่หมู่บ้านหลันเทียนได้สักพักแล้ว รู้สึกอย่างไรบ้างครับ?" },
       { speaker: "王一雪", role: "right", avatar: "王", zh: "小区环境挺好的，附近买东西也很方便，过马路就是超市。", pinyin: "Xiǎoqū huánjìng tǐng hǎo de, fùjìn mǎi dōngxi yě hěn fāngbiàn, guò mǎlù jiù shì chāoshì.", th: "สภาพแวดล้อมในหมู่บ้านดีมาก แถวนี้ซื้อของสะดวก ข้ามถนนไปก็เป็นซูเปอร์มาร์เก็ตแล้ว" },
@@ -123,7 +123,7 @@ export const lesson15Dialogues = [
     title: "课文 2: 在办公室里，王一雪和杨同乐在聊天儿",
     sub: "บทสนทนาที่ 2: ในห้องทำงาน (แนะนำการไปท่องเที่ยวที่เมืองหนานจิง)",
     scenarioTag: "Nanjing Historic City & Tourism (南京旅游)",
-    bannerImage: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerNanjingImg,
     lines: [
       { speaker: "王一雪", role: "left", avatar: "王", zh: "假期我想去南京旅游，但是我不太了解那里。", pinyin: "Jiàqī wǒ xiǎng qù Nánjīng lǚyóu, dànshì wǒ bú tài liǎojiě nàli.", th: "วันหยุดฉันอยากไปเที่ยวหนานจิง แต่ฉันไม่ค่อยรู้เรื่องที่นั่นเท่าไหร่" },
       { speaker: "杨同乐", role: "right", avatar: "杨", zh: "我虽然不是南京人，可是我是在南京上的大学，可以说是半个南京人。", pinyin: "Wǒ suīrán bú shì Nánjīng rén, kěshì wǒ shì zài Nánjīng shàng de dàxué, kěyǐ shuō shì bàn gè Nánjīng rén.", th: "ถึงผมจะไม่ใช่คนหนานจิง แต่ผมเรียนมหาลัยที่หนานจิง เรียกได้ว่าเป็นคนหนานจิงครึ่งหนึ่งเลยครับ" },
@@ -138,7 +138,7 @@ export const lesson15Dialogues = [
     title: "课文 3: 在家里，王一雪和刘小明在聊天儿",
     sub: "บทสนทนาที่ 3: ที่บ้าน (คุยเรื่องความสำคัญของแม่น้ำฮวงโห / แม่น้ำเหลือง)",
     scenarioTag: "Huang He / Yellow River History (黄河文化)",
-    bannerImage: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerRiverImg,
     lines: [
       { speaker: "王一雪", role: "left", avatar: "王", zh: "小明，中国有一条大河，它的名字跟颜色有关系，你知道是什么河吗？", pinyin: "Xiǎomíng, Zhōngguó yǒu yì tiáo dà hé, tā de míngzi gēn yánsè yǒu guānxi, nǐ zhīdào shì shénme hé ma?", th: "เสี่ยวหมิง ประเทศจีนมีแม่น้ำสายใหญ่สายหนึ่ง ชื่อของมันมีความสัมพันธ์กับสี คุณรู้ไหมว่าคือแม่น้ำอะไร?" },
       { speaker: "刘小明", role: "right", avatar: "刘", zh: "我知道，是黄河！", pinyin: "Wǒ zhīdào, shì Huáng Hé!", th: "ผมรู้ครับ แม่น้ำฮวงโห (แม่น้ำเหลือง) ครับ!" },
@@ -153,7 +153,7 @@ export const lesson15Dialogues = [
     title: "课文 4: 在家里，王一雪在写日记",
     sub: "บทเรียนที่ 4: บันทึกไดอารี่เรื่องความทรงจำริมแม่น้ำทางทิศตะวันตกเฉียงเหนือของปักกิ่ง",
     scenarioTag: "Childhood River Memories (西北边的小河)",
-    bannerImage: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerLanternImg,
     lines: [
       {
         speaker: "日记内容",
@@ -174,6 +174,10 @@ import {
   studyAbroadImg,
   daughterImg,
   coverHsk1L1Img,
+  bannerApartmentsImg,
+  bannerNanjingImg,
+  bannerRiverImg,
+  bannerLanternImg,
 } from "../../../ui/assets/photos/index.js";
 
 export const lesson15Quiz = [
@@ -434,7 +438,7 @@ export function SubjectL15({ onBack }) {
         {/* Unsplash Nanjing Backdrop Image */}
         <div
           className="absolute inset-0 z-0 bg-cover bg-center opacity-25 pointer-events-none"
-          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1600&q=80')` }}
+          style={{ backgroundImage: `url(${bannerNanjingImg})` }}
         />
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/70 pointer-events-none" />
 

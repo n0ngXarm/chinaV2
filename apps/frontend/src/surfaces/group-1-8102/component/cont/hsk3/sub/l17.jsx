@@ -9,6 +9,9 @@ import {
   futurePathImg,
   onlineImg,
   classroomImg,
+  bannerStudyClassImg,
+  bannerLibrary2Img,
+  bannerCampusImg,
 } from "../../../ui/assets/photos/index.js";
 
 
@@ -72,7 +75,7 @@ export const lesson17Dialogues = [
     title: "课文 1: 在教学楼里，刘小雪和同学边走边聊",
     sub: "บทสนทนาที่ 1: ในอาคารเรียน (คุยเรื่องการเรียนรู้จากคนที่ตั้งใจ)",
     scenarioTag: "Diligent Learning & Classroom Building (教学楼)",
-    bannerImage: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerStudyClassImg,
     lines: [
       { speaker: "刘小雪", role: "left", avatar: "刘", zh: "别再向前走了，李老师的办公室已经到了。", pinyin: "Bié zài xiàng qián zǒu le, Lǐ lǎoshī de bàngōngshì yǐjīng dào le.", th: "อย่าเดินไปข้างหน้าอีกเลย ห้องทำงานของอาจารย์หลี่ถึงแล้วล่ะ" },
       { speaker: "同学", role: "right", avatar: "同", zh: "你进去吧，我在楼梯那儿等你。我害怕见李老师。", pinyin: "Nǐ jìnqù ba, wǒ zài lóutī nàr děng nǐ. Wǒ hàipà jiàn Lǐ lǎoshī.", th: "เธอเข้าไปเถอะ ฉันจะรอเธอตรงบันไดตรงนั้น ฉันกลัวที่จะเจออาจารย์หลี่" },
@@ -88,7 +91,7 @@ export const lesson17Dialogues = [
     title: "课文 2: 在阅览室门口，白家月碰到了陈天中",
     sub: "บทสนทนาที่ 2: หน้าห้องอ่านหนังสือ (คุยเรื่องการค้นหาหนังสือคอมพิวเตอร์ในห้องสมุด)",
     scenarioTag: "Library & Computer Books (阅览室与图书)",
-    bannerImage: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerLibrary2Img,
     lines: [
       { speaker: "白家月", role: "left", avatar: "白", zh: "太阳从西边出来了？这几天怎么总是在图书馆看见你？", pinyin: "Tàiyáng cóng xībiān chūlái le? Zhè jǐ tiān zěnme zǒngshì zài túshūguǎn kànjiàn nǐ?", th: "พระอาทิตย์ขึ้นทางทิศตะวันตกเหรอเนี่ย? หลายวันนี้ทำไมเห็นเธอที่ห้องสมุดตลอดเลย?" },
       { speaker: "陈天中", role: "right", avatar: "陈", zh: "这有什么奇怪的？我是来学习的。", pinyin: "Zhè yǒu shénme qíguài de? Wǒ shì lái xuéxí de.", th: "นี่มีอะไรแปลกตรงไหน? ฉันมาอ่านหนังสือเรียนนะ" },
@@ -102,7 +105,7 @@ export const lesson17Dialogues = [
     title: "课文 3: 在校园里，李文和陈天中在聊天儿",
     sub: "บทสนทนาที่ 3: ในบริเวณโรงเรียน (แนะนำการไปศึกษาต่อภาษาจีนที่ประเทศจีน)",
     scenarioTag: "Campus & Study Abroad (校园与出国留学)",
-    bannerImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerCampusImg,
     lines: [
       { speaker: "李文", role: "left", avatar: "李", zh: "天中，你的手机怎么关机了？", pinyin: "Tiānzhōng, nǐ de shǒujī zěnme guānjī le?", th: "เทียนตง ทำไมโทรศัพท์ของเธอถึงปิดเครื่องล่ะ?" },
       { speaker: "陈天中", role: "right", avatar: "陈", zh: "我的手机没电了。你找我有事吗？", pinyin: "Wǒ de shǒujī méi diàn le. Nǐ zhǎo wǒ yǒu shì ma?", th: "โทรศัพท์ฉันแบตหมดน่ะ เธอมีเรื่องอะไรหาฉันหรือเปล่า?" },
@@ -117,7 +120,7 @@ export const lesson17Dialogues = [
     title: "课文 4: 在家里，陈天中在写日记",
     sub: "บทเรียนที่ 4: บันทึกไดอารี่ของ陈天中เรื่องการตัดสินใจเลือกเส้นทางอนาคตหลังจบมหาลัย",
     scenarioTag: "Future Path & Personal Choice (未来方向与选择)",
-    bannerImage: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: bannerLibrary2Img,
     lines: [
       {
         speaker: "日记内容",
@@ -390,7 +393,7 @@ export function SubjectL17({ onBack }) {
         {/* Unsplash Library Backdrop Image */}
         <div
           className="absolute inset-0 z-0 bg-cover bg-center opacity-25 pointer-events-none"
-          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80')` }}
+          style={{ backgroundImage: `url(${bannerLibrary2Img})` }}
         />
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/70 pointer-events-none" />
 

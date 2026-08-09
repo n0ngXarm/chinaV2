@@ -1,9 +1,17 @@
 import React from "react";
 import { useL02 } from "./L02Context.jsx";
-import { BookOpen, Sparkles, MessageSquare, ArrowLeft, CheckCircle2, Award, Volume2 } from "../../../../ui/icon/index.jsx";
+import { BookOpen, ArrowLeft, ArrowRight } from "../../../../ui/icon/index.jsx";
+import "../l01/tuto-lesson01.css";
+
+import sakuraBranchImg from "../../../../ui/assets/sakura-branch.png";
+import lanternImg from "../../../../ui/assets/lantern.png";
+import bambooImg from "../../../../ui/assets/bamboo.png";
+import cloudImg from "../../../../ui/assets/cloud.png";
+import patternImg from "../../../../ui/assets/pattern.png";
+import heroBgOverlayImg from "../../../../ui/assets/hsk1_l2_bg.jpg";
 
 export function L02HubView({ onBack }) {
-  const { setCurrentView, setLearningTab, setActiveScenarioId, speak } = useL02();
+  const { setCurrentView, setLearningTab } = useL02();
 
   const menuItems = [
     {
@@ -17,7 +25,7 @@ export function L02HubView({ onBack }) {
     {
       id: "vocab",
       title: "2. คำศัพท์ประจำบทเรียน (Vocabulary)",
-      desc: "ฝึกอ่าน 16 คำศัพท์หลัก เช่น 鸡, 七, 写, 请, 再见, 谢谢 ฯลฯ",
+      desc: "ฝึกอ่าน 16 คำศัพท์หลัก เช่น 鸡, 七, 写, 请, 再见, 谢谢谢 ฯลฯ",
       icon: "📚",
       color: "from-purple-600/20 to-pink-600/20 border-purple-500/30 text-purple-400",
       action: () => { setLearningTab("vocab"); setCurrentView("learning"); }
@@ -32,7 +40,7 @@ export function L02HubView({ onBack }) {
     },
     {
       id: "scenarios",
-      title: "4. สถานการณ์จำลอง 4 รูปแบบ (Interactive Scenarios)",
+      title: "4. สถานการณ์จำลอง 4 รูปแบบ",
       desc: "การบอกลา, ขอโทษ (对不起-没关系), แลกนามบัตร และแนะนำตัวหน้าชั้น",
       icon: "🎭",
       color: "from-emerald-600/20 to-teal-600/20 border-emerald-500/30 text-emerald-400",
@@ -57,74 +65,113 @@ export function L02HubView({ onBack }) {
   ];
 
   return (
-    <div className="space-y-6 pb-12">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-slate-900 p-6 sm:p-8 border border-indigo-500/30 shadow-2xl backdrop-blur-md">
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-          <button
-            type="button"
-            onClick={onBack}
-            className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 text-xs font-semibold backdrop-blur-md transition-all flex items-center gap-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>กลับหน้าหลัก HSK 1</span>
-          </button>
-          
-          <div className="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>HSK 1 - Lesson 02</span>
-          </div>
-        </div>
+    <div className="relative font-sans min-h-screen text-[#2C2C2C]" style={{ backgroundColor: "#F8FAFC" }}>
+      {/* Page Background Pattern */}
+      <div className="page-bg-pattern" style={{ backgroundImage: `url(${patternImg})` }} />
 
-        <div className="space-y-2">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-indigo-100 to-indigo-300">
-              我叫李文 (My name is Li Wen)
-            </h1>
+      {/* Hero Background Image */}
+      <div
+        className="absolute top-0 left-0 w-full h-[420px] bg-cover bg-center pointer-events-none"
+        style={{
+          backgroundImage: `url(${heroBgOverlayImg})`,
+          maskImage: "linear-gradient(to bottom, black 60%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent 100%)"
+        }}
+      />
+      <div
+        className="absolute top-0 left-0 w-full h-[420px] pointer-events-none"
+        style={{ background: "linear-gradient(to bottom, rgba(248,250,252,0.3) 0%, rgba(248,250,252,0.85) 70%, #F8FAFC 100%)" }}
+      />
+
+      {/* Decorative */}
+      <img src={sakuraBranchImg} alt="" className="absolute top-0 left-0 w-[220px] opacity-60 pointer-events-none z-[2] animate-[swaySakura_8s_ease-in-out_infinite]" />
+      <img src={lanternImg} alt="" className="absolute top-0 right-[200px] w-[100px] pointer-events-none z-[2] drop-shadow-[0_0_20px_rgba(229,57,53,0.4)] animate-[lanternSwingGentle_6s_ease-in-out_infinite]" />
+      <img src={bambooImg} alt="" className="absolute bottom-0 right-[30px] w-[150px] opacity-30 pointer-events-none z-[2]" />
+      <img src={cloudImg} alt="" className="absolute bottom-[30px] left-[-15px] w-[170px] opacity-12 pointer-events-none z-[2]" />
+      <img src={cloudImg} alt="" className="absolute top-[15px] right-[50px] w-[140px] opacity-12 pointer-events-none z-[2]" />
+
+      {/* MAIN APP CONTAINER */}
+      <div className="app-container relative z-[3]">
+
+        {/* Back Button */}
+        {onBack && (
+          <div className="pt-2 z-30 relative">
             <button
               type="button"
-              onClick={() => speak("我叫李文")}
-              className="p-2 rounded-full bg-indigo-500/30 hover:bg-indigo-500/50 text-indigo-200 transition-all"
-              title="ฟังเสียง"
+              onClick={onBack}
+              className="breadcrumb-pill cursor-pointer"
             >
-              <Volume2 className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4 text-[#E53935]" /> กลับสู่สารบัญหลัก HSK 1
             </button>
           </div>
-          <p className="text-xs sm:text-sm text-indigo-200/80 max-w-2xl leading-relaxed">
-            เรียนรู้พยัญชนะ j, q, x, กฎการตัดจุดบน ü, กฎการเขียน iou/iu และฝึกบทสนทนาแนะนำตัวเอง การขอโทษ และการบอกลาในหลายรูปแบบ!
-          </p>
-        </div>
-      </div>
+        )}
 
-      {/* Grid Navigation */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {menuItems.map((item) => (
-          <div
-            key={item.id}
-            onClick={item.action}
-            className={`group cursor-pointer rounded-2xl p-5 bg-gradient-to-br ${item.color} border transition-all duration-300 hover:scale-[1.02] hover:shadow-xl flex flex-col justify-between space-y-4`}
-          >
-            <div className="flex items-start justify-between">
-              <span className="text-3xl p-2 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 group-hover:scale-110 transition-transform">
-                {item.icon}
-              </span>
-              <span className="text-xs font-bold text-[var(--muted)] group-hover:text-[var(--fg)] transition-colors">
-                คลิกเข้าสู่บทเรียน ➔
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-base font-black text-[var(--fg)] group-hover:text-cyan-600 transition-colors mb-1">
-                {item.title}
-              </h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
+        {/* 1. HERO SECTION */}
+        <div className="pt-4 pb-6">
+          <div className="breadcrumb-pill mb-5 inline-flex">
+            <span className="badge-red">
+              <BookOpen className="w-4 h-4 inline" /> HSK 1
+            </span>
+            <span>&gt;</span>
+            <span>บทเรียนที่ 2</span>
           </div>
-        ))}
+
+          <span className="lesson-tag mb-4 inline-block">LESSON 02</span>
+          <h1 className="hero-main-title mb-3">我叫李文</h1>
+          <h2 className="hero-subtitle mb-3" style={{ color: "#2563EB" }}>My name is Li Wen</h2>
+          <p className="hero-description mb-6" style={{ color: "#475569" }}>
+            เรียนรู้พยัญชนะ j, q, x, กฎการตัดจุดบน ü<br />
+            และฝึกบทสนทนาแนะนำตัวเองในชีวิตประจำวัน
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setCurrentView("learning")}
+            className="btn-start-lesson border-none cursor-pointer"
+            style={{ background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)", boxShadow: "0 8px 20px rgba(37,99,235,0.28)" }}
+          >
+            <BookOpen className="w-5 h-5 inline" />
+            <span>เริ่มเรียนเลย</span>
+            <ArrowRight className="w-5 h-5 inline" />
+          </button>
+        </div>
+
+        {/* 2. GRID NAVIGATION */}
+        <section className="path-section-wrapper">
+          <div className="path-section-header" style={{ color: "#2563EB" }}>
+            <span style={{ fontSize: "1.3rem" }}>📚</span>
+            <span>เนื้อหาในบทเรียนนี้</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {menuItems.map((item) => (
+              <div
+                key={item.id}
+                onClick={item.action}
+                className={`group cursor-pointer rounded-2xl p-5 bg-gradient-to-br ${item.color} border transition-all duration-300 hover:scale-[1.02] hover:shadow-xl flex flex-col justify-between space-y-4`}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="text-3xl p-2 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 group-hover:scale-110 transition-transform">
+                    {item.icon}
+                  </span>
+                  <span className="text-xs font-bold text-[var(--muted)] group-hover:text-[var(--fg)] transition-colors">
+                    คลิกเข้าสู่บทเรียน ➔
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-base font-black text-[var(--fg)] group-hover:text-blue-600 transition-colors mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
       </div>
     </div>
   );
