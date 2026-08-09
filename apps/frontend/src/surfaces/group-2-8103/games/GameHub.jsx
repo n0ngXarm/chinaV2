@@ -100,7 +100,7 @@ export function GameHub({ onExit }) {
 
       <section className="g2-hub-grid" aria-label="เลือกเกม">
         {GAME_CARDS.map((game) => (
-          <button type="button" key={game.id} className="g2-game-card" onClick={() => setActiveGame(game.id)}>
+          <button type="button" key={game.id} className="g2-game-card" style={{ "--g2-accent": game.accent }} onClick={() => setActiveGame(game.id)}>
             <span className="g2-game-icon" aria-hidden="true">{game.icon}</span>
             <span className="g2-game-level">{game.level}</span>
             <strong>{game.titleTh}</strong>
