@@ -9,6 +9,7 @@ import {
   Volume2,
 } from "../../ui/icon/index.jsx";
 import { SubjectL13 } from "./sub/l13.jsx";
+import bgL13 from "../../ui/assets/hsk2_l13_bg.jpg";
 
 export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
   const speak = (text) => {
@@ -112,7 +113,7 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
             <h2 className="text-2xl sm:text-3xl font-black text-[var(--fg)] tracking-tight">
               บทสนทนาประจำวัน การเล่าเรื่อง & ความคิดเห็น
             </h2>
-            <p className="text-xs text-[var(--muted)] leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed max-w-3xl lg:max-w-4xl">
               เรียนรู้การแสดงความคิดเห็น ความหลงใหลในภาษาจีน และประโยคขยายความในระดับ HSK 2
             </p>
           </div>
@@ -126,7 +127,7 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
       </div>
 
       {/* Lesson Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {filteredLessons.map((lesson) => {
           const isExpanded = expandedDialogue === lesson.id;
           const vocabList = lesson.vocabulary || [];
@@ -135,8 +136,15 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
           return (
             <div
               key={lesson.id}
-              className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-[var(--soft-shadow)] hover:border-amber-500/50 transition-all duration-300"
+              className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-[var(--soft-shadow)] hover:border-amber-500/50 transition-all duration-300 group"
             >
+              <div
+                className="absolute inset-0 z-0 bg-cover bg-center opacity-20 dark:opacity-30 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                style={{ backgroundImage: `url(${bgL13})` }}
+              />
+              <div className="absolute inset-0 z-0 bg-gradient-to-b from-[var(--card)]/85 via-[var(--card)]/92 to-[var(--card)] pointer-events-none" />
+
+              <div className="relative z-10 space-y-4">
               {/* Top Meta */}
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-black text-amber-500 border border-amber-500/20">
@@ -259,30 +267,29 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
                 </div>
               )}
 
-              {/* Action Open Button */}
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const num = Number(lesson.lesson_number);
-                    if (num === 13) {
-                      handleSelectSubject(13);
-                    } else if (onSelectLesson) {
-                      onSelectLesson(lesson);
-                    }
-                  }}
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 to-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:scale-[1.02] transition-transform"
-                >
-                  <span>เข้าสู่บทเรียนฉบับเต็ม</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                {/* Action Open Button */}
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const num = Number(lesson.lesson_number);
+                      if (num === 13) {
+                        handleSelectSubject(13);
+                      } else if (onSelectLesson) {
+                        onSelectLesson(lesson);
+                      }
+                    }}
+                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 to-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:scale-[1.02] transition-transform"
+                  >
+                    <span>เข้าสู่บทเรียนฉบับเต็ม</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
-
             </div>
           );
         })}
       </div>
-
     </div>
   );
 }

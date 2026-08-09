@@ -1,9 +1,9 @@
 import React from "react";
 import { surfaceHref } from "../../../../../../shared/lib/surface-url.js";
-import { useTheme } from "../../../../../../shared/hooks/useTheme.js";
+
 
 export function Footer({ language }) {
-  const { theme } = useTheme();
+
 
   const groupLinks = [
     { id: 1, name: "กลุ่ม 1: การทักทาย & แนะนำตัว", port: 8102, active: true },
@@ -13,11 +13,11 @@ export function Footer({ language }) {
     { id: 5, name: "กลุ่ม 5: การเดินทาง & สถานที่", port: 8106 },
   ];
 
-  const centralHref = surfaceHref("central", "/", { sourceGroupId: 1, theme });
+  const centralHref = surfaceHref("central", "/", { sourceGroupId: 1 });
 
   return (
     <footer className="mt-16 border-t border-[var(--border)] bg-[var(--card)] py-10 transition-colors duration-200">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="mx-auto w-full max-w-[1920px] 2xl:max-w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 space-y-8">
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand Info */}
@@ -31,7 +31,7 @@ export function Footer({ language }) {
               </span>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              สำนักเรียนภาษาจีนกลุ่ม 1 เน้นทักษะการทักทาย การแนะนำตัว การสอบถามข้อมูลเบื้องต้น HSK 1 - 3 พร้อมระบบทดลองออกเสียง AI Speech Battle
+              สำนักเรียนภาษาจีนกลุ่ม 1 เน้นทักษะการทักทาย การแนะนำตัว การสอบถามข้อมูลเบื้องต้น HSK 1 - 3
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export function Footer({ language }) {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
             {groupLinks.map((g) => {
-              const href = g.active ? "#" : surfaceHref(g.id, "/home/", { sourceGroupId: 1, theme });
+              const href = g.active ? "#" : surfaceHref(g.id, "/home/", { sourceGroupId: 1 });
               return (
                 <a
                   key={g.id}

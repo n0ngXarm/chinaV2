@@ -135,7 +135,7 @@ export function SubjectL15({ onBack }) {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in max-w-5xl mx-auto pb-12">
+    <div className="space-y-8 animate-fade-in w-full max-w-[1800px] 2xl:max-w-full mx-auto pb-12">
       
       {/* Top Back Navigation */}
       {onBack && (

@@ -3,8 +3,17 @@
    Scope: group-1-8102 only. Do NOT import from shared.
    ============================================================ */
 
+/* ── Hide 3D WebGL Background for Group 1 ────────────────── */
+:root[data-surface="group-1"] .three-container,
+.group-shell ~ .three-container,
+.group-shell .three-container,
+#three-canvas {
+  display: none !important;
+}
+
 /* ── Container & Watermark ───────────────────────────────── */
 .g1-redesign {
+
   position: relative;
 }
 
@@ -30,18 +39,14 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  .g1-glass, .group-main[data-theme="dark"] .g1-glass {
-    background: rgba(22, 27, 34, 0.5);
-  }
-}
 
 /* ── Hero (62% / 38% Split & Z-Index Overlap) ────────────── */
 .g1-hero {
   position: relative;
   overflow: visible; /* allow 3D model to overlap */
   display: grid;
-  grid-template-columns: 62% 38%;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem;
   min-height: 420px;
   border-radius: 1.75rem;
   background:
@@ -74,11 +79,6 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  .g1-hero-copy, .group-main[data-theme="dark"] .g1-hero-copy {
-    background: rgba(22, 27, 34, 0.3);
-  }
-}
 
 
 .g1-eyebrow {
@@ -157,11 +157,6 @@
   backdrop-filter: blur(16px);
   transition: border-color 180ms, transform 180ms;
 }
-@media (prefers-color-scheme: dark) {
-  .g1-fact {
-    background: rgba(22, 27, 34, 0.5);
-  }
-}
 
 .g1-fact:hover {
   border-color: color-mix(in srgb, var(--group-accent) 50%, var(--border));
@@ -188,7 +183,7 @@
 /* ── Asymmetric Level Cards ──────────────────────────────── */
 .g1-level-grid-asymmetric {
   display: grid;
-  grid-template-columns: 55% 45%;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: stretch;
 }
@@ -216,11 +211,6 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  .g1-level-card {
-    background: rgba(22, 27, 34, 0.5);
-  }
-}
 
 .g1-level-card.featured {
   height: 100%;
@@ -347,13 +337,17 @@
 .g1-dojo-grid {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 2rem;
   padding: 2rem 0;
 }
 
 .g1-dojo-card {
   position: relative;
-  width: 220px;
+  width: auto;
+  min-width: 220px;
+  flex: 1 1 240px;
+  max-width: 340px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -366,11 +360,6 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
   transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 300ms ease, border-color 300ms ease;
   margin-top: var(--stagger-offset, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  .g1-dojo-card {
-    background: rgba(22, 27, 34, 0.5);
-  }
 }
 
 .g1-dojo-card:nth-child(2) {
@@ -431,8 +420,8 @@
 /* ── Ready Lessons ────────────────────────────────────────── */
 .g1-ready-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
 }
 
 .g1-ready-card {
@@ -452,11 +441,6 @@
   transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 250ms ease, box-shadow 250ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  .g1-ready-card {
-    background: rgba(22, 27, 34, 0.5);
-  }
-}
 
 .g1-ready-card:hover {
   transform: translateY(-4px) scale(1.01);
@@ -543,7 +527,20 @@
   100% { opacity: 1; }
 }
 
-/* ── Responsive ───────────────────────────────────────────── */
+/* ── Responsive & Full-Page Edge Alignment ──────────────────── */
+.group-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+.group-shell main {
+  width: 100%;
+}
+
 @media (max-width: 900px) {
   .g1-hero {
     grid-template-columns: 1fr;
@@ -556,6 +553,73 @@
   .g1-dojo-card:hover { transform: translateY(-8px) scale(1.02); }
 }
 
+@media (max-width: 768px) {
+  .g1-hero-copy {
+    padding: 1.5rem 1rem;
+    border-radius: 1.25rem;
+  }
+  .hero-section {
+    max-width: 100% !important;
+    padding: 1.5rem 1rem !important;
+    border-radius: 1.25rem !important;
+    height: auto !important;
+    min-height: 360px !important;
+  }
+}
+
 @media (max-width: 1024px) and (min-width: 901px) {
   .g1-ready-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Desktop Unconstrained Responsive Layout (≥1024px) ──────── */
+@media (min-width: 1024px) {
+  /* Allow layout containers to breathe and expand fluidly up to 1800px on large displays */
+  .group-shell .max-w-5xl {
+    max-width: 1800px;
+    width: 100%;
+  }
+
+  .group-shell .max-w-4xl {
+    max-width: 1600px;
+    width: 100%;
+  }
+
+  .group-shell .max-w-3xl {
+    max-width: 1400px;
+    width: 100%;
+  }
+
+  /* Make level card grids, feature cards, and lesson grids adapt fluidly */
+  .g1-hero {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    min-height: 460px;
+  }
+
+  .g1-hero-copy {
+    padding: clamp(2.5rem, 4vw, 4.5rem);
+  }
+
+  /* Smooth transition and scaling for cards on hover */
+  .g1-level-card, .g1-ready-card {
+    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 280ms ease, border-color 280ms ease;
+  }
+}
+
+/* ── Ultra-Wide Screen Optimizations (≥1600px & 2K/4K) ──────── */
+@media (min-width: 1600px) {
+  .group-shell main {
+    max-width: 100%;
+  }
+
+  /* Scale font and grid gaps comfortably on large monitors */
+  .g1-hero-copy h1 {
+    font-size: clamp(2.5rem, 3.5vw, 4.5rem);
+  }
+
+  .g1-ready-grid {
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+

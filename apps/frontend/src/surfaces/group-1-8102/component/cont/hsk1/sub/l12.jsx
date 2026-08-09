@@ -190,7 +190,7 @@ export function SubjectL12({ onBack }) {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] dark:bg-slate-950 text-stone-800 dark:text-slate-100 p-3 sm:p-6 transition-colors">
-      <div className="max-w-5xl mx-auto space-y-6 pb-24">
+      <div className="w-full max-w-[1800px] 2xl:max-w-full mx-auto space-y-6 pb-24">
         {/* Top Header / Navigation Bar */}
         <header className="flex items-center justify-between flex-wrap gap-4 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-md">
           <button

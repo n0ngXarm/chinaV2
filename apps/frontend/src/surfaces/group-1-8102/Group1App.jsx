@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
+import "./group1-override.css";
 import {
   BookOpen,
-  Swords,
   Users,
   Award,
   Flame,
@@ -10,8 +10,8 @@ import {
   ArrowRight,
 } from "./component/ui/icon/index.jsx";
 
-import { Nav } from "./component/ui/custom/layout/nav.jsx";
-import { Sidebar } from "./component/ui/custom/layout/sidebar.jsx";
+import { NavNormal } from "./component/ui/custom/layout/nav-normal.jsx";
+import { NavBottom } from "./component/ui/custom/layout/nav-bottom.jsx";
 import { Footer } from "./component/ui/custom/layout/footer.jsx";
 import { Hsk1Page } from "./component/cont/hsk1/page.jsx";
 import { Hsk2Page } from "./component/cont/hsk2/page.jsx";
@@ -22,25 +22,24 @@ import hsk2Image from "./component/ui/assets/hsk2.jpg";
 import hsk3Image from "./component/ui/assets/hsk3.jpg";
 import heroBgImage from "./component/ui/assets/hero-bg.jpg";
 
-import { useTheme } from "../../shared/hooks/useTheme.js";
+
 import { apiService } from "../../shared/services/api.service.js";
-import { SpeechBattle } from "../../shared/features/group-portal/components/SpeechBattle.jsx";
 import { LessonDetail } from "../../shared/features/group-portal/components/lesson.jsx";
 import { recordRecentLesson } from "../../shared/features/group-portal/components/overview.jsx";
 
 export function Group1App() {
-  const { theme, toggleTheme, setTheme } = useTheme();
+
+
   const getTabFromUrl = () => {
     try {
       const cleanPath = window.location.pathname.toLowerCase();
       if (cleanPath.includes("/hsk1") || cleanPath.includes("/lesson-1")) return "hsk1";
       if (cleanPath.includes("/hsk2") || cleanPath.includes("/lesson-2")) return "hsk2";
       if (cleanPath.includes("/hsk3") || cleanPath.includes("/lesson-3")) return "hsk3";
-      if (cleanPath.includes("/battle")) return "battle";
 
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get("tab");
-      if (tabParam === "hsk1" || tabParam === "hsk2" || tabParam === "hsk3" || tabParam === "battle") {
+      if (tabParam === "hsk1" || tabParam === "hsk2" || tabParam === "hsk3") {
         return tabParam;
       }
     } catch (_) {}
@@ -55,22 +54,27 @@ export function Group1App() {
         return "/hsk2/";
       case "hsk3":
         return "/hsk3/";
-      case "battle":
-        return "/battle/";
       default:
         return "/home/";
     }
   };
 
-  const [activeTab, setActiveTab] = useState(getTabFromUrl); // overview | hsk1 | hsk2 | hsk3 | battle
+  const [activeTab, setActiveTab] = useState(getTabFromUrl);
   const [language, setLanguage] = useState("th");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   const [groupData, setGroupData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedLesson, setSelectedLesson] = useState(null);
+
+  // Tag surface identifier for Group 1 (used to disable 3D background)
+  useEffect(() => {
+    document.documentElement.setAttribute("data-surface", "group-1");
+    return () => {
+      document.documentElement.removeAttribute("data-surface");
+    };
+  }, []);
 
   // Sync theme & URL tab changes on popstate
   useEffect(() => {
@@ -81,26 +85,7 @@ export function Group1App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Sync theme with URL query parameter ?theme=dark / ?theme=light on mount and state change
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const urlTheme = params.get("theme");
-    if ((urlTheme === "dark" || urlTheme === "light") && urlTheme !== theme) {
-      setTheme(urlTheme);
-    }
-  }, []);
 
-  useEffect(() => {
-    try {
-      const url = new URL(window.location.href);
-      if (url.searchParams.get("theme") !== theme) {
-        url.searchParams.set("theme", theme);
-        window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
-      }
-    } catch (_) {
-      // URL sync is best-effort
-    }
-  }, [theme]);
 
   // Load group 1 data from API
   useEffect(() => {
@@ -128,9 +113,7 @@ export function Group1App() {
       if (url.pathname !== targetPath) {
         url.pathname = targetPath;
         url.searchParams.delete("tab");
-        if (theme === "dark" || theme === "light") {
-          url.searchParams.set("theme", theme);
-        }
+
         window.history.pushState({ tab: newTab }, "", url.pathname + url.search + url.hash);
       }
     } catch (_) {}
@@ -150,100 +133,31 @@ export function Group1App() {
   const hsk2Lessons = lessons.filter((l) => l.book_id === "HSK2");
   const hsk3Lessons = lessons.filter((l) => l.book_id === "HSK3");
 
-  const sampleBattleLesson = {
-    id: 1,
-    title_zh: "基础问候 (คำทักทายพื้นฐาน)",
-    title_pinyin: "Jīchǔ Wènhòu",
-    dialogues: [
-      {
-        id: 101,
-        speaker_name: "老师",
-        hanzi: "你好",
-        text_zh: "你好",
-        pinyin: "Nǐ hǎo",
-        text_pinyin: "Nǐ hǎo",
-        translation: "สวัสดี",
-        translation_th: "สวัสดี",
-      },
-      {
-        id: 102,
-        speaker_name: "学生",
-        hanzi: "你好",
-        text_zh: "你好",
-        pinyin: "Nǐ hǎo",
-        text_pinyin: "Nǐ hǎo",
-        translation: "สวัสดี",
-        translation_th: "สวัสดี",
-      },
-      {
-        id: 103,
-        speaker_name: "老师",
-        hanzi: "谢谢",
-        text_zh: "谢谢",
-        pinyin: "Xièxie",
-        text_pinyin: "Xièxie",
-        translation: "ขอบคุณ",
-        translation_th: "ขอบคุณ",
-      },
-      {
-        id: 104,
-        speaker_name: "学生",
-        hanzi: "不客气",
-        text_zh: "不客气",
-        pinyin: "Bú kèqi",
-        text_pinyin: "Bú kèqi",
-        translation: "ไม่เป็นไร",
-        translation_th: "ไม่เป็นไร",
-      },
-      {
-        id: 105,
-        speaker_name: "老师",
-        hanzi: "再见",
-        text_zh: "再见",
-        pinyin: "Zàijiàn",
-        text_pinyin: "Zàijiàn",
-        translation: "ลาก่อน",
-        translation_th: "ลาก่อน",
-      },
-      {
-        id: 106,
-        speaker_name: "学生",
-        hanzi: "再见",
-        text_zh: "再见",
-        pinyin: "Zàijiàn",
-        text_pinyin: "Zàijiàn",
-        translation: "ลาก่อน",
-        translation_th: "ลาก่อน",
-      },
-    ],
-  };
-
   return (
-    <div className="group-shell min-h-screen bg-[var(--page-bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-200">
+    <div data-theme="light" className="group-shell min-h-screen bg-[var(--page-bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-200">
       
-      {/* Top Header Navigation */}
-      <Nav
+      {/* Top Header Navigation (Desktop) */}
+      <NavNormal
         activeTab={activeTab}
         setActiveTab={handleTabChange}
         language={language}
         setLanguage={setLanguage}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
-        onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
       />
 
-      {/* Main Container with Sidebar + Content */}
-      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:px-8">
-        
-        {/* Sidebar Navigation */}
-        <Sidebar
-          isOpen={isSidebarOpen}
-          onClose={() => setIsSidebarOpen(false)}
-          activeTab={activeTab}
-          setActiveTab={handleTabChange}
-          language={language}
-          groupData={groupData}
-        />
+      {/* Floating Bottom Navigation (Mobile) */}
+      <NavBottom
+        activeTab={activeTab}
+        setActiveTab={handleTabChange}
+        language={language}
+        setLanguage={setLanguage}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+      />
+
+      {/* Main Container */}
+      <div className="mx-auto flex w-full max-w-[1920px] 2xl:max-w-full gap-6 sm:gap-8 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-6 pb-24 lg:pb-12">
 
         {/* Primary Content View */}
         <main className="flex-1 min-w-0 space-y-6">
@@ -305,8 +219,8 @@ export function Group1App() {
                           </span>
                         </h1>
 
-                        <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed max-w-xl">
-                          ต้อนรับสู่พื้นที่เรียนรู้ภาษาจีนเน้นทักษะการทักทาย การผูกมิตร การแนะนำตัว การสอบถามข้อมูลประจำวัน และประลองการออกเสียงด้วย AI Speech Battle
+                        <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed max-w-3xl lg:max-w-4xl">
+                          ต้อนรับสู่พื้นที่เรียนรู้ภาษาจีนเน้นทักษะการทักทาย การผูกมิตร การแนะนำตัว และประโยคพื้นฐานในชีวิตประจำวัน
                         </p>
 
                         {/* Action buttons */}
@@ -319,19 +233,11 @@ export function Group1App() {
                             <BookOpen className="h-4 w-4" />
                             <span>เริ่มเรียน HSK 1</span>
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => setActiveTab("battle")}
-                            className="flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)]/80 backdrop-blur-md px-6 py-3 text-xs font-bold text-[var(--fg)] hover:border-[var(--gold)] hover:bg-[var(--control-hover)] transition-all"
-                          >
-                            <Swords className="h-4 w-4 text-amber-500" />
-                            <span>ทดลอง AI Speech Battle</span>
-                          </button>
                         </div>
                       </div>
 
                       {/* Quick Stats Column */}
-                      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
                           <BookOpen className="mx-auto h-6 w-6 text-red-500 mb-1" />
                           <div className="text-2xl font-black text-[var(--fg)]">7 บท</div>
@@ -345,15 +251,15 @@ export function Group1App() {
                         </div>
 
                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
-                          <Swords className="mx-auto h-6 w-6 text-emerald-500 mb-1" />
-                          <div className="text-2xl font-black text-[var(--fg)]">AI Battle</div>
-                          <div className="text-[10px] font-bold text-[var(--muted)]">วิเคราะห์เสียงพูด</div>
-                        </div>
-
-                        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
                           <Users className="mx-auto h-6 w-6 text-cyan-500 mb-1" />
                           <div className="text-2xl font-black text-[var(--fg)]">3 คน</div>
                           <div className="text-[10px] font-bold text-[var(--muted)]">ผู้ร่วมพัฒนา</div>
+                        </div>
+
+                        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
+                          <Flame className="mx-auto h-6 w-6 text-emerald-500 mb-1" />
+                          <div className="text-2xl font-black text-[var(--fg)]">HSK 1-3</div>
+                          <div className="text-[10px] font-bold text-[var(--muted)]">ระดับการเรียน</div>
                         </div>
                       </div>
                     </div>
@@ -393,10 +299,10 @@ export function Group1App() {
                         <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                           <div>
                             <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-red-500 transition-colors">
-                              การทักทายและคำพื้นฐาน
+                              การทักทายแนะนำตัว ประโยคพื้นฐานในชีวิตประจำวัน
                             </h3>
                             <p className="mt-2 text-xs text-[var(--muted)] leading-relaxed">
-                              你好 (สวัสดี), 我叫李文 (ฉันชื่อหลี่เหวิน), 我是中国人 (ฉันเป็นคนจีน), 昨天下雪了, 我看了一个电影
+                              你好 (สวัสดี), 我叫李文 (ฉันชื่อหลี่เหวิน), 我是中国人 (ฉันเป็นคนจีน), 昨天下雪了 (เมื่อวานหิมะตก), 我看了一个电影 (ฉันดูหนังมาเรื่องหนึ่ง)
                             </p>
                           </div>
                           <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-red-500">
@@ -507,28 +413,6 @@ export function Group1App() {
                   onSelectLesson={handleSelectLesson}
                   language={language}
                 />
-              )}
-
-              {/* Tab: AI Speech Battle */}
-              {activeTab === "battle" && (
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-black text-[var(--fg)]">
-                      AI Speech Battle Arena (สนามประลองการออกเสียง)
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("overview")}
-                      className="text-xs font-bold text-[var(--muted)] hover:text-[var(--fg)]"
-                    >
-                      ← กลับหน้าภาพรวม
-                    </button>
-                  </div>
-                  <SpeechBattle
-                    lesson={sampleBattleLesson}
-                    language={language}
-                  />
-                </div>
               )}
             </>
           )}
