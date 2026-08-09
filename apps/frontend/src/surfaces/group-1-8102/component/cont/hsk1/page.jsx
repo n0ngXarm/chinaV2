@@ -226,20 +226,19 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
       {/* Lesson Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-3 gap-6 lg:gap-8">
         {filteredLessons.map((lesson) => {
-          const isExpanded = expandedDialogue === lesson.id;
           const vocabList = lesson.vocabulary || [];
           const dialogues = lesson.dialogues || [];
-          const bgImg = LESSON_BG_MAP[lesson.lesson_number];
+          const isExpanded = expandedDialogue === lesson.id;
           const coverImg = LESSON_COVER_MAP[lesson.lesson_number];
 
           return (
             <div
               key={lesson.id}
-              className="relative overflow-hidden rounded-3xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md hover:shadow-xl hover:border-red-500/50 transition-all duration-300 group flex flex-col justify-between"
+              className="relative overflow-hidden rounded-3xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 group flex flex-col"
             >
-              {/* Online Image Cover Header */}
+              {/* Cover Image */}
               {coverImg && (
-                <div className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                <div className="relative h-44 w-full overflow-hidden">
                   <img
                     src={coverImg}
                     alt={lesson.title_zh}
@@ -249,33 +248,12 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-black border border-white/20">
                     Lesson {String(lesson.lesson_number).padStart(2, "0")}
                   </div>
-                  <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[10px] font-extrabold border border-white/20 flex items-center gap-1">
-                    <CheckCircle2 className="h-3 w-3" />
-                    พร้อมเรียน
-                  </div>
-                  <div className="absolute bottom-3 left-4 text-white">
-                    <h3 className="text-2xl font-black tracking-wide drop-shadow-md">
-                      {lesson.title_zh}
-                    </h3>
-                  </div>
                 </div>
               )}
 
-              <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="p-6 flex-1 flex flex-col space-y-4">
                 {/* Titles */}
                 <div>
-                  {!coverImg && (
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="rounded-full bg-red-500/15 px-3 py-1 text-xs font-black text-red-700 dark:text-red-300 border border-red-500/30">
-                        Lesson {String(lesson.lesson_number).padStart(2, "0")}
-                      </span>
-                      <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                        <CheckCircle2 className="h-3 w-3" />
-                        พร้อมเรียน
-                      </span>
-                    </div>
-                  )}
-
                   {!coverImg && (
                     <h3 className="text-xl font-black text-stone-900 dark:text-white tracking-wide">
                       {lesson.title_zh}
