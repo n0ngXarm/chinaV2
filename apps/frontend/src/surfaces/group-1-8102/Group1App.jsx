@@ -134,7 +134,7 @@ export function Group1App() {
   const hsk3Lessons = lessons.filter((l) => l.book_id === "HSK3");
 
   return (
-    <div data-theme="light" className="group-shell min-h-screen bg-[var(--page-bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-200">
+    <div className="group-shell min-h-screen bg-[var(--page-bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-200">
       
       {/* Top Header Navigation (Desktop) */}
       <NavNormal
@@ -202,11 +202,11 @@ export function Group1App() {
                       
                       <div className="space-y-4">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/20 px-3 py-1 text-xs font-black text-red-500 border border-red-500/30 shadow-sm backdrop-blur-md">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/20 px-3 py-1 text-xs font-black text-red-700 dark:text-red-300 border border-red-500/30 shadow-sm backdrop-blur-md">
                             <Shield className="h-3.5 w-3.5" />
                             สำนักยุทธ์กลุ่ม 1
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-400 border border-amber-500/30 backdrop-blur-md">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-extrabold text-amber-800 dark:text-amber-300 border border-amber-500/30 backdrop-blur-md">
                             <Sparkles className="h-3.5 w-3.5" />
                             การทักทาย & แนะนำตัว
                           </span>
@@ -219,7 +219,7 @@ export function Group1App() {
                           </span>
                         </h1>
 
-                        <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed max-w-3xl lg:max-w-4xl">
+                        <p className="text-xs sm:text-sm text-[var(--muted)] font-medium leading-relaxed max-w-3xl lg:max-w-4xl">
                           ต้อนรับสู่พื้นที่เรียนรู้ภาษาจีนเน้นทักษะการทักทาย การผูกมิตร การแนะนำตัว และประโยคพื้นฐานในชีวิตประจำวัน
                         </p>
 
@@ -239,27 +239,27 @@ export function Group1App() {
                       {/* Quick Stats Column */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
-                          <BookOpen className="mx-auto h-6 w-6 text-red-500 mb-1" />
+                          <BookOpen className="mx-auto h-6 w-6 text-red-600 dark:text-red-400 mb-1" />
                           <div className="text-2xl font-black text-[var(--fg)]">7 บท</div>
-                          <div className="text-[10px] font-bold text-[var(--muted)]">บทเรียนรวมกลุ่ม 1</div>
+                          <div className="text-[10px] font-extrabold text-[var(--muted)]">บทเรียนรวมกลุ่ม 1</div>
                         </div>
 
                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
-                          <Award className="mx-auto h-6 w-6 text-amber-500 mb-1" />
+                          <Award className="mx-auto h-6 w-6 text-amber-600 dark:text-amber-400 mb-1" />
                           <div className="text-2xl font-black text-[var(--fg)]">100+</div>
-                          <div className="text-[10px] font-bold text-[var(--muted)]">คำศัพท์ & สำนวน</div>
+                          <div className="text-[10px] font-extrabold text-[var(--muted)]">คำศัพท์ & สำนวน</div>
                         </div>
 
                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
-                          <Users className="mx-auto h-6 w-6 text-cyan-500 mb-1" />
+                          <Users className="mx-auto h-6 w-6 text-cyan-600 dark:text-cyan-400 mb-1" />
                           <div className="text-2xl font-black text-[var(--fg)]">3 คน</div>
-                          <div className="text-[10px] font-bold text-[var(--muted)]">ผู้ร่วมพัฒนา</div>
+                          <div className="text-[10px] font-extrabold text-[var(--muted)]">ผู้ร่วมพัฒนา</div>
                         </div>
 
                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md p-4 text-center shadow-sm">
-                          <Flame className="mx-auto h-6 w-6 text-emerald-500 mb-1" />
+                          <Flame className="mx-auto h-6 w-6 text-emerald-600 dark:text-emerald-400 mb-1" />
                           <div className="text-2xl font-black text-[var(--fg)]">HSK 1-3</div>
-                          <div className="text-[10px] font-bold text-[var(--muted)]">ระดับการเรียน</div>
+                          <div className="text-[10px] font-extrabold text-[var(--muted)]">ระดับการเรียน</div>
                         </div>
                       </div>
                     </div>
@@ -271,7 +271,7 @@ export function Group1App() {
                       <h2 className="text-lg font-black tracking-wide text-[var(--fg)]">
                         เลือกระดับบทเรียน HSK 1 - 3
                       </h2>
-                      <span className="text-xs text-[var(--muted)]">
+                      <span className="text-xs font-semibold text-[var(--muted)]">
                         คลิกเพื่อเริ่มศึกษาแต่ละระดับ
                       </span>
                     </div>
@@ -298,14 +298,14 @@ export function Group1App() {
                         </div>
                         <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                           <div>
-                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-red-500 transition-colors">
+                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
                               การทักทายแนะนำตัว ประโยคพื้นฐานในชีวิตประจำวัน
                             </h3>
-                            <p className="mt-2 text-xs text-[var(--muted)] leading-relaxed">
+                            <p className="mt-2 text-xs font-medium text-[var(--muted)] leading-relaxed">
                               你好 (สวัสดี), 我叫李文 (ฉันชื่อหลี่เหวิน), 我是中国人 (ฉันเป็นคนจีน), 昨天下雪了 (เมื่อวานหิมะตก), 我看了一个电影 (ฉันดูหนังมาเรื่องหนึ่ง)
                             </p>
                           </div>
-                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-red-500">
+                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-extrabold text-red-700 dark:text-red-400">
                             <span>เข้าเรียน HSK 1</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </div>
@@ -332,14 +332,14 @@ export function Group1App() {
                         </div>
                         <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                           <div>
-                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-amber-500 transition-colors">
+                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                               บทสนทนาประจำวัน
                             </h3>
-                            <p className="mt-2 text-xs text-[var(--muted)] leading-relaxed">
+                            <p className="mt-2 text-xs font-medium text-[var(--muted)] leading-relaxed">
                               我们爱上中文课 (พวกเราหลงรักวิชาภาษาจีน) และการขยายรูปประโยคความคิดเห็น
                             </p>
                           </div>
-                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-amber-500">
+                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-extrabold text-amber-700 dark:text-amber-400">
                             <span>เข้าเรียน HSK 2</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </div>
@@ -366,14 +366,14 @@ export function Group1App() {
                         </div>
                         <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                           <div>
-                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-emerald-500 transition-colors">
+                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                               การแนะนำตัวระดับทางการ
                             </h3>
-                            <p className="mt-2 text-xs text-[var(--muted)] leading-relaxed">
+                            <p className="mt-2 text-xs font-medium text-[var(--muted)] leading-relaxed">
                               我是半个南京人 (ฉันเป็นคนหนานจิงครึ่งหนึ่ง) และประโยคแสดงภูมิหลัง
                             </p>
                           </div>
-                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-emerald-500">
+                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
                             <span>เข้าเรียน HSK 3</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </div>

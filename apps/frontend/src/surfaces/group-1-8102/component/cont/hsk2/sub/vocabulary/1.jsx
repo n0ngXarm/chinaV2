@@ -37,7 +37,7 @@ export function Vocabulary1Page({ items = defaultVocabulary, speak }) {
       <details className="group">
         <summary className="flex items-center justify-between cursor-pointer list-none">
           <div className="space-y-1">
-            <span className="text-xs font-black uppercase text-amber-400">
+            <span className="text-xs font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
               คำศัพท์ประจำบท (Vocabulary)
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2">
@@ -48,16 +48,16 @@ export function Vocabulary1Page({ items = defaultVocabulary, speak }) {
               (Key vocabulary items for Lesson 13 / คำศัพท์และพินอินประจำบทเรียน HSK 2)
             </p>
           </div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[var(--gold)] shrink-0 ml-2">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300 shrink-0 ml-2">
             <span>คลิกย่อ/ขยายเนื้อหา</span>
             <span className="transition-transform group-open:rotate-180">▼</span>
           </div>
         </summary>
 
         <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-4 animate-fade-in">
-          <div className="flex items-center justify-between text-xs text-[var(--muted)] px-1">
-            <span className="font-bold text-amber-500">คำศัพท์ภาษาจีน คำอ่าน & ความหมาย:</span>
-            <span className="flex items-center gap-1 text-amber-400 font-medium">
+          <div className="flex items-center justify-between text-xs text-[var(--muted)] px-1 font-semibold">
+            <span className="font-bold text-amber-700 dark:text-amber-400">คำศัพท์ภาษาจีน คำอ่าน & ความหมาย:</span>
+            <span className="flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold">
               <Volume2 className="h-4 w-4" /> กดไอคอนลำโพงเพื่อฟังเสียงออกเสียง
             </span>
           </div>
@@ -66,20 +66,20 @@ export function Vocabulary1Page({ items = defaultVocabulary, speak }) {
             {items.map((v) => (
               <div
                 key={v.id}
-                className="flex items-center justify-between rounded-2xl bg-[var(--control-bg)] p-3.5 border border-[var(--border)] hover:border-amber-500/40 transition-all group/item shadow-sm"
+                className="flex items-center justify-between rounded-2xl bg-[var(--control-bg)] p-3.5 border border-[var(--border)] hover:border-amber-500/50 transition-all group/item shadow-sm"
               >
-                <div className="space-y-0.5">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-xs font-bold text-[var(--muted)]">{v.id}.</span>
-                    <span className="text-xl font-black text-amber-400 group-hover/item:scale-105 transition-transform">
+                <div className="space-y-0.5 min-w-0 pr-2">
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    <span className="text-xs font-black text-amber-800 dark:text-amber-400">{v.id}.</span>
+                    <span className="text-xl font-black text-amber-600 dark:text-amber-300 group-hover/item:scale-105 transition-transform tracking-wide">
                       {v.word}
                     </span>
-                    <span className="text-xs font-semibold text-[var(--gold)]">
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
                       ({v.pinyin})
                     </span>
                   </div>
-                  <div className="text-xs text-[var(--fg)] font-medium pl-5">{v.th}</div>
-                  <div className="text-[10px] text-[var(--muted)] pl-5">
+                  <div className="text-xs text-[var(--fg)] font-bold pl-5">{v.th}</div>
+                  <div className="text-[10px] text-stone-600 dark:text-stone-400 pl-5 font-semibold">
                     {v.en} • {v.type}
                   </div>
                 </div>
@@ -89,7 +89,7 @@ export function Vocabulary1Page({ items = defaultVocabulary, speak }) {
                     e.stopPropagation();
                     handleSpeak(v.word);
                   }}
-                  className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 active:scale-95 transition-colors shrink-0"
+                  className="p-2.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-300 hover:bg-amber-500/30 active:scale-95 transition-colors shrink-0 cursor-pointer border border-amber-500/30"
                   title={`ฟังเสียง ${v.word}`}
                 >
                   <Volume2 className="h-4 w-4" />

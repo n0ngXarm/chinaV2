@@ -20,7 +20,6 @@ import {
 } from "../../../ui/icon/index.jsx";
 
 import hsk2BgImage from "../../../ui/assets/hsk2_l13_bg.jpg";
-import mascotImg from "../../../ui/assets/mascot.png";
 import patternImg from "../../../ui/assets/pattern.png";
 
 import { Warmup1Page } from "./warmup/1.jsx";
@@ -196,12 +195,6 @@ export function SubjectL13({ onBack }) {
               ในบทเรียนนี้ เรียนรู้การใช้ประโยคแสดงสถานะ 门开着呢 (กริยา + 着), ประโยคเปรียบเทียบ (Comparative Sentences), และโครงสร้างประโยคที่มีกรรมสองตัว (Double-Object Sentences)
             </p>
           </div>
-
-          {/* Mascot Deco Card */}
-          <div className="hidden lg:flex flex-col items-center justify-center p-4 rounded-3xl bg-amber-500/10 border border-amber-500/20 backdrop-blur-md shadow-lg shrink-0">
-            <img src={mascotImg} alt="Mascot" className="w-36 h-36 object-contain filter drop-shadow-lg" />
-            <span className="text-xs font-black text-amber-300 mt-2">华云 Learn Chinese</span>
-          </div>
         </div>
       </header>
 
@@ -210,10 +203,10 @@ export function SubjectL13({ onBack }) {
         <div className="rounded-2xl border border-amber-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-[var(--muted)]">คำศัพท์ประจำบท</span>
-            <div className="text-2xl font-black text-amber-400">13 คำ</div>
-            <p className="text-[11px] text-[var(--muted)]">Vocabulary & Pinyin</p>
+            <div className="text-2xl font-black text-amber-700 dark:text-amber-400">13 คำ</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Vocabulary & Pinyin</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/20">
+          <div className="p-3.5 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">
             <BookOpen className="h-6 w-6" />
           </div>
         </div>
@@ -221,10 +214,10 @@ export function SubjectL13({ onBack }) {
         <div className="rounded-2xl border border-emerald-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-[var(--muted)]">บทสนทนาโต้ตอบ</span>
-            <div className="text-2xl font-black text-emerald-400">4 ฉาก</div>
-            <p className="text-[11px] text-[var(--muted)]">Virtual Chat System</p>
+            <div className="text-2xl font-black text-emerald-700 dark:text-emerald-400">4 ฉาก</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Virtual Chat System</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
+          <div className="p-3.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
             <Users className="h-6 w-6" />
           </div>
         </div>
@@ -232,10 +225,10 @@ export function SubjectL13({ onBack }) {
         <div className="rounded-2xl border border-sky-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-[var(--muted)]">หลักไวยากรณ์</span>
-            <div className="text-2xl font-black text-sky-400">2 หัวข้อ</div>
-            <p className="text-[11px] text-[var(--muted)]">Grammar Points</p>
+            <div className="text-2xl font-black text-sky-700 dark:text-sky-400">2 หัวข้อ</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Grammar Points</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-500/20">
+          <div className="p-3.5 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">
             <Sparkles className="h-6 w-6" />
           </div>
         </div>
@@ -243,10 +236,10 @@ export function SubjectL13({ onBack }) {
         <div className="rounded-2xl border border-purple-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-[var(--muted)]">แบบทดสอบไวยากรณ์</span>
-            <div className="text-2xl font-black text-purple-400">3 ข้อ</div>
-            <p className="text-[11px] text-[var(--muted)]">Sentence Builder</p>
+            <div className="text-2xl font-black text-purple-700 dark:text-purple-400">3 ข้อ</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Sentence Builder</p>
           </div>
-          <div className="p-3.5 rounded-2xl bg-purple-500/15 text-purple-400 border border-purple-500/20">
+          <div className="p-3.5 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/20">
             <Award className="h-6 w-6" />
           </div>
         </div>
@@ -257,50 +250,50 @@ export function SubjectL13({ onBack }) {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
           <div>
             <h2 className="text-xl font-black text-[var(--fg)] flex items-center gap-2">
-              <Sparkles className="h-6 w-6 text-amber-400" />
+              <Sparkles className="h-6 w-6 text-amber-500" />
               กิจกรรมอุ่นเครื่อง (Warm-Up - 热身)
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <p className="text-xs text-[var(--muted)] mt-1 font-medium">
               ฝึกจับคู่ภาพกับคำศัพท์ และเปรียบเทียบความหมายของกลุ่มคำศัพท์พื้นฐาน HSK 2
             </p>
           </div>
-          <span className="text-xs font-bold text-amber-400 bg-amber-500/15 px-3.5 py-1.5 rounded-full border border-amber-500/30 shadow-sm backdrop-blur-md">
+          <span className="text-xs font-black text-amber-800 dark:text-amber-300 bg-amber-500/20 px-3.5 py-1.5 rounded-full border border-amber-500/30 shadow-sm backdrop-blur-md">
             Warm-Up Section
           </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Card 1: Warm-up Quiz Launcher */}
-          <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-amber-500/30 space-y-4 flex flex-col justify-between">
+          <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-amber-500/30 space-y-4 flex flex-col justify-between shadow-sm">
             <div className="space-y-2">
-              <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">หัวข้อที่ 1 (Warm-Up 1)</span>
+              <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">หัวข้อที่ 1 (Warm-Up 1)</span>
               <h3 className="text-base sm:text-lg font-black text-[var(--fg)]">
                 1. 给下面的词语选择对应的图片
               </h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                (Match the words with the pictures / เลือกรูปภาพให้ตรงกับคำศัพท์ A - F)
+              <p className="text-xs text-[var(--muted)] leading-relaxed font-medium">
+                (Match the words with the pictures / เลือกรูปภาพออนไลน์ให้ตรงกับคำศัพท์ A - F)
               </p>
             </div>
 
             <button
               type="button"
               onClick={handleOpenWarmup1}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-emerald-600 px-5 py-3 text-xs font-black text-white shadow-md hover:scale-[1.02] active:scale-95 transition-all w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-600 px-5 py-3 text-xs font-black text-slate-950 shadow-md hover:scale-[1.02] active:scale-95 transition-all w-full sm:w-auto cursor-pointer"
             >
-              <Sparkles className="h-4 w-4 text-amber-200" />
+              <Sparkles className="h-4 w-4 text-slate-950" />
               <span>เริ่มทำแบบทดสอบอุ่นเครื่อง (Warm-Up 1)</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 
           {/* Card 2: Word Group Differences */}
-          <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-[var(--border)] space-y-4">
+          <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-[var(--border)] space-y-4 shadow-sm">
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">หัวข้อที่ 2 (Warm-Up 2)</span>
+              <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">หัวข้อที่ 2 (Warm-Up 2)</span>
               <h3 className="text-base font-black text-[var(--fg)] flex items-center gap-2">
                 2. 说一说下面每组词语的差别
               </h3>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted)] font-medium">
                 (Talk about the differences between word groups / เปรียบเทียบความแตกต่างของคำศัพท์)
               </p>
             </div>
@@ -323,25 +316,25 @@ export function SubjectL13({ onBack }) {
                   pair2: { word: "网上", pinyin: "wǎngshang", th: "บนอินเทอร์เน็ต (Noun)" },
                 },
               ].map((group, idx) => (
-                <div key={idx} className="rounded-xl bg-[var(--card)] p-3.5 border border-[var(--border)] space-y-2">
-                  <span className="text-[11px] font-bold text-amber-400">กลุ่มที่ {group.num}:</span>
+                <div key={idx} className="rounded-xl bg-[var(--card)] p-3.5 border border-[var(--border)] space-y-2 shadow-sm">
+                  <span className="text-[11px] font-black text-amber-700 dark:text-amber-400">กลุ่มที่ {group.num}:</span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div className="flex items-center justify-between rounded-lg bg-[var(--control-bg)] p-2.5 border border-[var(--border)]">
                       <div>
-                        <div className="font-black text-sm text-[var(--fg)]">{group.pair1.word} <span className="text-[11px] font-semibold text-amber-400">({group.pair1.pinyin})</span></div>
-                        <div className="text-[11px] text-[var(--muted)]">{group.pair1.th}</div>
+                        <div className="font-black text-sm text-[var(--fg)]">{group.pair1.word} <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">({group.pair1.pinyin})</span></div>
+                        <div className="text-[11px] text-[var(--muted)] font-medium">{group.pair1.th}</div>
                       </div>
-                      <button type="button" onClick={() => speak(group.pair1.word)} className="text-amber-400 p-1.5 hover:bg-amber-500/10 rounded-lg transition-colors">
+                      <button type="button" onClick={() => speak(group.pair1.word)} className="text-amber-700 dark:text-amber-300 p-1.5 hover:bg-amber-500/20 rounded-lg transition-colors cursor-pointer border border-amber-500/20">
                         <Volume2 className="h-4 w-4" />
                       </button>
                     </div>
 
                     <div className="flex items-center justify-between rounded-lg bg-[var(--control-bg)] p-2.5 border border-[var(--border)]">
                       <div>
-                        <div className="font-black text-sm text-[var(--fg)]">{group.pair2.word} <span className="text-[11px] font-semibold text-amber-400">({group.pair2.pinyin})</span></div>
-                        <div className="text-[11px] text-[var(--muted)]">{group.pair2.th}</div>
+                        <div className="font-black text-sm text-[var(--fg)]">{group.pair2.word} <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">({group.pair2.pinyin})</span></div>
+                        <div className="text-[11px] text-[var(--muted)] font-medium">{group.pair2.th}</div>
                       </div>
-                      <button type="button" onClick={() => speak(group.pair2.word)} className="text-amber-400 p-1.5 hover:bg-amber-500/10 rounded-lg transition-colors">
+                      <button type="button" onClick={() => speak(group.pair2.word)} className="text-amber-700 dark:text-amber-300 p-1.5 hover:bg-amber-500/20 rounded-lg transition-colors cursor-pointer border border-amber-500/20">
                         <Volume2 className="h-4 w-4" />
                       </button>
                     </div>
@@ -363,26 +356,26 @@ export function SubjectL13({ onBack }) {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
           <div>
             <h2 className="text-xl font-black text-[var(--fg)] flex items-center gap-2">
-              <BookOpen className="h-6 w-6 text-amber-400" />
+              <BookOpen className="h-6 w-6 text-amber-500" />
               เนื้อหาบทสนทนาประจำบท (Texts / 课文)
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <p className="text-xs text-[var(--muted)] mt-1 font-medium">
               ฝึกอ่านและฟังบทสนทนาโต้ตอบในรูปแบบ Virtual Chat
             </p>
           </div>
-          <span className="text-xs font-bold text-amber-400 bg-amber-500/15 px-3.5 py-1.5 rounded-full border border-amber-500/30 shadow-sm backdrop-blur-md">
+          <span className="text-xs font-black text-amber-800 dark:text-amber-300 bg-amber-500/20 px-3.5 py-1.5 rounded-full border border-amber-500/30 shadow-sm backdrop-blur-md">
             Virtual Chat Section
           </span>
         </div>
 
-        <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-amber-500/30 space-y-4">
+        <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-amber-500/30 space-y-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">บทสนทนาประจำบท (Dialogue 1)</span>
+              <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">บทสนทนาประจำบท (Dialogue 1)</span>
               <h3 className="text-base sm:text-lg font-black text-[var(--fg)]">
                 课文 1: 在教室，白家月和陈天中在聊天
               </h3>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted)] font-medium">
                 (บทสนทนาที่ 1: ในห้องเรียน - คุยเรื่องของขวัญปีใหม่อาจารย์หวัง)
               </p>
             </div>
@@ -390,9 +383,9 @@ export function SubjectL13({ onBack }) {
             <button
               type="button"
               onClick={handleOpenChat1}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-emerald-600 px-5 py-3 text-xs font-black text-white shadow-md hover:scale-[1.02] active:scale-95 transition-all shrink-0 ml-auto"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-600 px-5 py-3 text-xs font-black text-slate-950 shadow-md hover:scale-[1.02] active:scale-95 transition-all shrink-0 ml-auto cursor-pointer"
             >
-              <Sparkles className="h-4 w-4 text-amber-200" />
+              <Sparkles className="h-4 w-4 text-slate-950" />
               <span>เปิด Virtual Chat Room</span>
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -410,27 +403,27 @@ export function SubjectL13({ onBack }) {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
           <div>
             <h2 className="text-xl font-black text-[var(--fg)] flex items-center gap-2">
-              <Sparkles className="h-6 w-6 text-amber-400" />
+              <Sparkles className="h-6 w-6 text-amber-500" />
               แบบทดสอบไวยากรณ์ประจำบท (Grammar Quiz)
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <p className="text-xs text-[var(--muted)] mt-1 font-medium">
               ฝึกจัดเรียงคำศัพท์ให้ถูกต้องตามโครงสร้างไวยากรณ์ภาษาจีน HSK 2 Lesson 13
             </p>
           </div>
-          <span className="text-xs font-bold text-amber-400 bg-amber-500/15 px-3.5 py-1.5 rounded-full border border-amber-500/30 shadow-sm backdrop-blur-md">
+          <span className="text-xs font-black text-amber-800 dark:text-amber-300 bg-amber-500/20 px-3.5 py-1.5 rounded-full border border-amber-500/30 shadow-sm backdrop-blur-md">
             Grammar Quiz Section
           </span>
         </div>
 
-        <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-amber-500/30 space-y-4">
+        <div className="rounded-2xl bg-[var(--control-bg)]/80 backdrop-blur-md p-6 border border-amber-500/30 space-y-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">แบบทดสอบไวยากรณ์ (Grammar Quiz)</span>
+              <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">แบบทดสอบไวยากรณ์ (Grammar Quiz)</span>
               <h3 className="text-base sm:text-lg font-black text-[var(--fg)] flex items-center gap-2">
-                <FileText className="h-5 w-5 text-amber-400" />
+                <FileText className="h-5 w-5 text-amber-500" />
                 แบบทดสอบไวยากรณ์ประจำบท HSK 2
               </h3>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted)] font-medium">
                 (ฝึกจัดเรียงคำศัพท์ให้ถูกต้องตามโครงสร้างประโยคกรรมสองตัวและประโยคเปรียบเทียบ)
               </p>
             </div>
@@ -438,9 +431,9 @@ export function SubjectL13({ onBack }) {
             <button
               type="button"
               onClick={handleOpenGrammarQuiz}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-emerald-600 px-5 py-3 text-xs font-black text-white shadow-md hover:scale-[1.02] active:scale-95 transition-all shrink-0 ml-auto"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-600 px-5 py-3 text-xs font-black text-slate-950 shadow-md hover:scale-[1.02] active:scale-95 transition-all shrink-0 ml-auto cursor-pointer"
             >
-              <Sparkles className="h-4 w-4 text-amber-200" />
+              <Sparkles className="h-4 w-4 text-slate-950" />
               <span>ทำแบบทดสอบไวยากรณ์</span>
               <ArrowRight className="h-4 w-4" />
             </button>

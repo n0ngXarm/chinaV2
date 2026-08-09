@@ -157,17 +157,17 @@ const speakText = (text) => {
 
 // Vocabulary List (11 words from Lesson 12)
 const VOCABULARY = [
-  { id: 1, hanzi: "昨天", pinyin: "zuótiān", pos: "n.", thai: "เมื่อวาน", english: "yesterday", IconComp: Calendar, example: "昨天的天气很好。" },
-  { id: 2, hanzi: "下雪", pinyin: "xià xuě", pos: "v.", thai: "หิมะตก", english: "to snow", IconComp: CloudSnow, example: "今天天气不太好，下雪了。" },
-  { id: 3, hanzi: "天气", pinyin: "tiānqì", pos: "n.", thai: "สภาพอากาศ", english: "weather", IconComp: SunIcon, example: "今天天气怎么样？" },
-  { id: 4, hanzi: "冷", pinyin: "lěng", pos: "adj.", thai: "หนาว, เย็น", english: "cold", IconComp: Thermometer, example: "我觉得有点儿冷。" },
-  { id: 5, hanzi: "热", pinyin: "rè", pos: "adj.", thai: "ร้อน", english: "hot", IconComp: Flame, example: "你想喝热水吗？" },
-  { id: 6, hanzi: "生病", pinyin: "shēngbìng", pos: "v.", thai: "ล้มป่วย, ป่วย", english: "to get sick", IconComp: Activity, example: "我女儿生病了。" },
-  { id: 7, hanzi: "看病", pinyin: "kànbìng", pos: "v.", thai: "หาหมอ, ตรวจโรค", english: "to see a doctor", IconComp: Stethoscope, example: "老张去看病。" },
-  { id: 8, hanzi: "医生", pinyin: "yīshēng", pos: "n.", thai: "หมอ, แพทย์", english: "doctor", IconComp: UserCheck, example: "医生说他要吃三天药。" },
-  { id: 9, hanzi: "药", pinyin: "yào", pos: "n.", thai: "ยา", english: "medicine", IconComp: Pill, example: "他要吃三天药。" },
-  { id: 10, hanzi: "水", pinyin: "shuǐ", pos: "n.", thai: "น้ำ", english: "water", IconComp: Droplet, example: "你想喝热水吗？" },
-  { id: 11, hanzi: "喝", pinyin: "hē", pos: "v.", thai: "ดื่ม", english: "to drink", IconComp: CupSoda, example: "你想喝点儿什么？" }
+  { id: 1, hanzi: "昨天", pinyin: "zuótiān", pos: "n.", thai: "เมื่อวาน", english: "yesterday", IconComp: Calendar, example: "昨天的天气很好。", image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500&auto=format&fit=crop&q=80" },
+  { id: 2, hanzi: "下雪", pinyin: "xià xuě", pos: "v.", thai: "หิมะตก", english: "to snow", IconComp: CloudSnow, example: "今天天气不太好，下雪了。", image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
+  { id: 3, hanzi: "天气", pinyin: "tiānqì", pos: "n.", thai: "สภาพอากาศ", english: "weather", IconComp: SunIcon, example: "今天天气怎么样？", image: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=500&auto=format&fit=crop&q=80" },
+  { id: 4, hanzi: "冷", pinyin: "lěng", pos: "adj.", thai: "หนาว, เย็น", english: "cold", IconComp: Thermometer, example: "我觉得有点儿冷。", image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=500&auto=format&fit=crop&q=80" },
+  { id: 5, hanzi: "热", pinyin: "rè", pos: "adj.", thai: "ร้อน", english: "hot", IconComp: Flame, example: "你想喝热水吗？", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=80" },
+  { id: 6, hanzi: "生病", pinyin: "shēngbìng", pos: "v.", thai: "ล้มป่วย, ป่วย", english: "to get sick", IconComp: Activity, example: "我女儿生病了。", image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=500&auto=format&fit=crop&q=80" },
+  { id: 7, hanzi: "看病", pinyin: "kànbìng", pos: "v.", thai: "หาหมอ, ตรวจโรค", english: "to see a doctor", IconComp: Stethoscope, example: "老张去看病。", image: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=500&auto=format&fit=crop&q=80" },
+  { id: 8, hanzi: "医生", pinyin: "yīshēng", pos: "n.", thai: "หมอ, แพทย์", english: "doctor", IconComp: UserCheck, example: "医生说他要吃三天药。", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80" },
+  { id: 9, hanzi: "药", pinyin: "yào", pos: "n.", thai: "ยา", english: "medicine", IconComp: Pill, example: "他要吃三天药。", image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80" },
+  { id: 10, hanzi: "水", pinyin: "shuǐ", pos: "n.", thai: "น้ำ", english: "water", IconComp: Droplet, example: "你想喝热水吗？", image: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=500&auto=format&fit=crop&q=80" },
+  { id: 11, hanzi: "喝", pinyin: "hē", pos: "v.", thai: "ดื่ม", english: "to drink", IconComp: CupSoda, example: "你想喝点儿什么？", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=80" }
 ];
 
 // Dialogue Scenes (2 scenes from HSK 1 Lesson 12)
@@ -233,27 +233,27 @@ const PRACTICE_CHARS = [
 
 // Mini-Games Data
 const GAME_1_QUESTIONS = [
-  { id: 1, audioText: "下雪", target: "xià xuě", opts: ["xià xuě", "xià yǔ", "tiānqì", "zuótiān"] },
-  { id: 2, audioText: "医生", target: "yīshēng", opts: ["yīshēng", "kànbìng", "shēngbìng", "yào"] },
-  { id: 3, audioText: "冷", target: "lěng", opts: ["lěng", "rè", "hē", "shuǐ"] },
-  { id: 4, audioText: "生病", target: "shēngbìng", opts: ["shēngbìng", "kànbìng", "yīshēng", "yào"] },
-  { id: 5, audioText: "热水", target: "rè shuǐ", opts: ["rè shuǐ", "lěng shuǐ", "hē shuǐ", "tiānqì"] }
+  { id: 1, audioText: "下雪", target: "xià xuě", opts: ["xià xuě", "xià yǔ", "tiānqì", "zuótiān"], image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
+  { id: 2, audioText: "医生", target: "yīshēng", opts: ["yīshēng", "kànbìng", "shēngbìng", "yào"], image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80" },
+  { id: 3, audioText: "冷", target: "lěng", opts: ["lěng", "rè", "hē", "shuǐ"], image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=500&auto=format&fit=crop&q=80" },
+  { id: 4, audioText: "生病", target: "shēngbìng", opts: ["shēngbìng", "kànbìng", "yīshēng", "yào"], image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=500&auto=format&fit=crop&q=80" },
+  { id: 5, audioText: "热水", target: "rè shuǐ", opts: ["rè shuǐ", "lěng shuǐ", "hē shuǐ", "tiānqì"], image: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=500&auto=format&fit=crop&q=80" }
 ];
 
 const GAME_2_QUESTIONS = [
-  { id: 1, sentence: "今天 _____ 不太好，下雪了。", pinyin: "Jīntiān _____ bú tài hǎo, xià xuě le.", target: "天气", opts: ["天气", "医生", "药", "喝"], hint: "วันนี้ [สภาพอากาศ] ไม่ค่อยดี หิมะตกแล้ว" },
-  { id: 2, sentence: "我女儿 _____ 了，要去医院。", pinyin: "Wǒ nǚ'ér _____ le, yào qù yīyuàn.", target: "生病", opts: ["生病", "下雪", "昨天", "水"], hint: "ลูกสาวของฉัน [ป่วย] แล้ว ต้องไปโรงพยาบาล" },
-  { id: 3, sentence: "外边雨很大，我觉得有点儿 _____。", pinyin: "Wàibian yǔ dà, wǒ juéde yǒudiǎnr _____.", target: "冷", opts: ["冷", "热", "喝", "看病"], hint: "ข้างนอกฝนตกหนักมาก ฉันรู้สึก [หนาว] นิดหน่อย" },
-  { id: 4, sentence: "老张去看病，医生说他要吃三天 _____。", pinyin: "Lǎo Zhāng qù kànbìng, yīshēng shuō tā yào chī sān tiān _____.", target: "药", opts: ["药", "水", "天气", "昨天"], hint: "เหล่าจางไปหาหมอ หมอบอกว่าเขาต้องกิน [ยา] 3 วัน" },
-  { id: 5, sentence: "你想 _____ 点儿什么？热水。", pinyin: "Nǐ xiǎng _____ diǎnr shénme? Rè shuǐ.", target: "喝", opts: ["喝", "冷", "生病", "医生"], hint: "คุณอยาก [ดื่ม] อะไรหน่อยไหม? น้ำร้อน" }
+  { id: 1, sentence: "今天 _____ 不太好，下雪了。", pinyin: "Jīntiān _____ bú tài hǎo, xià xuě le.", target: "天气", opts: ["天气", "医生", "药", "喝"], hint: "วันนี้ [สภาพอากาศ] ไม่ค่อยดี หิมะตกแล้ว", image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
+  { id: 2, sentence: "我女儿 _____ 了，要去医院。", pinyin: "Wǒ nǚ'ér _____ le, yào qù yīyuàn.", target: "生病", opts: ["生病", "下雪", "昨天", "水"], hint: "ลูกสาวของฉัน [ป่วย] แล้ว ต้องไปโรงพยาบาล", image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=500&auto=format&fit=crop&q=80" },
+  { id: 3, sentence: "外边雨很大，我觉得有点儿 _____。", pinyin: "Wàibian yǔ dà, wǒ juéde yǒudiǎnr _____.", target: "冷", opts: ["冷", "热", "喝", "看病"], hint: "ข้างนอกฝนตกหนักมาก ฉันรู้สึก [หนาว] นิดหน่อย", image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=500&auto=format&fit=crop&q=80" },
+  { id: 4, sentence: "老张去看病，医生说他要吃三天 _____。", pinyin: "Lǎo Zhāng qù kànbìng, yīshēng shuō tā yào chī sān tiān _____.", target: "药", opts: ["药", "水", "天气", "昨天"], hint: "เหล่าจางไปหาหมอ หมอบอกว่าเขาต้องกิน [ยา] 3 วัน", image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80" },
+  { id: 5, sentence: "你想 _____ 点儿什么？热水。", pinyin: "Nǐ xiǎng _____ diǎnr shénme? Rè shuǐ.", target: "喝", opts: ["喝", "冷", "生病", "医生"], hint: "คุณอยาก [ดื่ม] อะไรหน่อยไหม? น้ำร้อน", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=80" }
 ];
 
 const GAME_3_ITEMS = [
-  { id: "g3-1", hanzi: "昨天", pinyin: "zuótiān", thai: "เมื่อวาน" },
-  { id: "g3-2", hanzi: "下雪", pinyin: "xià xuě", thai: "หิมะตก" },
-  { id: "g3-3", hanzi: "医生", pinyin: "yīshēng", thai: "หมอ / แพทย์" },
-  { id: "g3-4", hanzi: "看病", pinyin: "kànbìng", thai: "หาหมอ / ตรวจโรค" },
-  { id: "g3-5", hanzi: "水", pinyin: "shuǐ", thai: "น้ำ" }
+  { id: "g3-1", hanzi: "昨天", pinyin: "zuótiān", thai: "เมื่อวาน", image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500&auto=format&fit=crop&q=80" },
+  { id: "g3-2", hanzi: "下雪", pinyin: "xià xuě", thai: "หิมะตก", image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
+  { id: "g3-3", hanzi: "医生", pinyin: "yīshēng", thai: "หมอ / แพทย์", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80" },
+  { id: "g3-4", hanzi: "看病", pinyin: "kànbìng", thai: "หาหมอ / ตรวจโรค", image: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=500&auto=format&fit=crop&q=80" },
+  { id: "g3-5", hanzi: "水", pinyin: "shuǐ", thai: "น้ำ", image: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=500&auto=format&fit=crop&q=80" }
 ];
 
 // Shuffled Thai options for Game 3
@@ -503,63 +503,72 @@ export function SubjectL12({ onBack }) {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {VOCABULARY.map((v) => {
                 const CardIcon = v.IconComp;
                 return (
                   <div
                     key={v.id}
-                    className="group relative bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-6 rounded-3xl border border-stone-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-400 shadow-md hover:shadow-xl transition-all space-y-4"
+                    className="group relative bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-400 shadow-md hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between"
                   >
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400">
-                          <CardIcon className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-900">
-                            #{v.id} · {v.pos}
-                          </span>
-                          <h3 className="text-2xl font-black text-stone-900 dark:text-white font-serif mt-1">
-                            {v.hanzi}
-                          </h3>
-                        </div>
+                    {/* High Quality Online Image Header */}
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                      <img
+                        src={v.image}
+                        alt={v.hanzi}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent" />
+                      <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-black border border-white/20">
+                        #{v.id} · {v.pos}
                       </div>
-
                       <button
                         type="button"
                         onClick={() => speakText(v.hanzi)}
-                        className="p-3 rounded-2xl bg-blue-600 text-white shadow-md hover:bg-blue-700 active:scale-95 transition-all"
+                        className="absolute top-3 right-3 p-2.5 rounded-2xl bg-blue-600/90 text-white shadow-lg backdrop-blur-md hover:bg-blue-600 active:scale-95 transition-all"
                         title="ฟังเสียงอ่าน"
                       >
                         <Volume2 className="h-5 w-5" />
                       </button>
-                    </div>
-
-                    <div className="space-y-1.5 pt-2 border-t border-stone-100 dark:border-slate-800">
-                      <div className="text-sm font-extrabold text-amber-700 dark:text-amber-400">
-                        {v.pinyin}
-                      </div>
-                      <div className="flex items-center gap-2 text-sm font-bold text-stone-800 dark:text-slate-200">
-                        <span className="px-1.5 py-0.5 text-[10px] font-black rounded bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">TH</span>
-                        <span>{v.thai}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs font-medium text-stone-500 dark:text-slate-400">
-                        <span className="px-1.5 py-0.5 text-[10px] font-black rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">EN</span>
-                        <span>{v.english}</span>
+                      <div className="absolute bottom-3 left-4 text-white">
+                        <h3 className="text-3xl font-black font-serif drop-shadow-md">
+                          {v.hanzi}
+                        </h3>
                       </div>
                     </div>
 
-                    <div className="bg-stone-50 dark:bg-slate-950 p-3 rounded-2xl border border-stone-200 dark:border-slate-800 text-xs font-medium text-stone-600 dark:text-slate-400 flex items-center justify-between gap-2">
-                      <span className="truncate font-semibold">例: {v.example}</span>
-                      <button
-                        type="button"
-                        onClick={() => speakText(v.example)}
-                        className="p-1.5 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-200 shrink-0"
-                        title="ฟังเสียงตัวอย่างประโยค"
-                      >
-                        <Volume2 className="h-3.5 w-3.5" />
-                      </button>
+                    {/* Card Content Body */}
+                    <div className="p-5 space-y-3.5 flex-1 flex flex-col justify-between">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <div className="p-1.5 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">
+                            <CardIcon className="h-4 w-4" />
+                          </div>
+                          <span className="text-sm font-extrabold text-amber-800 dark:text-amber-300">
+                            {v.pinyin}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm font-bold text-stone-900 dark:text-slate-100">
+                          <span className="px-2 py-0.5 text-[10px] font-black rounded bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/30">TH</span>
+                          <span>{v.thai}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs font-medium text-stone-600 dark:text-slate-300">
+                          <span className="px-2 py-0.5 text-[10px] font-black rounded bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30">EN</span>
+                          <span>{v.english}</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-stone-50 dark:bg-slate-950 p-3 rounded-2xl border border-stone-200 dark:border-slate-800 text-xs font-medium text-stone-800 dark:text-slate-200 flex items-center justify-between gap-2">
+                        <span className="truncate font-semibold">例: {v.example}</span>
+                        <button
+                          type="button"
+                          onClick={() => speakText(v.example)}
+                          className="p-1.5 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-bold hover:bg-blue-200 dark:hover:bg-blue-900 shrink-0"
+                          title="ฟังเสียงตัวอย่างประโยค"
+                        >
+                          <Volume2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

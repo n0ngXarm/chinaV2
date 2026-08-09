@@ -30,17 +30,17 @@ export function Footer({ language }) {
                 华韵 HuaYun Group 1
               </span>
             </div>
-            <p className="text-xs text-[var(--muted)] leading-relaxed">
+            <p className="text-xs text-[var(--muted)] font-medium leading-relaxed">
               สำนักเรียนภาษาจีนกลุ่ม 1 เน้นทักษะการทักทาย การแนะนำตัว การสอบถามข้อมูลเบื้องต้น HSK 1 - 3
             </p>
           </div>
 
           {/* Quick HSK Navigation */}
           <div className="space-y-2">
-            <h4 className="text-xs font-bold text-[var(--fg)] uppercase tracking-wider">
+            <h4 className="text-xs font-black text-[var(--fg)] uppercase tracking-wider">
               โครงสร้างหลักสูตร HSK 1 - 3
             </h4>
-            <ul className="text-xs text-[var(--muted)] space-y-1.5">
+            <ul className="text-xs text-[var(--muted)] font-medium space-y-1.5">
               <li>• HSK 1: การทักทายและคำพื้นฐาน (5 บทเรียน)</li>
               <li>• HSK 2: บทสนทนาประจำวัน (1 บทเรียน)</li>
               <li>• HSK 3: การแนะนำตัวระดับทางการ (1 บทเรียน)</li>
@@ -49,10 +49,10 @@ export function Footer({ language }) {
 
           {/* Central Portal Link */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-[var(--fg)] uppercase tracking-wider">
+            <h4 className="text-xs font-black text-[var(--fg)] uppercase tracking-wider">
               ศูนย์กลาง HuaYun Learning Ecosystem
             </h4>
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs text-[var(--muted)] font-medium">
               เข้าสู่พอร์ตัลหลักเพื่อเข้าถึงคลังบทเรียนทั้ง 5 กลุ่ม และ 48 บทเรียนมาตรฐาน
             </p>
             <a
@@ -66,7 +66,7 @@ export function Footer({ language }) {
 
         {/* Group Portals Grid Links */}
         <div className="pt-6 border-t border-[var(--border)]">
-          <div className="text-[11px] font-bold text-[var(--muted)] mb-3">
+          <div className="text-[11px] font-extrabold text-[var(--muted)] mb-3">
             เครือข่ายกลุ่มเรียนภาษาจีน 5 กลุ่ม (Group Portals):
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
@@ -76,9 +76,9 @@ export function Footer({ language }) {
                 <a
                   key={g.id}
                   href={href}
-                  className={`rounded-xl border p-2.5 text-center text-[11px] font-semibold transition-all ${
+                  className={`rounded-xl border p-2.5 text-center text-[11px] font-bold transition-all ${
                     g.active
-                      ? "border-red-500/40 bg-red-500/10 text-red-500"
+                      ? "border-red-500/50 bg-red-500/15 text-red-700 dark:text-red-300 shadow-sm"
                       : "border-[var(--border)] bg-[var(--control-bg)] text-[var(--muted)] hover:border-[var(--gold)] hover:text-[var(--fg)]"
                   }`}
                 >
@@ -90,7 +90,7 @@ export function Footer({ language }) {
         </div>
 
         {/* Footer Credit */}
-        <div className="pt-4 border-t border-[var(--border)] text-center text-xs text-[var(--muted)]">
+        <div className="pt-4 border-t border-[var(--border)] text-center text-xs font-medium text-[var(--muted)]">
           © 2026 HuaYun Learning Hub · Group 1 Surfaces. All rights reserved.
         </div>
 

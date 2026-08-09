@@ -2,12 +2,42 @@ import React, { useState } from "react";
 import { ArrowLeft, Volume2, CheckCircle2, Sparkles, RefreshCw } from "../../../../ui/icon/index.jsx";
 
 const baseWarmupItems = [
-  { word: "教", pinyin: "jiào", img: "/assets/warmup/jiao.jpg" },
-  { word: "花", pinyin: "huā", img: "/assets/warmup/hua.jpg" },
-  { word: "新年", pinyin: "xīnnián", img: "/assets/warmup/xinnian.jpg" },
-  { word: "希望", pinyin: "xīwàng", img: "/assets/warmup/xiwang.jpg" },
-  { word: "告诉", pinyin: "gàosu", img: "/assets/warmup/gaosu.jpg" },
-  { word: "洗手间", pinyin: "xǐshǒujiān", img: "/assets/warmup/xishoujian.jpg" },
+  {
+    word: "教",
+    pinyin: "jiào",
+    th: "สอน / ห้องเรียน",
+    img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    word: "花",
+    pinyin: "huā",
+    th: "ดอกไม้",
+    img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    word: "新年",
+    pinyin: "xīnnián",
+    th: "วันปีใหม่",
+    img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    word: "希望",
+    pinyin: "xīwàng",
+    th: "ความหวัง / อ่านหนังสือ",
+    img: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    word: "告诉",
+    pinyin: "gàosu",
+    th: "บอก / เรียนออนไลน์",
+    img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    word: "洗手间",
+    pinyin: "xǐshǒujiān",
+    th: "ห้องน้ำ / ประตูเปิด",
+    img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
+  },
 ];
 
 const generateQuizQuestions = () => {
@@ -83,8 +113,8 @@ export function Warmup1Page({ onBack }) {
         {/* Top Control Bar */}
         <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
           <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-amber-500/20 px-3 py-1 text-xs font-black text-amber-500 border border-amber-500/30">
-              HSK 2 • Warm-Up 1
+            <span className="rounded-xl bg-amber-500/20 px-3 py-1.5 text-xs font-black text-amber-600 dark:text-amber-300 border border-amber-500/30">
+              HSK 2 • Warm-Up 1 (จับคู่ภาพกับคำศัพท์)
             </span>
           </div>
 
@@ -92,9 +122,9 @@ export function Warmup1Page({ onBack }) {
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 px-4 py-2 text-xs font-black text-white shadow hover:scale-105 transition-all"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-stone-800 to-stone-900 dark:from-stone-700 dark:to-stone-800 px-4 py-2 text-xs font-black text-amber-300 hover:text-white shadow hover:scale-105 transition-all border border-amber-500/30 cursor-pointer"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4 text-amber-400" />
               <span>เสร็จสิ้น / กลับสู่บทเรียน</span>
             </button>
           )}
@@ -105,51 +135,54 @@ export function Warmup1Page({ onBack }) {
             
             {/* Progress Bar */}
             <div className="rounded-2xl bg-[var(--card)] p-4 border border-[var(--border)] shadow-sm space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-[var(--gold)]">
+              <div className="flex items-center justify-between text-xs font-black">
+                <span className="text-amber-700 dark:text-amber-300">
                   ข้อที่ {currentQuizIndex + 1} / {questions.length}
                 </span>
-                <span className="text-emerald-400">
-                  คะแนน: {quizScore} คะแนน
+                <span className="text-emerald-700 dark:text-emerald-400">
+                  คะแนนสะสม: {quizScore} คะแนน
                 </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-[var(--control-bg)] overflow-hidden">
+              <div className="h-2.5 w-full rounded-full bg-[var(--control-bg)] overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300 rounded-full"
                   style={{ width: `${((currentQuizIndex + 1) / questions.length) * 100}%` }}
                 />
               </div>
             </div>
 
             {/* Question Card */}
-            <div className="rounded-3xl border border-amber-500/30 bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-lg">
+            <div className="rounded-3xl border border-amber-500/30 bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-xl">
               
-              {/* Image Container */}
-              <div className="flex justify-center items-center rounded-2xl bg-[var(--control-bg)] p-4 border border-[var(--border)]">
+              {/* Image Container with high contrast border & label */}
+              <div className="relative flex flex-col justify-center items-center rounded-2xl bg-[var(--control-bg)] p-3 sm:p-4 border border-amber-500/30 overflow-hidden shadow-inner">
+                <div className="absolute top-3 left-3 z-10 rounded-lg bg-stone-900/80 backdrop-blur-md px-2.5 py-1 text-[10px] font-black text-amber-300 border border-amber-500/30">
+                  รูปภาพโจทย์ (Online Image)
+                </div>
                 <img
                   src={currentQuestion.target.img}
                   alt="Quiz Image"
-                  className="max-h-72 w-auto object-contain rounded-xl shadow-md border border-amber-500/20"
+                  className="h-56 sm:h-64 w-full object-cover rounded-xl shadow-md border border-amber-500/20"
                 />
               </div>
 
               {/* 3 Choices Grid */}
               <div className="space-y-3">
-                <div className="text-xs font-bold text-[var(--muted)] text-center">
-                  เลือกคำศัพท์ภาษาจีนที่ตรงกับภาพ (3 ตัวเลือก):
+                <div className="text-xs font-black text-stone-700 dark:text-amber-200 text-center">
+                  เลือกคำศัพท์ภาษาจีนที่ตรงกับรูปภาพด้านบน:
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {currentQuestion.options.map((opt, idx) => {
                     const isSelected = selectedWord === opt.word;
                     const isTargetWord = opt.word === currentQuestion.target.word;
-                    let btnStyle = "border-[var(--border)] bg-[var(--control-bg)] hover:border-amber-500/50 hover:scale-[1.02]";
+                    let btnStyle = "border-[var(--border)] bg-[var(--control-bg)] hover:border-amber-500/80 hover:bg-amber-500/10 hover:scale-[1.02]";
                     
                     if (selectedWord) {
                       if (isTargetWord) {
-                        btnStyle = "border-emerald-500 bg-emerald-500/20 text-emerald-400 font-bold scale-[1.02] shadow-md";
+                        btnStyle = "border-emerald-500 bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-black scale-[1.02] shadow-md ring-2 ring-emerald-500/40";
                       } else if (isSelected) {
-                        btnStyle = "border-red-500 bg-red-500/20 text-red-400 opacity-80";
+                        btnStyle = "border-red-500 bg-red-500/20 text-red-800 dark:text-red-300 font-bold opacity-90";
                       } else {
                         btnStyle = "border-[var(--border)] bg-[var(--control-bg)] opacity-40";
                       }
@@ -162,21 +195,21 @@ export function Warmup1Page({ onBack }) {
                         key={opt.word}
                         type="button"
                         onClick={() => handleOptionSelect(opt.word)}
-                        className={`flex items-center justify-between sm:flex-col sm:justify-center gap-2 rounded-2xl p-4 border transition-all text-center ${btnStyle}`}
+                        className={`flex items-center justify-between sm:flex-col sm:justify-center gap-2 rounded-2xl p-4 border transition-all text-center cursor-pointer ${btnStyle}`}
                       >
-                        <span className="rounded-lg bg-amber-500/20 px-2.5 py-0.5 text-xs font-black text-amber-400 border border-amber-500/30">
+                        <span className="rounded-lg bg-amber-500 text-stone-950 px-2.5 py-0.5 text-xs font-black shadow-sm">
                           {labels[idx]}
                         </span>
                         
-                        <div className="text-xl sm:text-2xl font-black text-[var(--fg)]">
+                        <div className="text-xl sm:text-2xl font-black text-[var(--fg)] tracking-wide">
                           {opt.word}
                         </div>
-                        <div className="text-xs font-semibold text-[var(--gold)]">
+                        <div className="text-xs font-bold text-amber-700 dark:text-amber-300">
                           ({opt.pinyin})
                         </div>
 
                         {selectedWord && isTargetWord && (
-                          <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="h-5 w-5 text-emerald-500 dark:text-emerald-400 shrink-0" />
                         )}
                       </button>
                     );
@@ -188,32 +221,32 @@ export function Warmup1Page({ onBack }) {
               {selectedWord && (
                 <div className="space-y-4 pt-4 border-t border-[var(--border)] animate-fade-in">
                   {isCorrect ? (
-                    <div className="flex items-center justify-between rounded-2xl bg-emerald-500/15 p-4 border border-emerald-500/30 text-emerald-400 font-bold text-sm">
+                    <div className="flex items-center justify-between rounded-2xl bg-emerald-500/20 p-4 border border-emerald-500/40 text-emerald-900 dark:text-emerald-200 font-black text-sm shadow-sm">
                       <span className="flex items-center gap-2">
-                        <CheckCircle2 className="h-5 w-5" />
-                        ถูกต้อง! ({currentQuestion.target.word} {currentQuestion.target.pinyin})
+                        <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                        ถูกต้อง! {currentQuestion.target.word} ({currentQuestion.target.pinyin}) = {currentQuestion.target.th}
                       </span>
                       <button
                         type="button"
                         onClick={() => speak(currentQuestion.target.word)}
-                        className="flex items-center gap-1 text-xs underline hover:text-emerald-300"
+                        className="flex items-center gap-1 text-xs font-black underline hover:text-emerald-600 dark:hover:text-emerald-300 cursor-pointer"
                       >
                         <Volume2 className="h-4 w-4" /> ฟังเสียง
                       </button>
                     </div>
                   ) : (
-                    <div className="rounded-2xl bg-red-500/15 p-4 border border-red-500/30 text-red-400 font-bold text-sm text-center">
-                      ยังไม่ถูกต้อง! คำตอบคือ {currentQuestion.target.word} ({currentQuestion.target.pinyin})
+                    <div className="rounded-2xl bg-red-500/20 p-4 border border-red-500/40 text-red-900 dark:text-red-200 font-black text-sm text-center shadow-sm">
+                      ยังไม่ถูกต้อง! คำตอบที่ถูกต้องคือ {currentQuestion.target.word} ({currentQuestion.target.pinyin}) - {currentQuestion.target.th}
                     </div>
                   )}
 
                   <button
                     type="button"
                     onClick={handleNextQuestion}
-                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 to-emerald-600 px-6 py-4 text-sm font-black text-white shadow-lg hover:scale-[1.01] transition-transform"
+                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-600 px-6 py-4 text-sm font-black text-slate-950 shadow-lg hover:scale-[1.01] transition-transform cursor-pointer"
                   >
                     <Sparkles className="h-5 w-5" />
-                    <span>{currentQuizIndex + 1 < questions.length ? "ข้อถัดไป" : "ดูสรุปผลคะแนน"}</span>
+                    <span>{currentQuizIndex + 1 < questions.length ? "ทำข้อถัดไป" : "ดูสรุปผลคะแนน"}</span>
                   </button>
                 </div>
               )}
@@ -223,7 +256,7 @@ export function Warmup1Page({ onBack }) {
           </div>
         ) : (
           /* Completion Summary Screen */
-          <div className="rounded-3xl border border-emerald-500/40 bg-[var(--card)] p-8 sm:p-12 text-center space-y-6 shadow-xl animate-fade-in">
+          <div className="rounded-3xl border border-emerald-500/40 bg-[var(--card)] p-8 sm:p-12 text-center space-y-6 shadow-2xl animate-fade-in">
             <div className="inline-flex p-4 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
               <Sparkles className="h-12 w-12" />
             </div>
@@ -231,7 +264,7 @@ export function Warmup1Page({ onBack }) {
               <h2 className="text-3xl font-black text-[var(--fg)]">
                 แบบทดสอบ Warm-Up 1 สำเร็จแล้ว!
               </h2>
-              <p className="text-base text-[var(--gold)] font-bold">
+              <p className="text-base text-amber-700 dark:text-amber-300 font-black">
                 คุณทำคะแนนได้ {quizScore} จากทั้งหมด {questions.length} คะแนน
               </p>
             </div>
@@ -240,7 +273,7 @@ export function Warmup1Page({ onBack }) {
               <button
                 type="button"
                 onClick={handleRestart}
-                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 to-emerald-600 px-6 py-3.5 text-xs font-black text-white shadow hover:scale-[1.02] transition-transform"
+                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 to-emerald-600 px-6 py-3.5 text-xs font-black text-slate-950 shadow hover:scale-[1.02] transition-transform cursor-pointer"
               >
                 <RefreshCw className="h-4 w-4" />
                 ทำแบบทดสอบใหม่อีกครั้ง
@@ -249,7 +282,7 @@ export function Warmup1Page({ onBack }) {
                 <button
                   type="button"
                   onClick={onBack}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--control-bg)] px-6 py-3.5 text-xs font-bold text-[var(--fg)] hover:bg-[var(--control-hover)]"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-[var(--control-bg)] px-6 py-3.5 text-xs font-black text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 cursor-pointer"
                 >
                   กลับสู่บทเรียน Lesson 13
                 </button>

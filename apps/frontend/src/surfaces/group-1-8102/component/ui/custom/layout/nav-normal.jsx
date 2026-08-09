@@ -84,9 +84,9 @@ export function NavNormal({
   };
 
   return (
-    <header className="hidden lg:flex sticky top-0 z-50 w-full max-w-full overflow-hidden border-b border-[var(--gold,rgba(212,175,55,0.3))]/30 bg-[var(--nav-bg,rgba(15,23,42,0.85))] backdrop-blur-2xl transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
+    <header className="hidden lg:flex sticky top-0 z-50 w-full max-w-full overflow-hidden border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-2xl transition-all duration-300 shadow-sm">
       {/* Decorative Top Gold Accent Line */}
-      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-500/60 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-500/80 to-transparent pointer-events-none" />
 
       <div className="w-full flex max-w-full items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 py-3 gap-3 lg:gap-5">
         
@@ -97,27 +97,27 @@ export function NavNormal({
           title="หน้าแรก - 华韵 Greetings G1"
         >
           {/* Imperial Seal Stamp Box */}
-          <div className="flex h-8.5 w-8.5 items-center justify-center rounded-xl bg-gradient-to-br from-red-700 via-red-600 to-amber-600 text-white font-black shadow-[0_0_14px_rgba(220,38,38,0.35)] border border-amber-400/40 group-hover:scale-105 group-hover:shadow-[0_0_18px_rgba(245,158,11,0.5)] transition-all duration-300">
+          <div className="flex h-8.5 w-8.5 items-center justify-center rounded-xl bg-gradient-to-br from-red-700 via-red-600 to-amber-600 text-white font-black shadow-md border border-amber-400/40 group-hover:scale-105 transition-all duration-300">
             <span className="text-sm font-black tracking-tighter">你</span>
           </div>
 
           <div className="flex flex-col leading-tight">
             <div className="flex items-center gap-1">
-              <span className="text-sm lg:text-base font-black tracking-tight text-[var(--fg)] group-hover:text-amber-400 transition-colors">
+              <span className="text-sm lg:text-base font-black tracking-tight text-[var(--fg)] group-hover:text-[var(--gold)] transition-colors">
                 华韵
               </span>
-              <span className="text-[9px] font-bold px-1 py-0.2 rounded border border-amber-500/40 text-amber-400 bg-amber-500/10">
+              <span className="text-[9px] font-black px-1.5 py-0.5 rounded border border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/15">
                 G1
               </span>
             </div>
-            <span className="text-[8px] lg:text-[9px] font-medium text-[var(--muted)] tracking-widest uppercase">
+            <span className="text-[8px] lg:text-[9px] font-extrabold text-[var(--muted)] tracking-widest uppercase">
               Greetings
             </span>
           </div>
         </a>
 
         {/* Center: Desktop Navigation Tabs */}
-        <nav className="flex items-center gap-0.5 lg:gap-1 p-1 rounded-2xl bg-black/20 border border-white/5 backdrop-blur-md shrink-0">
+        <nav className="flex items-center gap-0.5 lg:gap-1 p-1 rounded-2xl bg-[var(--control-bg)] border border-[var(--border)] backdrop-blur-md shrink-0">
           {navItems.map((item) => {
             const isActive =
               activeTab === item.id ||
@@ -129,13 +129,13 @@ export function NavNormal({
                 key={item.id}
                 type="button"
                 onClick={() => handleTabClick(item.id)}
-                className={`flex items-center gap-1.5 px-2.5 lg:px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-3 lg:px-4 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                   isActive
-                    ? "bg-gradient-to-r from-amber-500/25 via-red-500/15 to-amber-500/25 text-amber-300 border border-amber-500/50 shadow-[0_0_12px_rgba(245,158,11,0.25)]"
-                    : "text-[var(--fg)] hover:text-amber-200 hover:bg-white/5 border border-transparent"
+                    ? "bg-gradient-to-r from-red-600 to-amber-600 text-white shadow-sm"
+                    : "text-[var(--fg)] hover:bg-[var(--control-hover)] border border-transparent"
                 }`}
               >
-                <Icon className={`h-3.5 w-3.5 ${isActive ? "text-amber-400" : "text-[var(--muted)]"}`} />
+                <Icon className={`h-3.5 w-3.5 ${isActive ? "text-white" : "text-[var(--muted)]"}`} />
                 <span>{getLabel(item)}</span>
               </button>
             );
@@ -148,10 +148,10 @@ export function NavNormal({
           {/* Central Portal Return Button */}
           <a
             href={centralHref}
-            className="flex h-8 px-2.5 items-center justify-center gap-1 rounded-full border border-red-500/40 bg-gradient-to-r from-red-950/40 to-red-900/30 text-red-300 hover:text-white hover:border-amber-400/60 hover:bg-red-900/60 text-xs font-bold transition-all shadow-sm active:scale-95 shrink-0"
+            className="flex h-8 px-3 items-center justify-center gap-1.5 rounded-full border border-red-500/40 bg-gradient-to-r from-red-600/10 to-amber-600/10 text-red-700 dark:text-red-300 hover:bg-red-600/20 text-xs font-extrabold transition-all shadow-sm active:scale-95 shrink-0"
             title="กลับสู่หน้าศูนย์กลาง (Central Hub)"
           >
-            <Grid className="h-3.5 w-3.5 text-red-400" />
+            <Grid className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
             <span className="text-xs font-bold hidden min-[1100px]:inline">Hub</span>
           </a>
 
@@ -159,14 +159,12 @@ export function NavNormal({
           <button
             type="button"
             onClick={toggleLanguage}
-            className="flex h-8 px-2 items-center justify-center gap-1 rounded-full border border-[var(--border)] bg-[var(--control-bg)] text-[var(--fg)] hover:border-amber-400 hover:bg-[var(--card)] transition-all active:scale-95 shrink-0"
+            className="flex h-8 px-2.5 items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--control-bg)] text-[var(--fg)] hover:border-amber-500 hover:bg-[var(--card)] transition-all active:scale-95 shrink-0"
             title="สลับภาษา (TH / ZH / EN)"
           >
-            <Globe className="h-3.5 w-3.5 text-amber-400" />
-            <span className="uppercase text-[10px] font-black text-amber-400">{language}</span>
+            <Globe className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+            <span className="uppercase text-[10px] font-black text-amber-700 dark:text-amber-300">{language}</span>
           </button>
-
-
 
         </div>
 

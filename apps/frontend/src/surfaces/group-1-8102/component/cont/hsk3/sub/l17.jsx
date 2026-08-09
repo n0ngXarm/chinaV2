@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BookOpen, ArrowLeft, Volume2, CheckCircle2, Sparkles, MessageSquare, Play, Square, Award, Shield, Users, ArrowRight, ChevronRight, User } from "../../../ui/icon/index.jsx";
 import { LessonGameSuite } from "../../../../../../shared/features/games/LessonGameSuite.jsx";
+import mascotImg from "../../../ui/assets/mascot.png";
 
 // Custom SVG Icons to strictly avoid emojis
 function Zap({ className = "h-4 w-4" }) {
@@ -11,20 +12,10 @@ function Zap({ className = "h-4 w-4" }) {
   );
 }
 
-function Brain({ className = "h-4 w-4" }) {
+function HelpCircle({ className = "h-4 w-4" }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-    </svg>
-  );
-}
-
-function Target({ className = "h-4 w-4" }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <circle cx="12" cy="12" r="9" strokeWidth="2" />
-      <circle cx="12" cy="12" r="6" strokeWidth="2" />
-      <circle cx="12" cy="12" r="3" strokeWidth="2" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   );
 }
@@ -71,6 +62,8 @@ export const lesson17Dialogues = [
   {
     title: "课文 1: 在教学楼里，刘小雪和同学边走边聊",
     sub: "บทสนทนาที่ 1: ในอาคารเรียน (คุยเรื่องการเรียนรู้จากคนที่ตั้งใจ)",
+    scenarioTag: "Diligent Learning & Classroom Building (教学楼)",
+    bannerImage: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
     lines: [
       { speaker: "刘小雪", role: "left", avatar: "刘", zh: "别再向前走了，李老师的办公室已经到了。", pinyin: "Bié zài xiàng qián zǒu le, Lǐ lǎoshī de bàngōngshì yǐjīng dào le.", th: "อย่าเดินไปข้างหน้าอีกเลย ห้องทำงานของอาจารย์หลี่ถึงแล้วล่ะ" },
       { speaker: "同学", role: "right", avatar: "同", zh: "你进去吧，我在楼梯那儿等你。我害怕见李老师。", pinyin: "Nǐ jìnqù ba, wǒ zài lóutī nàr děng nǐ. Wǒ hàipà jiàn Lǐ lǎoshī.", th: "เธอเข้าไปเถอะ ฉันจะรอเธอตรงบันไดตรงนั้น ฉันกลัวที่จะเจออาจารย์หลี่" },
@@ -85,6 +78,8 @@ export const lesson17Dialogues = [
   {
     title: "课文 2: 在阅览室门口，白家月碰到了陈天中",
     sub: "บทสนทนาที่ 2: หน้าห้องอ่านหนังสือ (คุยเรื่องการค้นหาหนังสือคอมพิวเตอร์ในห้องสมุด)",
+    scenarioTag: "Library & Computer Books (阅览室与图书)",
+    bannerImage: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80",
     lines: [
       { speaker: "白家月", role: "left", avatar: "白", zh: "太阳从西边出来了？这几天怎么总是在图书馆看见你？", pinyin: "Tàiyáng cóng xībiān chūlái le? Zhè jǐ tiān zěnme zǒngshì zài túshūguǎn kànjiàn nǐ?", th: "พระอาทิตย์ขึ้นทางทิศตะวันตกเหรอเนี่ย? หลายวันนี้ทำไมเห็นเธอที่ห้องสมุดตลอดเลย?" },
       { speaker: "陈天中", role: "right", avatar: "陈", zh: "这有什么奇怪的？我是来学习的。", pinyin: "Zhè yǒu shénme qíguài de? Wǒ shì lái xuéxí de.", th: "นี่มีอะไรแปลกตรงไหน? ฉันมาอ่านหนังสือเรียนนะ" },
@@ -97,6 +92,8 @@ export const lesson17Dialogues = [
   {
     title: "课文 3: 在校园里，李文和陈天中在聊天儿",
     sub: "บทสนทนาที่ 3: ในบริเวณโรงเรียน (แนะนำการไปศึกษาต่อภาษาจีนที่ประเทศจีน)",
+    scenarioTag: "Campus & Study Abroad (校园与出国留学)",
+    bannerImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80",
     lines: [
       { speaker: "李文", role: "left", avatar: "李", zh: "天中，你的手机怎么关机了？", pinyin: "Tiānzhōng, nǐ de shǒujī zěnme guānjī le?", th: "เทียนตง ทำไมโทรศัพท์ของเธอถึงปิดเครื่องล่ะ?" },
       { speaker: "陈天中", role: "right", avatar: "陈", zh: "我的手机没电了。你找我有事吗？", pinyin: "Wǒ de shǒujī méi diàn le. Nǐ zhǎo wǒ yǒu shì ma?", th: "โทรศัพท์ฉันแบตหมดน่ะ เธอมีเรื่องอะไรหาฉันหรือเปล่า?" },
@@ -110,6 +107,8 @@ export const lesson17Dialogues = [
   {
     title: "课文 4: 在家里，陈天中在写日记",
     sub: "บทเรียนที่ 4: บันทึกไดอารี่ของ陈天中เรื่องการตัดสินใจเลือกเส้นทางอนาคตหลังจบมหาลัย",
+    scenarioTag: "Future Path & Personal Choice (未来方向与选择)",
+    bannerImage: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80",
     lines: [
       {
         speaker: "日记内容",
@@ -122,6 +121,196 @@ export const lesson17Dialogues = [
     ],
   },
 ];
+
+export const lesson17Quiz = [
+  {
+    id: 1,
+    question_zh: "为什么 刘小雪 的同学害怕去见 李老师？",
+    question_th: "ทำไมเพื่อนของ หลิวเสี่ยวเสวี่ย (刘小雪) ถึงกลัวที่จะไปเจอ อาจารย์หลี่ (李老师)?",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
+    options: [
+      {
+        text_zh: "最近做错了好几件简单的事情，怕老师生气",
+        text_th: "ช่วงนี้ทำเรื่องง่ายๆ ผิดพลาดตั้งหลายเรื่อง กลัวอาจารย์จะโกรธ",
+        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
+        correct: true,
+      },
+      {
+        text_zh: "因为李老师要求她去中国留学",
+        text_th: "เพราะอาจารย์หลี่สั่งให้เธอไปเรียนต่อที่ประเทศจีน",
+        image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+      {
+        text_zh: "因为她的手机关机并且没电了",
+        text_th: "เพราะโทรศัพท์มือถือของเธอปิดเครื่องและแบตหมด",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+    ],
+    explanation: "ในบทสนทนาที่ 1 เพื่อนกล่าวว่า: '最近我做错了好几件事，我怕李老师生气。'"
+  },
+  {
+    id: 2,
+    question_zh: "陈天中 去图书馆的主要目的是什么？",
+    question_th: "เฉินเทียนตง (陈天中) ไปที่ห้องสมุดเพื่อวัตถุประสงค์ใด?",
+    image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+    options: [
+      {
+        text_zh: "想继续学习并寻找与电脑相关的书籍",
+        text_th: "อยากศึกษาต่อและค้นหาหนังสือที่เกี่ยวข้องกับคอมพิวเตอร์",
+        image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
+        correct: true,
+      },
+      {
+        text_zh: "为了在图书馆到处找工作",
+        text_th: "เพื่อตระเวนสมัครหางานทำในห้องสมุด",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+      {
+        text_zh: "为了跟同学边走边聊买电脑",
+        text_th: "เพื่อคุยเรื่องซื้อคอมพิวเตอร์กับเพื่อนๆ",
+        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+    ],
+    explanation: "ในบทสนทนาที่ 2 เฉินเทียนตงบอกว่า: '还想继续学习……去看看跟电脑有关系的书。'"
+  },
+  {
+    id: 3,
+    question_zh: "根据课文4，陈天中 认为做出最合适选择的关键是什么？",
+    question_th: "ตามบทเรียนที่ 4 เฉินเทียนตงคิดว่ากุญแจสำคัญในการตัดสินใจเลือกทางเดินชีวิตคืออะไร?",
+    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80",
+    options: [
+      {
+        text_zh: "只有想清楚自己真正喜欢什么，才能做出最合适的选择",
+        text_th: "ต้องคิดให้ชัดเจนว่าตนเองชอบอะไรจริงๆ เท่านั้น จึงจะเลือกสิ่งที่ดีที่สุดได้",
+        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
+        correct: true,
+      },
+      {
+        text_zh: "先找到一份有高收入的工作",
+        text_th: "ต้องรีบหางานที่รายได้สูงให้ได้ก่อนเป็นอันดับแรก",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+      {
+        text_zh: "跟大多数同学选择完全相同的方向",
+        text_th: "เลือกทิศทางเดียวกับเพื่อนส่วนใหญ่โดยไม่ต้องคิดมาก",
+        image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+    ],
+    explanation: "ในบทเรียนที่ 4 บันทึกไดอารี่ระบุว่า: '我认为只有想清楚自己真正喜欢什么，才能做出最合适的选择。'"
+  }
+];
+
+export function ScenarioQuizL17() {
+  const [userAnswers, setUserAnswers] = useState({});
+  const [showResults, setShowResults] = useState({});
+
+  const handleSelectOption = (qId, optionIdx) => {
+    setUserAnswers((prev) => ({ ...prev, [qId]: optionIdx }));
+    setShowResults((prev) => ({ ...prev, [qId]: true }));
+  };
+
+  return (
+    <div className="space-y-6 pt-4">
+      <div className="flex items-center gap-3 border-b border-cyan-500/30 pb-3">
+        <div className="p-2.5 rounded-2xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+          <HelpCircle className="h-6 w-6" />
+        </div>
+        <div>
+          <h3 className="text-xl font-black text-slate-100">แบบทดสอบวัดความเข้าใจสถานการณ์ (Scenario Comprehension Quiz)</h3>
+          <p className="text-xs text-slate-200 font-medium">ทดสอบความเข้าใจจากสถานการณ์และรูปภาพประกอบประจำบทเรียน Lesson 17</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6">
+        {lesson17Quiz.map((q, idx) => {
+          const selectedOpt = userAnswers[q.id];
+          const isAnswered = showResults[q.id];
+
+          return (
+            <div
+              key={q.id}
+              className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-5 sm:p-7 space-y-4 shadow-xl relative overflow-hidden"
+            >
+              <div className="flex flex-col md:flex-row items-start gap-5">
+                {q.image && (
+                  <div className="w-full md:w-56 h-36 rounded-2xl overflow-hidden shrink-0 border border-cyan-500/30 relative">
+                    <img src={q.image} alt="Scenario landmark" className="w-full h-full object-cover" />
+                    <span className="absolute bottom-2 left-2 rounded-md bg-slate-950/80 px-2 py-0.5 text-[10px] font-black text-cyan-300 border border-cyan-500/40">
+                      Scenario #{idx + 1}
+                    </span>
+                  </div>
+                )}
+
+                <div className="space-y-2 flex-1">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-black text-cyan-300 border border-cyan-400/40">
+                    ข้อที่ {idx + 1} จาก {lesson17Quiz.length}
+                  </div>
+                  <h4 className="text-lg font-black text-slate-100">{q.question_zh}</h4>
+                  <p className="text-xs font-semibold text-slate-200">{q.question_th}</p>
+                </div>
+              </div>
+
+              {/* Option Cards with Online Images */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                {q.options.map((opt, oIdx) => {
+                  const isSelected = selectedOpt === oIdx;
+                  let borderClass = "border-slate-800 hover:border-cyan-500/50 bg-slate-950/70";
+                  if (isAnswered) {
+                    if (opt.correct) {
+                      borderClass = "border-cyan-400 bg-cyan-950/80 text-cyan-200 ring-2 ring-cyan-400/50";
+                    } else if (isSelected && !opt.correct) {
+                      borderClass = "border-rose-500 bg-rose-950/80 text-rose-200 ring-2 ring-rose-500/50";
+                    }
+                  }
+
+                  return (
+                    <button
+                      key={oIdx}
+                      type="button"
+                      onClick={() => handleSelectOption(q.id, oIdx)}
+                      className={`rounded-2xl border p-3 flex flex-col justify-between text-left transition-all group ${borderClass}`}
+                    >
+                      <div className="space-y-2">
+                        {opt.image && (
+                          <div className="w-full h-24 rounded-xl overflow-hidden border border-slate-700/50 mb-2">
+                            <img src={opt.image} alt="Option hint" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                          </div>
+                        )}
+                        <div className="text-sm font-black text-slate-100">{opt.text_zh}</div>
+                        <div className="text-xs font-medium text-slate-200">{opt.text_th}</div>
+                      </div>
+                      {isAnswered && opt.correct && (
+                        <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-black text-cyan-300 bg-cyan-500/20 px-2 py-0.5 rounded-full border border-cyan-400/40">
+                          <CheckCircle2 className="h-3 w-3" /> คำตอบที่ถูกต้อง
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Explanation Box */}
+              {isAnswered && (
+                <div className="mt-3 p-4 rounded-2xl bg-cyan-950/60 border border-cyan-500/40 text-xs space-y-1 animate-fade-in">
+                  <div className="font-black text-cyan-300 flex items-center gap-1.5">
+                    <Sparkles className="h-4 w-4" /> คำอธิบายเฉลยคำตอบ:
+                  </div>
+                  <div className="text-slate-200 font-medium">{q.explanation}</div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function SubjectL17({ onBack }) {
   const [playingDialogueIndex, setPlayingDialogueIndex] = useState(null);
@@ -173,140 +362,152 @@ export function SubjectL17({ onBack }) {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in w-full max-w-[1800px] 2xl:max-w-full mx-auto pb-12">
+    <div className="space-y-8 animate-fade-in w-full max-w-[1800px] 2xl:max-w-full mx-auto pb-16 px-4 sm:px-6 lg:px-8">
       
       {/* Top Back Navigation */}
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-xs font-bold text-[var(--gold)] hover:bg-[var(--control-hover)] transition-all shadow-sm backdrop-blur-md"
+          className="inline-flex items-center gap-2 rounded-2xl border border-cyan-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-slate-800 hover:border-cyan-400/50 transition-all shadow-md backdrop-blur-md"
         >
-          <ArrowLeft className="h-4 w-4 text-[var(--gold)]" />
+          <ArrowLeft className="h-4 w-4 text-amber-300" />
           <span>ย้อนกลับสู่รายการบทเรียน HSK 3</span>
         </button>
       )}
 
-      {/* Glassmorphic Hero Banner */}
-      <header className="relative overflow-hidden rounded-3xl border border-cyan-500/30 p-6 sm:p-10 shadow-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950 backdrop-blur-xl">
-        <div className="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -left-16 -top-16 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+      {/* Glassmorphic Hero Banner with High Contrast Text */}
+      <header className="relative overflow-hidden rounded-3xl border border-cyan-500/40 p-6 sm:p-10 shadow-2xl bg-gradient-to-r from-slate-950 via-cyan-950/70 to-slate-950 backdrop-blur-xl">
+        {/* Unsplash Library Backdrop Image */}
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center opacity-25 pointer-events-none"
+          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80')` }}
+        />
+        <div className="absolute inset-0 z-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/70 pointer-events-none" />
 
         <div className="relative z-10 space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-4 py-1.5 text-xs font-black text-cyan-400 border border-cyan-500/40 shadow-sm backdrop-blur-md">
-              <BookOpen className="h-4 w-4" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-4 py-1.5 text-xs font-black text-cyan-300 border border-cyan-400/40 shadow-sm backdrop-blur-md">
+              <BookOpen className="h-4 w-4 text-cyan-400" />
               HSK 3 • Lesson 17
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-400 border border-emerald-500/30 backdrop-blur-md">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-300 border border-emerald-400/40 backdrop-blur-md">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
               พร้อมเรียนรู้
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--fg)] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-100 tracking-tight drop-shadow-md">
               17 我要多向认真的人学习
             </h1>
-            <p className="text-base sm:text-xl font-bold text-cyan-400">
-              ฉันจะเรียนรู้จากคนที่ตั้งใจและรายละเอียดรอบคอบให้มากขึ้น (I will learn from people who are careful)
+            <p className="text-base sm:text-2xl font-black text-cyan-300">
+              ฉันจะเรียนรู้จากคนที่ตั้งใจและรายละเอียดรอบคอบให้มากขึ้น (I will learn from careful people)
             </p>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl font-medium pt-3 border-t border-cyan-500/20">
+          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl font-medium pt-3 border-t border-cyan-500/30">
             ในบทเรียนนี้ เราจะเรียนรู้การใช้บุพบท <span className="text-cyan-300 font-bold">"向"</span> (ไปยัง/กับ/จาก), ประโยคย้อนถาม <span className="text-cyan-300 font-bold">"不是……吗？"</span>, การเปรียบเทียบขั้นเพิ่ม <span className="text-cyan-300 font-bold">"……，更……"</span> และเงื่อนไขจำเป็น <span className="text-cyan-300 font-bold">"只有……，才……"</span>
           </p>
+
+          {/* Balanced Mascot Helper Banner */}
+          <div className="flex items-center gap-3 rounded-2xl bg-cyan-950/80 p-3.5 border border-cyan-400/40 shadow-md">
+            <img src={mascotImg} alt="Mascot" className="w-11 h-11 object-contain shrink-0 filter drop-shadow-md" />
+            <div className="text-xs text-slate-200">
+              <span className="font-black text-cyan-300">มาสคอตนำทาง:</span> โครงสร้าง <b className="text-amber-300 font-bold">多向认真的人学习</b> ใช้คำว่า <b className="text-cyan-300">向</b> นำหน้าบุคคลเพื่อแสดงถึงเป้าหมายหรือแบบอย่างในการฝึกฝนทักษะ!
+            </div>
+          </div>
         </div>
       </header>
 
       {/* Progress Summary Cards */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
             <BookOpen className="h-5.5 w-5.5" />
           </div>
           <div>
-            <div className="text-xs font-semibold text-[var(--muted)]">คำศัพท์ใหม่</div>
-            <div className="text-lg font-black text-[var(--fg)]">{lesson17Vocab.length} คำ</div>
+            <div className="text-xs font-semibold text-slate-300">คำศัพท์ใหม่</div>
+            <div className="text-lg font-black text-slate-100">{lesson17Vocab.length} คำ</div>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30">
+        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-300 border border-amber-400/40">
             <MessageSquare className="h-5.5 w-5.5" />
           </div>
           <div>
-            <div className="text-xs font-semibold text-[var(--muted)]">บทสนทนา</div>
-            <div className="text-lg font-black text-[var(--fg)]">{lesson17Dialogues.length} สถานการณ์</div>
+            <div className="text-xs font-semibold text-slate-300">บทสนทนา</div>
+            <div className="text-lg font-black text-slate-100">{lesson17Dialogues.length} สถานการณ์</div>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
             <Zap className="h-5.5 w-5.5" />
           </div>
           <div>
-            <div className="text-xs font-semibold text-[var(--muted)]">ไวยากรณ์หลัก</div>
-            <div className="text-lg font-black text-[var(--fg)]">4 หัวข้อสำคัญ</div>
+            <div className="text-xs font-semibold text-slate-300">ไวยากรณ์หลัก</div>
+            <div className="text-lg font-black text-slate-100">4 หัวข้อสำคัญ</div>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-400 border border-purple-500/30">
+        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-purple-500/20 text-purple-300 border border-purple-400/40">
             <Award className="h-5.5 w-5.5" />
           </div>
           <div>
-            <div className="text-xs font-semibold text-[var(--muted)]">แบบฝึกหัด & เกม</div>
-            <div className="text-lg font-black text-[var(--fg)]">Interactive Suite</div>
+            <div className="text-xs font-semibold text-slate-300">แบบฝึกหัด & เกม</div>
+            <div className="text-lg font-black text-slate-100">Interactive Suite</div>
           </div>
         </div>
       </section>
 
       {/* Lesson Games Section */}
-      <section className="rounded-3xl">
+      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 shadow-xl overflow-hidden">
         <LessonGameSuite embedded defaultLesson="lesson-17" />
       </section>
 
-      {/* Vocabulary Collapsible Section */}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)] backdrop-blur-md">
+      {/* Vocabulary Section with High Contrast */}
+      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl backdrop-blur-md">
         <details className="group" open>
-          <summary className="flex items-center justify-between cursor-pointer list-none">
+          <summary className="flex items-center justify-between cursor-pointer list-none select-none">
             <div className="space-y-1">
-              <span className="text-xs font-black uppercase tracking-wider text-cyan-400">คำศัพท์ประจำบท (Vocabulary)</span>
-              <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5">
-                <BookOpen className="h-6 w-6 text-cyan-500" />
+              <span className="text-xs font-black uppercase tracking-wider text-cyan-300">คำศัพท์ประจำบท (Vocabulary)</span>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2.5">
+                <BookOpen className="h-6 w-6 text-cyan-400" />
                 คำศัพท์สำคัญประจำบท (Vocabulary - 生词 {lesson17Vocab.length} คำ)
               </h2>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-slate-200 font-medium">
                 คำศัพท์ พินอิน และคำแปลภาษาไทย-อังกฤษประจำบทเรียน HSK 3 Lesson 17
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[var(--gold)] shrink-0 ml-2 rounded-xl bg-[var(--control-bg)] px-3 py-1.5 border border-[var(--border)]">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-300 shrink-0 ml-2 rounded-xl bg-slate-950 px-3 py-1.5 border border-cyan-500/30">
               <span>ย่อ/ขยาย</span>
               <span className="transition-transform group-open:rotate-180">▼</span>
             </div>
           </summary>
 
-          <div className="mt-6 pt-6 border-t border-[var(--border)] space-y-4 animate-fade-in">
+          <div className="mt-6 pt-6 border-t border-slate-800 space-y-4 animate-fade-in">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {lesson17Vocab.map((v) => (
                 <div
                   key={v.id}
-                  className="flex items-center justify-between rounded-2xl bg-[var(--control-bg)] p-3.5 border border-[var(--border)] hover:border-cyan-500/40 transition-all shadow-sm group/item"
+                  className="flex items-center justify-between rounded-2xl bg-slate-950 p-3.5 border border-cyan-500/20 hover:border-cyan-400/60 hover:bg-cyan-950/30 transition-all shadow-md group/item"
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-xs font-bold text-[var(--muted)]">{v.id}.</span>
-                      <span className="text-xl font-black text-cyan-400 group-hover/item:scale-105 transition-transform">{v.word}</span>
-                      <span className="text-xs font-semibold text-[var(--gold)]">({v.pinyin})</span>
+                      <span className="text-xs font-bold text-slate-300">{v.id}.</span>
+                      <span className="text-xl font-black text-cyan-300 group-hover/item:scale-105 transition-transform">{v.word}</span>
+                      <span className="text-xs font-bold text-amber-300">({v.pinyin})</span>
                     </div>
-                    <div className="text-xs text-[var(--fg)] font-medium pl-5">{v.th}</div>
-                    <div className="text-[10px] text-[var(--muted)] pl-5">{v.en} • {v.type}</div>
+                    <div className="text-xs text-slate-100 font-semibold pl-5">{v.th}</div>
+                    <div className="text-[10px] text-slate-300 pl-5">{v.en} • {v.type}</div>
                   </div>
                   <button
                     type="button"
                     onClick={() => speak(v.word)}
-                    className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 active:scale-95 transition-colors shrink-0"
+                    className="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/40 active:scale-95 transition-colors shrink-0 border border-cyan-400/30 shadow-sm"
                     title={`ฟังเสียง ${v.word}`}
                   >
                     <Volume2 className="h-4 w-4" />
@@ -318,43 +519,60 @@ export function SubjectL17({ onBack }) {
         </details>
       </section>
 
+      {/* Scenario Quiz Section with Online Images */}
+      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-6 sm:p-8 shadow-xl backdrop-blur-md">
+        <ScenarioQuizL17 />
+      </section>
+
       {/* Dialogue Virtual Chat Section */}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)] backdrop-blur-md">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5">
-              <MessageSquare className="h-6 w-6 text-cyan-500" />
+            <h2 className="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2.5">
+              <MessageSquare className="h-6 w-6 text-cyan-400" />
               ห้องสนทนาโต้ตอบ Virtual Chat Room (บทสนทนาประจำบท 4 บทเรียน)
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <p className="text-xs text-slate-200 mt-1 font-medium">
               ฝึกฟัง อ่าน และโต้ตอบบทสนทนาภาษาจีนพร้อมซับไตเติลพินอินและแปลไทย
             </p>
           </div>
-          <span className="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3.5 py-1.5 rounded-full border border-cyan-500/20 backdrop-blur-md">
+          <span className="text-xs font-bold text-cyan-300 bg-cyan-500/20 px-3.5 py-1.5 rounded-full border border-cyan-400/40 backdrop-blur-md">
             HSK 3 Interactive Chat
           </span>
         </div>
 
         <div className="space-y-8 pt-2">
           {lesson17Dialogues.map((d, dIdx) => (
-            <div key={dIdx} className="rounded-3xl border border-cyan-500/25 bg-gradient-to-b from-[var(--control-bg)] to-[var(--card)] p-5 sm:p-7 space-y-5 shadow-lg backdrop-blur-md">
-              
-              <div className="border-b border-[var(--border)] pb-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div key={dIdx} className="rounded-3xl border border-cyan-500/30 bg-slate-950/90 p-5 sm:p-7 space-y-5 shadow-2xl backdrop-blur-md overflow-hidden relative">
+              {/* Scenario Header Banner with Unsplash Image */}
+              {d.bannerImage && (
+                <div className="relative h-44 -mx-5 -mt-5 sm:-mx-7 sm:-mt-7 mb-4 overflow-hidden border-b border-cyan-500/30">
+                  <img src={d.bannerImage} alt={d.scenarioTag} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
+                  <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between">
+                    <span className="rounded-lg bg-cyan-950/90 px-3 py-1 text-xs font-black text-cyan-300 border border-cyan-400/40 shadow-md">
+                      {d.scenarioTag}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              <div className="border-b border-slate-800 pb-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-cyan-400 animate-pulse" />
-                    <h3 className="text-base sm:text-lg font-black text-cyan-400">{d.title}</h3>
+                    <h3 className="text-base sm:text-lg font-black text-cyan-300">{d.title}</h3>
                   </div>
-                  <p className="text-xs text-[var(--muted)]">{d.sub}</p>
+                  <p className="text-xs text-slate-200 font-semibold">{d.sub}</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handlePlayFullDialogue(dIdx)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all border shadow-sm ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all border shadow-md ${
                     playingDialogueIndex === dIdx
-                      ? "bg-red-500/20 text-red-400 border-red-500/40 animate-pulse"
-                      : "bg-cyan-500/15 text-cyan-400 border-cyan-500/30 hover:bg-cyan-500/25"
+                      ? "bg-rose-500/20 text-rose-300 border-rose-400/50 animate-pulse"
+                      : "bg-cyan-500/20 text-cyan-300 border-cyan-400/40 hover:bg-cyan-500/30"
                   }`}
                 >
                   {playingDialogueIndex === dIdx ? (
@@ -379,24 +597,24 @@ export function SubjectL17({ onBack }) {
                   if (isCenter) {
                     return (
                       <div key={lIdx} className="my-4 flex flex-col items-center justify-center space-y-2">
-                        <div className="w-full max-w-3xl rounded-2xl bg-gradient-to-r from-cyan-950/40 via-purple-950/30 to-cyan-950/40 p-5 sm:p-6 border border-cyan-500/30 shadow-md space-y-3">
-                          <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2.5">
-                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300 border border-cyan-500/30">
-                              <FileText className="h-3.5 w-3.5 text-cyan-400" />
+                        <div className="w-full max-w-3xl rounded-2xl bg-gradient-to-r from-cyan-950/80 via-purple-950/70 to-cyan-950/80 p-5 sm:p-6 border border-cyan-500/40 shadow-xl space-y-3">
+                          <div className="flex items-center justify-between border-b border-cyan-500/30 pb-2.5">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300 border border-cyan-400/30">
+                              <FileText className="h-3.5 w-3.5 text-cyan-300" />
                               <span>{line.speaker}</span>
                             </span>
                             <button
                               type="button"
                               onClick={() => speak(line.zh)}
-                              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:underline bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20"
+                              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:underline bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-400/30"
                             >
                               <Volume2 className="h-3.5 w-3.5" />
                               <span>ฟังเสียงบันทึก</span>
                             </button>
                           </div>
-                          <div className="text-base sm:text-lg font-black text-[var(--fg)] leading-relaxed">{line.zh}</div>
-                          <div className="text-xs font-semibold text-[var(--gold)]">{line.pinyin}</div>
-                          <div className="text-xs text-[var(--muted)] leading-relaxed">{line.th}</div>
+                          <div className="text-base sm:text-lg font-black text-slate-100 leading-relaxed">{line.zh}</div>
+                          <div className="text-xs font-bold text-amber-300">{line.pinyin}</div>
+                          <div className="text-xs text-slate-200 leading-relaxed font-medium">{line.th}</div>
                         </div>
                       </div>
                     );
@@ -408,35 +626,35 @@ export function SubjectL17({ onBack }) {
                       className={`flex items-start gap-3 ${isLeft ? "justify-start" : "justify-end"}`}
                     >
                       {isLeft && (
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 font-black text-amber-400 border border-amber-500/40 shadow-sm text-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 font-black text-amber-300 border border-amber-400/40 shadow-md text-sm">
                           {line.avatar}
                         </div>
                       )}
                       <div
-                        className={`max-w-[85%] sm:max-w-[75%] space-y-1.5 rounded-3xl p-4 border shadow-sm transition-all ${
+                        className={`max-w-[85%] sm:max-w-[75%] space-y-1.5 rounded-3xl p-4 border shadow-md transition-all ${
                           isLeft
-                            ? "rounded-tl-none bg-amber-500/10 border-amber-500/30 text-[var(--fg)]"
-                            : "rounded-tr-none bg-cyan-500/10 border-cyan-500/30 text-[var(--fg)]"
+                            ? "rounded-tl-none bg-amber-950/60 border-amber-500/40 text-slate-100"
+                            : "rounded-tr-none bg-cyan-950/60 border-cyan-500/40 text-slate-100"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
-                          <span className={`text-xs font-black ${isLeft ? "text-amber-400" : "text-cyan-400"}`}>
+                          <span className={`text-xs font-black ${isLeft ? "text-amber-300" : "text-cyan-300"}`}>
                             {line.speaker}
                           </span>
                           <button
                             type="button"
                             onClick={() => speak(line.zh)}
-                            className="flex items-center gap-1 text-[11px] font-bold text-[var(--gold)] hover:underline"
+                            className="flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 transition-colors"
                           >
                             <Volume2 className="h-3.5 w-3.5" /> ฟังเสียง
                           </button>
                         </div>
-                        <div className="text-base font-black text-[var(--fg)] leading-relaxed">{line.zh}</div>
-                        <div className="text-xs font-semibold text-[var(--gold)]">{line.pinyin}</div>
-                        <div className="text-xs text-[var(--muted)] pt-0.5">{line.th}</div>
+                        <div className="text-base font-black text-slate-100 leading-relaxed">{line.zh}</div>
+                        <div className="text-xs font-bold text-amber-300">{line.pinyin}</div>
+                        <div className="text-xs text-slate-200 font-medium pt-0.5">{line.th}</div>
                       </div>
                       {!isLeft && (
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/20 font-black text-cyan-400 border border-cyan-500/40 shadow-sm text-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/20 font-black text-cyan-300 border border-cyan-400/40 shadow-md text-sm">
                           {line.avatar}
                         </div>
                       )}
@@ -455,3 +673,4 @@ export function SubjectL17({ onBack }) {
 }
 
 export default SubjectL17;
+

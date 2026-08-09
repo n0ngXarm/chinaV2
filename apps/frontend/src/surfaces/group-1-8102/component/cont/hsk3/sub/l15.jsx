@@ -16,6 +16,7 @@ import {
   User,
 } from "../../../ui/icon/index.jsx";
 import { LessonGameSuite } from "../../../../../../shared/features/games/LessonGameSuite.jsx";
+import mascotImg from "../../../ui/assets/mascot.png";
 
 // Custom SVG Icons (Strictly avoiding all emojis)
 function ChevronDown({ className = "h-4 w-4" }) {
@@ -67,21 +68,21 @@ function Headphones({ className = "h-4 w-4" }) {
   );
 }
 
-function Layers({ className = "h-4 w-4" }) {
+function HelpCircle({ className = "h-4 w-4" }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   );
 }
 
 export const lesson15Vocab = [
-  { id: 1, word: "蓝", pinyin: "lán", th: "สีฟ้า, สีน้ำเงิน", en: "blue", type: "คำคุณศัพท์" },
-  { id: 2, word: "段", pinyin: "duàn", th: "ช่วง, ตอน (ลักษณนาม)", en: "period or section", type: "คำลักษณนาม" },
+  { id: 1, word: "半个", pinyin: "bàn gè", th: "ครึ่งหนึ่ง", en: "period or section", type: "คำลักษณนาม" },
+  { id: 2, word: "段", pinyin: "duàn", th: "ช่วง, ตอน (ลักษณนาม)", en: "section/part", type: "คำลักษณนาม" },
   { id: 3, word: "附近", pinyin: "fùjìn", th: "บริเวณใกล้เคียง, แถวนี้", en: "nearby", type: "คำนาม" },
   { id: 4, word: "马路", pinyin: "mǎlù", th: "ถนน", en: "road", type: "คำนาม" },
-  { id: 5, word: "平时", pinyin: "píngshí", th: "ปกติ, เวลาปกติ", en: "usually; normal times", type: "คำนาม" },
-  { id: 6, word: "放学", pinyin: "fàngxué", th: "เลิกเรียน", en: "(of school) let out", type: "คำกริยา" },
+  { id: 5, word: "平时", pinyin: "píngshí", th: "ปกติ, เวลาปกติ", en: "normally; usually", type: "คำนาม" },
+  { id: 6, word: "放学", pinyin: "fàngxué", th: "เลิกเรียน", en: "finish school", type: "คำกริยา" },
   { id: 7, word: "游戏", pinyin: "yóuxì", th: "เกม, การเล่นสนุก", en: "game", type: "คำนาม" },
   { id: 8, word: "老人", pinyin: "lǎorén", th: "คนแก่, ผู้สูงอายุ", en: "elderly people", type: "คำนาม" },
   { id: 9, word: "根据", pinyin: "gēnjù", th: "ตามที่, อ้างอิงจาก / ขึ้นอยู่กับ", en: "according to; depend on", type: "คำบุพบท/คำกริยา" },
@@ -106,6 +107,8 @@ export const lesson15Dialogues = [
   {
     title: "课文 1: 在办公室里，王一雪和杨同乐在聊天儿",
     sub: "บทสนทนาที่ 1: ในห้องทำงาน (คุยเรื่องการย้ายไปอยู่หมู่บ้านหลันเทียน)",
+    scenarioTag: "Blue Sky Apartments (蓝天小区)",
+    bannerImage: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
     lines: [
       { speaker: "杨同乐", role: "left", avatar: "杨", zh: "您搬到蓝天小区一段时间了，觉得怎么样？", pinyin: "Nín bān dào Lántiān xiǎoqū yí duàn shíjiān le, juéde zěnmeyàng?", th: "คุณย้ายมาอยู่หมู่บ้านหลันเทียนได้สักพักแล้ว รู้สึกอย่างไรบ้างครับ?" },
       { speaker: "王一雪", role: "right", avatar: "王", zh: "小区环境挺好的，附近买东西也很方便，过马路就是超市。", pinyin: "Xiǎoqū huánjìng tǐng hǎo de, fùjìn mǎi dōngxi yě hěn fāngbiàn, guò mǎlù jiù shì chāoshì.", th: "สภาพแวดล้อมในหมู่บ้านดีมาก แถวนี้ซื้อของสะดวก ข้ามถนนไปก็เป็นซูเปอร์มาร์เก็ตแล้ว" },
@@ -119,6 +122,8 @@ export const lesson15Dialogues = [
   {
     title: "课文 2: 在办公室里，王一雪和杨同乐在聊天儿",
     sub: "บทสนทนาที่ 2: ในห้องทำงาน (แนะนำการไปท่องเที่ยวที่เมืองหนานจิง)",
+    scenarioTag: "Nanjing Historic City & Tourism (南京旅游)",
+    bannerImage: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80",
     lines: [
       { speaker: "王一雪", role: "left", avatar: "王", zh: "假期我想去南京旅游，但是我不太了解那里。", pinyin: "Jiàqī wǒ xiǎng qù Nánjīng lǚyóu, dànshì wǒ bú tài liǎojiě nàli.", th: "วันหยุดฉันอยากไปเที่ยวหนานจิง แต่ฉันไม่ค่อยรู้เรื่องที่นั่นเท่าไหร่" },
       { speaker: "杨同乐", role: "right", avatar: "杨", zh: "我虽然不是南京人，可是我是在南京上的大学，可以说是半个南京人。", pinyin: "Wǒ suīrán bú shì Nánjīng rén, kěshì wǒ shì zài Nánjīng shàng de dàxué, kěyǐ shuō shì bàn gè Nánjīng rén.", th: "ถึงผมจะไม่ใช่คนหนานจิง แต่ผมเรียนมหาลัยที่หนานจิง เรียกได้ว่าเป็นคนหนานจิงครึ่งหนึ่งเลยครับ" },
@@ -132,6 +137,8 @@ export const lesson15Dialogues = [
   {
     title: "课文 3: 在家里，王一雪和刘小明在聊天儿",
     sub: "บทสนทนาที่ 3: ที่บ้าน (คุยเรื่องความสำคัญของแม่น้ำฮวงโห / แม่น้ำเหลือง)",
+    scenarioTag: "Huang He / Yellow River History (黄河文化)",
+    bannerImage: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
     lines: [
       { speaker: "王一雪", role: "left", avatar: "王", zh: "小明，中国有一条大河，它的名字跟颜色有关系，你知道是什么河吗？", pinyin: "Xiǎomíng, Zhōngguó yǒu yì tiáo dà hé, tā de míngzi gēn yánsè yǒu guānxi, nǐ zhīdào shì shénme hé ma?", th: "เสี่ยวหมิง ประเทศจีนมีแม่น้ำสายใหญ่สายหนึ่ง ชื่อของมันมีความสัมพันธ์กับสี คุณรู้ไหมว่าคือแม่น้ำอะไร?" },
       { speaker: "刘小明", role: "right", avatar: "刘", zh: "我知道，是黄河！", pinyin: "Wǒ zhīdào, shì Huáng Hé!", th: "ผมรู้ครับ แม่น้ำฮวงโห (แม่น้ำเหลือง) ครับ!" },
@@ -145,6 +152,8 @@ export const lesson15Dialogues = [
   {
     title: "课文 4: 在家里，王一雪在写日记",
     sub: "บทเรียนที่ 4: บันทึกไดอารี่เรื่องความทรงจำริมแม่น้ำทางทิศตะวันตกเฉียงเหนือของปักกิ่ง",
+    scenarioTag: "Childhood River Memories (西北边的小河)",
+    bannerImage: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
     lines: [
       {
         speaker: "日记内容",
@@ -157,6 +166,196 @@ export const lesson15Dialogues = [
     ],
   },
 ];
+
+export const lesson15Quiz = [
+  {
+    id: 1,
+    question_zh: "杨同乐 想在蓝天小区买房子的主要原因是什么？",
+    question_th: "หยางถงเล่อ (杨同乐) อยากซื้อบ้านในหมู่บ้านหลันเทียนเพราะเหตุผลใด?",
+    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
+    options: [
+      {
+        text_zh: "想买个大房子，让父母过来一起住",
+        text_th: "อยากซื้อบ้านหลังใหญ่ เพื่อให้พ่อแม่ย้ายมาอยู่ด้วยกัน",
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80",
+        correct: true,
+      },
+      {
+        text_zh: "想在小区附近开一家超市",
+        text_th: "อยากเปิดซูเปอร์มาร์เก็ตแถวหมู่บ้าน",
+        image: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+      {
+        text_zh: "为了让孩子们在树下做游戏",
+        text_th: "เพื่อให้พวกเด็กๆ เล่นเกมใต้ต้นไม้เท่านั้น",
+        image: "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+    ],
+    explanation: "ในบทสนทนาที่ 1 หยางถงเล่อบอกว่า: '我想买个大房子，让我爸妈过来跟我一起住。' (ผมอยากซื้อบ้านหลังใหญ่ ให้พ่อแม่ย้ายมาอยู่ด้วยกัน)"
+  },
+  {
+    id: 2,
+    question_zh: "为什么 杨同乐 说自己是“半个南京人”？",
+    question_th: "ทำไม หยางถงเล่อ ถึงกล่าวว่าตนเองเป็น 'คนหนานจิงครึ่งหนึ่ง'?",
+    image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80",
+    options: [
+      {
+        text_zh: "他虽然不是南京人，但在南京上了大学",
+        text_th: "ถึงไม่ใช่คนหนานจิงโดยกำเนิด แต่เรียนจบมหาลัยที่หนานจิง",
+        image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80",
+        correct: true,
+      },
+      {
+        text_zh: "因为他每年都去南京旅游很多次",
+        text_th: "เพราะเขาไปท่องเที่ยวเมืองหนานจิงปีละหลายครั้ง",
+        image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+      {
+        text_zh: "他的母亲是著名的南京导游",
+        text_th: "เพราะคุณแม่ของเขาเป็นมัคคุเทศก์ชื่อดังแห่งเมืองหนานจิง",
+        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+    ],
+    explanation: "ในบทสนทนาที่ 2 หยางถงเล่อบอกว่า: '我虽然不是南京人，可是我是在南京上的大学，可以说是半个南京人。'"
+  },
+  {
+    id: 3,
+    question_zh: "根据课文3，在中国人看来，黄河像什么？",
+    question_th: "ตามบทเรียนที่ 3 ในมุมมองของคนจีน แม่น้ำฮวงโห (黄河) เปรียบเหมือนอะไร?",
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
+    options: [
+      {
+        text_zh: "像妈妈一样，养育了中国人几千年",
+        text_th: "เหมือนกับแม่ ที่เลี้ยงดูอุ้มชูคนจีนมาหลายพันปี",
+        image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80",
+        correct: true,
+      },
+      {
+        text_zh: "像一条最长的黄色的龙",
+        text_th: "เหมือนมังกรสีเหลืองที่ยาวที่สุดในประเทศจีน",
+        image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+      {
+        text_zh: "像一个很有名的大老城",
+        text_th: "เหมือนเมืองเก่าโบราณที่มีชื่อเสียงขนานใหญ่",
+        image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=600&q=80",
+        correct: false,
+      },
+    ],
+    explanation: "ในบทสนทนาที่ 3 หวางอี้เสวี่ยกล่าวว่า: '在黄河边上……黄河像妈妈一样，养了我们几千年。'"
+  }
+];
+
+export function ScenarioQuizL15() {
+  const [userAnswers, setUserAnswers] = useState({});
+  const [showResults, setShowResults] = useState({});
+
+  const handleSelectOption = (qId, optionIdx) => {
+    setUserAnswers((prev) => ({ ...prev, [qId]: optionIdx }));
+    setShowResults((prev) => ({ ...prev, [qId]: true }));
+  };
+
+  return (
+    <div className="space-y-6 pt-4">
+      <div className="flex items-center gap-3 border-b border-emerald-500/30 pb-3">
+        <div className="p-2.5 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+          <HelpCircle className="h-6 w-6" />
+        </div>
+        <div>
+          <h3 className="text-xl font-black text-slate-100">แบบทดสอบวัดความเข้าใจสถานการณ์ (Scenario Comprehension Quiz)</h3>
+          <p className="text-xs text-slate-200 font-medium">ทดสอบความเข้าใจจากสถานการณ์และรูปภาพประกอบประจำบทเรียน Lesson 15</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6">
+        {lesson15Quiz.map((q, idx) => {
+          const selectedOpt = userAnswers[q.id];
+          const isAnswered = showResults[q.id];
+
+          return (
+            <div
+              key={q.id}
+              className="rounded-3xl border border-emerald-500/30 bg-slate-900/90 p-5 sm:p-7 space-y-4 shadow-xl relative overflow-hidden"
+            >
+              <div className="flex flex-col md:flex-row items-start gap-5">
+                {q.image && (
+                  <div className="w-full md:w-56 h-36 rounded-2xl overflow-hidden shrink-0 border border-emerald-500/30 relative">
+                    <img src={q.image} alt="Scenario landmark" className="w-full h-full object-cover" />
+                    <span className="absolute bottom-2 left-2 rounded-md bg-slate-950/80 px-2 py-0.5 text-[10px] font-black text-emerald-300 border border-emerald-500/40">
+                      Scenario #{idx + 1}
+                    </span>
+                  </div>
+                )}
+
+                <div className="space-y-2 flex-1">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-black text-emerald-300 border border-emerald-400/40">
+                    ข้อที่ {idx + 1} จาก {lesson15Quiz.length}
+                  </div>
+                  <h4 className="text-lg font-black text-slate-100">{q.question_zh}</h4>
+                  <p className="text-xs font-semibold text-slate-200">{q.question_th}</p>
+                </div>
+              </div>
+
+              {/* Option Cards with Online Images */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                {q.options.map((opt, oIdx) => {
+                  const isSelected = selectedOpt === oIdx;
+                  let borderClass = "border-slate-800 hover:border-emerald-500/50 bg-slate-950/70";
+                  if (isAnswered) {
+                    if (opt.correct) {
+                      borderClass = "border-emerald-400 bg-emerald-950/80 text-emerald-200 ring-2 ring-emerald-400/50";
+                    } else if (isSelected && !opt.correct) {
+                      borderClass = "border-rose-500 bg-rose-950/80 text-rose-200 ring-2 ring-rose-500/50";
+                    }
+                  }
+
+                  return (
+                    <button
+                      key={oIdx}
+                      type="button"
+                      onClick={() => handleSelectOption(q.id, oIdx)}
+                      className={`rounded-2xl border p-3 flex flex-col justify-between text-left transition-all group ${borderClass}`}
+                    >
+                      <div className="space-y-2">
+                        {opt.image && (
+                          <div className="w-full h-24 rounded-xl overflow-hidden border border-slate-700/50 mb-2">
+                            <img src={opt.image} alt="Option hint" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                          </div>
+                        )}
+                        <div className="text-sm font-black text-slate-100">{opt.text_zh}</div>
+                        <div className="text-xs font-medium text-slate-200">{opt.text_th}</div>
+                      </div>
+                      {isAnswered && opt.correct && (
+                        <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-black text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-400/40">
+                          <CheckCircle2 className="h-3 w-3" /> คำตอบที่ถูกต้อง
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Explanation Box */}
+              {isAnswered && (
+                <div className="mt-3 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-xs space-y-1 animate-fade-in">
+                  <div className="font-black text-emerald-300 flex items-center gap-1.5">
+                    <Sparkles className="h-4 w-4" /> คำอธิบายเฉลยคำตอบ:
+                  </div>
+                  <div className="text-slate-200 font-medium">{q.explanation}</div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function SubjectL15({ onBack }) {
   const [playingDialogueIndex, setPlayingDialogueIndex] = useState(null);
@@ -214,86 +413,98 @@ export function SubjectL15({ onBack }) {
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-xs font-bold text-[var(--gold)] hover:bg-[var(--control-hover)] hover:border-emerald-500/40 transition-all shadow-sm group"
+          className="inline-flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-slate-800 hover:border-emerald-400/50 transition-all shadow-md group"
         >
           <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
           ย้อนกลับสู่รายการบทเรียน HSK 3
         </button>
       )}
 
-      {/* Hero Banner with Glassmorphism */}
-      <header className="relative overflow-hidden rounded-3xl border border-emerald-500/30 p-6 sm:p-10 shadow-2xl bg-gradient-to-br from-slate-950 via-emerald-950/40 to-slate-900 backdrop-blur-md">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -left-16 -bottom-16 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+      {/* Hero Banner with Glassmorphism & High Contrast Text */}
+      <header className="relative overflow-hidden rounded-3xl border border-emerald-500/40 p-6 sm:p-10 shadow-2xl bg-gradient-to-br from-slate-950 via-emerald-950/70 to-slate-950 backdrop-blur-xl">
+        {/* Unsplash Nanjing Backdrop Image */}
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center opacity-25 pointer-events-none"
+          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1600&q=80')` }}
+        />
+        <div className="absolute inset-0 z-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/70 pointer-events-none" />
 
         <div className="relative z-10 space-y-5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-4 py-1.5 text-xs font-black text-emerald-400 border border-emerald-500/30 shadow-sm">
-              <BookOpen className="h-4 w-4" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-4 py-1.5 text-xs font-black text-emerald-300 border border-emerald-400/40 shadow-sm">
+              <BookOpen className="h-4 w-4 text-emerald-400" />
               HSK 3 • Lesson 15
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-3.5 py-1 text-xs font-black text-cyan-400 border border-cyan-500/30">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-3.5 py-1 text-xs font-black text-cyan-300 border border-cyan-400/40">
+              <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400" />
               พร้อมเรียน
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1 text-xs font-black text-amber-400 border border-amber-500/30">
-              <MapPin className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1 text-xs font-black text-amber-300 border border-amber-400/40">
+              <MapPin className="h-3.5 w-3.5 text-amber-400" />
               Nanjing City & Environment
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <h1 className="text-3xl sm:text-5xl font-black text-[var(--fg)] tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-black text-slate-100 tracking-tight drop-shadow-md">
               15 我是半个南京人
             </h1>
-            <p className="text-lg sm:text-xl font-bold text-emerald-400">
+            <p className="text-lg sm:text-2xl font-black text-emerald-300">
               ฉันเป็นคนหนานจิงครึ่งหนึ่ง (I am basically half a Nanjing local)
             </p>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl font-medium pt-2 border-t border-emerald-500/20">
+          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl font-medium pt-2 border-t border-emerald-500/30">
             ในบทเรียนนี้ เราจะเรียนรู้การอธิบายตำแหน่งและสภาพแวดล้อม การแนะนำสถานที่ท่องเที่ยว การใช้บุพบท "根据" (ตามที่/อ้างอิงจาก), การซ้ำคำบอกจำนวน "数词+量词+数词+量词", วลีแสดงความคิดเห็น "在……看来" และ "不一会儿"
           </p>
 
+          {/* Balanced Mascot Helper Banner */}
+          <div className="flex items-center gap-3 rounded-2xl bg-emerald-950/80 p-3.5 border border-emerald-400/40 shadow-md">
+            <img src={mascotImg} alt="Mascot" className="w-11 h-11 object-contain shrink-0 filter drop-shadow-md" />
+            <div className="text-xs text-slate-200">
+              <span className="font-black text-emerald-300">มาสคอตนำทาง:</span> วลี <b className="text-amber-300 font-bold">半个南京人</b> (คนหนานจิงครึ่งหนึ่ง) เปรียบเหมือนคนที่ถึงแม้ไม่ได้เกิดที่นั่น แต่ใช้ชีวิตผูกพันจนรอบรู้ประเพณีและสถานที่ต่างๆ เป็นอย่างดี!
+            </div>
+          </div>
+
           {/* Quick Stats Summary Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-            <div className="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 p-3 backdrop-blur-sm">
-              <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div className="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-emerald-500/30 p-3 backdrop-blur-sm">
+              <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-300">
                 <BookOpen className="h-4 w-4" />
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold text-slate-400">คำศัพท์</div>
-                <div className="text-sm font-black text-emerald-400">{lesson15Vocab.length} คำ</div>
+                <div className="text-[10px] uppercase font-bold text-slate-300">คำศัพท์</div>
+                <div className="text-sm font-black text-emerald-300">{lesson15Vocab.length} คำ</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 p-3 backdrop-blur-sm">
-              <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400">
+            <div className="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-cyan-500/30 p-3 backdrop-blur-sm">
+              <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-300">
                 <MessageSquare className="h-4 w-4" />
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold text-slate-400">บทสนทนา</div>
-                <div className="text-sm font-black text-cyan-400">{lesson15Dialogues.length} บท</div>
+                <div className="text-[10px] uppercase font-bold text-slate-300">บทสนทนา</div>
+                <div className="text-sm font-black text-cyan-300">{lesson15Dialogues.length} บท</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 p-3 backdrop-blur-sm">
-              <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400">
+            <div className="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-amber-500/30 p-3 backdrop-blur-sm">
+              <div className="p-2 rounded-xl bg-amber-500/20 text-amber-300">
                 <Building className="h-4 w-4" />
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold text-slate-400">สถานที่</div>
-                <div className="text-sm font-black text-amber-400">南京 / 蓝天小区</div>
+                <div className="text-[10px] uppercase font-bold text-slate-300">สถานที่</div>
+                <div className="text-sm font-black text-amber-300">南京 / 蓝天小区</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 p-3 backdrop-blur-sm">
-              <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400">
+            <div className="flex items-center gap-3 rounded-2xl bg-slate-900/90 border border-purple-500/30 p-3 backdrop-blur-sm">
+              <div className="p-2 rounded-xl bg-purple-500/20 text-purple-300">
                 <Headphones className="h-4 w-4" />
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold text-slate-400">ระบบเสียง</div>
-                <div className="text-sm font-black text-purple-400">WebAudio TTS</div>
+                <div className="text-[10px] uppercase font-bold text-slate-300">ระบบเสียง</div>
+                <div className="text-sm font-black text-purple-300">WebAudio TTS</div>
               </div>
             </div>
           </div>
@@ -301,50 +512,50 @@ export function SubjectL15({ onBack }) {
       </header>
 
       {/* Lesson Game Suite Section */}
-      <section className="rounded-3xl border border-emerald-500/20 overflow-hidden bg-[var(--card)] shadow-[var(--soft-shadow)]">
+      <section className="rounded-3xl border border-emerald-500/30 overflow-hidden bg-slate-900/90 shadow-xl">
         <LessonGameSuite embedded defaultLesson="lesson-15" />
       </section>
 
-      {/* Vocabulary Collapsible Section */}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)] backdrop-blur-sm">
+      {/* Vocabulary Section with High Contrast */}
+      <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl backdrop-blur-md">
         <details className="group" open>
           <summary className="flex items-center justify-between cursor-pointer list-none select-none">
             <div className="space-y-1">
-              <span className="text-xs font-black uppercase tracking-wider text-emerald-400">Vocabulary • 生词</span>
-              <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5">
-                <BookOpen className="h-6 w-6 text-emerald-500" />
+              <span className="text-xs font-black uppercase tracking-wider text-emerald-300">Vocabulary • 生词</span>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2.5">
+                <BookOpen className="h-6 w-6 text-emerald-400" />
                 คำศัพท์สำคัญประจำบท (Vocabulary {lesson15Vocab.length} คำ)
               </h2>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-slate-200 font-medium">
                 คลิกคำศัพท์เพื่อฟังเสียงออกเสียงภาษาจีนมาตรฐาน
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[var(--gold)] shrink-0 ml-2 rounded-xl bg-[var(--control-bg)] px-3 py-1.5 border border-[var(--border)] group-hover:border-emerald-500/40 transition-colors">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-300 shrink-0 ml-2 rounded-xl bg-slate-950 px-3 py-1.5 border border-emerald-500/30 group-hover:border-emerald-400/50 transition-colors">
               <span>ย่อ/ขยายคำศัพท์</span>
-              <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180 text-emerald-400" />
+              <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180 text-emerald-300" />
             </div>
           </summary>
 
-          <div className="mt-6 pt-6 border-t border-[var(--border)] space-y-4 animate-fade-in">
+          <div className="mt-6 pt-6 border-t border-slate-800 space-y-4 animate-fade-in">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
               {lesson15Vocab.map((v) => (
                 <div
                   key={v.id}
-                  className="flex items-center justify-between rounded-2xl bg-[var(--control-bg)] p-4 border border-[var(--border)] hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all shadow-sm group/item"
+                  className="flex items-center justify-between rounded-2xl bg-slate-950 p-4 border border-emerald-500/20 hover:border-emerald-400/60 hover:bg-emerald-950/30 transition-all shadow-md group/item"
                 >
                   <div className="space-y-1 pr-2">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-xs font-bold text-[var(--muted)]">{v.id}.</span>
-                      <span className="text-xl font-black text-emerald-400 group-hover/item:scale-105 transition-transform inline-block">
+                      <span className="text-xs font-bold text-slate-300">{v.id}.</span>
+                      <span className="text-xl font-black text-emerald-300 group-hover/item:scale-105 transition-transform inline-block">
                         {v.word}
                       </span>
-                      <span className="text-xs font-semibold text-[var(--gold)]">({v.pinyin})</span>
+                      <span className="text-xs font-bold text-amber-300">({v.pinyin})</span>
                     </div>
-                    <div className="text-xs text-[var(--fg)] font-semibold pl-5">{v.th}</div>
-                    <div className="text-[10px] text-[var(--muted)] pl-5 flex items-center gap-1.5">
+                    <div className="text-xs text-slate-100 font-semibold pl-5">{v.th}</div>
+                    <div className="text-[10px] text-slate-300 pl-5 flex items-center gap-1.5">
                       <span>{v.en}</span>
                       <span>•</span>
-                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">
                         {v.type}
                       </span>
                     </div>
@@ -352,7 +563,7 @@ export function SubjectL15({ onBack }) {
                   <button
                     type="button"
                     onClick={() => speak(v.word)}
-                    className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/25 active:scale-95 transition-all shrink-0 border border-emerald-500/20 shadow-sm"
+                    className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/40 active:scale-95 transition-all shrink-0 border border-emerald-400/30 shadow-sm"
                     title={`ฟังเสียง ${v.word}`}
                   >
                     <Volume2 className="h-4 w-4" />
@@ -364,21 +575,26 @@ export function SubjectL15({ onBack }) {
         </details>
       </section>
 
+      {/* Scenario Quiz Section with Online Images */}
+      <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/90 p-6 sm:p-8 shadow-xl backdrop-blur-md">
+        <ScenarioQuizL15 />
+      </section>
+
       {/* Dialogue Virtual Chat Section */}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+      <section className="rounded-3xl border border-emerald-500/30 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
           <div>
-            <span className="text-xs font-black uppercase tracking-wider text-emerald-400">Interactive Dialogues • 课文</span>
-            <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5 mt-0.5">
-              <MessageSquare className="h-6 w-6 text-emerald-500" />
+            <span className="text-xs font-black uppercase tracking-wider text-emerald-300">Interactive Dialogues • 课文</span>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2.5 mt-0.5">
+              <MessageSquare className="h-6 w-6 text-emerald-400" />
               ห้องสนทนาโต้ตอบ Virtual Chat Room (4 บทสนทนา)
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <p className="text-xs text-slate-200 mt-1 font-medium">
               ฝึกฟัง อ่าน และโต้ตอบบทสนทนาภาษาจีนพร้อมซับไตเติลพินอินและแปลไทย
             </p>
           </div>
-          <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3.5 py-1.5 rounded-full border border-emerald-500/20 flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5" />
+          <span className="text-xs font-bold text-emerald-300 bg-emerald-500/20 px-3.5 py-1.5 rounded-full border border-emerald-400/40 flex items-center gap-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
             HSK 3 Interactive Dialogues
           </span>
         </div>
@@ -387,24 +603,37 @@ export function SubjectL15({ onBack }) {
           {lesson15Dialogues.map((d, dIdx) => (
             <div
               key={dIdx}
-              className="rounded-3xl border border-emerald-500/25 bg-gradient-to-b from-[var(--control-bg)] to-[var(--card)] p-5 sm:p-7 space-y-5 shadow-lg backdrop-blur-sm"
+              className="rounded-3xl border border-emerald-500/30 bg-slate-950/90 p-5 sm:p-7 space-y-5 shadow-2xl backdrop-blur-md overflow-hidden relative"
             >
-              <div className="border-b border-[var(--border)] pb-4 flex flex-wrap items-center justify-between gap-3">
+              {/* Scenario Header with Unsplash Image */}
+              {d.bannerImage && (
+                <div className="relative h-44 -mx-5 -mt-5 sm:-mx-7 sm:-mt-7 mb-4 overflow-hidden border-b border-emerald-500/30">
+                  <img src={d.bannerImage} alt={d.scenarioTag} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
+                  <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between">
+                    <span className="rounded-lg bg-emerald-950/90 px-3 py-1 text-xs font-black text-emerald-300 border border-emerald-400/40 shadow-md">
+                      {d.scenarioTag}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              <div className="border-b border-slate-800 pb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <h3 className="text-base sm:text-lg font-black text-emerald-400">{d.title}</h3>
+                    <h3 className="text-base sm:text-lg font-black text-emerald-300">{d.title}</h3>
                   </div>
-                  <p className="text-xs text-[var(--muted)] font-medium pl-4">{d.sub}</p>
+                  <p className="text-xs text-slate-200 font-semibold pl-4">{d.sub}</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handlePlayFullDialogue(dIdx)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all border shadow-sm ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all border shadow-md ${
                     playingDialogueIndex === dIdx
-                      ? "bg-red-500/20 text-red-400 border-red-500/40 animate-pulse"
-                      : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25"
+                      ? "bg-rose-500/20 text-rose-300 border-rose-400/50 animate-pulse"
+                      : "bg-emerald-500/20 text-emerald-300 border-emerald-400/40 hover:bg-emerald-500/30"
                   }`}
                 >
                   {playingDialogueIndex === dIdx ? (
@@ -429,25 +658,25 @@ export function SubjectL15({ onBack }) {
                   if (isCenter) {
                     return (
                       <div key={lIdx} className="my-4 flex flex-col items-center justify-center space-y-2">
-                        <div className="w-full max-w-3xl rounded-3xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-emerald-950/50 p-6 border border-emerald-500/30 shadow-xl space-y-4">
-                          <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
-                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-500/30">
+                        <div className="w-full max-w-3xl rounded-3xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-emerald-950/80 p-6 border border-emerald-500/40 shadow-xl space-y-4">
+                          <div className="flex items-center justify-between border-b border-emerald-500/30 pb-3">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-400/30">
                               <FileText className="h-3.5 w-3.5 text-emerald-300" />
                               {line.speaker}
                             </span>
                             <button
                               type="button"
                               onClick={() => speak(line.zh)}
-                              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors"
+                              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors"
                             >
                               <Volume2 className="h-4 w-4" /> ฟังเสียงบันทึก
                             </button>
                           </div>
-                          <div className="text-base sm:text-lg font-black text-[var(--fg)] leading-relaxed tracking-wide">
+                          <div className="text-base sm:text-lg font-black text-slate-100 leading-relaxed tracking-wide">
                             {line.zh}
                           </div>
-                          <div className="text-xs font-semibold text-[var(--gold)]">{line.pinyin}</div>
-                          <div className="text-xs sm:text-sm text-slate-300 font-medium border-t border-emerald-500/10 pt-2">
+                          <div className="text-xs font-bold text-amber-300">{line.pinyin}</div>
+                          <div className="text-xs sm:text-sm text-slate-200 font-medium border-t border-emerald-500/20 pt-2">
                             {line.th}
                           </div>
                         </div>
@@ -461,37 +690,37 @@ export function SubjectL15({ onBack }) {
                       className={`flex items-start gap-3 ${isLeft ? "justify-start" : "justify-end"}`}
                     >
                       {isLeft && (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 font-black text-amber-400 border border-amber-500/40 shadow-sm text-sm">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 font-black text-amber-300 border border-amber-400/40 shadow-md text-sm">
                           {line.avatar}
                         </div>
                       )}
                       <div
-                        className={`max-w-[88%] sm:max-w-[78%] space-y-2 rounded-3xl p-4.5 border shadow-sm transition-all ${
+                        className={`max-w-[88%] sm:max-w-[78%] space-y-2 rounded-3xl p-4.5 border shadow-md transition-all ${
                           isLeft
-                            ? "rounded-tl-none bg-amber-500/10 border-amber-500/30 text-[var(--fg)]"
-                            : "rounded-tr-none bg-emerald-500/10 border-emerald-500/30 text-[var(--fg)]"
+                            ? "rounded-tl-none bg-amber-950/60 border-amber-500/40 text-slate-100"
+                            : "rounded-tr-none bg-emerald-950/60 border-emerald-500/40 text-slate-100"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
-                          <span className={`text-xs font-black ${isLeft ? "text-amber-400" : "text-emerald-400"}`}>
+                          <span className={`text-xs font-black ${isLeft ? "text-amber-300" : "text-emerald-300"}`}>
                             {line.speaker}
                           </span>
                           <button
                             type="button"
                             onClick={() => speak(line.zh)}
-                            className="flex items-center gap-1 text-[11px] font-bold text-[var(--gold)] hover:text-amber-300 transition-colors"
+                            className="flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 transition-colors"
                           >
                             <Volume2 className="h-3.5 w-3.5" /> ฟังเสียง
                           </button>
                         </div>
-                        <div className="text-base sm:text-lg font-black text-[var(--fg)] leading-relaxed">
+                        <div className="text-base sm:text-lg font-black text-slate-100 leading-relaxed">
                           {line.zh}
                         </div>
-                        <div className="text-xs font-semibold text-[var(--gold)]">{line.pinyin}</div>
-                        <div className="text-xs text-[var(--muted)] pt-0.5 border-t border-white/5">{line.th}</div>
+                        <div className="text-xs font-bold text-amber-300">{line.pinyin}</div>
+                        <div className="text-xs text-slate-200 font-medium pt-0.5 border-t border-white/10">{line.th}</div>
                       </div>
                       {!isLeft && (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/20 font-black text-emerald-400 border border-emerald-500/40 shadow-sm text-sm">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/20 font-black text-emerald-300 border border-emerald-400/40 shadow-md text-sm">
                           {line.avatar}
                         </div>
                       )}
@@ -508,3 +737,4 @@ export function SubjectL15({ onBack }) {
 }
 
 export default SubjectL15;
+
