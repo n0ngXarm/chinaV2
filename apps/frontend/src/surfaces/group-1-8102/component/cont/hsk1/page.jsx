@@ -6,6 +6,7 @@ import {
   MessageSquare,
   Sparkles,
   CheckCircle2,
+  Volume2,
 } from "../../ui/icon/index.jsx";
 import { SubjectL01 } from "./sub/l01.jsx";
 import { SubjectL02 } from "./sub/l02.jsx";
@@ -56,6 +57,18 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
 
   const [expandedDialogue, setExpandedDialogue] = useState(null);
   const [activeSubjectId, setActiveSubjectId] = useState(getSubjectFromUrl);
+
+  const speak = (text) => {
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "zh-CN";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    } catch (_) {}
+  };
 
   const handleSelectSubject = (id) => {
     setActiveSubjectId(id);
@@ -268,22 +281,67 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
                   </p>
                 </div>
 
-                {/* Vocab Pills Showcase */}
+                {/* Vocab Showcase - Styled exactly like HSK 2 Collapsible Box */}
                 {vocabList.length > 0 && (
-                  <div className="space-y-1.5 pt-2 border-t border-stone-100 dark:border-slate-800">
-                    <span className="text-[10px] font-extrabold uppercase text-stone-500 dark:text-slate-400">
-                      คำศัพท์สำคัญในบท:
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {vocabList.slice(0, 4).map((v, i) => (
-                        <span
-                          key={i}
-                          className="rounded-xl bg-stone-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-semibold border border-stone-200 dark:border-slate-700 text-stone-800 dark:text-slate-200"
-                        >
-                          <b className="text-amber-800 dark:text-amber-300 font-bold">{v.word}</b> ({v.pinyin}) - <span className="text-stone-600 dark:text-slate-300 font-medium">{v.th}</span>
-                        </span>
-                      ))}
-                    </div>
+                  <div className="rounded-2xl bg-[var(--control-bg)] p-4 border border-[var(--border)] shadow-sm">
+                    <details className="group">
+                      <summary className="flex items-center justify-between cursor-pointer list-none">
+                        <div className="space-y-0.5">
+                          <span className="text-[10px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">
+                            คำศัพท์ประจำบท (Vocabulary)
+                          </span>
+                          <h3 className="text-base font-black text-[var(--fg)] flex items-center gap-2">
+                            คำศัพท์สำคัญในบท ({vocabList.length} คำ)
+                          </h3>
+                          <p className="text-xs text-[var(--muted)] font-medium">
+                            (Key vocabulary items for this lesson / คำศัพท์พื้นฐานประจำบทเรียน)
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300 shrink-0 ml-2">
+                          <span>คลิกย่อ/ขยายเนื้อหา</span>
+                          <span className="transition-transform group-open:rotate-180">▼</span>
+                        </div>
+                      </summary>
+
+                      <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-3 animate-fade-in">
+                        <div className="flex items-center justify-between text-[10px] text-[var(--muted)] px-1 font-semibold">
+                          <span className="font-bold text-amber-700 dark:text-amber-400">คำศัพท์ภาษาจีน & ความหมาย:</span>
+                          <span className="flex items-center gap-1 text-amber-700 dark:text-amber-300 font-bold">
+                            <Volume2 className="h-3 w-3 text-amber-500" /> กดเพื่อฟังเสียงออกเสียง
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                          {vocabList.map((v, i) => (
+                            <div
+                              key={i}
+                              className="flex items-center justify-between rounded-xl bg-[var(--card)] p-3 border border-[var(--border)] hover:border-amber-500/40 transition-all shadow-sm group/item"
+                            >
+                              <div className="space-y-0.5 min-w-0 pr-2">
+                                <div className="font-black text-base text-[var(--fg)] group-hover/item:text-amber-600 dark:group-hover/item:text-amber-300 transition-colors">
+                                  {v.word} <span className="text-xs font-bold text-amber-700 dark:text-amber-400">({v.pinyin})</span>
+                                </div>
+                                <div className="text-xs text-[var(--muted)] truncate font-medium">
+                                  {v.th}
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  speak(v.word);
+                                }}
+                                className="text-amber-800 dark:text-amber-300 p-2 hover:bg-amber-500/20 rounded-lg transition-colors shrink-0 cursor-pointer border border-amber-500/20"
+                                title={`ฟังเสียง ${v.word}`}
+                              >
+                                <Volume2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </details>
                   </div>
                 )}
 
