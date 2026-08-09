@@ -883,9 +883,24 @@ export function SubjectL14({ onBack }) {
                   key={q.id}
                   className="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm hover:border-red-500/30 transition-all"
                 >
+                  {/* Visual Image Header */}
+                  {q.image && (
+                    <div className="relative h-36 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
+                      <img
+                        src={q.image}
+                        alt="Question hint"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                      <span className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-slate-900/80 text-white text-xs font-bold">
+                        ข้อที่ {q.id}
+                      </span>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                     <span className="text-xs font-bold text-slate-400">
-                      ข้อที่ {q.id}
+                      ฟังเสียงกิจกรรม
                     </span>
                     <button
                       type="button"
@@ -970,11 +985,28 @@ export function SubjectL14({ onBack }) {
                     key={q.id}
                     className="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm"
                   >
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <div>
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                    {/* Visual Image Header */}
+                    {q.image && (
+                      <div className="relative h-36 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
+                        <img
+                          src={q.image}
+                          alt="Sentence context"
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                        <span className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-slate-900/80 text-white text-xs font-bold">
                           ข้อที่ {q.id}: {q.hintTh}
                         </span>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div>
+                        {!q.image && (
+                          <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                            ข้อที่ {q.id}: {q.hintTh}
+                          </span>
+                        )}
                         <div className="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5">
                           ({q.hintPinyin})
                         </div>
@@ -1126,13 +1158,20 @@ export function SubjectL14({ onBack }) {
                       type="button"
                       disabled={isMatched}
                       onClick={() => handleG3ZhClick(pair)}
-                      className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${cardStyle}`}
+                      className={`w-full p-3 rounded-2xl border text-left flex items-center gap-3 transition-all cursor-pointer ${cardStyle}`}
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="text-xl font-black">{pair.zh}</span>
-                        <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                      {pair.image && (
+                        <img
+                          src={pair.image}
+                          alt={pair.zh}
+                          className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xl font-black">{pair.zh}</div>
+                        <div className="text-xs font-bold text-amber-600 dark:text-amber-400">
                           ({pair.pinyin})
-                        </span>
+                        </div>
                       </div>
                       {isMatched ? (
                         <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
@@ -1143,7 +1182,7 @@ export function SubjectL14({ onBack }) {
                             e.stopPropagation();
                             speak(pair.zh);
                           }}
-                          className="p-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500 hover:text-white transition-all cursor-pointer"
+                          className="p-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500 hover:text-white transition-all cursor-pointer shrink-0"
                         >
                           <Volume2 className="h-4 w-4" />
                         </button>

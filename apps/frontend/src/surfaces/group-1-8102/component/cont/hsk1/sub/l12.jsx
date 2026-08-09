@@ -902,9 +902,24 @@ export function SubjectL12({ onBack }) {
                     key={q.id}
                     className="bg-[#FAF8F5] dark:bg-slate-950 p-4 rounded-2xl border border-stone-200 dark:border-slate-800 space-y-3"
                   >
+                    {/* Visual Image Header */}
+                    {q.image && (
+                      <div className="relative h-32 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-800">
+                        <img
+                          src={q.image}
+                          alt={q.target}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                        <span className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-slate-900/80 text-white text-xs font-bold">
+                          ข้อที่ {q.id}
+                        </span>
+                      </div>
+                    )}
+
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-stone-500 dark:text-slate-400">
-                        ข้อที่ {q.id}
+                        เลือกเสียงภาษาจีนที่ตรงกับพินอิน
                       </span>
                       <button
                         type="button"
@@ -972,6 +987,21 @@ export function SubjectL12({ onBack }) {
                       key={q.id}
                       className="bg-[#FAF8F5] dark:bg-slate-950 p-5 rounded-2xl border border-stone-200 dark:border-slate-800 space-y-3"
                     >
+                      {/* Visual Image Header */}
+                      {q.image && (
+                        <div className="relative h-36 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-800 mb-2">
+                          <img
+                            src={q.image}
+                            alt="Scenario Hint"
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                          <span className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-slate-900/80 text-white text-xs font-bold">
+                            สถานการณ์ข้อ {q.id}
+                          </span>
+                        </div>
+                      )}
+
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="text-xl font-black text-stone-900 dark:text-white font-serif leading-relaxed">
@@ -1077,18 +1107,21 @@ export function SubjectL12({ onBack }) {
                           setG3SelectedChinese(item);
                           speakText(item.hanzi);
                         }}
-                        className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${cardStyle}`}
+                        className={`w-full p-3 rounded-2xl border text-left flex items-center gap-3 transition-all ${cardStyle}`}
                       >
-                        <div className="flex items-center gap-3">
-                          <span className="text-2xl font-black font-serif">
-                            {item.hanzi}
-                          </span>
-                          <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
-                            ({item.pinyin})
-                          </span>
+                        {item.image && (
+                          <img
+                            src={item.image}
+                            alt={item.hanzi}
+                            className="w-12 h-12 rounded-xl object-cover border border-stone-200 dark:border-slate-700 shrink-0"
+                          />
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <div className="text-xl font-black font-serif">{item.hanzi}</div>
+                          <div className="text-xs font-bold text-amber-700 dark:text-amber-400">{item.pinyin}</div>
                         </div>
                         {isMatchedCorrect && (
-                          <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                          <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         )}
                       </button>
                     );
