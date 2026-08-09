@@ -1,6 +1,41 @@
 import React, { useState } from "react";
-import { BookOpen, ArrowLeft, Volume2, CheckCircle2, Sparkles, MessageSquare, Play, Square } from "../../../ui/icon/index.jsx";
+import { BookOpen, ArrowLeft, Volume2, CheckCircle2, Sparkles, MessageSquare, Play, Square, Award, Shield, Users, ArrowRight, ChevronRight, User } from "../../../ui/icon/index.jsx";
 import { LessonGameSuite } from "../../../../../../shared/features/games/LessonGameSuite.jsx";
+
+// Custom SVG Icons to strictly avoid emojis
+function Zap({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+    </svg>
+  );
+}
+
+function Brain({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+    </svg>
+  );
+}
+
+function Target({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <circle cx="12" cy="12" r="9" strokeWidth="2" />
+      <circle cx="12" cy="12" r="6" strokeWidth="2" />
+      <circle cx="12" cy="12" r="3" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function FileText({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+  );
+}
 
 export const lesson17Vocab = [
   { id: 1, word: "向", pinyin: "xiàng", th: "ไปยัง, ทาง, กับ", en: "to; toward", type: "คำบุพบท" },
@@ -44,7 +79,7 @@ export const lesson17Dialogues = [
       { speaker: "刘小雪", role: "left", avatar: "刘", zh: "你想多了，做错事情是很常见的。", pinyin: "Nǐ xiǎng duō le, zuòcuò shìqing shì hěn chángjiàn de.", th: "เธอคิดมากไปแล้ว ทำเรื่องผิดพลาดเป็นเรื่องที่พบได้บ่อยมาก" },
       { speaker: "同学", role: "right", avatar: "同", zh: "我把简单的事情做错了，李老师一定觉得我不认真。", pinyin: "Wǒ bǎ jiǎndān de shìqing zuòcuò le, Lǐ lǎoshī yídìng juéde wǒ bù rènzhēn.", th: "ฉันทำเรื่องง่ายๆ ผิด อาจารย์หลี่ต้องรู้สึกว่าฉันไม่ตั้งใจแน่ๆ" },
       { speaker: "刘小雪", role: "left", avatar: "刘", zh: "有的人虽然很聪明，但是会在简单的事情中出错，因为他们认为事情简单，就不会认真去做了。", pinyin: "Yǒu de rén suīrán hěn cōngmíng, dànshì huì zài jiǎndān de shìqing zhōng chūcuò, yīnwèi tāmen rènwéi shìqing jiǎndān, jiù bú huì rènzhēn qù zuò le.", th: "บางคนแม้ว่าจะฉลาดมาก แต่ก็ทำผิดในเรื่องง่ายๆ เพราะพวกเขาคิดว่าเรื่องมันง่าย ก็เลยไม่ตั้งใจทำมัน" },
-      { speaker: "同学", role: "right", avatar: "同", zh: "你说的就是我，以后我要多向认真的人学习。", pinyin: "Nǐ shuō de jiù shì wǒ, yǐhòu wǒ yào duō xiàng rènzhēn de rén xuéxí.", th: "ที่เธอพูดหมายถึงฉันเลย ต่อไปฉันต้องเรียนรู้จากคนที่ตั้งใจและละเอียดรอบคอบให้มากขึ้นแล้วล่ะ" },
+      { speaker: "同学", role: "right", avatar: "同", zh: "你说的就是我，以后我要多向认真的人学习。", pinyin: "Nǐ shuō de jiù shì wǒ, yǐhòu wǒ yào duō xiàng rènzhēn de rén xuéxí.", th: "ที่เธอพูดหมายถึงฉันเลย ต่อไปฉันต้องเรียนรู้จากคนที่ตั้งใจและรายละเอียดรอบคอบให้มากขึ้นแล้วล่ะ" },
     ],
   },
   {
@@ -145,68 +180,114 @@ export function SubjectL17({ onBack }) {
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-xs font-bold text-[var(--gold)] hover:bg-[var(--control-hover)] transition-all shadow-sm"
+          className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-xs font-bold text-[var(--gold)] hover:bg-[var(--control-hover)] transition-all shadow-sm backdrop-blur-md"
         >
-          <ArrowLeft className="h-4 w-4" />
-          ย้อนกลับสู่รายการบทเรียน HSK 3
+          <ArrowLeft className="h-4 w-4 text-[var(--gold)]" />
+          <span>ย้อนกลับสู่รายการบทเรียน HSK 3</span>
         </button>
       )}
 
-      {/* Hero Banner */}
-      <header className="relative overflow-hidden rounded-3xl border border-cyan-500/40 p-8 sm:p-12 shadow-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950">
+      {/* Glassmorphic Hero Banner */}
+      <header className="relative overflow-hidden rounded-3xl border border-cyan-500/30 p-6 sm:p-10 shadow-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950 backdrop-blur-xl">
+        <div className="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -left-16 -top-16 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+
         <div className="relative z-10 space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/25 px-4 py-1.5 text-xs font-black text-cyan-400 border border-cyan-500/40 shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-4 py-1.5 text-xs font-black text-cyan-400 border border-cyan-500/40 shadow-sm backdrop-blur-md">
               <BookOpen className="h-4 w-4" />
-              HSK 3 - Lesson 17
+              HSK 3 • Lesson 17
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-400 border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-400 border border-emerald-500/30 backdrop-blur-md">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              พร้อมเรียน
+              พร้อมเรียนรู้
             </span>
           </div>
 
-          <div className="space-y-1">
-            <h1 className="text-3xl sm:text-4xl font-black text-[var(--fg)] tracking-tight">
+          <div className="space-y-1.5">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--fg)] tracking-tight">
               17 我要多向认真的人学习
             </h1>
-            <p className="text-base sm:text-lg font-bold text-cyan-400">
-              ฉันจะเรียนรู้จากคนที่ตั้งใจและละเอียดรอบคอบให้มากขึ้น (I will learn from people who are careful)
+            <p className="text-base sm:text-xl font-bold text-cyan-400">
+              ฉันจะเรียนรู้จากคนที่ตั้งใจและรายละเอียดรอบคอบให้มากขึ้น (I will learn from people who are careful)
             </p>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl font-medium pt-2 border-t border-cyan-500/20">
-            ในบทเรียนนี้ เราจะเรียนรู้การแสดงอารมณ์ความรู้สึก การใช้บุพบท "向" (ไปยัง/กับ), ประโยคย้อนถาม "不是……吗？", ประโยคความซ้อน "……，更……" และประโยคเงื่อนไข "只有……，才……"
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl font-medium pt-3 border-t border-cyan-500/20">
+            ในบทเรียนนี้ เราจะเรียนรู้การใช้บุพบท <span className="text-cyan-300 font-bold">"向"</span> (ไปยัง/กับ/จาก), ประโยคย้อนถาม <span className="text-cyan-300 font-bold">"不是……吗？"</span>, การเปรียบเทียบขั้นเพิ่ม <span className="text-cyan-300 font-bold">"……，更……"</span> และเงื่อนไขจำเป็น <span className="text-cyan-300 font-bold">"只有……，才……"</span>
           </p>
         </div>
       </header>
+
+      {/* Progress Summary Cards */}
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+            <BookOpen className="h-5.5 w-5.5" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold text-[var(--muted)]">คำศัพท์ใหม่</div>
+            <div className="text-lg font-black text-[var(--fg)]">{lesson17Vocab.length} คำ</div>
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30">
+            <MessageSquare className="h-5.5 w-5.5" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold text-[var(--muted)]">บทสนทนา</div>
+            <div className="text-lg font-black text-[var(--fg)]">{lesson17Dialogues.length} สถานการณ์</div>
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <Zap className="h-5.5 w-5.5" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold text-[var(--muted)]">ไวยากรณ์หลัก</div>
+            <div className="text-lg font-black text-[var(--fg)]">4 หัวข้อสำคัญ</div>
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm hover:border-cyan-500/30 transition-all backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-400 border border-purple-500/30">
+            <Award className="h-5.5 w-5.5" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold text-[var(--muted)]">แบบฝึกหัด & เกม</div>
+            <div className="text-lg font-black text-[var(--fg)]">Interactive Suite</div>
+          </div>
+        </div>
+      </section>
+
       {/* Lesson Games Section */}
       <section className="rounded-3xl">
         <LessonGameSuite embedded defaultLesson="lesson-17" />
       </section>
 
-
       {/* Vocabulary Collapsible Section */}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)]">
-        <details className="group">
+      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)] backdrop-blur-md">
+        <details className="group" open>
           <summary className="flex items-center justify-between cursor-pointer list-none">
             <div className="space-y-1">
-              <span className="text-xs font-black uppercase text-cyan-400">คำศัพท์ประจำบท (Vocabulary)</span>
-              <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2">
+              <span className="text-xs font-black uppercase tracking-wider text-cyan-400">คำศัพท์ประจำบท (Vocabulary)</span>
+              <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5">
                 <BookOpen className="h-6 w-6 text-cyan-500" />
                 คำศัพท์สำคัญประจำบท (Vocabulary - 生词 {lesson17Vocab.length} คำ)
               </h2>
               <p className="text-xs text-[var(--muted)]">
-                (Key vocabulary items for Lesson 17 / คำศัพท์และพินอินประจำบทเรียน HSK 3)
+                คำศัพท์ พินอิน และคำแปลภาษาไทย-อังกฤษประจำบทเรียน HSK 3 Lesson 17
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[var(--gold)] shrink-0 ml-2">
-              <span>คลิกย่อ/ขยายเนื้อหา</span>
+            <div className="flex items-center gap-2 text-xs font-bold text-[var(--gold)] shrink-0 ml-2 rounded-xl bg-[var(--control-bg)] px-3 py-1.5 border border-[var(--border)]">
+              <span>ย่อ/ขยาย</span>
               <span className="transition-transform group-open:rotate-180">▼</span>
             </div>
           </summary>
 
-          <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-4 animate-fade-in">
+          <div className="mt-6 pt-6 border-t border-[var(--border)] space-y-4 animate-fade-in">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {lesson17Vocab.map((v) => (
                 <div
@@ -238,10 +319,10 @@ export function SubjectL17({ onBack }) {
       </section>
 
       {/* Dialogue Virtual Chat Section */}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)]">
+      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6 shadow-[var(--soft-shadow)] backdrop-blur-md">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
           <div>
-            <h2 className="text-xl font-black text-[var(--fg)] flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5">
               <MessageSquare className="h-6 w-6 text-cyan-500" />
               ห้องสนทนาโต้ตอบ Virtual Chat Room (บทสนทนาประจำบท 4 บทเรียน)
             </h2>
@@ -249,16 +330,16 @@ export function SubjectL17({ onBack }) {
               ฝึกฟัง อ่าน และโต้ตอบบทสนทนาภาษาจีนพร้อมซับไตเติลพินอินและแปลไทย
             </p>
           </div>
-          <span className="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+          <span className="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3.5 py-1.5 rounded-full border border-cyan-500/20 backdrop-blur-md">
             HSK 3 Interactive Chat
           </span>
         </div>
 
         <div className="space-y-8 pt-2">
           {lesson17Dialogues.map((d, dIdx) => (
-            <div key={dIdx} className="rounded-3xl border border-cyan-500/25 bg-gradient-to-b from-[var(--control-bg)] to-[var(--card)] p-5 sm:p-7 space-y-5 shadow-lg">
+            <div key={dIdx} className="rounded-3xl border border-cyan-500/25 bg-gradient-to-b from-[var(--control-bg)] to-[var(--card)] p-5 sm:p-7 space-y-5 shadow-lg backdrop-blur-md">
               
-              <div className="border-b border-[var(--border)] pb-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="border-b border-[var(--border)] pb-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-cyan-400 animate-pulse" />
@@ -270,7 +351,7 @@ export function SubjectL17({ onBack }) {
                 <button
                   type="button"
                   onClick={() => handlePlayFullDialogue(dIdx)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all border shadow-sm ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all border shadow-sm ${
                     playingDialogueIndex === dIdx
                       ? "bg-red-500/20 text-red-400 border-red-500/40 animate-pulse"
                       : "bg-cyan-500/15 text-cyan-400 border-cyan-500/30 hover:bg-cyan-500/25"
@@ -298,22 +379,24 @@ export function SubjectL17({ onBack }) {
                   if (isCenter) {
                     return (
                       <div key={lIdx} className="my-4 flex flex-col items-center justify-center space-y-2">
-                        <div className="w-full max-w-2xl rounded-2xl bg-gradient-to-r from-cyan-950/40 via-purple-950/30 to-cyan-950/40 p-5 border border-cyan-500/30 shadow-md space-y-3">
-                          <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-                            <span className="rounded-lg bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300 border border-cyan-500/30">
-                              📖 {line.speaker}
+                        <div className="w-full max-w-3xl rounded-2xl bg-gradient-to-r from-cyan-950/40 via-purple-950/30 to-cyan-950/40 p-5 sm:p-6 border border-cyan-500/30 shadow-md space-y-3">
+                          <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2.5">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300 border border-cyan-500/30">
+                              <FileText className="h-3.5 w-3.5 text-cyan-400" />
+                              <span>{line.speaker}</span>
                             </span>
                             <button
                               type="button"
                               onClick={() => speak(line.zh)}
-                              className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:underline"
+                              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:underline bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20"
                             >
-                              <Volume2 className="h-3.5 w-3.5" /> ฟังเสียงบันทึก
+                              <Volume2 className="h-3.5 w-3.5" />
+                              <span>ฟังเสียงบันทึก</span>
                             </button>
                           </div>
-                          <div className="text-base font-black text-[var(--fg)] leading-relaxed">{line.zh}</div>
+                          <div className="text-base sm:text-lg font-black text-[var(--fg)] leading-relaxed">{line.zh}</div>
                           <div className="text-xs font-semibold text-[var(--gold)]">{line.pinyin}</div>
-                          <div className="text-xs text-[var(--muted)]">{line.th}</div>
+                          <div className="text-xs text-[var(--muted)] leading-relaxed">{line.th}</div>
                         </div>
                       </div>
                     );

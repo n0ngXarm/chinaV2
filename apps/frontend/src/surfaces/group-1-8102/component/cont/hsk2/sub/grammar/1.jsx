@@ -66,8 +66,9 @@ export function Grammar1Page({ points = defaultGrammarPoints, speak }) {
             <div key={idx} className="rounded-2xl bg-[var(--control-bg)] p-5 border border-[var(--border)] space-y-3">
               <h3 className="text-base font-black text-amber-400">{g.title}</h3>
               
-              <div className="rounded-xl bg-amber-500/10 p-3 border border-amber-500/20 text-xs font-bold text-amber-300">
-                📌 โครงสร้าง: {g.pattern}
+              <div className="flex items-center gap-1.5 rounded-xl bg-amber-500/10 p-3 border border-amber-500/20 text-xs font-bold text-amber-300">
+                <Sparkles className="h-4 w-4 text-amber-400 shrink-0" />
+                <span>โครงสร้าง: {g.pattern}</span>
               </div>
 
               <p className="text-xs text-[var(--muted)] leading-relaxed">

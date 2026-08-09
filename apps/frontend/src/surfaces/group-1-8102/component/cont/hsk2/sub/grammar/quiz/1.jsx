@@ -169,8 +169,9 @@ export function GrammarQuizPage({ questions = grammarQuizQuestions, speak, onBac
                         </span>
                       )}
                     </div>
-                    <div className="text-xs font-semibold text-amber-300">
-                      📌 โครงสร้าง: {q.pattern}
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+                      <Sparkles className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                      <span>โครงสร้าง: {q.pattern}</span>
                     </div>
                     <div className="text-xs text-[var(--muted)]">
                       ความหมายภาษาไทย: "{q.targetTh}"
