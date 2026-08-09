@@ -2,6 +2,15 @@ import React, { useState } from "react";
 import { BookOpen, ArrowLeft, Volume2, CheckCircle2, Sparkles, MessageSquare, Play, Square, Award, Shield, Users, ArrowRight, ChevronRight, User } from "../../../ui/icon/index.jsx";
 import { LessonGameSuite } from "../../../../../../shared/features/games/LessonGameSuite.jsx";
 import mascotImg from "../../../ui/assets/mascot.png";
+import {
+  diligentWorkplaceImg,
+  studyAbroadImg,
+  libraryImg,
+  futurePathImg,
+  onlineImg,
+  classroomImg,
+} from "../../../ui/assets/photos/index.js";
+
 
 // Custom SVG Icons to strictly avoid emojis
 function Zap({ className = "h-4 w-4" }) {
@@ -127,24 +136,24 @@ export const lesson17Quiz = [
     id: 1,
     question_zh: "为什么 刘小雪 的同学害怕去见 李老师？",
     question_th: "ทำไมเพื่อนของ หลิวเสี่ยวเสวี่ย (刘小雪) ถึงกลัวที่จะไปเจอ อาจารย์หลี่ (李老师)?",
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
+    image: diligentWorkplaceImg,
     options: [
       {
         text_zh: "最近做错了好几件简单的事情，怕老师生气",
         text_th: "ช่วงนี้ทำเรื่องง่ายๆ ผิดพลาดตั้งหลายเรื่อง กลัวอาจารย์จะโกรธ",
-        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
+        image: diligentWorkplaceImg,
         correct: true,
       },
       {
         text_zh: "因为李老师要求她去中国留学",
         text_th: "เพราะอาจารย์หลี่สั่งให้เธอไปเรียนต่อที่ประเทศจีน",
-        image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80",
+        image: studyAbroadImg,
         correct: false,
       },
       {
         text_zh: "因为她的手机关机并且没电了",
         text_th: "เพราะโทรศัพท์มือถือของเธอปิดเครื่องและแบตหมด",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+        image: onlineImg,
         correct: false,
       },
     ],
@@ -154,24 +163,24 @@ export const lesson17Quiz = [
     id: 2,
     question_zh: "陈天中 去图书馆的主要目的是什么？",
     question_th: "เฉินเทียนตง (陈天中) ไปที่ห้องสมุดเพื่อวัตถุประสงค์ใด?",
-    image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+    image: libraryImg,
     options: [
       {
         text_zh: "想继续学习并寻找与电脑相关的书籍",
         text_th: "อยากศึกษาต่อและค้นหาหนังสือที่เกี่ยวข้องกับคอมพิวเตอร์",
-        image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
+        image: libraryImg,
         correct: true,
       },
       {
         text_zh: "为了在图书馆到处找工作",
         text_th: "เพื่อตระเวนสมัครหางานทำในห้องสมุด",
-        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
+        image: classroomImg,
         correct: false,
       },
       {
         text_zh: "为了跟同学边走边聊买电脑",
         text_th: "เพื่อคุยเรื่องซื้อคอมพิวเตอร์กับเพื่อนๆ",
-        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+        image: onlineImg,
         correct: false,
       },
     ],
@@ -181,24 +190,24 @@ export const lesson17Quiz = [
     id: 3,
     question_zh: "根据课文4，陈天中 认为做出最合适选择的关键是什么？",
     question_th: "ตามบทเรียนที่ 4 เฉินเทียนตงคิดว่ากุญแจสำคัญในการตัดสินใจเลือกทางเดินชีวิตคืออะไร?",
-    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80",
+    image: futurePathImg,
     options: [
       {
         text_zh: "只有想清楚自己真正喜欢什么，才能做出最合适的选择",
         text_th: "ต้องคิดให้ชัดเจนว่าตนเองชอบอะไรจริงๆ เท่านั้น จึงจะเลือกสิ่งที่ดีที่สุดได้",
-        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
+        image: futurePathImg,
         correct: true,
       },
       {
         text_zh: "先找到一份有高收入的工作",
         text_th: "ต้องรีบหางานที่รายได้สูงให้ได้ก่อนเป็นอันดับแรก",
-        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
+        image: diligentWorkplaceImg,
         correct: false,
       },
       {
         text_zh: "跟大多数同学选择完全相同的方向",
         text_th: "เลือกทิศทางเดียวกับเพื่อนส่วนใหญ่โดยไม่ต้องคิดมาก",
-        image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
+        image: classroomImg,
         correct: false,
       },
     ],

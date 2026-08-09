@@ -152,18 +152,31 @@ const speak = (text) => {
   }
 };
 
+import {
+  movieImg,
+  appleImg,
+  daughterImg,
+  boyfriendImg,
+  gameImg,
+  trainImg,
+  teaImg,
+  sleepImg,
+  roomNumberImg,
+  primaryStudentImg,
+} from "../../../ui/assets/photos/index.js";
+
 // Lesson 14 Vocab (10 words with SVG Icons & High Quality Images)
 export const lesson14Vocab = [
-  { id: 1, word: "电影", pinyin: "diànyǐng", th: "ภาพยนตร์, หนัง", en: "movie", type: "คำนาม", icon: FilmIcon, bg: "from-purple-500/15 to-indigo-500/15 border-purple-500/30 text-purple-600 dark:text-purple-400", image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80" },
-  { id: 2, word: "苹果", pinyin: "píngguǒ", th: "แอปเปิ้ล", en: "apple", type: "คำนาม", icon: AppleIcon, bg: "from-rose-500/15 to-red-500/15 border-rose-500/30 text-rose-600 dark:text-rose-400", image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500&auto=format&fit=crop&q=80" },
-  { id: 3, word: "女儿", pinyin: "nǚ'ér", th: "ลูกสาว", en: "daughter", type: "คำนาม", icon: User, bg: "from-pink-500/15 to-rose-500/15 border-pink-500/30 text-pink-600 dark:text-pink-400", image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500&auto=format&fit=crop&q=80" },
-  { id: 4, word: "男朋友", pinyin: "nánpéngyou", th: "แฟน (ผู้ชาย)", en: "boyfriend", type: "คำนาม", icon: Users, bg: "from-blue-500/15 to-cyan-500/15 border-blue-500/30 text-blue-600 dark:text-blue-400", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&auto=format&fit=crop&q=80" },
-  { id: 5, word: "好玩儿", pinyin: "hǎowánr", th: "สนุก", en: "fun; interesting", type: "คำคุณศัพท์", icon: GamepadIcon, bg: "from-amber-500/15 to-yellow-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500&auto=format&fit=crop&q=80" },
-  { id: 6, word: "火车", pinyin: "huǒchē", th: "รถไฟ", en: "train", type: "คำนาม", icon: TrainIcon, bg: "from-red-500/15 to-orange-500/15 border-red-500/30 text-red-600 dark:text-red-400", image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=500&auto=format&fit=crop&q=80" },
-  { id: 7, word: "茶", pinyin: "chá", th: "ชา", en: "tea", type: "คำนาม", icon: CupIcon, bg: "from-emerald-500/15 to-teal-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400", image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80" },
-  { id: 8, word: "睡觉", pinyin: "shuìjiào", th: "นอนหลับ", en: "sleep", type: "คำกริยา", icon: MoonIcon, bg: "from-indigo-500/15 to-slate-700/15 border-indigo-500/30 text-indigo-600 dark:text-indigo-400", image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=500&auto=format&fit=crop&q=80" },
-  { id: 9, word: "房间号", pinyin: "fángjiānhào", th: "หมายเลขห้อง", en: "room number", type: "คำนาม", icon: KeyIcon, bg: "from-yellow-500/15 to-amber-500/15 border-yellow-500/30 text-yellow-600 dark:text-yellow-400", image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500&auto=format&fit=crop&q=80" },
-  { id: 10, word: "小学生", pinyin: "xiǎoxuéshēng", th: "นักเรียนประถม", en: "primary school student", type: "คำนาม", icon: GraduationCapIcon, bg: "from-sky-500/15 to-blue-500/15 border-sky-500/30 text-sky-600 dark:text-sky-400", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&auto=format&fit=crop&q=80" },
+  { id: 1, word: "电影", pinyin: "diànyǐng", th: "ภาพยนตร์, หนัง", en: "movie", type: "คำนาม", icon: FilmIcon, bg: "from-purple-500/15 to-indigo-500/15 border-purple-500/30 text-purple-600 dark:text-purple-400", image: movieImg },
+  { id: 2, word: "苹果", pinyin: "píngguǒ", th: "แอปเปิ้ล", en: "apple", type: "คำนาม", icon: AppleIcon, bg: "from-rose-500/15 to-red-500/15 border-rose-500/30 text-rose-600 dark:text-rose-400", image: appleImg },
+  { id: 3, word: "女儿", pinyin: "nǚ'ér", th: "ลูกสาว", en: "daughter", type: "คำนาม", icon: User, bg: "from-pink-500/15 to-rose-500/15 border-pink-500/30 text-pink-600 dark:text-pink-400", image: daughterImg },
+  { id: 4, word: "男朋友", pinyin: "nánpéngyou", th: "แฟน (ผู้ชาย)", en: "boyfriend", type: "คำนาม", icon: Users, bg: "from-blue-500/15 to-cyan-500/15 border-blue-500/30 text-blue-600 dark:text-blue-400", image: boyfriendImg },
+  { id: 5, word: "好玩儿", pinyin: "hǎowánr", th: "สนุก", en: "fun; interesting", type: "คำคุณศัพท์", icon: GamepadIcon, bg: "from-amber-500/15 to-yellow-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400", image: gameImg },
+  { id: 6, word: "火车", pinyin: "huǒchē", th: "รถไฟ", en: "train", type: "คำนาม", icon: TrainIcon, bg: "from-red-500/15 to-orange-500/15 border-red-500/30 text-red-600 dark:text-red-400", image: trainImg },
+  { id: 7, word: "茶", pinyin: "chá", th: "ชา", en: "tea", type: "คำนาม", icon: CupIcon, bg: "from-emerald-500/15 to-teal-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400", image: teaImg },
+  { id: 8, word: "睡觉", pinyin: "shuìjiào", th: "นอนหลับ", en: "sleep", type: "คำกริยา", icon: MoonIcon, bg: "from-indigo-500/15 to-slate-700/15 border-indigo-500/30 text-indigo-600 dark:text-indigo-400", image: sleepImg },
+  { id: 9, word: "房间号", pinyin: "fángjiānhào", th: "หมายเลขห้อง", en: "room number", type: "คำนาม", icon: KeyIcon, bg: "from-yellow-500/15 to-amber-500/15 border-yellow-500/30 text-yellow-600 dark:text-yellow-400", image: roomNumberImg },
+  { id: 10, word: "小学生", pinyin: "xiǎoxuéshēng", th: "นักเรียนประถม", en: "primary school student", type: "คำนาม", icon: GraduationCapIcon, bg: "from-sky-500/15 to-blue-500/15 border-sky-500/30 text-sky-600 dark:text-sky-400", image: primaryStudentImg },
 ];
 
 // Character Structures
@@ -201,7 +214,7 @@ const lesson14Dialogues = [
     speaker: "B",
   },
   {
-    zh: "男：上课了，请大家不要说话。女：好的，老师， festival我们不说话了。",
+    zh: "男：上课了，请大家不要说话。女：好的，老师，我们不说话了。",
     pinyin: "Nán: Shàngkè le, qǐng dàjiā bú yào shuōhuà. Nǚ: Hǎo de, lǎoshī, wǒmen bù shuōhuà le.",
     th: "ชาย: เริ่มเรียนแล้ว ขอให้ทุกคนอย่าพูดคุยกัน หญิง: ได้ค่ะอาจารย์ พวกเราจะไม่พูดแล้ว",
     speaker: "สนทนา",
@@ -234,7 +247,7 @@ const game1Questions = [
       "ฉันไปนอนแล้ว",
     ],
     answer: "ฉันดูหนังเรื่องหนึ่งแล้ว",
-    image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80",
+    image: movieImg,
   },
   {
     id: 2,
@@ -248,7 +261,7 @@ const game1Questions = [
       "ฉันซื้อแอปเปิ้ล",
     ],
     answer: "ฉันดื่มชาไปหนึ่งแก้ว",
-    image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80",
+    image: teaImg,
   },
   {
     id: 3,
@@ -262,7 +275,7 @@ const game1Questions = [
       "บางคนกำลังคุยกัน",
     ],
     answer: "บางคนกำลังนอนหลับ",
-    image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=500&auto=format&fit=crop&q=80",
+    image: sleepImg,
   },
   {
     id: 4,
@@ -276,7 +289,7 @@ const game1Questions = [
       "แอปเปิ้ลราคากี่บาท",
     ],
     answer: "หมายเลขห้องของพวกเราคือเท่าไหร่",
-    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500&auto=format&fit=crop&q=80",
+    image: roomNumberImg,
   },
   {
     id: 5,
@@ -290,7 +303,7 @@ const game1Questions = [
       "เพื่อนของฉันขับรถไฟ",
     ],
     answer: "ลูกชายและลูกสาวเข้าเรียนประถมแล้ว",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&auto=format&fit=crop&q=80",
+    image: primaryStudentImg,
   },
 ];
 
@@ -302,7 +315,7 @@ const game2Questions = [
     hintPinyin: "Wǒ kàn le yí gè diànyǐng",
     hintTh: "ฉันดูภาพยนตร์เรื่องหนึ่งแล้ว",
     tokens: ["我看了", "一个", "电影"],
-    image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80",
+    image: movieImg,
   },
   {
     id: 2,
@@ -310,7 +323,7 @@ const game2Questions = [
     hintPinyin: "Wǒ hē le yì bēi chá",
     hintTh: "ฉันดื่มชาไปหนึ่งแก้ว",
     tokens: ["我", "喝了", "一杯", "茶"],
-    image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80",
+    image: teaImg,
   },
   {
     id: 3,
@@ -318,7 +331,7 @@ const game2Questions = [
     hintPinyin: "Yǒude rén zài shuìjiào",
     hintTh: "บางคนกำลังนอนหลับ",
     tokens: ["有的人", "在", "睡觉"],
-    image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=500&auto=format&fit=crop&q=80",
+    image: sleepImg,
   },
   {
     id: 4,
@@ -326,17 +339,17 @@ const game2Questions = [
     hintPinyin: "Wǒmen de fángjiānhào shì duōshao",
     hintTh: "หมายเลขห้องของพวกเราคือเท่าไหร่",
     tokens: ["我们的", "房间号", "是", "多少"],
-    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500&auto=format&fit=crop&q=80",
+    image: roomNumberImg,
   },
 ];
 
 // Game 3 Vocabulary Match Pairs (5 pairs with Images)
 const game3Pairs = [
-  { id: 1, zh: "电影", pinyin: "diànyǐng", th: "ภาพยนตร์", image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80" },
-  { id: 2, zh: "苹果", pinyin: "píngguǒ", th: "แอปเปิ้ล", image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500&auto=format&fit=crop&q=80" },
-  { id: 3, zh: "女儿", pinyin: "nǚ'ér", th: "ลูกสาว", image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500&auto=format&fit=crop&q=80" },
-  { id: 4, zh: "火车", pinyin: "huǒchē", th: "รถไฟ", image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=500&auto=format&fit=crop&q=80" },
-  { id: 5, zh: "睡觉", pinyin: "shuìjiào", th: "นอนหลับ", image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=500&auto=format&fit=crop&q=80" },
+  { id: 1, zh: "电影", pinyin: "diànyǐng", th: "ภาพยนตร์", image: movieImg },
+  { id: 2, zh: "苹果", pinyin: "píngguǒ", th: "แอปเปิ้ล", image: appleImg },
+  { id: 3, zh: "女儿", pinyin: "nǚ'ér", th: "ลูกสาว", image: daughterImg },
+  { id: 4, zh: "火车", pinyin: "huǒchē", th: "รถไฟ", image: trainImg },
+  { id: 5, zh: "睡觉", pinyin: "shuìjiào", th: "นอนหลับ", image: sleepImg },
 ];
 
 export function SubjectL14({ onBack }) {

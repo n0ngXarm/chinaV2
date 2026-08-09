@@ -155,19 +155,33 @@ const speakText = (text) => {
   }
 };
 
+import {
+  yesterdayImg,
+  snowImg,
+  weatherImg,
+  coldImg,
+  hotImg,
+  sickImg,
+  doctorVisitImg,
+  doctorImg,
+  medicineImg,
+  waterImg,
+  drinkImg,
+} from "../../../ui/assets/photos/index.js";
+
 // Vocabulary List (11 words from Lesson 12)
 const VOCABULARY = [
-  { id: 1, hanzi: "昨天", pinyin: "zuótiān", pos: "n.", thai: "เมื่อวาน", english: "yesterday", IconComp: Calendar, example: "昨天的天气很好。", image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500&auto=format&fit=crop&q=80" },
-  { id: 2, hanzi: "下雪", pinyin: "xià xuě", pos: "v.", thai: "หิมะตก", english: "to snow", IconComp: CloudSnow, example: "今天天气不太好，下雪了。", image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
-  { id: 3, hanzi: "天气", pinyin: "tiānqì", pos: "n.", thai: "สภาพอากาศ", english: "weather", IconComp: SunIcon, example: "今天天气怎么样？", image: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=500&auto=format&fit=crop&q=80" },
-  { id: 4, hanzi: "冷", pinyin: "lěng", pos: "adj.", thai: "หนาว, เย็น", english: "cold", IconComp: Thermometer, example: "我觉得有点儿冷。", image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=500&auto=format&fit=crop&q=80" },
-  { id: 5, hanzi: "热", pinyin: "rè", pos: "adj.", thai: "ร้อน", english: "hot", IconComp: Flame, example: "你想喝热水吗？", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=80" },
-  { id: 6, hanzi: "生病", pinyin: "shēngbìng", pos: "v.", thai: "ล้มป่วย, ป่วย", english: "to get sick", IconComp: Activity, example: "我女儿生病了。", image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=500&auto=format&fit=crop&q=80" },
-  { id: 7, hanzi: "看病", pinyin: "kànbìng", pos: "v.", thai: "หาหมอ, ตรวจโรค", english: "to see a doctor", IconComp: Stethoscope, example: "老张去看病。", image: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=500&auto=format&fit=crop&q=80" },
-  { id: 8, hanzi: "医生", pinyin: "yīshēng", pos: "n.", thai: "หมอ, แพทย์", english: "doctor", IconComp: UserCheck, example: "医生说他要吃三天药。", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80" },
-  { id: 9, hanzi: "药", pinyin: "yào", pos: "n.", thai: "ยา", english: "medicine", IconComp: Pill, example: "他要吃三天药。", image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80" },
-  { id: 10, hanzi: "水", pinyin: "shuǐ", pos: "n.", thai: "น้ำ", english: "water", IconComp: Droplet, example: "你想喝热水吗？", image: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=500&auto=format&fit=crop&q=80" },
-  { id: 11, hanzi: "喝", pinyin: "hē", pos: "v.", thai: "ดื่ม", english: "to drink", IconComp: CupSoda, example: "你想喝点儿什么？", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=80" }
+  { id: 1, hanzi: "昨天", pinyin: "zuótiān", pos: "n.", thai: "เมื่อวาน", english: "yesterday", IconComp: Calendar, example: "昨天的天气很好。", image: yesterdayImg },
+  { id: 2, hanzi: "下雪", pinyin: "xià xuě", pos: "v.", thai: "หิมะตก", english: "to snow", IconComp: CloudSnow, example: "今天天气不太好，下雪了。", image: snowImg },
+  { id: 3, hanzi: "天气", pinyin: "tiānqì", pos: "n.", thai: "สภาพอากาศ", english: "weather", IconComp: SunIcon, example: "今天天气怎么样？", image: weatherImg },
+  { id: 4, hanzi: "冷", pinyin: "lěng", pos: "adj.", thai: "หนาว, เย็น", english: "cold", IconComp: Thermometer, example: "我觉得有点儿冷。", image: coldImg },
+  { id: 5, hanzi: "热", pinyin: "rè", pos: "adj.", thai: "ร้อน", english: "hot", IconComp: Flame, example: "你想喝热水吗？", image: hotImg },
+  { id: 6, hanzi: "生病", pinyin: "shēngbìng", pos: "v.", thai: "ล้มป่วย, ป่วย", english: "to get sick", IconComp: Activity, example: "我女儿生病了。", image: sickImg },
+  { id: 7, hanzi: "看病", pinyin: "kànbìng", pos: "v.", thai: "หาหมอ, ตรวจโรค", english: "to see a doctor", IconComp: Stethoscope, example: "老张去看病。", image: doctorVisitImg },
+  { id: 8, hanzi: "医生", pinyin: "yīshēng", pos: "n.", thai: "หมอ, แพทย์", english: "doctor", IconComp: UserCheck, example: "医生说他要吃三天药。", image: doctorImg },
+  { id: 9, hanzi: "药", pinyin: "yào", pos: "n.", thai: "ยา", english: "medicine", IconComp: Pill, example: "他要吃三天药。", image: medicineImg },
+  { id: 10, hanzi: "水", pinyin: "shuǐ", pos: "n.", thai: "น้ำ", english: "water", IconComp: Droplet, example: "你想喝热水吗？", image: waterImg },
+  { id: 11, hanzi: "喝", pinyin: "hē", pos: "v.", thai: "ดื่ม", english: "to drink", IconComp: CupSoda, example: "你想喝点儿什么？", image: drinkImg }
 ];
 
 // Dialogue Scenes (2 scenes from HSK 1 Lesson 12)
@@ -233,27 +247,27 @@ const PRACTICE_CHARS = [
 
 // Mini-Games Data
 const GAME_1_QUESTIONS = [
-  { id: 1, audioText: "下雪", target: "xià xuě", opts: ["xià xuě", "xià yǔ", "tiānqì", "zuótiān"], image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
-  { id: 2, audioText: "医生", target: "yīshēng", opts: ["yīshēng", "kànbìng", "shēngbìng", "yào"], image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80" },
-  { id: 3, audioText: "冷", target: "lěng", opts: ["lěng", "rè", "hē", "shuǐ"], image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=500&auto=format&fit=crop&q=80" },
-  { id: 4, audioText: "生病", target: "shēngbìng", opts: ["shēngbìng", "kànbìng", "yīshēng", "yào"], image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=500&auto=format&fit=crop&q=80" },
-  { id: 5, audioText: "热水", target: "rè shuǐ", opts: ["rè shuǐ", "lěng shuǐ", "hē shuǐ", "tiānqì"], image: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=500&auto=format&fit=crop&q=80" }
+  { id: 1, audioText: "下雪", target: "xià xuě", opts: ["xià xuě", "xià yǔ", "tiānqì", "zuótiān"], image: snowImg },
+  { id: 2, audioText: "医生", target: "yīshēng", opts: ["yīshēng", "kànbìng", "shēngbìng", "yào"], image: doctorImg },
+  { id: 3, audioText: "冷", target: "lěng", opts: ["lěng", "rè", "hē", "shuǐ"], image: coldImg },
+  { id: 4, audioText: "生病", target: "shēngbìng", opts: ["shēngbìng", "kànbìng", "yīshēng", "yào"], image: sickImg },
+  { id: 5, audioText: "热水", target: "rè shuǐ", opts: ["rè shuǐ", "lěng shuǐ", "hē shuǐ", "tiānqì"], image: waterImg }
 ];
 
 const GAME_2_QUESTIONS = [
-  { id: 1, sentence: "今天 _____ 不太好，下雪了。", pinyin: "Jīntiān _____ bú tài hǎo, xià xuě le.", target: "天气", opts: ["天气", "医生", "药", "喝"], hint: "วันนี้ [สภาพอากาศ] ไม่ค่อยดี หิมะตกแล้ว", image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
-  { id: 2, sentence: "我女儿 _____ 了，要去医院。", pinyin: "Wǒ nǚ'ér _____ le, yào qù yīyuàn.", target: "生病", opts: ["生病", "下雪", "昨天", "水"], hint: "ลูกสาวของฉัน [ป่วย] แล้ว ต้องไปโรงพยาบาล", image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=500&auto=format&fit=crop&q=80" },
-  { id: 3, sentence: "外边雨很大，我觉得有点儿 _____。", pinyin: "Wàibian yǔ dà, wǒ juéde yǒudiǎnr _____.", target: "冷", opts: ["冷", "热", "喝", "看病"], hint: "ข้างนอกฝนตกหนักมาก ฉันรู้สึก [หนาว] นิดหน่อย", image: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=500&auto=format&fit=crop&q=80" },
-  { id: 4, sentence: "老张去看病，医生说他要吃三天 _____。", pinyin: "Lǎo Zhāng qù kànbìng, yīshēng shuō tā yào chī sān tiān _____.", target: "药", opts: ["药", "水", "天气", "昨天"], hint: "เหล่าจางไปหาหมอ หมอบอกว่าเขาต้องกิน [ยา] 3 วัน", image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=80" },
-  { id: 5, sentence: "你想 _____ 点儿什么？热水。", pinyin: "Nǐ xiǎng _____ diǎnr shénme? Rè shuǐ.", target: "喝", opts: ["喝", "冷", "生病", "医生"], hint: "คุณอยาก [ดื่ม] อะไรหน่อยไหม? น้ำร้อน", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=80" }
+  { id: 1, sentence: "今天 _____ 不太好，下雪了。", pinyin: "Jīntiān _____ bú tài hǎo, xià xuě le.", target: "天气", opts: ["天气", "医生", "药", "喝"], hint: "วันนี้ [สภาพอากาศ] ไม่ค่อยดี หิมะตกแล้ว", image: snowImg },
+  { id: 2, sentence: "我女儿 _____ 了，要去医院。", pinyin: "Wǒ nǚ'ér _____ le, yào qù yīyuàn.", target: "生病", opts: ["生病", "下雪", "昨天", "水"], hint: "ลูกสาวของฉัน [ป่วย] แล้ว ต้องไปโรงพยาบาล", image: sickImg },
+  { id: 3, sentence: "外边雨很大，我觉得有点儿 _____。", pinyin: "Wàibian yǔ dà, wǒ juéde yǒudiǎnr _____.", target: "冷", opts: ["冷", "热", "喝", "看病"], hint: "ข้างนอกฝนตกหนักมาก ฉันรู้สึก [หนาว] นิดหน่อย", image: coldImg },
+  { id: 4, sentence: "老张去看病，医生说他要吃三天 _____。", pinyin: "Lǎo Zhāng qù kànbìng, yīshēng shuō tā yào chī sān tiān _____.", target: "药", opts: ["药", "水", "天气", "昨天"], hint: "เหล่าจางไปหาหมอ หมอบอกว่าเขาต้องกิน [ยา] 3 วัน", image: medicineImg },
+  { id: 5, sentence: "你想 _____ 点儿什么？热水。", pinyin: "Nǐ xiǎng _____ diǎnr shénme? Rè shuǐ.", target: "喝", opts: ["喝", "冷", "生病", "医生"], hint: "คุณอยาก [ดื่ม] อะไรหน่อยไหม? น้ำร้อน", image: drinkImg }
 ];
 
 const GAME_3_ITEMS = [
-  { id: "g3-1", hanzi: "昨天", pinyin: "zuótiān", thai: "เมื่อวาน", image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500&auto=format&fit=crop&q=80" },
-  { id: "g3-2", hanzi: "下雪", pinyin: "xià xuě", thai: "หิมะตก", image: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=500&auto=format&fit=crop&q=80" },
-  { id: "g3-3", hanzi: "医生", pinyin: "yīshēng", thai: "หมอ / แพทย์", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80" },
-  { id: "g3-4", hanzi: "看病", pinyin: "kànbìng", thai: "หาหมอ / ตรวจโรค", image: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=500&auto=format&fit=crop&q=80" },
-  { id: "g3-5", hanzi: "水", pinyin: "shuǐ", thai: "น้ำ", image: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=500&auto=format&fit=crop&q=80" }
+  { id: "g3-1", hanzi: "昨天", pinyin: "zuótiān", thai: "เมื่อวาน", image: yesterdayImg },
+  { id: "g3-2", hanzi: "下雪", pinyin: "xià xuě", thai: "หิมะตก", image: snowImg },
+  { id: "g3-3", hanzi: "医生", pinyin: "yīshēng", thai: "หมอ / แพทย์", image: doctorImg },
+  { id: "g3-4", hanzi: "看病", pinyin: "kànbìng", thai: "หาหมอ / ตรวจโรค", image: doctorVisitImg },
+  { id: "g3-5", hanzi: "水", pinyin: "shuǐ", thai: "น้ำ", image: waterImg }
 ];
 
 // Shuffled Thai options for Game 3

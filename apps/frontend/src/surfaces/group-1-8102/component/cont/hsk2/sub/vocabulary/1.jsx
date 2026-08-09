@@ -1,20 +1,35 @@
 import React from "react";
 import { BookOpen, Volume2, Sparkles } from "../../../../ui/icon/index.jsx";
+import {
+  newyearImg,
+  teachImg,
+  flowerImg,
+  hopeImg,
+  surfaceTopImg,
+  restroomImg,
+  insideImg,
+  penImg,
+  yesterdayImg,
+  onlineImg,
+  coverHsk1L1Img,
+  tellImg,
+  classroomImg,
+} from "../../../../ui/assets/photos/index.js";
 
 export const defaultVocabulary = [
-  { id: 1, word: "新年", pinyin: "xīnnián", th: "วันปีใหม่", en: "New Year", type: "คำนาม", image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&auto=format&fit=crop&q=80" },
-  { id: 2, word: "教", pinyin: "jiāo", th: "สอน", en: "teach", type: "คำกริยา", image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&auto=format&fit=crop&q=80" },
-  { id: 3, word: "花", pinyin: "huā", th: "ดอกไม้", en: "flower", type: "คำนาม", image: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?w=500&auto=format&fit=crop&q=80" },
-  { id: 4, word: "希望", pinyin: "xīwàng", th: "หวัง / อวยพร", en: "hope; wish", type: "คำกริยา", image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=500&auto=format&fit=crop&q=80" },
-  { id: 5, word: "上面", pinyin: "shàngmiàn", th: "ด้านบน / บน", en: "surface / top", type: "คำนาม", image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=500&auto=format&fit=crop&q=80" },
-  { id: 6, word: "洗手间", pinyin: "xǐshǒujiān", th: "ห้องน้ำ", en: "restroom", type: "คำนาม", image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&auto=format&fit=crop&q=80" },
-  { id: 7, word: "里面", pinyin: "lǐmiàn", th: "ด้านใน / ข้างใน", en: "inside", type: "คำนาม", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&auto=format&fit=crop&q=80" },
-  { id: 8, word: "笔", pinyin: "bǐ", th: "ปากกา / ขีดอักษรจีน", en: "stroke / pen", type: "คำลักษณนาม", image: "https://images.unsplash.com/photo-1585336261026-6757c54e3ed7?w=500&auto=format&fit=crop&q=80" },
-  { id: 9, word: "可能", pinyin: "kěnéng", th: "อาจจะ / เป็นไปได้", en: "probably; can", type: "คำกริยาช่วย", image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500&auto=format&fit=crop&q=80" },
-  { id: 10, word: "上网", pinyin: "shàngwǎng", th: "เล่นอินเทอร์เน็ต", en: "go online", type: "คำกริยา", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=80" },
-  { id: 11, word: "那样", pinyin: "nàyàng", th: "แบบนั้น / อย่างนั้น", en: "like that", type: "คำสรรพนาม", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop&q=80" },
-  { id: 12, word: "告诉", pinyin: "gàosu", th: "บอก / แจ้ง", en: "tell", type: "คำกริยา", image: "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=500&auto=format&fit=crop&q=80" },
-  { id: 13, word: "班", pinyin: "bān", th: "ห้องเรียน / ชั้นเรียน", en: "class", type: "คำนาม", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&auto=format&fit=crop&q=80" },
+  { id: 1, word: "新年", pinyin: "xīnnián", th: "วันปีใหม่", en: "New Year", type: "คำนาม", image: newyearImg },
+  { id: 2, word: "教", pinyin: "jiāo", th: "สอน", en: "teach", type: "คำกริยา", image: teachImg },
+  { id: 3, word: "花", pinyin: "huā", th: "ดอกไม้", en: "flower", type: "คำนาม", image: flowerImg },
+  { id: 4, word: "希望", pinyin: "xīwàng", th: "หวัง / อวยพร", en: "hope; wish", type: "คำกริยา", image: hopeImg },
+  { id: 5, word: "上面", pinyin: "shàngmiàn", th: "ด้านบน / บน", en: "surface / top", type: "คำนาม", image: surfaceTopImg },
+  { id: 6, word: "洗手间", pinyin: "xǐshǒujiān", th: "ห้องน้ำ", en: "restroom", type: "คำนาม", image: restroomImg },
+  { id: 7, word: "里面", pinyin: "lǐmiàn", th: "ด้านใน / ข้างใน", en: "inside", type: "คำนาม", image: insideImg },
+  { id: 8, word: "笔", pinyin: "bǐ", th: "ปากกา / ขีดอักษรจีน", en: "stroke / pen", type: "คำลักษณนาม", image: penImg },
+  { id: 9, word: "可能", pinyin: "kěnéng", th: "อาจจะ / เป็นไปได้", en: "probably; can", type: "คำกริยาช่วย", image: yesterdayImg },
+  { id: 10, word: "上网", pinyin: "shàngwǎng", th: "เล่นอินเทอร์เน็ต", en: "go online", type: "คำกริยา", image: onlineImg },
+  { id: 11, word: "那样", pinyin: "nàyàng", th: "แบบนั้น / อย่างนั้น", en: "like that", type: "คำสรรพนาม", image: coverHsk1L1Img },
+  { id: 12, word: "告诉", pinyin: "gàosu", th: "บอก / แจ้ง", en: "tell", type: "คำกริยา", image: tellImg },
+  { id: 13, word: "班", pinyin: "bān", th: "ห้องเรียน / ชั้นเรียน", en: "class", type: "คำนาม", image: classroomImg },
 ];
 
 export function Vocabulary1Page({ items = defaultVocabulary, speak }) {

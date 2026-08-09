@@ -167,29 +167,38 @@ export const lesson15Dialogues = [
   },
 ];
 
+import {
+  blueSkyAptImg,
+  nanjingCityImg,
+  yellowRiverImg,
+  studyAbroadImg,
+  daughterImg,
+  coverHsk1L1Img,
+} from "../../../ui/assets/photos/index.js";
+
 export const lesson15Quiz = [
   {
     id: 1,
     question_zh: "杨同乐 想在蓝天小区买房子的主要原因是什么？",
     question_th: "หยางถงเล่อ (杨同乐) อยากซื้อบ้านในหมู่บ้านหลันเทียนเพราะเหตุผลใด?",
-    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
+    image: blueSkyAptImg,
     options: [
       {
         text_zh: "想买个大房子，让父母过来一起住",
         text_th: "อยากซื้อบ้านหลังใหญ่ เพื่อให้พ่อแม่ย้ายมาอยู่ด้วยกัน",
-        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80",
+        image: blueSkyAptImg,
         correct: true,
       },
       {
         text_zh: "想在小区附近开一家超市",
         text_th: "อยากเปิดซูเปอร์มาร์เก็ตแถวหมู่บ้าน",
-        image: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80",
+        image: nanjingCityImg,
         correct: false,
       },
       {
         text_zh: "为了让孩子们在树下做游戏",
         text_th: "เพื่อให้พวกเด็กๆ เล่นเกมใต้ต้นไม้เท่านั้น",
-        image: "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=600&q=80",
+        image: yellowRiverImg,
         correct: false,
       },
     ],
@@ -199,24 +208,24 @@ export const lesson15Quiz = [
     id: 2,
     question_zh: "为什么 杨同乐 说自己是“半个南京人”？",
     question_th: "ทำไม หยางถงเล่อ ถึงกล่าวว่าตนเองเป็น 'คนหนานจิงครึ่งหนึ่ง'?",
-    image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80",
+    image: nanjingCityImg,
     options: [
       {
         text_zh: "他虽然不是南京人，但在南京上了大学",
         text_th: "ถึงไม่ใช่คนหนานจิงโดยกำเนิด แต่เรียนจบมหาลัยที่หนานจิง",
-        image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80",
+        image: studyAbroadImg,
         correct: true,
       },
       {
         text_zh: "因为他每年都去南京旅游很多次",
         text_th: "เพราะเขาไปท่องเที่ยวเมืองหนานจิงปีละหลายครั้ง",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80",
+        image: nanjingCityImg,
         correct: false,
       },
       {
         text_zh: "他的母亲是著名的南京导游",
         text_th: "เพราะคุณแม่ของเขาเป็นมัคคุเทศก์ชื่อดังแห่งเมืองหนานจิง",
-        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+        image: coverHsk1L1Img,
         correct: false,
       },
     ],
@@ -226,24 +235,24 @@ export const lesson15Quiz = [
     id: 3,
     question_zh: "根据课文3，在中国人看来，黄河像什么？",
     question_th: "ตามบทเรียนที่ 3 ในมุมมองของคนจีน แม่น้ำฮวงโห (黄河) เปรียบเหมือนอะไร?",
-    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
+    image: yellowRiverImg,
     options: [
       {
         text_zh: "像妈妈一样，养育了中国人几千年",
         text_th: "เหมือนกับแม่ ที่เลี้ยงดูอุ้มชูคนจีนมาหลายพันปี",
-        image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80",
+        image: daughterImg,
         correct: true,
       },
       {
         text_zh: "像一条最长的黄色的龙",
         text_th: "เหมือนมังกรสีเหลืองที่ยาวที่สุดในประเทศจีน",
-        image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+        image: yellowRiverImg,
         correct: false,
       },
       {
         text_zh: "像一个很有名的大老城",
         text_th: "เหมือนเมืองเก่าโบราณที่มีชื่อเสียงขนานใหญ่",
-        image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=600&q=80",
+        image: nanjingCityImg,
         correct: false,
       },
     ],
