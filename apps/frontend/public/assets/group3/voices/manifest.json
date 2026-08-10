@@ -1,5 +1,5 @@
 {
-  "lesson": "Group 3 lessons (HSK1 L10/L13, HSK2 L1/L4/L9/L11, HSK3 L2/L7)",
+  "lesson": "Group 3 lessons (HSK1 L1-L15, HSK2 L1-L15, HSK3 L1-L18)",
   "generator": "edge-tts 7.2.8",
   "profiles": {
     "wang": {
@@ -141,6 +141,69 @@
       "rate": "-4%",
       "pitch": "-6Hz",
       "character": "王一飞"
+    },
+    "hotelReceptionist": {
+      "name": "Hotel Receptionist",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-6%",
+      "pitch": "+2Hz",
+      "character": "宾馆服务员"
+    },
+    "grandpaLiu": {
+      "name": "Grandpa Liu",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": "-10%",
+      "pitch": "-14Hz",
+      "character": "刘爷爷"
+    },
+    "driverLi": {
+      "name": "Xiao Li",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": "-8%",
+      "pitch": "-10Hz",
+      "character": "小李"
+    },
+    "classmate": {
+      "name": "Classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-6%",
+      "pitch": "+4Hz",
+      "character": "同学"
+    },
+    "teacherLi": {
+      "name": "Teacher Li",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-8%",
+      "pitch": "+0Hz",
+      "character": "李老师"
+    },
+    "colleague": {
+      "name": "Colleague",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-6%",
+      "pitch": "+4Hz",
+      "character": "同事"
+    },
+    "petWorker": {
+      "name": "Pet Adoption Attendant",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "-6%",
+      "pitch": "+4Hz",
+      "character": "宠物领养店服务员"
+    },
+    "liUncle": {
+      "name": "Uncle Li",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": "-8%",
+      "pitch": "-10Hz",
+      "character": "李叔叔"
+    },
+    "zhangAunt": {
+      "name": "Aunt Zhang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-8%",
+      "pitch": "+0Hz",
+      "character": "张阿姨"
     }
   },
   "files": [
@@ -2033,6 +2096,4192 @@
       "voice": "zh-CN-XiaoxiaoNeural",
       "text": "我昨天问他，他对我说，他不去，他今天要和小朋友玩。",
       "bytes": 35136
+    },
+    {
+      "file": "h1l12-weather-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "今天天气怎么样？",
+      "bytes": 13248
+    },
+    {
+      "file": "h1l12-weather-02.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "这里的天不太好，下雨了。",
+      "bytes": 19872
+    },
+    {
+      "file": "h1l12-weather-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "雨大吗？",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l12-weather-04.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "有点儿大，我觉得很冷。",
+      "bytes": 17280
+    },
+    {
+      "file": "h1l12-elevator-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "昨天下雪了。",
+      "bytes": 12096
+    },
+    {
+      "file": "h1l12-elevator-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "是的，太冷了。",
+      "bytes": 15120
+    },
+    {
+      "file": "h1l12-elevator-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你昨天没来公司，生病了？",
+      "bytes": 19296
+    },
+    {
+      "file": "h1l12-elevator-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "对，我昨天去医院看病了。",
+      "bytes": 19152
+    },
+    {
+      "file": "h1l12-doctor-01.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "医生，我病了。",
+      "bytes": 15120
+    },
+    {
+      "file": "h1l12-doctor-02.mp3",
+      "profile": "hu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "我看看。你觉得怎么样？",
+      "bytes": 18000
+    },
+    {
+      "file": "h1l12-doctor-03.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我很冷。",
+      "bytes": 10800
+    },
+    {
+      "file": "h1l12-doctor-04.mp3",
+      "profile": "hu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "好的，吃一点儿药，今天休息半天吧。",
+      "bytes": 21024
+    },
+    {
+      "file": "h1l12-doctor-05.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好的。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l12-doctor-06.mp3",
+      "profile": "hu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "回家后再喝些热水。",
+      "bytes": 14832
+    },
+    {
+      "file": "h1l14-train-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你们上火车后看见王老师了吗？",
+      "bytes": 21024
+    },
+    {
+      "file": "h1l14-train-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "没看见。中午车开后，有些人在看书，有些人睡觉了。",
+      "bytes": 36144
+    },
+    {
+      "file": "h1l14-train-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你呢？",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l14-train-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我看了一个电影。",
+      "bytes": 14112
+    },
+    {
+      "file": "h1l14-classroom-01.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你们会说汉语了，也会写汉字了吗？",
+      "bytes": 22464
+    },
+    {
+      "file": "h1l14-classroom-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我们都会写了。",
+      "bytes": 12240
+    },
+    {
+      "file": "h1l14-classroom-03.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "老师，我听不见。",
+      "bytes": 14976
+    },
+    {
+      "file": "h1l14-classroom-04.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "请大家不要说话！请听老师的问题：你们都会写哪些汉字了？",
+      "bytes": 38160
+    },
+    {
+      "file": "h1l14-classroom-05.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我会写这些字了，您看！",
+      "bytes": 18720
+    },
+    {
+      "file": "h1l14-family-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "明年女儿上中学。",
+      "bytes": 15552
+    },
+    {
+      "file": "h1l14-family-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对。儿子也上小学了。",
+      "bytes": 20304
+    },
+    {
+      "file": "h1l14-family-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我们家有了一个中学生。",
+      "bytes": 16560
+    },
+    {
+      "file": "h1l14-family-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "还有了一个小学生。",
+      "bytes": 14256
+    },
+    {
+      "file": "h1l14-family-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "上学后，他们都忙了。",
+      "bytes": 18720
+    },
+    {
+      "file": "h1l14-family-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是的。太晚了，睡觉吧。",
+      "bytes": 23472
+    },
+    {
+      "file": "h1l15-meal-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你们爱吃哪个菜？",
+      "bytes": 12960
+    },
+    {
+      "file": "h1l15-meal-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我喜欢这个，也喜欢那个。",
+      "bytes": 19440
+    },
+    {
+      "file": "h1l15-meal-03.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这些菜都好吃，还很好看。",
+      "bytes": 20880
+    },
+    {
+      "file": "h1l15-meal-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我爱吃中国菜，也喜欢做。大家多吃点儿。",
+      "bytes": 29232
+    },
+    {
+      "file": "h1l15-travel-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你们都想去哪儿？",
+      "bytes": 12672
+    },
+    {
+      "file": "h1l15-travel-02.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "去年我和男朋友去了西安，今年我想去北京。",
+      "bytes": 29376
+    },
+    {
+      "file": "h1l15-travel-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "前几年我去了西安，非常好玩儿。今年我也想去北京。",
+      "bytes": 35856
+    },
+    {
+      "file": "h1l15-travel-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我和王老师都是北京人，北京非常漂亮。",
+      "bytes": 27216
+    },
+    {
+      "file": "h1l15-airport-01.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你们的飞机到北京要几个小时？",
+      "bytes": 20160
+    },
+    {
+      "file": "h1l15-airport-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "九个小时。",
+      "bytes": 10944
+    },
+    {
+      "file": "h1l15-airport-03.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我家人都在北京，星期天我姐姐也有时间，她可以去机场接你们，你们也可以住我家。",
+      "bytes": 50112
+    },
+    {
+      "file": "h1l15-airport-04.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我们星期日早上八点到大兴机场，早不早？",
+      "bytes": 27360
+    },
+    {
+      "file": "h1l15-airport-05.mp3",
+      "profile": "teacherWang",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "不早。",
+      "bytes": 10656
+    },
+    {
+      "file": "h1l15-airport-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢老师！那我们和您姐姐在大兴机场见！",
+      "bytes": 32112
+    },
+    {
+      "file": "h2l2-hotel-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "请问，这儿有到北京大学的公交车吗？",
+      "bytes": 24768
+    },
+    {
+      "file": "h2l2-hotel-02.mp3",
+      "profile": "hotelReceptionist",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "有，但车站有点儿远。",
+      "bytes": 18000
+    },
+    {
+      "file": "h2l2-hotel-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这儿好打车吗？",
+      "bytes": 12096
+    },
+    {
+      "file": "h2l2-hotel-04.mp3",
+      "profile": "hotelReceptionist",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "好打车。",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l2-hotel-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢。安妮，我们还是打车去吧。",
+      "bytes": 26640
+    },
+    {
+      "file": "h2l2-hotel-06.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "好，没问题。",
+      "bytes": 13248
+    },
+    {
+      "file": "h2l2-campus-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "学校里人真多啊！",
+      "bytes": 13680
+    },
+    {
+      "file": "h2l2-campus-02.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "是啊，北京大学有四万多名学生呢！",
+      "bytes": 25920
+    },
+    {
+      "file": "h2l2-campus-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你是怎么知道的？",
+      "bytes": 13104
+    },
+    {
+      "file": "h2l2-campus-04.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "是网上说的，网上还说北京大学有三千多名外国学生。",
+      "bytes": 35136
+    },
+    {
+      "file": "h2l2-campus-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我也想来这儿学习。",
+      "bytes": 13680
+    },
+    {
+      "file": "h2l2-campus-06.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "那边就有一间教室，我们去看一下吧。",
+      "bytes": 22608
+    },
+    {
+      "file": "h2l2-cinema-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "家月，你看，学校里有家电影院！",
+      "bytes": 23472
+    },
+    {
+      "file": "h2l2-cinema-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是啊，电影院还不小。",
+      "bytes": 17280
+    },
+    {
+      "file": "h2l2-cinema-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "他们卖的电影票也很便宜。",
+      "bytes": 20016
+    },
+    {
+      "file": "h2l2-cinema-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "天啊！有的还不到二十块钱。",
+      "bytes": 23472
+    },
+    {
+      "file": "h2l2-cinema-05.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "那你想不想去看个电影？",
+      "bytes": 16992
+    },
+    {
+      "file": "h2l2-cinema-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "还是别看电影了，北京大学就很好看！",
+      "bytes": 25920
+    },
+    {
+      "file": "h2l3-homecoming-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "今天回来这么晚啊！",
+      "bytes": 14256
+    },
+    {
+      "file": "h2l3-homecoming-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "工作太多了，下班的时候没做完。",
+      "bytes": 22752
+    },
+    {
+      "file": "h2l3-homecoming-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "菜都做好了，过来吃饭吧。",
+      "bytes": 19584
+    },
+    {
+      "file": "h2l3-homecoming-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我想休息一下，喝杯水。",
+      "bytes": 17856
+    },
+    {
+      "file": "h2l3-homecoming-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好的。",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l3-travel-plan-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我们找个时间去旅游，怎么样？",
+      "bytes": 18720
+    },
+    {
+      "file": "h2l3-travel-plan-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好啊，我也很想一起出去玩。",
+      "bytes": 19296
+    },
+    {
+      "file": "h2l3-travel-plan-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你想去哪儿？",
+      "bytes": 12240
+    },
+    {
+      "file": "h2l3-travel-plan-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我还没想好呢。",
+      "bytes": 12528
+    },
+    {
+      "file": "h2l3-travel-plan-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "那你再想一想，你想好了，我来买票。",
+      "bytes": 25200
+    },
+    {
+      "file": "h2l3-xian-plan-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "吃个苹果吧，我都洗好了。",
+      "bytes": 19584
+    },
+    {
+      "file": "h2l3-xian-plan-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好的。",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l3-xian-plan-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "就在桌子上，你自己拿。",
+      "bytes": 19008
+    },
+    {
+      "file": "h2l3-xian-plan-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我去洗洗手。对了，我们去西安旅游，怎么样？",
+      "bytes": 32976
+    },
+    {
+      "file": "h2l3-xian-plan-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "为什么想去西安？",
+      "bytes": 12960
+    },
+    {
+      "file": "h2l3-xian-plan-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我看了看网上的介绍，这个时候去西安很不错！",
+      "bytes": 29520
+    },
+    {
+      "file": "h2l5-hotel-call-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "家月，快下来吧，第一次去中国朋友家，别晚了。",
+      "bytes": 33264
+    },
+    {
+      "file": "h2l5-hotel-call-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "还有时间，你上来吧。",
+      "bytes": 16560
+    },
+    {
+      "file": "h2l5-hotel-call-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我不上去了，就在下面等你。",
+      "bytes": 19008
+    },
+    {
+      "file": "h2l5-hotel-call-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那我一会儿就下去。",
+      "bytes": 12528
+    },
+    {
+      "file": "h2l5-hotel-call-05.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你快点儿吧。",
+      "bytes": 10800
+    },
+    {
+      "file": "h2l5-hotel-call-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没事，一雪姐说11点前到就可以。",
+      "bytes": 27936
+    },
+    {
+      "file": "h2l5-family-greeting-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "家月，安妮，快进来！我给你们介绍一下，这是孩子们的爷爷、奶奶。",
+      "bytes": 47088
+    },
+    {
+      "file": "h2l5-family-greeting-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你们好！",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l5-family-greeting-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "爸、妈，这是白家月，这是安妮。她们都是一飞的学生。",
+      "bytes": 40464
+    },
+    {
+      "file": "h2l5-family-greeting-04.mp3",
+      "profile": "grandpaLiu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "家月、安妮，你们好！",
+      "bytes": 16128
+    },
+    {
+      "file": "h2l5-family-greeting-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这是送你们的礼物。",
+      "bytes": 14112
+    },
+    {
+      "file": "h2l5-family-greeting-06.mp3",
+      "profile": "grandpaLiu",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "你们太客气了，还拿这么多礼物来！",
+      "bytes": 21168
+    },
+    {
+      "file": "h2l5-family-greeting-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "一雪姐，这是给孩子们准备的礼物。",
+      "bytes": 24192
+    },
+    {
+      "file": "h2l5-family-greeting-08.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢！你们别客气，快坐吧！",
+      "bytes": 24336
+    },
+    {
+      "file": "h2l5-family-meal-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "都12点了，我们吃饭吧。",
+      "bytes": 18288
+    },
+    {
+      "file": "h2l5-family-meal-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这么多好吃的，您太客气了！",
+      "bytes": 19296
+    },
+    {
+      "file": "h2l5-family-meal-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "都是我自己做的，你们多吃点儿。",
+      "bytes": 21456
+    },
+    {
+      "file": "h2l5-family-meal-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "奶茶也很好喝，是您自己做的吗？",
+      "bytes": 22752
+    },
+    {
+      "file": "h2l5-family-meal-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "不是，奶茶是爷爷买的。",
+      "bytes": 18720
+    },
+    {
+      "file": "h2l5-family-meal-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "在哪儿买的？我还没喝过这么好喝的奶茶。",
+      "bytes": 30240
+    },
+    {
+      "file": "h2l5-family-meal-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "就在前边的商场，吃完饭你们可以跟我去看看。",
+      "bytes": 29232
+    },
+    {
+      "file": "h2l6-gift-plan-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "明天就是女儿的生日了。",
+      "bytes": 16416
+    },
+    {
+      "file": "h2l6-gift-plan-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你不说，我还真忘了。我们给她准备个什么礼物呢？",
+      "bytes": 31392
+    },
+    {
+      "file": "h2l6-gift-plan-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "她喜欢画画，你觉得画笔怎么样？",
+      "bytes": 21744
+    },
+    {
+      "file": "h2l6-gift-plan-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "就送画笔吧！",
+      "bytes": 13536
+    },
+    {
+      "file": "h2l6-gift-plan-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那我明天上午就去买。",
+      "bytes": 14832
+    },
+    {
+      "file": "h2l6-gift-plan-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好的！我再给她买个大大的生日蛋糕。",
+      "bytes": 26496
+    },
+    {
+      "file": "h2l6-birthday-gift-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "小雪，生日快乐！",
+      "bytes": 16272
+    },
+    {
+      "file": "h2l6-birthday-gift-02.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "姐姐，生日快乐！",
+      "bytes": 14544
+    },
+    {
+      "file": "h2l6-birthday-gift-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "小雪，这是爸爸、妈妈送你的礼物。",
+      "bytes": 25056
+    },
+    {
+      "file": "h2l6-birthday-gift-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你打开看看喜欢不喜欢。",
+      "bytes": 19440
+    },
+    {
+      "file": "h2l6-birthday-gift-05.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "画笔！我很喜欢！",
+      "bytes": 17856
+    },
+    {
+      "file": "h2l6-birthday-gift-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那你想画点儿什么？",
+      "bytes": 13248
+    },
+    {
+      "file": "h2l6-birthday-gift-07.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗、白色的猫什么的。",
+      "bytes": 45216
+    },
+    {
+      "file": "h2l6-birthday-gift-08.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那我要画一个穿白色衣服的姐姐。",
+      "bytes": 21456
+    },
+    {
+      "file": "h2l6-birthday-meal-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "小雪，看看今天有什么好吃的。",
+      "bytes": 20160
+    },
+    {
+      "file": "h2l6-birthday-meal-02.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "长长的面条儿，大大的蛋糕。",
+      "bytes": 19584
+    },
+    {
+      "file": "h2l6-birthday-meal-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你看，还有鱼啊肉啊什么的，都是你喜欢吃的。",
+      "bytes": 29808
+    },
+    {
+      "file": "h2l6-birthday-meal-04.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢爸爸、妈妈！",
+      "bytes": 14400
+    },
+    {
+      "file": "h2l6-birthday-meal-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "快去叫弟弟过来吃饭吧，吃完饭我们还要出去玩呢。",
+      "bytes": 32832
+    },
+    {
+      "file": "h2l6-birthday-meal-06.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "过生日真好啊！",
+      "bytes": 12384
+    },
+    {
+      "file": "h2l6-birthday-meal-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是的，过生日就要吃好吃的，还要高高兴兴地玩。",
+      "bytes": 33120
+    },
+    {
+      "file": "h2l7-basketball-01.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "安妮，你是什么时候从北京回来的？",
+      "bytes": 24192
+    },
+    {
+      "file": "h2l7-basketball-02.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "昨天下午。天中，你怎么一下课就往外跑？",
+      "bytes": 29952
+    },
+    {
+      "file": "h2l7-basketball-03.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我跟同学说好了，一起去打篮球。",
+      "bytes": 21312
+    },
+    {
+      "file": "h2l7-basketball-04.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我也想跟你们一起玩。",
+      "bytes": 14976
+    },
+    {
+      "file": "h2l7-basketball-05.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "没问题，走吧！",
+      "bytes": 14112
+    },
+    {
+      "file": "h2l7-football-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "天中，你是不是很喜欢打篮球？",
+      "bytes": 21744
+    },
+    {
+      "file": "h2l7-football-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "没错。",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l7-football-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你还喜欢什么运动？",
+      "bytes": 14688
+    },
+    {
+      "file": "h2l7-football-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我还喜欢踢足球，一到星期天就跟朋友们去踢球。",
+      "bytes": 29520
+    },
+    {
+      "file": "h2l7-football-05.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你踢得怎么样？",
+      "bytes": 11808
+    },
+    {
+      "file": "h2l7-football-06.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我踢得还可以。",
+      "bytes": 13104
+    },
+    {
+      "file": "h2l7-swimming-01.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "你篮球打得怎么样？",
+      "bytes": 15264
+    },
+    {
+      "file": "h2l7-swimming-02.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "打得还可以。",
+      "bytes": 12240
+    },
+    {
+      "file": "h2l7-swimming-03.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "跑步呢？你跑得快不快？",
+      "bytes": 21600
+    },
+    {
+      "file": "h2l7-swimming-04.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我跑得不快，也不太喜欢跑步。",
+      "bytes": 20880
+    },
+    {
+      "file": "h2l7-swimming-05.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "那你喜欢游泳吗？",
+      "bytes": 14976
+    },
+    {
+      "file": "h2l7-swimming-06.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "喜欢，但我游泳游得不快。",
+      "bytes": 19296
+    },
+    {
+      "file": "h2l8-watches-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你看，这两块手表怎么样？",
+      "bytes": 18720
+    },
+    {
+      "file": "h2l8-watches-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "都不错！",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l8-watches-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我喜欢左边这个。",
+      "bytes": 14112
+    },
+    {
+      "file": "h2l8-watches-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我也觉得左边的比右边的好看。",
+      "bytes": 20736
+    },
+    {
+      "file": "h2l8-watches-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你看看要多少钱！",
+      "bytes": 13824
+    },
+    {
+      "file": "h2l8-watches-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "真不便宜！八千八！",
+      "bytes": 21168
+    },
+    {
+      "file": "h2l8-cinema-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "今天有不少电影，我们看个电影吧。",
+      "bytes": 21600
+    },
+    {
+      "file": "h2l8-cinema-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好啊！我们看哪个？",
+      "bytes": 18288
+    },
+    {
+      "file": "h2l8-cinema-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我记得你喜欢看爱情片，我们看那个爱情片，怎么样？",
+      "bytes": 32256
+    },
+    {
+      "file": "h2l8-cinema-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "还是看这个吧，我看网上说这个电影比那个爱情片更有意思。",
+      "bytes": 40464
+    },
+    {
+      "file": "h2l8-cinema-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好。我去买票。",
+      "bytes": 18864
+    },
+    {
+      "file": "h2l8-cinema-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "到网上买吧，网上买比在这里买便宜。",
+      "bytes": 26064
+    },
+    {
+      "file": "h2l8-birthday-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "您好！就要这几个菜吧，谢谢！",
+      "bytes": 25200
+    },
+    {
+      "file": "h2l8-birthday-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "怎么点这么多菜？",
+      "bytes": 13248
+    },
+    {
+      "file": "h2l8-birthday-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你想想，今天是几月几号？",
+      "bytes": 20304
+    },
+    {
+      "file": "h2l8-birthday-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "8月27号。啊！我的生日！",
+      "bytes": 29088
+    },
+    {
+      "file": "h2l8-birthday-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "生日快乐！虽然你忘了，但是我记得。看看这是什么？",
+      "bytes": 36576
+    },
+    {
+      "file": "h2l8-birthday-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "手表！吃饭、看电影、买手表，今天花了不少钱吧？",
+      "bytes": 39600
+    },
+    {
+      "file": "h2l8-birthday-07.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "虽然花了一些钱，但是我们过了一个快乐的生日。",
+      "bytes": 26064
+    },
+    {
+      "file": "h2l10-school-prep-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "小明，你们明天开学，你准备好了吗？",
+      "bytes": 26784
+    },
+    {
+      "file": "h2l10-school-prep-02.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "明天就开学啊？爸爸，我的书包你看见了吗？",
+      "bytes": 28944
+    },
+    {
+      "file": "h2l10-school-prep-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "书包在门后面。",
+      "bytes": 13824
+    },
+    {
+      "file": "h2l10-school-prep-04.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "书在哪儿呢？笔呢？",
+      "bytes": 17136
+    },
+    {
+      "file": "h2l10-school-prep-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "书在床上，笔在桌子上。",
+      "bytes": 18864
+    },
+    {
+      "file": "h2l10-school-prep-06.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "太好了！现在都准备好了。",
+      "bytes": 20736
+    },
+    {
+      "file": "h2l10-school-prep-07.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "这次爸爸帮你，下次你自己准备，好不好？",
+      "bytes": 26784
+    },
+    {
+      "file": "h2l10-school-prep-08.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好！",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l10-exam-review-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "小雪，你在做什么呢？",
+      "bytes": 16704
+    },
+    {
+      "file": "h2l10-exam-review-02.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "明天考试，我在看书呢。",
+      "bytes": 18000
+    },
+    {
+      "file": "h2l10-exam-review-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这些词要好好看看。",
+      "bytes": 15984
+    },
+    {
+      "file": "h2l10-exam-review-04.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我看过了，意思也都懂了。",
+      "bytes": 18000
+    },
+    {
+      "file": "h2l10-exam-review-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你的本子呢？本子上做错的题也要看一看。",
+      "bytes": 30960
+    },
+    {
+      "file": "h2l10-exam-review-06.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "妈妈，是您准备考试还是我准备考试？",
+      "bytes": 25776
+    },
+    {
+      "file": "h2l10-homecoming-01.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "妈妈，我回来了！",
+      "bytes": 13824
+    },
+    {
+      "file": "h2l10-homecoming-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我买了奶茶，就在桌子上，自己去拿吧。",
+      "bytes": 26640
+    },
+    {
+      "file": "h2l10-homecoming-03.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢妈妈！",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l10-homecoming-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "今天考试考得怎么样？",
+      "bytes": 15696
+    },
+    {
+      "file": "h2l10-homecoming-05.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我觉得比上次好。",
+      "bytes": 13392
+    },
+    {
+      "file": "h2l10-homecoming-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "真不错！饭菜快要做好了，你叫弟弟一起去洗手吧。",
+      "bytes": 36432
+    },
+    {
+      "file": "h2l10-homecoming-07.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "妈妈，我是第一名，姐姐还没洗完呢。",
+      "bytes": 24192
+    },
+    {
+      "file": "h2l10-homecoming-08.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你洗得真快啊！",
+      "bytes": 12240
+    },
+    {
+      "file": "h2l12-weather-call-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "喂，家月，是你啊！有什么事情吗？",
+      "bytes": 27936
+    },
+    {
+      "file": "h2l12-weather-call-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没什么事，就想跟您说说话。",
+      "bytes": 19440
+    },
+    {
+      "file": "h2l12-weather-call-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好啊。你今天没课吗？",
+      "bytes": 19584
+    },
+    {
+      "file": "h2l12-weather-call-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "下午有课。您那里天气怎么样？",
+      "bytes": 24048
+    },
+    {
+      "file": "h2l12-weather-call-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "北京这几天虽然是晴天，但是有点儿冷。",
+      "bytes": 26928
+    },
+    {
+      "file": "h2l12-weather-call-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我这里比北京冷多了，外边还正下着雪呢！",
+      "bytes": 29376
+    },
+    {
+      "file": "h2l12-snow-call-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "喂，一飞，听家月说你那边下雪了，下得大不大？",
+      "bytes": 34560
+    },
+    {
+      "file": "h2l12-snow-call-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "今天不大，昨天比今天下得大。",
+      "bytes": 21312
+    },
+    {
+      "file": "h2l12-snow-call-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "天气不好，你去外面的时候多穿点儿衣服。",
+      "bytes": 27504
+    },
+    {
+      "file": "h2l12-snow-call-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这几天我在网上上课，没出去过。",
+      "bytes": 25200
+    },
+    {
+      "file": "h2l12-snow-call-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那就好，有事记得给我打电话。",
+      "bytes": 20880
+    },
+    {
+      "file": "h2l12-snow-call-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "好的。现在不下雪了，我出去买点儿吃的。",
+      "bytes": 29520
+    },
+    {
+      "file": "h2l12-snow-call-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "一次多买点儿，阴天下雪什么的就少出去吧。",
+      "bytes": 28800
+    },
+    {
+      "file": "h2l12-running-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "喂，家月，今天天气不错，我们去跑步吧！",
+      "bytes": 29232
+    },
+    {
+      "file": "h2l12-running-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你跑步跑得比我快，我们能一起跑吗？",
+      "bytes": 23616
+    },
+    {
+      "file": "h2l12-running-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "可以的，我慢慢跑，等着你。",
+      "bytes": 21456
+    },
+    {
+      "file": "h2l12-running-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好吧。你真爱跑步啊！",
+      "bytes": 19296
+    },
+    {
+      "file": "h2l12-running-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我从小就经常跟爸爸跑步，跑步能让人快乐！",
+      "bytes": 29520
+    },
+    {
+      "file": "h2l12-running-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好，那我准备一下。",
+      "bytes": 15408
+    },
+    {
+      "file": "h2l12-running-07.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我现在坐地铁去找你，一会儿楼下见。",
+      "bytes": 23760
+    },
+    {
+      "file": "h2l13-new-year-flowers-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "时间过得真快啊！新年就要到了。",
+      "bytes": 26064
+    },
+    {
+      "file": "h2l13-new-year-flowers-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这一年王老师教我们中文，每天工作都很累。",
+      "bytes": 29376
+    },
+    {
+      "file": "h2l13-new-year-flowers-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是啊，她教得很好。因为她，我们都非常爱上中文课。",
+      "bytes": 38016
+    },
+    {
+      "file": "h2l13-new-year-flowers-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我们给她准备个新年礼物吧。你觉得送给她什么好呢？",
+      "bytes": 36144
+    },
+    {
+      "file": "h2l13-new-year-flowers-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "王老师喜欢花，就送给她花吧。",
+      "bytes": 21456
+    },
+    {
+      "file": "h2l13-new-year-flowers-06.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "那我们去花店看看，现在买花的人多，希望花店还有漂亮的花。",
+      "bytes": 37872
+    },
+    {
+      "file": "h2l13-classroom-characters-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "王老师，今天的词比昨天多了十个。",
+      "bytes": 26064
+    },
+    {
+      "file": "h2l13-classroom-characters-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "是啊！你们都学会了吗？",
+      "bytes": 20448
+    },
+    {
+      "file": "h2l13-classroom-characters-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "学会了，没有问题。",
+      "bytes": 15696
+    },
+    {
+      "file": "h2l13-classroom-characters-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "好。现在我来说，你们在本子上面写。",
+      "bytes": 27648
+    },
+    {
+      "file": "h2l13-classroom-characters-05.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "同学们，“洗手间”的“间”字写错了，它的里面是“日”，不是“口”。",
+      "bytes": 37008
+    },
+    {
+      "file": "h2l13-classroom-characters-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "“日”比“口”多一笔，写“口”就是“问题”的“问”了。",
+      "bytes": 26640
+    },
+    {
+      "file": "h2l13-classroom-characters-07.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "没错，你说得很对。",
+      "bytes": 16272
+    },
+    {
+      "file": "h2l13-notebook-gift-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "家月，你觉得这个本子怎么样？",
+      "bytes": 19872
+    },
+    {
+      "file": "h2l13-notebook-gift-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "很漂亮，多少钱一个？",
+      "bytes": 17424
+    },
+    {
+      "file": "h2l13-notebook-gift-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "比我们一起买的那个本子贵一点儿。",
+      "bytes": 20736
+    },
+    {
+      "file": "h2l13-notebook-gift-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这么漂亮的本子，不可能贵一点儿吧？",
+      "bytes": 22032
+    },
+    {
+      "file": "h2l13-notebook-gift-05.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我是上网买的，真没那么贵。我买了两个，送你一个。",
+      "bytes": 37008
+    },
+    {
+      "file": "h2l13-notebook-gift-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢！那我送给你什么呢？",
+      "bytes": 20880
+    },
+    {
+      "file": "h2l13-notebook-gift-07.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "咖啡杯吧，我最喜欢喝咖啡了。",
+      "bytes": 21600
+    },
+    {
+      "file": "h2l13-notebook-gift-08.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好，那样我们就都有新年礼物了！",
+      "bytes": 23904
+    },
+    {
+      "file": "h2l14-downstairs-visitor-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "王老师，你家楼下站着一个人。",
+      "bytes": 21744
+    },
+    {
+      "file": "h2l14-downstairs-visitor-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我家楼下？我看看。",
+      "bytes": 19872
+    },
+    {
+      "file": "h2l14-downstairs-visitor-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "那个人穿着黑色的裤子，手里还拿着一个黑色的包。",
+      "bytes": 29664
+    },
+    {
+      "file": "h2l14-downstairs-visitor-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我看见那个人了，他是我男朋友。",
+      "bytes": 24048
+    },
+    {
+      "file": "h2l14-downstairs-visitor-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "那我们快过去吧。",
+      "bytes": 13104
+    },
+    {
+      "file": "h2l14-friends-reunion-01.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "同乐，真是你啊！上次打电话，你说有时间过来看我，没想到这么快就来了！",
+      "bytes": 47952
+    },
+    {
+      "file": "h2l14-friends-reunion-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "就要过年了，你一个人在这儿多没意思啊，所以我就早早过来了。",
+      "bytes": 35568
+    },
+    {
+      "file": "h2l14-friends-reunion-03.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "你能来，我太高兴了！",
+      "bytes": 18864
+    },
+    {
+      "file": "h2l14-friends-reunion-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "一飞，你旁边这位是？",
+      "bytes": 18000
+    },
+    {
+      "file": "h2l14-friends-reunion-05.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "同乐，这是李文，他在我们医学院学医。李文，这是我男朋友杨同乐。",
+      "bytes": 44928
+    },
+    {
+      "file": "h2l14-friends-reunion-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "李文，很高兴认识你！",
+      "bytes": 18144
+    },
+    {
+      "file": "h2l14-friends-reunion-07.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "认识你我也很高兴！我家就在前面那个楼，有时间来玩。",
+      "bytes": 36288
+    },
+    {
+      "file": "h2l14-apartment-neighbors-01.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "一飞，你住的房子真不错，很大，离学校也不远。",
+      "bytes": 34128
+    },
+    {
+      "file": "h2l14-apartment-neighbors-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "是啊！我楼下还住着一家中国人，他们人很好。",
+      "bytes": 33264
+    },
+    {
+      "file": "h2l14-apartment-neighbors-03.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "这样你有事情就可以找他们帮忙。",
+      "bytes": 23616
+    },
+    {
+      "file": "h2l14-apartment-neighbors-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "对，我也帮他们家的小孩儿学中文。",
+      "bytes": 25632
+    },
+    {
+      "file": "h2l14-apartment-neighbors-05.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我记得你跟我说过，是个女孩儿，学得也很好。",
+      "bytes": 26496
+    },
+    {
+      "file": "h2l14-apartment-neighbors-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "没错，她经常跑上来找我玩。",
+      "bytes": 20736
+    },
+    {
+      "file": "h2l14-apartment-neighbors-07.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你问问他们什么时候有时间，我请他们吃个饭。",
+      "bytes": 26640
+    },
+    {
+      "file": "h2l15-exam-plans-01.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "考试就要开始了，请大家写上姓名，写好后就可以做题了。",
+      "bytes": 35136
+    },
+    {
+      "file": "h2l15-exam-plans-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "老师，我做完了。",
+      "bytes": 14832
+    },
+    {
+      "file": "h2l15-exam-plans-03.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "老师，我也做完了。",
+      "bytes": 16848
+    },
+    {
+      "file": "h2l15-exam-plans-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "……对了，你们考完试想做什么？",
+      "bytes": 20304
+    },
+    {
+      "file": "h2l15-exam-plans-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我很想去中国，虽然去过一次，但是很想再去一次。",
+      "bytes": 33120
+    },
+    {
+      "file": "h2l15-exam-plans-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "不错，到中国后你就可以经常说中文了。",
+      "bytes": 26784
+    },
+    {
+      "file": "h2l15-beijing-trip-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "考完试了，我现在可以出国旅游了。",
+      "bytes": 25056
+    },
+    {
+      "file": "h2l15-beijing-trip-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你要去哪儿？",
+      "bytes": 10800
+    },
+    {
+      "file": "h2l15-beijing-trip-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我要再去一次北京。",
+      "bytes": 14400
+    },
+    {
+      "file": "h2l15-beijing-trip-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "为什么还去北京？",
+      "bytes": 13824
+    },
+    {
+      "file": "h2l15-beijing-trip-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "因为我想再吃一次烤鸭，再喝一次奶茶，再去北京大学看一次电影……",
+      "bytes": 42336
+    },
+    {
+      "file": "h2l15-beijing-trip-06.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你想做的事情很多啊！",
+      "bytes": 16128
+    },
+    {
+      "file": "h2l15-beijing-trip-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是啊，你看，我还在网上买好颐和园的门票了呢。",
+      "bytes": 32112
+    },
+    {
+      "file": "h2l15-beijing-trip-08.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。",
+      "bytes": 37296
+    },
+    {
+      "file": "h2l15-beijing-trip-09.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "太好了！出门旅游，多个朋友多条路。",
+      "bytes": 28656
+    },
+    {
+      "file": "h2l15-airport-memory-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "李文，你有一年没回国了吧？",
+      "bytes": 18720
+    },
+    {
+      "file": "h2l15-airport-memory-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "不到一年。我六月的时候回去了一次。",
+      "bytes": 28512
+    },
+    {
+      "file": "h2l15-airport-memory-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我怎么忘了？还是我送你去的机场呢。",
+      "bytes": 26928
+    },
+    {
+      "file": "h2l15-airport-memory-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "是啊。",
+      "bytes": 10656
+    },
+    {
+      "file": "h2l15-airport-memory-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我记得你那次的机票很便宜。",
+      "bytes": 20736
+    },
+    {
+      "file": "h2l15-airport-memory-06.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "没错，可能因为那个时候去北京的人不多吧。",
+      "bytes": 28800
+    },
+    {
+      "file": "h2l15-airport-memory-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这次的机票虽然有点儿贵，但想到就要飞北京了，我还是很高兴的。",
+      "bytes": 41760
+    },
+    {
+      "file": "h3l1-home-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "这是杨同乐吗？他怎么跟白家月在一起？",
+      "bytes": 26352
+    },
+    {
+      "file": "h3l1-home-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "他不是杨同乐，他叫李文，是白家月的好朋友。",
+      "bytes": 31248
+    },
+    {
+      "file": "h3l1-home-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我还以为是同乐呢，他们看上去有点儿像。",
+      "bytes": 24336
+    },
+    {
+      "file": "h3l1-home-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是长得有点儿像，但是他比同乐高，身高有一米八。",
+      "bytes": 32544
+    },
+    {
+      "file": "h3l1-home-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "看起来也比同乐瘦一点儿。",
+      "bytes": 16272
+    },
+    {
+      "file": "h3l1-home-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "下个星期家月和李文要来北京，我去机场接他们。",
+      "bytes": 32400
+    },
+    {
+      "file": "h3l1-home-07.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "他们哪天到北京？我跟你一起去机场接他们吧。",
+      "bytes": 31536
+    },
+    {
+      "file": "h3l1-baggage-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我的行李怎么还没出来？是不是丢了？",
+      "bytes": 27792
+    },
+    {
+      "file": "h3l1-baggage-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你的行李箱是什么样的？",
+      "bytes": 16272
+    },
+    {
+      "file": "h3l1-baggage-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是一个黑色的箱子，上面写着我的名字和电话号码。",
+      "bytes": 33984
+    },
+    {
+      "file": "h3l1-baggage-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我好像在哪儿看到过这个箱子，是不是有人拿错了？",
+      "bytes": 29952
+    },
+    {
+      "file": "h3l1-baggage-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我们快找谁问一下吧，箱子里有不少重要的东西。",
+      "bytes": 29952
+    },
+    {
+      "file": "h3l1-baggage-06.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "别着急，我们拿着护照和机票，去服务台问问吧。",
+      "bytes": 31536
+    },
+    {
+      "file": "h3l1-arrival-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "飞机早就到了，你看见白家月他们了吗？",
+      "bytes": 25920
+    },
+    {
+      "file": "h3l1-arrival-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没有，他们应该快出来了。",
+      "bytes": 18720
+    },
+    {
+      "file": "h3l1-arrival-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我们站到中间去吧，这样他们好找一些。",
+      "bytes": 25056
+    },
+    {
+      "file": "h3l1-arrival-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你看那个高个子的人是李文吗？",
+      "bytes": 20448
+    },
+    {
+      "file": "h3l1-arrival-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你说的是哪个？那个穿着黑衣服的短头发的年轻人？",
+      "bytes": 32112
+    },
+    {
+      "file": "h3l1-arrival-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对，那个人就是李文！你看，家月在他后面呢。",
+      "bytes": 34704
+    },
+    {
+      "file": "h3l3-neighborhood-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "小雪的初中离家有点儿远，咱们换一个近点儿的房子吧。",
+      "bytes": 32544
+    },
+    {
+      "file": "h3l3-neighborhood-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好啊，我上网看看。你觉得这个小区怎么样？",
+      "bytes": 29088
+    },
+    {
+      "file": "h3l3-neighborhood-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "环境挺好的，离地铁站还不远。",
+      "bytes": 23040
+    },
+    {
+      "file": "h3l3-neighborhood-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "房子里面也不错，空调和洗衣机都是新的。",
+      "bytes": 28512
+    },
+    {
+      "file": "h3l3-neighborhood-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是不错，但是我不喜欢住一层。",
+      "bytes": 21024
+    },
+    {
+      "file": "h3l3-neighborhood-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "这个一层带一个小花园，我觉得咱们可以去看看。",
+      "bytes": 28368
+    },
+    {
+      "file": "h3l3-new-home-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我今天早上来的时候，灯还开着。",
+      "bytes": 22320
+    },
+    {
+      "file": "h3l3-new-home-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我这几天忙坏了，可能走的时候忘关了。",
+      "bytes": 23328
+    },
+    {
+      "file": "h3l3-new-home-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "冰箱不能用，这些吃的东西放在哪儿？",
+      "bytes": 24336
+    },
+    {
+      "file": "h3l3-new-home-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "不可能吧？冰箱是新买的，我来看看。",
+      "bytes": 27936
+    },
+    {
+      "file": "h3l3-new-home-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "洗衣机也坏了吗？",
+      "bytes": 13392
+    },
+    {
+      "file": "h3l3-new-home-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "没坏，但是卫生间没打扫好，还不能洗衣服。",
+      "bytes": 29808
+    },
+    {
+      "file": "h3l3-new-home-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "星期天我们真的能搬家吗？",
+      "bytes": 18864
+    },
+    {
+      "file": "h3l3-bank-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这个月花了不少钱。",
+      "bytes": 14976
+    },
+    {
+      "file": "h3l3-bank-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "是的，我们买了很多搬家时要用的东西。",
+      "bytes": 25056
+    },
+    {
+      "file": "h3l3-bank-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "咱们办张信用卡吧，花的钱可以慢慢还。听说中国银行的服务不错，办了信用卡买东西还能便宜。",
+      "bytes": 63360
+    },
+    {
+      "file": "h3l3-bank-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好啊！中国银行很近，走路几分钟就能到。咱们什么时候去？",
+      "bytes": 43344
+    },
+    {
+      "file": "h3l3-bank-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "今天下午？",
+      "bytes": 10944
+    },
+    {
+      "file": "h3l3-bank-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我下午要去医院，很晚才能回来。",
+      "bytes": 22752
+    },
+    {
+      "file": "h3l3-bank-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那我下午自己去吧。",
+      "bytes": 14112
+    },
+    {
+      "file": "h3l4-grassland-01.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "这个假期咱们去哪儿玩玩吧。",
+      "bytes": 18864
+    },
+    {
+      "file": "h3l4-grassland-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "好啊，你想去哪儿，咱们就去哪儿。",
+      "bytes": 23184
+    },
+    {
+      "file": "h3l4-grassland-03.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你喜欢海，找个海边住几天，怎么样？",
+      "bytes": 24912
+    },
+    {
+      "file": "h3l4-grassland-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "现在去海边有点儿冷。",
+      "bytes": 15840
+    },
+    {
+      "file": "h3l4-grassland-05.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "那去草原吧？草原一点儿也不冷。",
+      "bytes": 23904
+    },
+    {
+      "file": "h3l4-grassland-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这个主意好！我好久没骑马了。",
+      "bytes": 24912
+    },
+    {
+      "file": "h3l4-grassland-07.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "对，在草原上骑马、吃羊肉、看月亮，一定很有意思。",
+      "bytes": 37440
+    },
+    {
+      "file": "h3l4-hotel-plan-01.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "出去玩的机票买好了吗？",
+      "bytes": 16560
+    },
+    {
+      "file": "h3l4-hotel-plan-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "买好了。星期六上午十点一刻起飞。",
+      "bytes": 26496
+    },
+    {
+      "file": "h3l4-hotel-plan-03.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "宾馆也选好了吗？",
+      "bytes": 13680
+    },
+    {
+      "file": "h3l4-hotel-plan-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "是的，这家宾馆很特别，跟别的都不一样，一出门就能看见牛和羊！",
+      "bytes": 40320
+    },
+    {
+      "file": "h3l4-hotel-plan-05.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "太好了！你看看要带什么东西？",
+      "bytes": 25344
+    },
+    {
+      "file": "h3l4-hotel-plan-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我们不用带太多东西，别忘了拿上新买的相机。",
+      "bytes": 28944
+    },
+    {
+      "file": "h3l4-hotel-plan-07.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "一定不会忘带的。我现在就去准备行李。",
+      "bytes": 24480
+    },
+    {
+      "file": "h3l4-airport-driver-01.mp3",
+      "profile": "driverLi",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "欢迎你们！我是你们的司机，我姓李，叫我小李就可以。",
+      "bytes": 31824
+    },
+    {
+      "file": "h3l4-airport-driver-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "您好！不好意思，飞机晚点了，让您久等了。",
+      "bytes": 31536
+    },
+    {
+      "file": "h3l4-airport-driver-03.mp3",
+      "profile": "driverLi",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "没关系。除了这个行李箱以外，还有别的东西吗？",
+      "bytes": 29376
+    },
+    {
+      "file": "h3l4-airport-driver-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "还有一个包，我自己拿就可以。",
+      "bytes": 19728
+    },
+    {
+      "file": "h3l4-airport-driver-05.mp3",
+      "profile": "driverLi",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "车在一层，请跟我来。",
+      "bytes": 14832
+    },
+    {
+      "file": "h3l4-airport-driver-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我们住的宾馆离机场远吗？",
+      "bytes": 19440
+    },
+    {
+      "file": "h3l4-airport-driver-07.mp3",
+      "profile": "driverLi",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "不远，三十分钟就能到。两位到了可以先休息休息，晚饭的时候我叫你们。",
+      "bytes": 44352
+    },
+    {
+      "file": "h3l5-walk-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这个星期总是阴天，今天终于晴了。",
+      "bytes": 24336
+    },
+    {
+      "file": "h3l5-walk-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "现在天气好得很！我们去爬山怎么样？",
+      "bytes": 26352
+    },
+    {
+      "file": "h3l5-walk-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好啊！又能锻炼身体，又能照好看的照片。",
+      "bytes": 32256
+    },
+    {
+      "file": "h3l5-walk-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "那我带点儿水和吃的，咱们现在就去？",
+      "bytes": 22752
+    },
+    {
+      "file": "h3l5-walk-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我回去穿上运动鞋，拿上大衣。要不要叫一雪姐一起去？",
+      "bytes": 38880
+    },
+    {
+      "file": "h3l5-walk-06.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "好主意。给她打个电话吧。",
+      "bytes": 22032
+    },
+    {
+      "file": "h3l5-photos-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这些照片是谁给您照的？张张都非常好看。",
+      "bytes": 33264
+    },
+    {
+      "file": "h3l5-photos-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "一飞。她对拍照一直很感兴趣，经常给我照相。",
+      "bytes": 34992
+    },
+    {
+      "file": "h3l5-photos-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我喜欢您大笑的这张，看起来很漂亮。",
+      "bytes": 25200
+    },
+    {
+      "file": "h3l5-photos-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我觉得这张有点儿难看，那时候我不知道她在给我照相。",
+      "bytes": 35712
+    },
+    {
+      "file": "h3l5-photos-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这样的照片才好看。我也喜欢拍照，爬山的时候我给您照几张照片吧。",
+      "bytes": 46512
+    },
+    {
+      "file": "h3l5-photos-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好，我可以比较一下你们两个谁的水平高。",
+      "bytes": 26928
+    },
+    {
+      "file": "h3l5-mountain-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "家月，这里挺漂亮的，咱们在这里拍照吧。",
+      "bytes": 28656
+    },
+    {
+      "file": "h3l5-mountain-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这边没有太阳，咱们去那边吧。",
+      "bytes": 20880
+    },
+    {
+      "file": "h3l5-mountain-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好。你觉得我站在这些树中间怎么样？",
+      "bytes": 29232
+    },
+    {
+      "file": "h3l5-mountain-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "挺好的。等一下，后边走过去两个人。",
+      "bytes": 28656
+    },
+    {
+      "file": "h3l5-mountain-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我准备好了，你照的时候告诉我。",
+      "bytes": 21600
+    },
+    {
+      "file": "h3l5-mountain-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你不用看着我，想干什么都可以。",
+      "bytes": 21744
+    },
+    {
+      "file": "h3l5-mountain-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "树上飞来了几只鸟，我就看它们吧。",
+      "bytes": 23328
+    },
+    {
+      "file": "h3l5-mountain-08.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "啊，手机没电了。",
+      "bytes": 15408
+    },
+    {
+      "file": "h3l6-tickets-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "家月，咱们该买去上海的票了。你打算怎么去上海？",
+      "bytes": 33984
+    },
+    {
+      "file": "h3l6-tickets-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我还没坐过高铁，咱们坐高铁去，怎么样？",
+      "bytes": 27936
+    },
+    {
+      "file": "h3l6-tickets-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "没问题，从北京到上海的高铁很多，非常方便。",
+      "bytes": 31824
+    },
+    {
+      "file": "h3l6-tickets-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "行！怎么买高铁票？",
+      "bytes": 19872
+    },
+    {
+      "file": "h3l6-tickets-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "用手机App就能买。给我你的护照，我帮你买。",
+      "bytes": 31536
+    },
+    {
+      "file": "h3l6-tickets-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "早就听说过高铁，终于可以坐上了。",
+      "bytes": 22896
+    },
+    {
+      "file": "h3l6-tickets-07.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "高铁又快又舒服，你一定会喜欢的。",
+      "bytes": 23904
+    },
+    {
+      "file": "h3l6-drive-01.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "过了前面的路口就到高铁站了。",
+      "bytes": 20592
+    },
+    {
+      "file": "h3l6-drive-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我看见了。马上就到了，这条路车很多，您小心点儿。",
+      "bytes": 37296
+    },
+    {
+      "file": "h3l6-drive-03.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好，你们还有一个小时，应该不会迟到的。",
+      "bytes": 27792
+    },
+    {
+      "file": "h3l6-drive-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我发现这条路车多，红绿灯也多。",
+      "bytes": 24768
+    },
+    {
+      "file": "h3l6-drive-05.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "是啊，这条路我走过一次，后来再也不走了。",
+      "bytes": 28224
+    },
+    {
+      "file": "h3l6-drive-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那您今天为什么走了这条路？",
+      "bytes": 18432
+    },
+    {
+      "file": "h3l6-drive-07.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我一急就走错了。如果没走错，二十分钟以前就到了。",
+      "bytes": 33552
+    },
+    {
+      "file": "h3l6-station-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "李文，我的耳机没电了，你有充电宝吗？",
+      "bytes": 25776
+    },
+    {
+      "file": "h3l6-station-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "有，这些常用的东西我都放在包里了，我给你拿。",
+      "bytes": 32544
+    },
+    {
+      "file": "h3l6-station-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "前面的人越来越多。",
+      "bytes": 14544
+    },
+    {
+      "file": "h3l6-station-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "对，马上就进高铁站了。咱们一起走，别分开。",
+      "bytes": 33120
+    },
+    {
+      "file": "h3l6-station-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好，你检查一下，高铁票都拿好了吗？",
+      "bytes": 25632
+    },
+    {
+      "file": "h3l6-station-06.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "不用拿票，刷护照就能检票进站。",
+      "bytes": 25632
+    },
+    {
+      "file": "h3l6-station-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "去哪里检票？",
+      "bytes": 11808
+    },
+    {
+      "file": "h3l6-station-08.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "检票口在二层，我们一会儿坐电梯上去。",
+      "bytes": 26064
+    },
+    {
+      "file": "h3l8-gym-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "天中，最近常看见你来体育馆。",
+      "bytes": 22032
+    },
+    {
+      "file": "h3l8-gym-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我每天下午都来跑一个小时步。",
+      "bytes": 20880
+    },
+    {
+      "file": "h3l8-gym-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你的运动习惯真不错。",
+      "bytes": 16848
+    },
+    {
+      "file": "h3l8-gym-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "因为我今年胖了十多斤，不能再胖下去了，有点儿不健康。",
+      "bytes": 34272
+    },
+    {
+      "file": "h3l8-gym-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我下课以后常去打羽毛球，你也来玩吧。",
+      "bytes": 27360
+    },
+    {
+      "file": "h3l8-gym-06.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我知道，但是你们的水平太高了，我打得不怎么样。",
+      "bytes": 30384
+    },
+    {
+      "file": "h3l8-gym-07.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "没关系，我可以教你。",
+      "bytes": 17568
+    },
+    {
+      "file": "h3l8-classroom-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你怎么了？看上去有点儿不舒服。",
+      "bytes": 22032
+    },
+    {
+      "file": "h3l8-classroom-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "昨天游完泳以后，耳朵一直有点儿疼。",
+      "bytes": 23472
+    },
+    {
+      "file": "h3l8-classroom-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "是不是感冒了？发烧吗？",
+      "bytes": 20736
+    },
+    {
+      "file": "h3l8-classroom-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "好像发低烧了。",
+      "bytes": 13104
+    },
+    {
+      "file": "h3l8-classroom-05.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我送你去医院，让医生检查一下吧。",
+      "bytes": 23184
+    },
+    {
+      "file": "h3l8-classroom-06.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我先回去睡一觉，可能休息休息就好了。",
+      "bytes": 25776
+    },
+    {
+      "file": "h3l8-classroom-07.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "好吧，如果下午还发烧，就一定要去看医生。",
+      "bytes": 28368
+    },
+    {
+      "file": "h3l8-classroom-08.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "谢谢关心，我会注意的。",
+      "bytes": 19152
+    },
+    {
+      "file": "h3l8-ward-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你怎么突然住院了？大家都很担心你。",
+      "bytes": 26064
+    },
+    {
+      "file": "h3l8-ward-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我的腿疼了几个星期了，医生说需要住院做检查。",
+      "bytes": 31968
+    },
+    {
+      "file": "h3l8-ward-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你看起来一点儿也不像病人。",
+      "bytes": 19008
+    },
+    {
+      "file": "h3l8-ward-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "是啊，我很少生病。我上次来医院已经过去差不多两年了。",
+      "bytes": 38448
+    },
+    {
+      "file": "h3l8-ward-05.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你每天跑步，有时候还去游泳，是不是运动太多了？",
+      "bytes": 32256
+    },
+    {
+      "file": "h3l8-ward-06.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "医生也这么说，但是还得做完检查才能知道。",
+      "bytes": 28512
+    },
+    {
+      "file": "h3l8-ward-07.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "别担心！听医生的话，好好休息，你的腿一定能好。",
+      "bytes": 35712
+    },
+    {
+      "file": "h3l8-ward-08.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "谢谢。有人来看我，我就开心多了。",
+      "bytes": 27936
+    },
+    {
+      "file": "h3l9-card-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "家月，对不起，我昨天忘了还你校园卡了。",
+      "bytes": 30240
+    },
+    {
+      "file": "h3l9-card-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没关系。你怎么这么快就过来了？",
+      "bytes": 26352
+    },
+    {
+      "file": "h3l9-card-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我正在球场打球呢，接了你的电话就跑过来了。",
+      "bytes": 28080
+    },
+    {
+      "file": "h3l9-card-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "听说为了准备运动会，你们几个男生每天都练球。",
+      "bytes": 32112
+    },
+    {
+      "file": "h3l9-card-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "是啊！你打算参加运动会吗？",
+      "bytes": 23184
+    },
+    {
+      "file": "h3l9-card-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我想参加网球比赛，最近一直在练习。",
+      "bytes": 26784
+    },
+    {
+      "file": "h3l9-card-07.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "好，到时候我去看你的比赛。",
+      "bytes": 19872
+    },
+    {
+      "file": "h3l9-badminton-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "家月，你跟我们一起打羽毛球吧？",
+      "bytes": 22464
+    },
+    {
+      "file": "h3l9-badminton-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我好多年没打羽毛球了，几乎忘了怎么打了。",
+      "bytes": 27504
+    },
+    {
+      "file": "h3l9-badminton-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "不是比赛，打不好没关系。",
+      "bytes": 19440
+    },
+    {
+      "file": "h3l9-badminton-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这么多同学一起打，如果总是接不住球，就太不好意思了。",
+      "bytes": 35712
+    },
+    {
+      "file": "h3l9-badminton-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你想得太多了！大家打球只是为了锻炼身体。",
+      "bytes": 32112
+    },
+    {
+      "file": "h3l9-badminton-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我先自己练练吧，下周再跟你们一起打。",
+      "bytes": 27072
+    },
+    {
+      "file": "h3l9-badminton-07.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我在教天中打羽毛球，你可以过来跟我们一起练。",
+      "bytes": 31392
+    },
+    {
+      "file": "h3l9-football-01.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "足球比赛已经开始了，快过来看吧！",
+      "bytes": 21888
+    },
+    {
+      "file": "h3l9-football-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你们先看，冰箱里有啤酒和饮料，我去拿一下。",
+      "bytes": 29376
+    },
+    {
+      "file": "h3l9-football-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "今天怎么回事？总是踢不进去！",
+      "bytes": 24336
+    },
+    {
+      "file": "h3l9-football-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "几个老球员生病了，新球员第一次参加这么重要的比赛，太紧张了。",
+      "bytes": 38736
+    },
+    {
+      "file": "h3l9-football-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "是啊，主要的球员没参加比赛，所以大家也都受到影响了。",
+      "bytes": 35424
+    },
+    {
+      "file": "h3l9-football-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "越看越着急。我不看了，你们告诉我得分吧。",
+      "bytes": 33552
+    },
+    {
+      "file": "h3l10-notes-01.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你的数学越来越好，能不能介绍一下学习方法？",
+      "bytes": 28800
+    },
+    {
+      "file": "h3l10-notes-02.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "没有什么特别的方法，认真听课，认真记笔记。",
+      "bytes": 30240
+    },
+    {
+      "file": "h3l10-notes-03.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我看过你的笔记，记得非常清楚。",
+      "bytes": 22752
+    },
+    {
+      "file": "h3l10-notes-04.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "老师写在黑板上的题都很重要，所以我会把这些题都记在本子上。",
+      "bytes": 43632
+    },
+    {
+      "file": "h3l10-notes-05.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你说得对。我没有记笔记的习惯。",
+      "bytes": 23040
+    },
+    {
+      "file": "h3l10-notes-06.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "笔记挺重要的，我每天写作业以前，都要看一遍。",
+      "bytes": 30240
+    },
+    {
+      "file": "h3l10-notes-07.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "这个方法真好！我以后也试试，希望能提高成绩。",
+      "bytes": 33408
+    },
+    {
+      "file": "h3l10-exam-01.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "小雪，昨天的考试，你考得怎么样？",
+      "bytes": 24192
+    },
+    {
+      "file": "h3l10-exam-02.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我觉得历史有点儿难，你呢？",
+      "bytes": 18288
+    },
+    {
+      "file": "h3l10-exam-03.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "数学考试我没看清楚要求，做错了好几个题，考得挺差的。",
+      "bytes": 38448
+    },
+    {
+      "file": "h3l10-exam-04.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "明天还有考试呢，别想那么多了，先复习外语吧。",
+      "bytes": 30528
+    },
+    {
+      "file": "h3l10-exam-05.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "外语作业里有几个问题，我可以问问你吗？",
+      "bytes": 26784
+    },
+    {
+      "file": "h3l10-exam-06.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "当然可以。在学习上，遇到什么问题都可以问我。",
+      "bytes": 34272
+    },
+    {
+      "file": "h3l10-exam-07.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "不好意思，这几个题我也不会。咱们还是一起去办公室问问李老师吧。",
+      "bytes": 43632
+    },
+    {
+      "file": "h3l10-office-01.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "李老师，书上有几个问题，我们想问问您。",
+      "bytes": 27936
+    },
+    {
+      "file": "h3l10-office-02.mp3",
+      "profile": "teacherLi",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好，坐下说吧，哪个题不会？",
+      "bytes": 20592
+    },
+    {
+      "file": "h3l10-office-03.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "书上第五页的这个对话我看不懂，小雪也不明白。",
+      "bytes": 31824
+    },
+    {
+      "file": "h3l10-office-04.mp3",
+      "profile": "teacherLi",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我课上讲过这几句话，再给你们讲一遍。",
+      "bytes": 23616
+    },
+    {
+      "file": "h3l10-office-05.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我终于懂了。这些句子一点儿也不难。",
+      "bytes": 26928
+    },
+    {
+      "file": "h3l10-office-06.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我也明白了，谢谢您，李老师。",
+      "bytes": 22176
+    },
+    {
+      "file": "h3l10-office-07.mp3",
+      "profile": "teacherLi",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我这本书上还有几个练习，你们回家也做一做，明天再把书还给我。",
+      "bytes": 40176
+    },
+    {
+      "file": "h3l11-meeting-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "会议下午几点开始？",
+      "bytes": 15264
+    },
+    {
+      "file": "h3l11-meeting-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "今天下午经理不在，不开会了。",
+      "bytes": 20016
+    },
+    {
+      "file": "h3l11-meeting-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那什么时候开会？",
+      "bytes": 13392
+    },
+    {
+      "file": "h3l11-meeting-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "后天上午十点，会议地点换到第一会议室。我正要给大家发邮件。",
+      "bytes": 40032
+    },
+    {
+      "file": "h3l11-meeting-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "开会的时候，我们用会议室的电脑还是自己的笔记本电脑？",
+      "bytes": 35856
+    },
+    {
+      "file": "h3l11-meeting-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "会议室的电脑或者自己的电脑都可以。",
+      "bytes": 22896
+    },
+    {
+      "file": "h3l11-meeting-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那到时候咱们早点儿过去，你帮我把电脑接好吧。",
+      "bytes": 30096
+    },
+    {
+      "file": "h3l11-computer-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "电脑接好了吗？",
+      "bytes": 12096
+    },
+    {
+      "file": "h3l11-computer-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "已经接好了，您开机看看有没有问题。",
+      "bytes": 23904
+    },
+    {
+      "file": "h3l11-computer-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "现在什么都看不见。",
+      "bytes": 15120
+    },
+    {
+      "file": "h3l11-computer-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我检查一下哪里出问题了……您再试一下。",
+      "bytes": 25488
+    },
+    {
+      "file": "h3l11-computer-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "看见了，但是听不见声音。",
+      "bytes": 19728
+    },
+    {
+      "file": "h3l11-computer-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "现在呢？",
+      "bytes": 10656
+    },
+    {
+      "file": "h3l11-computer-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "听得见声音，但是声音有点儿小，听不清楚。",
+      "bytes": 29232
+    },
+    {
+      "file": "h3l11-computer-08.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "看来我没办法解决这个问题，只能找别人来帮帮忙了。",
+      "bytes": 29808
+    },
+    {
+      "file": "h3l11-workload-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "同乐，你看见老张了吗？",
+      "bytes": 17424
+    },
+    {
+      "file": "h3l11-workload-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "老张没来。他说家里有点儿事，所以请假了。",
+      "bytes": 29232
+    },
+    {
+      "file": "h3l11-workload-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好几个同事都休假了，开会前这么多工作我怕干不完。",
+      "bytes": 33984
+    },
+    {
+      "file": "h3l11-workload-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "十二点多了，咱们先去吃饭吧。吃完饭，我跟您一起把这些工作做完。",
+      "bytes": 41184
+    },
+    {
+      "file": "h3l11-workload-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你先去吃，我想再干一会儿。明天开会前要发到公司的邮箱里。",
+      "bytes": 41904
+    },
+    {
+      "file": "h3l11-workload-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "您没看到邮件吗？经理还没回来呢，下周才能开会。",
+      "bytes": 33696
+    },
+    {
+      "file": "h3l11-workload-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那不着急了。走，吃饭去。",
+      "bytes": 23760
+    },
+    {
+      "file": "h3l12-park-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "王老师，您看，这条街上的树都开花了。",
+      "bytes": 27936
+    },
+    {
+      "file": "h3l12-park-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "上周我去公园坐船了，公园里的花也开了。",
+      "bytes": 27792
+    },
+    {
+      "file": "h3l12-park-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "天气这么好，下午我也想去公园坐船。",
+      "bytes": 27072
+    },
+    {
+      "file": "h3l12-park-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "去吧！今天是工作日，人应该不多。",
+      "bytes": 28512
+    },
+    {
+      "file": "h3l12-park-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "您有时间吗？我想跟您一起去。",
+      "bytes": 24192
+    },
+    {
+      "file": "h3l12-park-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我今天下午有课，不能去太远的地方。",
+      "bytes": 25056
+    },
+    {
+      "file": "h3l12-park-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那咱们换一天去？",
+      "bytes": 12960
+    },
+    {
+      "file": "h3l12-park-08.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "行。或者明天去，或者后天去，我给你打电话。",
+      "bytes": 34416
+    },
+    {
+      "file": "h3l12-rain-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "刚才还是大晴天呢，怎么突然就刮起风来了？",
+      "bytes": 29088
+    },
+    {
+      "file": "h3l12-rain-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "好像新闻里说今天有雨。",
+      "bytes": 19296
+    },
+    {
+      "file": "h3l12-rain-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "啊？我每天书包里都放着雨伞，就今天没带。",
+      "bytes": 33696
+    },
+    {
+      "file": "h3l12-rain-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我可以借给你，我车里有一把伞和一件雨衣。",
+      "bytes": 28080
+    },
+    {
+      "file": "h3l12-rain-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢，希望下午天气能变好。",
+      "bytes": 21744
+    },
+    {
+      "file": "h3l12-rain-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这个季节天气变化很快。",
+      "bytes": 19440
+    },
+    {
+      "file": "h3l12-rain-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "雨已经下起来了，咱们快点儿走吧。",
+      "bytes": 21456
+    },
+    {
+      "file": "h3l12-winter-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "您来这里已经一年多了，习惯了吧？",
+      "bytes": 24336
+    },
+    {
+      "file": "h3l12-winter-02.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "别的早就习惯了，就是天气我还不太习惯。",
+      "bytes": 27072
+    },
+    {
+      "file": "h3l12-winter-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "为什么？您不喜欢这里的天气吗？",
+      "bytes": 24336
+    },
+    {
+      "file": "h3l12-winter-04.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我觉得冬天太冷了。",
+      "bytes": 16128
+    },
+    {
+      "file": "h3l12-winter-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "冬天虽然冷，但是下雪的时候特别漂亮。",
+      "bytes": 27072
+    },
+    {
+      "file": "h3l12-winter-06.mp3",
+      "profile": "yifei",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我也喜欢雪。北京常常下雪，但听说今年就下了一次。",
+      "bytes": 37872
+    },
+    {
+      "file": "h3l12-winter-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我没关注过北京的天气，但是新闻里说过，今年冬天很多地方雪下得都少了。",
+      "bytes": 47088
+    },
+    {
+      "file": "h3l13-restaurant-01.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "今天我请客，你们想吃什么就点什么！",
+      "bytes": 25920
+    },
+    {
+      "file": "h3l13-restaurant-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那我就不客气了。听说这家饭馆的鱼做得很特别？",
+      "bytes": 34272
+    },
+    {
+      "file": "h3l13-restaurant-03.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "对，南方菜跟你们北方菜的做法不同。除了鱼，你们还想吃什么？",
+      "bytes": 43488
+    },
+    {
+      "file": "h3l13-restaurant-04.mp3",
+      "profile": "colleague",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我不常吃南方菜，还是你决定吧。",
+      "bytes": 22464
+    },
+    {
+      "file": "h3l13-restaurant-05.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好，那再加一个鸡肉。",
+      "bytes": 16992
+    },
+    {
+      "file": "h3l13-restaurant-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "咱们就三个人，别点那么多。",
+      "bytes": 19584
+    },
+    {
+      "file": "h3l13-restaurant-07.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "好，那先来这几个菜。",
+      "bytes": 17568
+    },
+    {
+      "file": "h3l13-restaurant-08.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对了，下周我儿子过生日，你们有时间的话，就来我家做客，我给你们做北京菜。",
+      "bytes": 48240
+    },
+    {
+      "file": "h3l13-party-prep-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "第一次请新邻居来做客，总是担心有什么没准备好。",
+      "bytes": 35712
+    },
+    {
+      "file": "h3l13-party-prep-02.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "放心吧，我帮你看了，都已经准备好了。",
+      "bytes": 25344
+    },
+    {
+      "file": "h3l13-party-prep-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我记得刚才已经把饮料拿出来了，怎么不见了？",
+      "bytes": 30384
+    },
+    {
+      "file": "h3l13-party-prep-04.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我把饮料和酒都放进冰箱里了，客人来了再拿出来。",
+      "bytes": 26784
+    },
+    {
+      "file": "h3l13-party-prep-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "音乐的声音合适吗？",
+      "bytes": 15264
+    },
+    {
+      "file": "h3l13-party-prep-06.mp3",
+      "profile": "liu",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "你把声音开得太大了，我去关小一点儿。",
+      "bytes": 21744
+    },
+    {
+      "file": "h3l13-party-prep-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "好，那我们就等客人来吧。",
+      "bytes": 18576
+    },
+    {
+      "file": "h3l13-birthday-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢你们来参加我儿子的生日晚会，希望大家今晚玩得开心。",
+      "bytes": 38592
+    },
+    {
+      "file": "h3l13-birthday-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "小明，生日快乐！我准备了一个小礼物，希望你喜欢！",
+      "bytes": 35856
+    },
+    {
+      "file": "h3l13-birthday-03.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢您，我可以打开吗？",
+      "bytes": 16416
+    },
+    {
+      "file": "h3l13-birthday-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "当然可以，你妈妈说你跟姐姐一样，都喜欢画画，对吗？",
+      "bytes": 36720
+    },
+    {
+      "file": "h3l13-birthday-05.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对，我想做一名画家。啊！画板和画笔，这正是我需要的。我太喜欢了。",
+      "bytes": 52416
+    },
+    {
+      "file": "h3l13-birthday-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我去把盘子拿过来，咱们一边吃蛋糕，一边聊天儿吧。",
+      "bytes": 31824
+    },
+    {
+      "file": "h3l14-library-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我借的这本词典最好今天还，但是我没时间去。",
+      "bytes": 31392
+    },
+    {
+      "file": "h3l14-library-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "下午我只有两节课，可以帮你去图书馆还书。",
+      "bytes": 29952
+    },
+    {
+      "file": "h3l14-library-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "那太谢谢了。你能再帮我借本书吗？",
+      "bytes": 27792
+    },
+    {
+      "file": "h3l14-library-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "行，你告诉我书名。",
+      "bytes": 15984
+    },
+    {
+      "file": "h3l14-library-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我把名字写在纸上吧。我去了好几次图书馆，这本书都被别人借走了。",
+      "bytes": 43344
+    },
+    {
+      "file": "h3l14-library-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "《名人的故事》？我有这本书。明天我借给你吧。",
+      "bytes": 34560
+    },
+    {
+      "file": "h3l14-campus-01.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "今天下课早，你一会儿做什么？",
+      "bytes": 19728
+    },
+    {
+      "file": "h3l14-campus-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我今天忙得很，要先去图书馆借书，然后去游泳。",
+      "bytes": 32832
+    },
+    {
+      "file": "h3l14-campus-03.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "咱们一起走吧，我想去图书馆看看中文报纸。",
+      "bytes": 29520
+    },
+    {
+      "file": "h3l14-campus-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "等等，我的校园卡不见了，没有卡进不去图书馆。",
+      "bytes": 30816
+    },
+    {
+      "file": "h3l14-campus-05.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你想想上一次用是什么时候？",
+      "bytes": 20448
+    },
+    {
+      "file": "h3l14-campus-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我忘记了，可能被我放在家里了。",
+      "bytes": 23328
+    },
+    {
+      "file": "h3l14-campus-07.mp3",
+      "profile": "annie",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "进不去图书馆也没关系，上网看看有没有电子书。",
+      "bytes": 30960
+    },
+    {
+      "file": "h3l14-campus-08.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "不行，我必须去，我还得帮李文还书呢。",
+      "bytes": 26928
+    },
+    {
+      "file": "h3l14-performance-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "下周学校有晚会，你知道吗？",
+      "bytes": 21312
+    },
+    {
+      "file": "h3l14-performance-02.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "知道，我和几个女生要表演一个节目。你也参加吗？",
+      "bytes": 36432
+    },
+    {
+      "file": "h3l14-performance-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我想唱中文歌，但是还没找到人一起表演，不知道怎么办。",
+      "bytes": 34848
+    },
+    {
+      "file": "h3l14-performance-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "找不到人，你就一个人唱吧。",
+      "bytes": 19440
+    },
+    {
+      "file": "h3l14-performance-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "一想到要在校长、老师和那么多同学面前表演，我就有些紧张。",
+      "bytes": 41040
+    },
+    {
+      "file": "h3l14-performance-06.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "紧张什么啊，我们都喜欢听你唱歌，你要相信自己。",
+      "bytes": 31680
+    },
+    {
+      "file": "h3l15-neighborhood-01.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "您搬到蓝天小区一段时间了，觉得怎么样？",
+      "bytes": 24048
+    },
+    {
+      "file": "h3l15-neighborhood-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "小区环境挺好的，附近买东西也很方便，过马路就是超市。",
+      "bytes": 39456
+    },
+    {
+      "file": "h3l15-neighborhood-03.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "平时孩子们在哪儿玩？",
+      "bytes": 15552
+    },
+    {
+      "file": "h3l15-neighborhood-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "小区里有很多树，孩子们放学后就在树下做游戏。你想买房子吗？",
+      "bytes": 45792
+    },
+    {
+      "file": "h3l15-neighborhood-05.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "是。我想买一个大房子，让我爸妈过来跟我一起住。",
+      "bytes": 33552
+    },
+    {
+      "file": "h3l15-neighborhood-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "蓝天小区的老人挺多的，这几年小区根据他们的需要，有了很多变化。",
+      "bytes": 43776
+    },
+    {
+      "file": "h3l15-neighborhood-07.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "真不错！过几天我去蓝天小区看看。",
+      "bytes": 27360
+    },
+    {
+      "file": "h3l15-nanjing-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "假期我想去南京旅游，但是我不太了解那里。",
+      "bytes": 29232
+    },
+    {
+      "file": "h3l15-nanjing-02.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "我虽然不是南京人，可是我是在南京上的大学，可以说是半个南京人。",
+      "bytes": 36576
+    },
+    {
+      "file": "h3l15-nanjing-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "太好了！你快给我介绍一下南京吧。",
+      "bytes": 25776
+    },
+    {
+      "file": "h3l15-nanjing-04.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "南京有两千年以上的历史，有老城、老街，还有很多有名的景点，每年去旅游的游客特别多。",
+      "bytes": 52992
+    },
+    {
+      "file": "h3l15-nanjing-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "除了这些以外，你再告诉我一些外地人不知道的地方。",
+      "bytes": 33120
+    },
+    {
+      "file": "h3l15-nanjing-06.mp3",
+      "profile": "yang",
+      "voice": "zh-CN-YunxiNeural",
+      "text": "那太多了，我得一点儿一点儿给您讲。",
+      "bytes": 21600
+    },
+    {
+      "file": "h3l15-nanjing-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "行，下班后我请你吃晚饭，咱们边吃边聊。",
+      "bytes": 29952
+    },
+    {
+      "file": "h3l15-yellow-river-01.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "小明，中国有一条大河，它的名字跟颜色有关系，你知道是什么河吗？",
+      "bytes": 43344
+    },
+    {
+      "file": "h3l15-yellow-river-02.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我知道，是黄河！",
+      "bytes": 14544
+    },
+    {
+      "file": "h3l15-yellow-river-03.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你说对了。我再问问你，你知道它为什么叫黄河吗？",
+      "bytes": 36576
+    },
+    {
+      "file": "h3l15-yellow-river-04.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "因为河水看起来是黄色的，所以叫这个名字。黄河是中国最长的河吗？",
+      "bytes": 44208
+    },
+    {
+      "file": "h3l15-yellow-river-05.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "不是。黄河虽然不是最长的河，可是在历史上很重要。",
+      "bytes": 39600
+    },
+    {
+      "file": "h3l15-yellow-river-06.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这个我知道。很久以前，很多中国人都住在黄河边上。",
+      "bytes": 37152
+    },
+    {
+      "file": "h3l15-yellow-river-07.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对。在我们中国人看来，黄河像妈妈一样，养了我们几千年。",
+      "bytes": 41472
+    },
+    {
+      "file": "h3l16-pet-center-01.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这只小猫你们养了多久了？",
+      "bytes": 17712
+    },
+    {
+      "file": "h3l16-pet-center-02.mp3",
+      "profile": "petWorker",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "已经一年多了。第一天看见它的时候，它又脏又小。",
+      "bytes": 34560
+    },
+    {
+      "file": "h3l16-pet-center-03.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "现在它变得又干净又漂亮了。",
+      "bytes": 19008
+    },
+    {
+      "file": "h3l16-pet-center-04.mp3",
+      "profile": "petWorker",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "是啊。它还特别可爱，一会儿在你脚边睡觉，一会儿在你身上爬。",
+      "bytes": 39744
+    },
+    {
+      "file": "h3l16-pet-center-05.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你们把它照顾得真好。",
+      "bytes": 15264
+    },
+    {
+      "file": "h3l16-pet-center-06.mp3",
+      "profile": "petWorker",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "它就好像我们的孩子，我们照顾它，它也认得我们了。",
+      "bytes": 30960
+    },
+    {
+      "file": "h3l16-pet-center-07.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "妈妈，我们家也养一只小猫吧。",
+      "bytes": 19728
+    },
+    {
+      "file": "h3l16-pet-center-08.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "咱们没时间照顾，还是别养了，我周末带你们去北京动物园看动物吧。",
+      "bytes": 43344
+    },
+    {
+      "file": "h3l16-zoo-01.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "妈妈，大熊猫这个名字很奇怪，它们跟猫有什么关系？",
+      "bytes": 31536
+    },
+    {
+      "file": "h3l16-zoo-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这个问题问得好，它们跟猫没什么关系，其实应该叫大猫熊。",
+      "bytes": 37728
+    },
+    {
+      "file": "h3l16-zoo-03.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "大熊猫为什么只吃竹子不吃肉？",
+      "bytes": 19872
+    },
+    {
+      "file": "h3l16-zoo-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "它们跟人一样，也可以吃肉，但是对肉不感兴趣。",
+      "bytes": 30816
+    },
+    {
+      "file": "h3l16-zoo-05.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "大熊猫为什么是中国的国宝？",
+      "bytes": 18864
+    },
+    {
+      "file": "h3l16-zoo-06.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "全世界只有中国有野生大熊猫，中国是大熊猫的家。",
+      "bytes": 36144
+    },
+    {
+      "file": "h3l16-zoo-07.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我听说有的熊猫出国了，他们去哪儿了？",
+      "bytes": 22608
+    },
+    {
+      "file": "h3l16-zoo-08.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "关于这个问题，我得慢慢给你讲。",
+      "bytes": 22032
+    },
+    {
+      "file": "h3l16-zoo-09.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "弟弟，你真是“十万个为什么”。",
+      "bytes": 19008
+    },
+    {
+      "file": "h3l16-panda-house-01.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这只大熊猫一会儿爬上去，一会儿跳下来，可爱极了！",
+      "bytes": 31104
+    },
+    {
+      "file": "h3l16-panda-house-02.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "它好像还没吃饱，站起来张着嘴找吃的呢。",
+      "bytes": 27936
+    },
+    {
+      "file": "h3l16-panda-house-03.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "它身边那只熊猫半天没动，是不是在睡觉呢？",
+      "bytes": 28944
+    },
+    {
+      "file": "h3l16-panda-house-04.mp3",
+      "profile": "wang",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我看不见它的脸，可能是吧。一般来说，熊猫每天要睡很多次觉。",
+      "bytes": 44640
+    },
+    {
+      "file": "h3l16-panda-house-05.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对，除了睡觉以外，很多时间都在吃东西。",
+      "bytes": 27504
+    },
+    {
+      "file": "h3l16-panda-house-06.mp3",
+      "profile": "liuXiaoming",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "大熊猫的生活真舒服啊！",
+      "bytes": 17424
+    },
+    {
+      "file": "h3l16-panda-house-07.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "妈妈，您帮我和这两只大熊猫照一张照片吧。",
+      "bytes": 27648
+    },
+    {
+      "file": "h3l17-teaching-building-01.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "别再向前走了，李老师的办公室已经到了。",
+      "bytes": 26064
+    },
+    {
+      "file": "h3l17-teaching-building-02.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你进去吧，我在楼梯那儿等你。我害怕见李老师。",
+      "bytes": 31680
+    },
+    {
+      "file": "h3l17-teaching-building-03.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "怎么回事？",
+      "bytes": 10656
+    },
+    {
+      "file": "h3l17-teaching-building-04.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "最近我做错了好几件事，我怕李老师生气。",
+      "bytes": 28656
+    },
+    {
+      "file": "h3l17-teaching-building-05.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你想多了，做错事情是很常见的。",
+      "bytes": 23328
+    },
+    {
+      "file": "h3l17-teaching-building-06.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "我把简单的事情做错了，李老师一定觉得我不认真。",
+      "bytes": 29952
+    },
+    {
+      "file": "h3l17-teaching-building-07.mp3",
+      "profile": "liuXiaoxue",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "有的人虽然很聪明，但是会在简单的事情中出错，因为他们认为事情简单，就不会认真去做了。",
+      "bytes": 54000
+    },
+    {
+      "file": "h3l17-teaching-building-08.mp3",
+      "profile": "classmate",
+      "voice": "zh-CN-XiaoyiNeural",
+      "text": "你说的就是我，以后我要多向认真的人学习。",
+      "bytes": 27216
+    },
+    {
+      "file": "h3l17-reading-room-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "太阳从西边出来了？这几天怎么总是在图书馆看见你？",
+      "bytes": 37296
+    },
+    {
+      "file": "h3l17-reading-room-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "这有什么奇怪的？我是来学习的。",
+      "bytes": 25344
+    },
+    {
+      "file": "h3l17-reading-room-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你怎么还来图书馆学习？同学们都在到处找工作呢。",
+      "bytes": 35856
+    },
+    {
+      "file": "h3l17-reading-room-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我不想现在就工作，还想继续学习，我爸妈也同意。可我还没想好学什么，所以来图书馆看看。",
+      "bytes": 54720
+    },
+    {
+      "file": "h3l17-reading-room-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你不是喜欢玩电脑吗？你可以去看看跟电脑有关系的书。",
+      "bytes": 37872
+    },
+    {
+      "file": "h3l17-reading-room-06.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "你说得对，我记得那个屋子里有些跟电脑有关的书，我去找找。",
+      "bytes": 36576
+    },
+    {
+      "file": "h3l17-campus-01.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "天中，你的手机怎么关机了？",
+      "bytes": 20736
+    },
+    {
+      "file": "h3l17-campus-02.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "我的手机没电了。你找我有事吗？",
+      "bytes": 25920
+    },
+    {
+      "file": "h3l17-campus-03.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "前天我看见家月了，她告诉我你打算继续留学？",
+      "bytes": 30384
+    },
+    {
+      "file": "h3l17-campus-04.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "是，可是我还没想好学什么，更没想好去哪个国家。",
+      "bytes": 34704
+    },
+    {
+      "file": "h3l17-campus-05.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "你可以去中国学中文啊。比如可以去北京、上海这样的大城市，那里有很多好大学，也有很多留学生。",
+      "bytes": 62784
+    },
+    {
+      "file": "h3l17-campus-06.mp3",
+      "profile": "chen",
+      "voice": "zh-CN-YunjianNeural",
+      "text": "好，那我上网查一查。",
+      "bytes": 16848
+    },
+    {
+      "file": "h3l17-campus-07.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我给你介绍几个有用的网站。",
+      "bytes": 19008
+    },
+    {
+      "file": "h3l18-spring-festival-flight-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我要在中国过年，真开心。",
+      "bytes": 19872
+    },
+    {
+      "file": "h3l18-spring-festival-flight-02.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "第一次请外国朋友来家里过春节，我也很高兴。",
+      "bytes": 29952
+    },
+    {
+      "file": "h3l18-spring-festival-flight-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你们怎样过节？",
+      "bytes": 12960
+    },
+    {
+      "file": "h3l18-spring-festival-flight-04.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "春节是中国最重要的节日，我们一般会回家，跟家人一起过。",
+      "bytes": 36720
+    },
+    {
+      "file": "h3l18-spring-festival-flight-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那你跟家人会一起做什么？",
+      "bytes": 17712
+    },
+    {
+      "file": "h3l18-spring-festival-flight-06.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "我们家会一边包饺子，一边看春节联欢晚会，一直到十二点以后才睡觉。",
+      "bytes": 44064
+    },
+    {
+      "file": "h3l18-spring-festival-flight-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "听起来很有意思。春节放几天假？",
+      "bytes": 26352
+    },
+    {
+      "file": "h3l18-spring-festival-flight-08.mp3",
+      "profile": "liWen",
+      "voice": "zh-CN-YunxiaNeural",
+      "text": "大概七八天。",
+      "bytes": 12528
+    },
+    {
+      "file": "h3l18-new-year-visit-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "张阿姨，李叔叔。过年好！这是我准备的礼物，请收下。",
+      "bytes": 43488
+    },
+    {
+      "file": "h3l18-new-year-visit-02.mp3",
+      "profile": "liUncle",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "谢谢家月，你太客气了！",
+      "bytes": 16272
+    },
+    {
+      "file": "h3l18-new-year-visit-03.mp3",
+      "profile": "zhangAunt",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "总听小文说起你，今天终于有机会见面了。",
+      "bytes": 26784
+    },
+    {
+      "file": "h3l18-new-year-visit-04.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "谢谢您和叔叔请我来家里做客。",
+      "bytes": 22320
+    },
+    {
+      "file": "h3l18-new-year-visit-05.mp3",
+      "profile": "liUncle",
+      "voice": "zh-CN-YunyangNeural",
+      "text": "桌子上有饮料，还有矿泉水，你想喝什么就自己拿。",
+      "bytes": 31536
+    },
+    {
+      "file": "h3l18-new-year-visit-06.mp3",
+      "profile": "zhangAunt",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "你先坐着看会儿电视，饺子很快就包好了。",
+      "bytes": 25344
+    },
+    {
+      "file": "h3l18-new-year-visit-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "我刚刚看视频学会了包饺子，我跟你们一起包吧。",
+      "bytes": 31824
+    },
+    {
+      "file": "h3l18-family-photos-01.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "这张照片是李文出国前照的吗？",
+      "bytes": 22032
+    },
+    {
+      "file": "h3l18-family-photos-02.mp3",
+      "profile": "zhangAunt",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "对，这是他从北京出发时，我们全家在机场照的。",
+      "bytes": 31536
+    },
+    {
+      "file": "h3l18-family-photos-03.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "那是三四年前吧？",
+      "bytes": 14688
+    },
+    {
+      "file": "h3l18-family-photos-04.mp3",
+      "profile": "zhangAunt",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "是啊，时间过得真快，好像是不久前发生的一样。",
+      "bytes": 31248
+    },
+    {
+      "file": "h3l18-family-photos-05.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "您一定特别想李文吧？",
+      "bytes": 15552
+    },
+    {
+      "file": "h3l18-family-photos-06.mp3",
+      "profile": "zhangAunt",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "他刚离开家时，我很不习惯，只要几天不跟他视频，就很想他。",
+      "bytes": 39456
+    },
+    {
+      "file": "h3l18-family-photos-07.mp3",
+      "profile": "bai",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "text": "还有最后一个学期就要毕业了，他很快就会回来了。",
+      "bytes": 31104
     }
   ]
 }

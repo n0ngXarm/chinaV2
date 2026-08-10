@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Extract scene images for HSK1 lessons (Group 3, 8104) from hsk1-2.pdf.
 
-Each scene uses the full-width 16:9 band of its dialogue page, aligned to the
-top saturated (photo) band when one exists. Outputs:
+Each scene uses a full-width 16:9 band of its dialogue page. Visually verified
+scenes use explicit crop boxes; older scenes retain the saturated-band
+fallback. Use ``--lesson`` to regenerate a narrow lesson subset. Outputs:
   public/assets/group3/lesson-hsk1-l{n}-{scene}-v1.webp      (1400x788)
   public/assets/group3/lesson-hsk1-l{n}-{scene}-720w-v1.webp (720x405)
 """
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +52,15 @@ SCENES = [
     (95, "hsk1-l11", "taxi"),
     (97, "hsk1-l11", "restaurant"),
     (99, "hsk1-l11", "brother"),
+    (103, "hsk1-l12", "weather"),
+    (105, "hsk1-l12", "elevator"),
+    (107, "hsk1-l12", "doctor"),
+    (120, "hsk1-l14", "train"),
+    (123, "hsk1-l14", "classroom"),
+    (125, "hsk1-l14", "family"),
+    (129, "hsk1-l15", "meal"),
+    (131, "hsk1-l15", "travel"),
+    (133, "hsk1-l15", "airport"),
 ]
 
 BAND_W = 1636
@@ -58,6 +69,21 @@ TARGET = (1400, 788)
 TARGET_SMALL = (720, 405)
 
 SAT_THRESHOLD = 40.0
+
+# Crop boxes are in the 200 dpi rendered-page coordinate space. These nine
+# boxes were checked against the rendered dialogue pages so each image shows
+# the scene's speakers/dialogue and, where present, its supporting photograph.
+EXPLICIT_CROPS = {
+    (103, "hsk1-l12", "weather"): (0, 833, 1636, 1753),
+    (105, "hsk1-l12", "elevator"): (0, 817, 1636, 1737),
+    (107, "hsk1-l12", "doctor"): (0, 183, 1636, 1103),
+    (120, "hsk1-l14", "train"): (0, 833, 1636, 1753),
+    (123, "hsk1-l14", "classroom"): (0, 167, 1636, 1087),
+    (125, "hsk1-l14", "family"): (0, 183, 1636, 1103),
+    (129, "hsk1-l15", "meal"): (0, 833, 1636, 1753),
+    (131, "hsk1-l15", "travel"): (0, 133, 1636, 1053),
+    (133, "hsk1-l15", "airport"): (0, 100, 1636, 1020),
+}
 
 
 def top_photo_band_start(sat: np.ndarray, height: int) -> int | None:
@@ -92,27 +118,49 @@ def save_webp(img: Image.Image, path: Path) -> None:
     img.save(path, "WEBP", quality=82, method=6)
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--lesson",
+        action="append",
+        choices=sorted({label for _, label, _ in SCENES}),
+        help="Regenerate only this lesson label; repeat for multiple lessons.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
+    selected_lessons = set(args.lesson or [])
     OUT.mkdir(parents=True, exist_ok=True)
     rendered: dict[int, Image.Image] = {}
     for pdf_page, label, scene in SCENES:
+        if selected_lessons and label not in selected_lessons:
+            continue
         if pdf_page not in rendered:
             im = render_page(pdf_page)
             rendered[pdf_page] = im
         page = rendered[pdf_page]
-        h, w = page.size[1], page.size[0]
-        hsv = ImageOps.grayscale(page.convert("HSV").getchannel("S"))
-        sat = np.asarray(hsv, dtype=np.float32)
-        start = top_photo_band_start(sat, h)
-        y0 = 0 if start is None else max(0, start - 40)
-        y0 = min(y0, h - BAND_H)
-        band = page.crop((0, y0, BAND_W, y0 + BAND_H))
+        crop_key = (pdf_page, label, scene)
+        crop_box = EXPLICIT_CROPS.get(crop_key)
+        if crop_box is None:
+            h = page.height
+            hsv = ImageOps.grayscale(page.convert("HSV").getchannel("S"))
+            sat = np.asarray(hsv, dtype=np.float32)
+            start = top_photo_band_start(sat, h)
+            y0 = 0 if start is None else max(0, start - 40)
+            y0 = min(y0, h - BAND_H)
+            crop_box = (0, y0, BAND_W, y0 + BAND_H)
+            crop_method = f"auto sat_start={start}"
+        else:
+            crop_method = "explicit"
+        band = page.crop(crop_box)
         full = band.resize(TARGET, Image.LANCZOS)
         small = band.resize(TARGET_SMALL, Image.LANCZOS)
         base = f"lesson-{label}-{scene}"
         save_webp(full, OUT / f"{base}-v1.webp")
         save_webp(small, OUT / f"{base}-720w-v1.webp")
-        print(f"{base}: band y {y0}-{y0 + BAND_H} sat_start={start}")
+        print(f"{base}: crop={crop_box} method={crop_method}")
 
 
 if __name__ == "__main__":

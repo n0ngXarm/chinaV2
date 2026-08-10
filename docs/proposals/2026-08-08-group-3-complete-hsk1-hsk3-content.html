@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stage 3 superseding proposal สำหรับเติมเนื้อหา Group 3 ให้ครบ HSK1–HSK3 รวม 48 บทด้วย reader pattern เดิม">
+  <title>Proposal · Complete Group 3 HSK1–HSK3 Content · 48 Lessons</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7f1;
+      --surface: #fffdf9;
+      --soft: #f2ecdd;
+      --line: #e7dfd0;
+      --ink: #2b241c;
+      --muted: #7c7264;
+      --gold: #b99a65;
+      --gold-fill: #86693b;
+      --inverse: #fdfbf6;
+      --green: #4e6440;
+      --blue: #4c6478;
+      --red: #8a3e2e;
+      --shadow: 0 14px 36px -20px rgb(43 36 28 / 0.32);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 85% 0%, rgb(185 154 101 / 0.11), transparent 26rem), var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.7 "Prompt", "Noto Sans Thai", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(76rem, calc(100% - 2rem)); margin-inline: auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3.5rem, 8vw, 6rem) 0 3rem;
+      background: #1f211e;
+      color: var(--inverse);
+    }
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+      content: "";
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .hero .shell { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block;
+      border-bottom: 1px solid rgb(201 170 116 / 0.45);
+      padding-bottom: 0.25rem;
+      color: #c9aa74;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1, h2 { font-family: Fraunces, "Noto Serif Thai", Georgia, serif; font-weight: 400; }
+    h1 {
+      max-width: 65rem;
+      margin: 1rem 0;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+    .lede { max-width: 54rem; margin: 0; color: #d8d0c2; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.55rem 1.2rem; margin-top: 1.5rem; color: #d8d0c2; font-size: 0.82rem; }
+    .meta b { color: var(--inverse); font-weight: 600; }
+    .pill { display: inline-flex; border: 1px solid rgb(201 170 116 / 0.45); border-radius: 999px; padding: 0.04rem 0.55rem; color: #c9aa74; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.4rem; }
+    .button {
+      border: 1px solid var(--gold-fill);
+      border-radius: 0.25rem;
+      background: var(--gold-fill);
+      color: var(--inverse);
+      cursor: pointer;
+      padding: 0.66rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .button:focus-visible, nav a:focus-visible { outline: 2px solid #c9aa74; outline-offset: 3px; }
+    nav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgb(250 247 241 / 0.94); backdrop-filter: blur(12px); }
+    nav .shell { display: flex; gap: 0.35rem; overflow-x: auto; padding-block: 0.55rem; }
+    nav a { flex: 0 0 auto; border-radius: 999px; padding: 0.42rem 0.82rem; color: var(--muted); font-size: 0.84rem; font-weight: 600; text-decoration: none; }
+    nav a:hover { background: var(--soft); color: var(--ink); }
+    main { padding-bottom: 4rem; }
+    section { padding: 3.6rem 0 0.5rem; scroll-margin-top: 4rem; }
+    .section-head { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: baseline; }
+    .section-no { color: var(--gold-fill); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; }
+    h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.25; }
+    h3 { margin: 0 0 0.55rem; font-size: 1rem; font-weight: 600; }
+    p { margin-top: 0; }
+    ul, ol { margin: 0; padding-left: 1.2rem; }
+    li + li { margin-top: 0.35rem; }
+    .sub { max-width: 56rem; margin: 0.5rem 0 1.4rem 2.8rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card { border: 1px solid var(--line); border-radius: 0.25rem; background: var(--surface); box-shadow: var(--shadow); padding: 1.25rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.9rem; }
+    .card b { color: var(--ink); }
+    .wide { grid-column: 1 / -1; }
+    .fact { border-left: 3px solid var(--green); }
+    .warn { border-left: 3px solid var(--gold-fill); }
+    .danger { border-left: 3px solid var(--red); }
+    .brief { border-left: 3px solid var(--gold); background: #1f211e; color: #e9e3d8; }
+    .brief p { margin: 0; color: #e9e3d8; }
+    .brief p + p { margin-top: 0.18rem; }
+    .brief b { color: #c9aa74; }
+    code, .path { border: 1px solid var(--line); border-radius: 0.25rem; background: var(--soft); padding: 0.08rem 0.38rem; font: 0.79rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.85rem; }
+    th, td { border: 1px solid var(--line); padding: 0.7rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: var(--soft); color: var(--ink); font-size: 0.73rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    td { color: var(--muted); }
+    td b { color: var(--ink); }
+    .number { color: var(--gold-fill); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0.02rem 0.48rem; color: var(--muted); font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+    .tag.create { border-color: rgb(78 100 64 / 0.35); color: var(--green); }
+    .tag.modify { border-color: rgb(76 100 120 / 0.35); color: var(--blue); }
+    .tag.exclude { border-color: rgb(138 62 46 / 0.35); color: var(--red); }
+    .callout { margin-top: 1rem; border-left: 3px solid var(--gold); background: rgb(185 154 101 / 0.08); padding: 0.9rem 1rem; color: var(--muted); font-size: 0.9rem; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .metric { border: 1px solid var(--line); background: var(--surface); padding: 1rem; text-align: center; }
+    .metric strong { display: block; color: var(--gold-fill); font: 400 clamp(1.6rem, 4vw, 2.5rem)/1.1 Fraunces, Georgia, serif; }
+    .metric span { color: var(--muted); font-size: 0.78rem; }
+    .approval { border: 1px solid rgb(185 154 101 / 0.55); background: rgb(185 154 101 / 0.08); }
+    footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.8rem; }
+    @media (max-width: 780px) {
+      .shell { width: min(100% - 1.2rem, 76rem); }
+      .grid, .metrics { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .sub { margin-left: 0; }
+      .section-head { grid-template-columns: 1fr; gap: 0.2rem; }
+      th, td { min-width: 8.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <span class="eyebrow">HuaYun · Complex proposal · Workflow Stage 3</span>
+      <h1>Group 3 — เติม HSK1–HSK3 ให้ครบ 48 บท</h1>
+      <p class="lede">ขยาย Story Reader เดิมจาก 18 เป็น 48 บท ด้วยเนื้อหาจาก textbook จริงครบ HSK1 15 บท, HSK2 15 บท และ HSK3 18 บท โดย reuse component, interaction, routes และ visual language ที่มีอยู่ทั้งหมด เกมและ redesign แยกทำภายหลัง</p>
+      <div class="meta" aria-label="Proposal metadata">
+        <span><b>Date:</b> 2026-08-08</span>
+        <span><b>Author:</b> DesignAgent</span>
+        <span><b>Status:</b> <span class="pill">Draft for Review · Superseding</span></span>
+        <span><b>Scope:</b> Group 3 content · 48 lessons</span>
+        <span><b>Decision gate:</b> รอคำว่า “yes” ก่อน Stage 4</span>
+      </div>
+      <div class="actions"><button class="button" id="copy-prompt" type="button">Copy as prompt</button></div>
+    </div>
+  </header>
+
+  <nav aria-label="หัวข้อ proposal">
+    <div class="shell">
+      <a href="#scope">1. Scope และ design brief</a>
+      <a href="#delivery">2. Contract, batches และไฟล์</a>
+      <a href="#gates">3. Gates และ exclusions</a>
+    </div>
+  </nav>
+
+  <main class="shell" id="proposal-content">
+    <section id="scope">
+      <div class="section-head"><span class="section-no">01</span><h2>ขอบเขตใหม่และ inventory ที่ต้องปิดให้ครบ</h2></div>
+      <p class="sub">ข้อเสนอใหม่นี้แทนที่ proposal รอบ 3 เดิมทั้งฉบับ เพราะผู้ใช้ขยายเป้าหมายจาก HSK1 สามบทเป็น content library ครบ 48 บท</p>
+
+      <div class="grid">
+        <article class="card warn">
+          <h3>Supersession notice</h3>
+          <p><span class="path">docs/proposals/2026-08-08-group-3-hsk1-round-3.html</span> มีสถานะ <b>Superseded</b> โดยเอกสารนี้ และจะเก็บไว้เป็นประวัติ ไม่ overwrite หรือแก้ย้อนหลัง</p>
+          <p>Stage 3 feedback ที่รวมเข้ามา: ทำ content ให้ครบทั้ง HSK1–HSK3 ก่อน ส่วนเกม, redesign หรือ feature ใหม่ให้เสนอแยกภายหลัง</p>
+        </article>
+
+        <article class="card fact">
+          <h3>Outcome</h3>
+          <ul>
+            <li>Group 3 registry จาก <b>18 → 48 lessons</b></li>
+            <li>HSK1 <b>15/15</b> · HSK2 <b>15/15</b> · HSK3 <b>18/18</b></li>
+            <li>เพิ่มเฉพาะ data, source-derived media/audio, registry และ tests</li>
+            <li>คง FEATURED lesson, catalog, front matter, role picker, 2D/3D roleplay, QTE, builder, playback dock, theme และ navigation behavior เดิม</li>
+          </ul>
+        </article>
+
+        <article class="card wide">
+          <h3>Current inventory และ missing set</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ระดับ</th><th>มีแล้ว</th><th>จำนวน</th><th>ยังขาด</th><th>หลังจบ</th></tr></thead>
+              <tbody>
+                <tr><td><b>HSK1</b></td><td>L1–L11, L13</td><td><span class="number">12</span></td><td>L12, L14, L15</td><td><b>15</b></td></tr>
+                <tr><td><b>HSK2</b></td><td>L1, L4, L9, L11</td><td><span class="number">4</span></td><td>L2, L3, L5–L8, L10, L12–L15</td><td><b>15</b></td></tr>
+                <tr><td><b>HSK3</b></td><td>L2, L7</td><td><span class="number">2</span></td><td>L1, L3–L6, L8–L18</td><td><b>18</b></td></tr>
+                <tr><td><b>Total</b></td><td>18 lessons</td><td><span class="number">18</span></td><td><b>30 lessons</b></td><td><b>48</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Textbook sources</h3>
+          <ul>
+            <li><b>HSK1:</b> <span class="path">docs/references/hsk/sources/hsk1-2.pdf</span> textbook; current offset PDF = printed +16</li>
+            <li><b>HSK2:</b> <span class="path">docs/references/hsk/sources/hsk2.pdf</span> textbook; current offset PDF = printed +14</li>
+            <li><b>HSK3:</b> <span class="path">docs/references/hsk/sources/hsk3.pdf</span> textbook; current offset PDF = printed +12</li>
+          </ul>
+          <p>offset และช่วงหน้าของทุกบทต้องตรวจซ้ำจาก TOC/หน้าสแกนก่อนบันทึก data; ไม่มีการเดาข้อความที่ OCR ไม่ชัด</p>
+        </article>
+
+        <article class="card danger">
+          <h3>Workbook exclusions</h3>
+          <ul>
+            <li><span class="path">hsk1.pdf</span> เป็น workbook — <b>ห้ามใช้</b></li>
+            <li><span class="path">hsk2-2.pdf</span> เป็น workbook — <b>ห้ามใช้</b></li>
+            <li>HSK3 ใช้เฉพาะ <span class="path">hsk3.pdf</span> textbook</li>
+            <li>เมื่อ OCR กำกวม ให้บันทึกเป็น issue และตรวจภาพต้นฉบับ ไม่เติมเนื้อหาจากความจำ</li>
+          </ul>
+        </article>
+
+        <article class="card brief wide" aria-label="Design brief ตาม DESIGN.md Section 10 Step 5">
+          <h3>Design brief · DESIGN.md §10 Step 5</h3>
+          <p><b>Type:</b> editorial learning platform</p>
+          <p><b>Density:</b> balanced · <b>Hierarchy:</b> typography-first · <b>Motion:</b> functional</p>
+          <p><b>Patterns:</b> top rail, single-column reading flow, soft card grid · <b>Accent role:</b> structural + primary action · <b>Raw moment:</b> paper-grain wash เดิมเท่านั้น</p>
+          <p><b>Note:</b> ใช้ reader pattern เดิมแบบ data-driven สำหรับทั้ง 48 บท ไม่มี redesign, component ใหม่, CSS ใหม่ หรือ interaction pattern ใหม่ใน scope นี้; หากพบข้อจำกัด UI จริงต้องเสนอแยกก่อนแก้</p>
+        </article>
+      </div>
+
+      <div class="metrics" aria-label="ประมาณการ output">
+        <div class="metric"><strong>30</strong><span>lesson JS ใหม่</span></div>
+        <div class="metric"><strong>90</strong><span>dialogue scenes</span></div>
+        <div class="metric"><strong>180</strong><span>responsive WebP</span></div>
+        <div class="metric"><strong>Source-led</strong><span>MP3 ตามจำนวน dialogue lines จริง</span></div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="section-head"><span class="section-no">02</span><h2>Content contract, media namespace และ staged delivery</h2></div>
+      <p class="sub">ทุก batch ต้องเป็น vertical slice ที่ใช้งานได้จริง: OCR → lesson data → images → voices → registry → tests → build → deploy 8104 → CDP/PIL ก่อนเริ่ม batch ถัดไป</p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Exact lesson contract</h3>
+          <ul>
+            <li>lesson metadata: id, level, number, slug, multilingual title, source file, printed/PDF pages และ translation policy</li>
+            <li><code>objectives</code> และ <code>contents</code> อ้างตาม textbook พร้อม <code>sourceRef</code></li>
+            <li><code>vocabulary</code>: ทุกรายการจากส่วนคำศัพท์ของบท พร้อม hanzi, pinyin, part of speech, English, Thai editorial aid และ page evidence</li>
+            <li><code>grammarFocus</code>: ทุก language point ของบท พร้อม pattern/example/คำอธิบายและ source trail</li>
+            <li><b>3 scenes ต่อบท</b> จาก 课文一/二/三; dialogue line ทุกบรรทัดมี speaker, hanzi, pinyin, English, Thai aid, visual cue และ <code>sourceRef</code></li>
+            <li>แต่ละ scene มี <b>QTE 1 ชุด + sentence builder 1 ชุด</b> ซึ่งคำตอบ/evidence มาจาก scene นั้นจริง</li>
+            <li>lesson, objective, content, vocab, grammar, scene, line, QTE และ builder ทุก row ต้องมี local PDF <code>sourceRef</code></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Media and audio contract</h3>
+          <ul>
+            <li>90 scenes × 2 sizes = <b>180 WebP</b>: 1400×788 และ 720×405, 16:9, responsive <code>srcSet</code>, alt text และ page evidence</li>
+            <li>image namespace: <code>lesson-hsk{level}-l{lesson}-{scene}-v1.webp</code> และ <code>-720w-v1.webp</code></li>
+            <li>audio namespace ใหม่: HSK1 <code>h1l{lesson}-</code>, HSK2 <code>h2l{lesson}-</code>, HSK3 <code>h3l{lesson}-</code></li>
+            <li>ไฟล์ legacy HSK2/HSK3 ที่ใช้ <code>l{lesson}-</code> คงเดิม; บทใหม่ใช้ prefix ระดับเพื่อป้องกัน collision เมื่อเลขบทซ้ำข้ามระดับ</li>
+            <li>MP3 หนึ่งไฟล์ต่อ dialogue line; จำนวนสุดท้ายสรุปหลัง OCR ไม่ตั้งยอดล่วงหน้าและไม่สร้างเสียงสำหรับข้อความที่ไม่มีใน source</li>
+            <li>voice profile reuse ก่อน; เพิ่มเฉพาะตัวละครใหม่ที่ต้องแยกเพศ/วัย และ merge manifest โดยไม่ลบ entry เดิม</li>
+          </ul>
+        </article>
+
+        <article class="card wide">
+          <h3>Staged batches และ registry checkpoint</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Batch</th><th>บทที่จะเพิ่ม</th><th>บทใหม่</th><th>Registry หลังผ่าน gate</th><th>Checkpoint</th></tr></thead>
+              <tbody>
+                <tr><td><b>1 · HSK1 closeout</b></td><td>H1 L12, L14, L15</td><td>3</td><td><span class="number">21</span></td><td>HSK1 = 15/15</td></tr>
+                <tr><td><b>2 · HSK2 A</b></td><td>H2 L2, L3, L5, L6</td><td>4</td><td><span class="number">25</span></td><td>source/audio prefix proof</td></tr>
+                <tr><td><b>3 · HSK2 B</b></td><td>H2 L7, L8, L10, L12</td><td>4</td><td><span class="number">29</span></td><td>cross-level route proof</td></tr>
+                <tr><td><b>4 · HSK2 C</b></td><td>H2 L13, L14, L15</td><td>3</td><td><span class="number">32</span></td><td>HSK2 = 15/15</td></tr>
+                <tr><td><b>5 · HSK3 A</b></td><td>H3 L1, L3, L4, L5</td><td>4</td><td><span class="number">36</span></td><td>HSK3 contract proof</td></tr>
+                <tr><td><b>6 · HSK3 B</b></td><td>H3 L6, L8, L9, L10</td><td>4</td><td><span class="number">40</span></td><td>40-lesson regression</td></tr>
+                <tr><td><b>7 · HSK3 C</b></td><td>H3 L11, L12, L13, L14</td><td>4</td><td><span class="number">44</span></td><td>upper-level media proof</td></tr>
+                <tr><td><b>8 · HSK3 D</b></td><td>H3 L15, L16, L17, L18</td><td>4</td><td><span class="number">48</span></td><td>HSK3 = 18/18 · final</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><b>Batch rule:</b> ห้ามสะสมหลาย batch แล้วค่อยตรวจทีเดียว หาก gate ใดไม่ผ่านให้หยุดแก้ batch ปัจจุบันและห้ามเริ่ม batch ถัดไป เพื่อจำกัด blast radius ของ OCR/media จำนวนมาก</div>
+        </article>
+
+        <article class="card wide">
+          <h3>ไฟล์ที่จะสร้าง/แก้หลังอนุมัติ</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Action</th><th>Path/pattern</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag create">Create · 30</span></td><td><span class="path">apps/frontend/src/surfaces/group-3-8104/data/lesson-hsk1-l{12,14,15}.js</span><br><span class="path">.../lesson-hsk2-l{2,3,5,6,7,8,10,12,13,14,15}.js</span><br><span class="path">.../lesson-hsk3-l{1,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18}.js</span></td><td>30 complete lesson contracts</td></tr>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">apps/frontend/src/surfaces/group-3-8104/data/lessons.js</span></td><td>ลงทะเบียนตาม level/lesson ให้ครบ 48 โดยคง featured behavior</td></tr>
+                <tr><td><span class="tag modify">Modify if needed</span></td><td><span class="path">apps/frontend/src/surfaces/group-3-8104/data/voices.js</span></td><td>เพิ่ม character/voice mapping เฉพาะที่ source ต้องใช้</td></tr>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">scripts/media/extract-group3-hsk1-images-8104.py</span></td><td>เพิ่ม 9 HSK1 scene mappings</td></tr>
+                <tr><td><span class="tag create">Create</span></td><td><span class="path">scripts/media/extract-group3-hsk2-images-8104.py</span><br><span class="path">scripts/media/extract-group3-hsk3-images-8104.py</span></td><td>reproducible extraction สำหรับ 33 HSK2 + 48 HSK3 scenes ที่ขาด</td></tr>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">scripts/media/generate-group3-voices-8104.py</span></td><td>เพิ่ม source-derived dialogue lines และ collision-proof prefixes</td></tr>
+                <tr><td><span class="tag create">Create · 180</span></td><td><span class="path">apps/frontend/public/assets/group3/lesson-hsk{1,2,3}-l*-*-{v1,720w-v1}.webp</span></td><td>90 responsive scene pairs</td></tr>
+                <tr><td><span class="tag create">Create · source-led</span></td><td><span class="path">apps/frontend/public/assets/group3/voices/h{1,2,3}l*-*.mp3</span></td><td>หนึ่ง MP3 ต่อ dialogue line</td></tr>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">apps/frontend/public/assets/group3/voices/manifest.json</span></td><td>merge voice asset metadata แบบไม่ทำลายของเดิม</td></tr>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">apps/frontend/tests/unit/group-3.lesson-13.test.js</span></td><td>เปลี่ยนเป็น explicit 48-lesson registry/content/source contract โดยยังรักษา legacy Lesson 13 assertions</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><b>No UI file expected:</b> ไม่มี component/CSS ใหม่ในรายการ หาก lesson data ใด render ไม่ได้ด้วย pattern ปัจจุบัน ให้หยุดและเสนอ UI scope แยก ไม่แก้ระหว่าง batch โดยอัตโนมัติ</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gates">
+      <div class="section-head"><span class="section-no">03</span><h2>Per-batch gates, final acceptance และ hard exclusions</h2></div>
+      <p class="sub">Definition of done วัดทั้ง data integrity, runtime interaction และ pixels หลัง deploy ไม่ถือว่า HTTP 200 หรือ build ผ่านอย่างเดียวเพียงพอ</p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Gate ที่ต้องผ่านทุก batch</h3>
+          <ol>
+            <li><b>OCR/source audit:</b> title, objectives, vocab, grammar, dialogue และ printed/PDF pages เทียบหน้าสแกน; ไม่มี placeholder หรือข้อความแต่ง</li>
+            <li><b>Contract test:</b> ทุก lesson มี 3 scenes; ทุก scene มี lines + QTE + builder; ทุก learning row มี sourceRef ของ textbook ระดับนั้น</li>
+            <li><b>Media audit:</b> scene pairs ครบ 1400w/720w, 16:9, alt/srcSet ถูก; MP3 prefixes/manifest ไม่มี collision และไฟล์ไม่เสีย</li>
+            <li><b>Automated gates:</b> <code>cd apps/frontend &amp;&amp; npm test</code> ผ่านทั้งหมด แล้ว <code>npm run build</code> clean exit</li>
+            <li><b>Deploy:</b> rebuild เฉพาะ <code>group3-frontend</code> ด้วย <code>--no-deps</code>; ไม่แตะ service อื่น</li>
+            <li><b>CDP:</b> ตรวจทุก route ใหม่ตั้งแต่ catalog → front matter → picker → dialogue → QTE → builder → complete/exit; audio fetch 200 และ theme query คงอยู่</li>
+            <li><b>PIL:</b> desktop/mobile screenshots ของ catalog และตัวแทน reader ใน batch ไม่ blank, ไม่ overflow, media แสดงจริง และ reveal opacity ไม่ค้างศูนย์</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>Final 48 registry acceptance</h3>
+          <ul>
+            <li><code>GROUP3_LESSONS.length === 48</code></li>
+            <li>HSK1 มีเลข 1–15 ครบและไม่ซ้ำ, HSK2 มีเลข 1–15 ครบและไม่ซ้ำ, HSK3 มีเลข 1–18 ครบและไม่ซ้ำ</li>
+            <li><code>findLesson(level, slug)</code> คืนบทถูกต้องสำหรับทั้ง 48 routes และ same-number cross-level routes ไม่ชนกัน</li>
+            <li>catalog แสดง counts 15/15/18 และรวม 48 จาก data จริง ไม่ hardcode</li>
+            <li>sourceRef audit ครบทุก row; workbook path ต้องไม่ปรากฏใน lesson data</li>
+            <li>voice manifest มีไฟล์ใหม่ครบตาม source lines และรายการเสียงเดิมยังอยู่</li>
+            <li>final full test/build/deploy/CDP/PIL regression ครอบคลุม legacy L10/L13 และตัวแทนทุก level</li>
+          </ul>
+        </article>
+
+        <article class="card danger">
+          <h3>Explicit exclusions · ห้ามทำใน scope นี้</h3>
+          <ul>
+            <li><span class="tag exclude">No games</span> ยังไม่เพิ่ม Game Hub หรือมินิเกมใหม่; ทำ proposal แยกภายหลัง</li>
+            <li><span class="tag exclude">No redesign</span> ไม่มี component/CSS/layout/motion ใหม่ เว้นแต่ได้รับอนุมัติ scope เพิ่มแยกต่างหาก</li>
+            <li><span class="tag exclude">No Group 1</span> ไม่แตะ dirty files/assets ของ Group 1 หรือของ agent อื่น</li>
+            <li><span class="tag exclude">No locked infra</span> ไม่แตะ <code>surface-url.js</code>, <code>useTheme.js</code>, <code>theme-init.js</code>, <code>nginx.conf</code>, <code>database/init/001_schema.sql</code>, <code>docker-compose.yml</code></li>
+            <li><span class="tag exclude">No DB/ports</span> ไม่มี DB reset, volume deletion, schema/API change หรือเปลี่ยน port 8101–8106/5101</li>
+            <li><span class="tag exclude">No archive touch</span> ไม่เปิด แก้ ลบ stage หรือ commit <span class="path">apps/frontend/src/surfaces/group-3-8104/group3-data.zip</span></li>
+            <li><span class="tag exclude">No push</span> ไม่ push remote, ไม่เพิ่ม dependency และไม่กวาด commit ด้วย <code>git add -A</code></li>
+            <li><span class="tag exclude">No workbook</span> ไม่ใช้ <span class="path">hsk1.pdf</span> หรือ <span class="path">hsk2-2.pdf</span></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Isolation and regression controls</h3>
+          <ul>
+            <li>ตรวจ <code>git status</code>, owner และ checksum ก่อน/หลังแก้ไฟล์; owner <code>add000</code> ห้ามแตะ</li>
+            <li>commit เฉพาะ explicit paths ของ batch และตรวจ staged diff ก่อน commit ทุกครั้ง</li>
+            <li>รักษา <code>?theme=dark|light</code>, hash, keyboard navigation, reduced motion และ audio cleanup เมื่อออก route</li>
+            <li>ไม่ preload MP3 เกิน metadata; รูป below-fold ใช้ lazy loading/async decoding ตาม pattern เดิม</li>
+            <li>หาก agent อื่น overwrite ไฟล์ระหว่าง batch ให้หยุดเทียบ checksum ไม่เขียนทับกลับโดยไม่ตรวจ</li>
+          </ul>
+        </article>
+
+        <article class="card approval wide">
+          <h3>Ready to build — please confirm</h3>
+          <p>Stage 3 feedback ถูกนำมารวมครบแล้ว: ทำ Group 3 content ให้ครบ 48 บทด้วย reader เดิม แบ่ง 8 batches พร้อม per-batch gates และเลื่อน games/redesign ออกนอก scope</p>
+          <p><b>พิมพ์ “yes” เพื่ออนุมัติ Stage 4</b> หรือระบุสิ่งที่ต้องแก้ใน proposal ก่อนเริ่ม Batch 1</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">Stage 3 superseding proposal · Group 3 complete HSK1–HSK3 content · ยังไม่อนุมัติ deploy หรือ push</footer>
+
+  <script>
+    const copyButton = document.getElementById("copy-prompt");
+    copyButton.addEventListener("click", async () => {
+      const prompt = [
+        "อนุมัติ proposal เติม Group 3 ให้ครบ HSK1–HSK3 รวม 48 บท",
+        "อ่าน docs/proposals/2026-08-08-group-3-complete-hsk1-hsk3-content.html และทำตาม 8 batches, content/media contracts, per-batch gates และ exclusions ทุกข้อ",
+        "reuse reader pattern เดิมเท่านั้น ไม่มี games/redesign/component/CSS ใหม่ และไม่แตะ Group 1, locked infra, DB, ports, group3-data.zip หรือ push",
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(prompt);
+        copyButton.textContent = "Copied";
+      } catch {
+        copyButton.textContent = "Copy unavailable";
+      }
+      window.setTimeout(() => { copyButton.textContent = "Copy as prompt"; }, 1800);
+    });
+  </script>
+</body>
+</html>
