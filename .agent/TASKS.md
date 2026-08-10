@@ -18,18 +18,18 @@ Status: Completed
 
 ---
 
-## Proposed plan: Group 3 Scene Illustration Replacement
+## Proposed plan: Group 3 Art-Directed Scene Restoration
 Initiated: 2026-08-10
 Status: Draft for Review — awaiting explicit `yes`
 
-Scope: เจนภาพประกอบ Group 3 ใหม่ครบ 48 lessons / 144 scenes โดย art-direct จากบทสนทนาจริงและ style anchors 3 ภาพที่ owner ระบุ แล้วทำ WebP 1400×788 + 720×405 รวม 288 ไฟล์
+Scope: ปรับภาพ Group 3 ครบ 48 lessons / 144 scenes ด้วย hybrid crop–enhance–generate โดยเลือกภาพที่ชัดที่สุดต่อฉาก คุมโทนเว็บจาก style anchors 3 ภาพ และส่ง WebP 1400×788 + 720×405 รวม 288 ไฟล์
 
 | Step | Owner | Task | Status | Output |
 |---|---|---|---|---|
-| 1 | Orchestrator | Audit all 48 lessons / 144 scenes and incorporate owner style anchors | done | Owner expanded scope to regenerate every scene, including HSK1 L10/L13; anchors are lesson-13-classroom, scene-cups and lesson-13-dumpling-restaurant |
+| 1 | Orchestrator | Audit all 48 lessons / 144 scenes and incorporate owner production feedback | done | Hybrid rule: retain/crop clear PDF art, enhance when recoverable, generate only when source quality/composition fails; theme anchors remain lesson-13-classroom, scene-cups and lesson-13-dumpling-restaurant |
 | 2 | Owner | Review proposal and approve the art direction | waiting | `docs/proposals/2026-08-10-group-3-illustration-replacement.html` |
-| 3 | ArtAgent | Generate and runtime-review HSK1 L1 three-scene style pilot | blocked by step 2 | — |
-| 4 | ArtAgent | Produce remaining 141 HSK1, HSK2 and HSK3 scene images | blocked by step 3 | — |
+| 3 | ArtAgent | Produce and runtime-review HSK1 L1 three-scene hybrid pilot | blocked by step 2 | — |
+| 4 | ArtAgent | Audit and produce remaining 141 HSK1, HSK2 and HSK3 scenes | blocked by step 3 | — |
 | 5 | TestAgent + ReviewAgent | Asset integrity, visual/runtime, tests/build and isolation review | blocked by step 4 | — |
 | 6 | DocsAgent | Reconcile evidence and explicit-path asset commit | blocked by step 5 | — |
 | 7 | InfraAgent | Deploy only after clean-build blocker is resolved and owner confirms separately | blocked | — |

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Group 3 · Scene Illustration Replacement</title>
+  <title>Group 3 · Art-Directed Scene Restoration</title>
   <style>
     :root{--paper:#f3ecdf;--ink:#201d1a;--muted:#675f56;--jade:#1f686b;--gold:#8c5b15;--red:#8d3f35;--line:#cbbda7;--card:#fffaf2}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Noto Sans Thai",sans-serif}
@@ -22,8 +22,8 @@
 <body>
   <header>
     <div class="eyebrow">Stage 2 Proposal · Group 3 Reader</div>
-    <h1>เปลี่ยนภาพครอปหนังสือ เป็นภาพประกอบใหม่ทั้งระบบ</h1>
-    <p class="lead">สร้างภาพ narrative illustration ใหม่ครบทุกฉากของ 48 บท โดยใช้ <code>lesson-13-classroom</code>, <code>scene-cups</code> และ <code>lesson-13-dumpling-restaurant</code> เป็น style anchors แต่ไม่ฝังตัวอักษรจีน คำแปล โลโก้ หรือหน้ากระดาษลงในภาพ</p>
+    <h1>ฟื้นภาพทุกฉากให้ชัด และคุมธีมเดียวกับเว็บ</h1>
+    <p class="lead">ใช้ hybrid art pipeline ครบ 48 บท: ถ้าหนังสือมีภาพต้นฉบับที่ชัด ให้ครอปจาก PDF ความละเอียดสูงและปรับ perspective/สี/ความคม; ถ้าภาพเล็ก รก หรือมีตัวหนังสือปนมากจึงสร้างภาพใหม่ โดยใช้ <code>lesson-13-classroom</code>, <code>scene-cups</code> และ <code>lesson-13-dumpling-restaurant</code> เป็น style anchors</p>
     <div class="meta">
       <span><b>Date</b><br />2026-08-10</span>
       <span><b>Status</b><br /><span class="pill">Draft for Review</span></span>
@@ -40,12 +40,12 @@
     <section id="audit">
       <h2>1. Audit และขอบเขต</h2>
       <div class="numbers">
-        <div class="number"><b>48</b>บทที่จะทำใหม่</div><div class="number"><b>144</b>ภาพต้นฉบับ</div><div class="number"><b>288</b>WebP สองขนาด</div><div class="number"><b>3</b>style anchors จาก owner</div>
+        <div class="number"><b>48</b>บทที่จะ art-direct</div><div class="number"><b>144</b>ฉากที่จะประเมิน</div><div class="number"><b>288</b>WebP สองขนาด</div><div class="number"><b>3</b>เส้นทางผลิตต่อฉาก</div>
       </div>
       <div class="grid" style="margin-top:16px">
         <article class="card">
-          <h3 class="no">สิ่งที่จะเลิกใช้</h3>
-          <ul><li>ภาพที่เห็นขอบหน้ากระดาษ ตารางคำศัพท์ หรือกล่องบทสนทนา</li><li>ตัวอักษร/ภาพพิมพ์จากหนังสือที่ถูกครอปมาแบบตรง ๆ</li><li>ภาพที่องค์ประกอบไม่ตรงกับฉากสนทนา</li></ul>
+          <h3 class="no">สิ่งที่จะไม่ส่งขึ้นเว็บ</h3>
+          <ul><li>ภาพที่เห็นขอบหน้ากระดาษ ตารางคำศัพท์ หรือกล่องบทสนทนา</li><li>ภาพเบลอ เอียง สีเพี้ยน หรือครอปตัวละคร/วัตถุสำคัญ</li><li>ภาพที่องค์ประกอบไม่ตรงกับฉากสนทนา</li></ul>
         </article>
         <article class="card">
           <h3 class="ok">สิ่งที่ใช้เป็นมาตรฐาน</h3>
@@ -60,30 +60,30 @@
         <article class="card wide">
           <svg class="diagram" viewBox="0 0 1000 220" role="img" aria-label="Art pipeline from lesson dialogue to production illustration">
             <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d5b57b"/></marker></defs>
-            <g fill="#f3ecdf" font-family="system-ui" text-anchor="middle"><rect x="35" y="55" width="210" height="110" rx="20" fill="#8d3f35"/><text x="140" y="100" font-size="20" font-weight="700">Dialogue + setting</text><text x="140" y="130" font-size="15">อ่านฉากจริงก่อนเจน</text>
-            <rect x="395" y="55" width="210" height="110" rx="20" fill="#1f686b"/><text x="500" y="100" font-size="20" font-weight="700">Editorial illustration</text><text x="500" y="130" font-size="15">คน · สถานที่ · การกระทำ</text>
+            <g fill="#f3ecdf" font-family="system-ui" text-anchor="middle"><rect x="35" y="55" width="210" height="110" rx="20" fill="#8d3f35"/><text x="140" y="100" font-size="20" font-weight="700">Scene + source audit</text><text x="140" y="130" font-size="15">อ่านบทและดู PDF ต้นฉบับ</text>
+            <rect x="395" y="55" width="210" height="110" rx="20" fill="#1f686b"/><text x="500" y="100" font-size="20" font-weight="700">Crop · Enhance · Generate</text><text x="500" y="130" font-size="15">เลือกทางที่ภาพชัดที่สุด</text>
             <rect x="755" y="55" width="210" height="110" rx="20" fill="#8c5b15"/><text x="860" y="100" font-size="20" font-weight="700">Responsive WebP</text><text x="860" y="130" font-size="15">1400×788 + 720×405</text></g>
             <path d="M255 110 H380" stroke="#d5b57b" stroke-width="5" marker-end="url(#arrow)"/><path d="M615 110 H740" stroke="#d5b57b" stroke-width="5" marker-end="url(#arrow)"/>
           </svg>
         </article>
-        <article class="card"><h3>Design brief</h3><p><b>Type:</b> editorial language-learning illustration<br /><b>Density:</b> calm, one clear story beat<br /><b>Hierarchy:</b> people/action first, environment second<br /><b>Motion:</b> none in asset<br /><b>Palette:</b> warm paper, jade, muted red, natural skin/fabric<br /><b>Raw moment:</b> visible brush texture</p></article>
-        <article class="card"><h3>Shared visual contract</h3><ul><li>16:9 landscape, eye-level or gentle three-quarter view</li><li>ฉากคน: warm painterly realism; ฉากสิ่งของ: art-directed still-life</li><li>Soft daylight, believable modern China, recurring characters consistent within each lesson</li><li>No embedded text, captions, speech bubbles, watermark, logo or pseudo-Chinese</li><li>Faces/hands readable; no crowded background; safe center crop</li></ul></article>
-        <article class="card wide"><h3>Prompt contract</h3><p><code>illustration-story</code> · scene description derived from the scene title and dialogue · warm editorial gouache/digital painting · clear human interaction · restrained jade/muted-red accents · 16:9 · no text, page layout, textbook elements, watermark, malformed hands or duplicate people.</p></article>
+        <article class="card"><h3>Design brief</h3><p><b>Type:</b> editorial language-learning scene art<br /><b>Density:</b> calm, one clear story beat<br /><b>Hierarchy:</b> people/action first, environment second<br /><b>Motion:</b> none in asset<br /><b>Palette:</b> warm paper, jade, muted red, natural skin/fabric<br /><b>Raw moment:</b> real photo grain or visible brush texture</p></article>
+        <article class="card"><h3>Shared visual contract</h3><ul><li>16:9 landscape, eye-level or gentle three-quarter view</li><li>Warm highlights, restrained saturation, jade/muted-red accents; no neon</li><li>Soft daylight, believable modern China, recurring characters consistent within each lesson</li><li>No page edge, embedded text, captions, speech bubbles, watermark, logo or pseudo-Chinese</li><li>Faces/hands readable; no crowded background; safe center crop</li></ul></article>
+        <article class="card wide"><h3>Decision matrix ต่อฉาก</h3><ol><li><b>Crop:</b> PDF มีภาพชัด ≥พื้นที่ใช้งาน, ไม่มีข้อความทับ → ครอปจากต้นฉบับโดยตรง</li><li><b>Enhance:</b> ภาพดีแต่สี/มุม/ความคมยังไม่พร้อม → perspective correction, denoise, upscale, local contrast และ web-theme color grade</li><li><b>Generate:</b> ภาพเล็ก แตก มีข้อความหนัก หรือเล่า scene ไม่ครบ → <code>illustration-story</code> / art-directed still-life ใหม่จากบทสนทนา</li></ol><p>ทุกเส้นทางจบด้วย 1400×788 + 720×405, sRGB, WebP และ visual QA แบบเดียวกัน</p></article>
       </div>
     </section>
 
     <section id="delivery">
       <h2>3. แผนผลิตและ Quality gates</h2>
       <div class="grid">
-        <article class="card"><h3>Batch plan</h3><ol><li><b>Style pilot:</b> HSK1 บท 1 จำนวน 3 ฉากให้ owner ดูก่อน</li><li><b>HSK1:</b> อีก 14 บท = 42 ฉาก</li><li><b>HSK2:</b> 15 บท = 45 ฉาก</li><li><b>HSK3:</b> 18 บท = 54 ฉาก</li></ol><p>รวม 144 ภาพต้นฉบับ; ใช้ built-in image generation หนึ่ง callต่อฉาก แล้ว post-process เป็น WebP สองขนาด</p></article>
+        <article class="card"><h3>Batch plan</h3><ol><li><b>Hybrid pilot:</b> HSK1 บท 1 จำนวน 3 ฉาก—ทำ crop/enhance/generate ตามผล audit</li><li><b>HSK1:</b> อีก 14 บท = 42 ฉาก</li><li><b>HSK2:</b> 15 บท = 45 ฉาก</li><li><b>HSK3:</b> 18 บท = 54 ฉาก</li></ol><p>ครบ 144 ฉาก; จำนวนภาพที่ต้องเจนจริงจะสรุปหลัง scene-by-scene source audit เพื่อเลือกภาพที่ชัดที่สุด ไม่ใช่บังคับใช้วิธีเดียว</p></article>
         <article class="card"><h3>Asset strategy</h3><ul><li>แทนไฟล์เดิมด้วยชื่อเดิม; เพิ่ม mobile srcset ให้ HSK1 บท 10 เพื่อให้ครบสองขนาด</li><li>Git history เก็บภาพเดิมไว้ย้อนกลับได้</li><li>เป้าหมาย ≤160 KiB ต่อภาพ 1400w และ ≤70 KiB ต่อภาพ 720w</li><li>ตรวจ dimensions, sRGB, scene identity และไม่มีตัวอักษรฝัง</li></ul></article>
         <article class="card"><h3>Runtime gates</h3><ul><li>asset integrity ครบ 144 scenes</li><li>frontend tests และ Group 3 build ผ่าน</li><li>CDP/PIL ตัวแทนทุกระดับ ทั้ง light/dark และ mobile/desktop</li><li>HTTP 200, no console/network error, no layout shift</li></ul></article>
         <article class="card"><h3>Out of scope</h3><ul><li>ไม่แก้บทสนทนา คำศัพท์ grammar เสียง หรือเกม</li><li>ไม่แตะ Group 1/shared infrastructure/database</li><li>ไม่รวม pinyin draft หรือ raw JPG เกม</li><li>ไม่ deploy production จนได้รับคำยืนยันแยก</li></ul></article>
-        <article class="card wide"><h3>Ready to build — please confirm</h3><p>ขอบเขตสุดท้ายคือครบ 48 บท / 144 ฉาก เริ่มจาก pilot HSK1 บท 1 จำนวน 3 ภาพก่อน ตรวจด้วยสายตาใน reader จริง แล้วจึงเดิน batch ที่เหลือ หาก style ไม่ตรงจะหยุดแก้ที่ pilot โดยไม่ผลิตซ้ำทั้งชุด</p><p><b>Governance:</b> no app redesign · explicit Group 3 asset paths · preserve dirty work · test/build/CDP required · no deploy</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
+        <article class="card wide"><h3>Ready to build — please confirm</h3><p>ขอบเขตสุดท้ายคือครบ 48 บท / 144 ฉากด้วย hybrid crop–enhance–generate เริ่มจาก HSK1 บท 1 จำนวน 3 ฉาก ตรวจความชัดและโทนใน reader จริง แล้วจึงเดินอีก 141 ฉาก</p><p><b>Governance:</b> no app redesign · explicit Group 3 asset paths · preserve dirty work · test/build/CDP required · no deploy</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
       </div>
     </section>
   </main>
-  <footer>HuaYun · Group 3 scene illustration replacement proposal</footer>
+  <footer>HuaYun · Group 3 art-directed scene restoration proposal</footer>
   <script>document.getElementById('copy').addEventListener('click',async()=>{await navigator.clipboard.writeText(document.body.innerText);document.getElementById('copy').textContent='Copied';});</script>
 </body>
 </html>
