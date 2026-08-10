@@ -20,7 +20,7 @@ Status: Completed
 
 ## Active plan: Group 3 Full HSK1-HSK3 Content Completion (48 Lessons)
 Initiated: 2026-08-08
-Status: Implementation/performance verified — awaiting explicit production deployment confirmation
+Status: Group 3 implementation verified — deployment blocked by a pre-existing clean-checkout build failure in Group 1
 
 Current inventory: 48 lessons — HSK1 15, HSK2 15, HSK3 18.
 
@@ -35,10 +35,10 @@ Remaining content scope: 0 lessons.
 | 5 | TestAgent | Verify each HSK2 batch with lesson contracts, asset/audio checks, frontend tests/build, and representative browser flows | done | Batch checkpoints PASS 81/81, 85/85, and 88/88; final Group 3 build PASS |
 | 6 | DevAgent | Complete the 16 remaining HSK3 lessons (L1, L3-L6, L8-L18) in controlled batches using the same reader pattern | done | Completed all 16 remaining HSK3 lessons across batches A-D, bringing the registry to 48 lessons; added 96 WebP and 339 MP3 in total (Batch D: 24 WebP, 88 MP3) |
 | 7 | TestAgent | Verify each HSK3 batch and run the final all-48 lesson gates, including catalog counts, reader/dialogue/autoplay routes, asset/audio integrity, build, and non-blank browser evidence | done | Targeted remediation tests PASS 33/33; frontend tests PASS 105/105; Group 3 build PASS (249 modules, 9.88s); aggregate gates PASS for 48 lessons, 30 JS lesson files, 90 scenes, 180 WebP, 598 MP3, manifest 868, and generator 838 |
-| 8 | ReviewAgent | Review source fidelity, all-level inventory completeness, Group 3 scope isolation, data/media consistency, runtime behavior, accessibility, and regression risk | done — review remediation passed | Lazy split, async loading, accessibility, and test remediations verified: tests PASS 84/84; asset audit PASS for 144 scenes, 180 new WebP, 598 new MP3, and manifest 868; initial HTML+JS+CSS totals 177.08 KiB (within the 180 KiB budget); browser/CDP reports zero errors |
-| 9 | InfraAgent | Deploy the verified Group 3 frontend only without touching other surfaces, shared infrastructure, or database state | ready — awaiting explicit owner confirmation | Production has NOT been deployed; explicit confirmation is required before the Group 3-only deployment |
+| 8 | ReviewAgent | Review source fidelity, all-level inventory completeness, Group 3 scope isolation, data/media consistency, runtime behavior, accessibility, and regression risk | remediation passed; clean-build gate blocked externally | Lazy split, async loading, accessibility, and test remediations verified: tests PASS 84/84 from a clean HEAD archive; asset audit PASS for 144 scenes, 180 new WebP, 598 new MP3, and manifest 868; initial HTML+JS+CSS totals 177.08 KiB (within the 180 KiB budget); browser/CDP reports zero errors. Clean production build is blocked because tracked Group 1 code imports the untracked `component/ui/custom/layout/nav-bottom.jsx`; this pre-existing Group 1 issue is outside this plan. |
+| 9 | InfraAgent | Deploy the verified Group 3 frontend only without touching other surfaces, shared infrastructure, or database state | blocked by clean-build prerequisite and owner confirmation | Production has NOT been deployed. First resolve the pre-existing missing tracked Group 1 module without folding Group 1 dirty work into this plan, rerun the clean build/review gate, then obtain explicit owner confirmation. |
 | 10 | TestAgent | Run post-deploy CDP/PIL runtime verification for the 48-lesson catalog, representative reader/dialogue/autoplay routes, audio delivery, and non-blank rendering | blocked by step 9 | — |
-| 11 | DocsAgent | Close out the plan by reconciling TASKS.md and CONTEXT.md with the approved implementation, deployment result, and complete verification evidence | interim state updated; final closeout blocked by step 10 | Implementation/performance evidence recorded; final deployment result and post-deploy evidence remain pending |
+| 11 | DocsAgent | Close out the plan by reconciling TASKS.md and CONTEXT.md with the approved implementation, deployment result, and complete verification evidence | interim state updated; final closeout blocked by steps 8-10 | Implementation evidence and the clean-build blocker are recorded; clean build, deployment, and post-deploy evidence remain pending. |
 
 Stage 4 approval: user explicitly approved the full 48-lesson implementation on 2026-08-08 (`okay งั้นทำให้ครบบทเลย`).
 
