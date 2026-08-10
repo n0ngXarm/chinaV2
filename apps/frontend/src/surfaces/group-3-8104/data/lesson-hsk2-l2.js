@@ -49,7 +49,7 @@ const cinemaRef = lessonHsk2L2SourceRef("14-15", "28-29");
 const scenes = [
   {
     id: "h2l2-hotel", number: "01", glyph: "车", title: "在宾馆前台", titleTh: "ที่เคาน์เตอร์โรงแรม", titleEn: "At the hotel reception", place: "宾馆前台", placeTh: "เคาน์เตอร์โรงแรม", ...art("hotel"),
-    imageAlt: { th: "ภาพต้นฉบับ: ไป๋เจียเยว่และแอนนี่ถามทางที่โรงแรม", zh: "课本中的宾馆前台问路场景", en: "Hotel reception scene from the textbook" }, source: "Text 1 · หน้าเล่ม 11 · PDF หน้า 25", sourcePage: "11", sourceRef: hotelRef,
+    imageAlt: { th: "ไป๋เจียเยว่และแอนนี่ถามทางที่โรงแรม", zh: "宾馆前台问路场景", en: "Hotel reception scene" }, source: "Text 1 · หน้าเล่ม 11 · PDF หน้า 25", sourcePage: "11", sourceRef: hotelRef,
     context: "在宾馆前台，白家月和安妮向服务员咨询。", contextTh: "ที่เคาน์เตอร์โรงแรม ไป๋เจียเยว่และแอนนี่สอบถามพนักงาน", contextEn: "At the hotel reception, Bai Jiayue and Annie asked the receptionist for information.",
     characters: [
       { role: "A", profile: "bai", noteTh: "ผู้ถามทางไปมหาวิทยาลัยปักกิ่ง", noteZh: "询问去北京大学路线的学生", noteEn: "The student asking how to reach Peking University" },
@@ -69,7 +69,7 @@ const scenes = [
   },
   {
     id: "h2l2-campus", number: "02", glyph: "万", title: "参观北京大学", titleTh: "เยี่ยมชมมหาวิทยาลัยปักกิ่ง", titleEn: "Touring Peking University", place: "北京大学", placeTh: "มหาวิทยาลัยปักกิ่ง", ...art("campus"),
-    imageAlt: { th: "ภาพต้นฉบับ: วิทยาเขตมหาวิทยาลัยปักกิ่ง", zh: "课本中的北京大学校园", en: "Peking University campus from the textbook" }, source: "Text 2 · หน้าเล่ม 12–13 · PDF หน้า 26–27", sourcePage: "12–13", sourceRef: campusRef,
+    imageAlt: { th: "วิทยาเขตมหาวิทยาลัยปักกิ่ง", zh: "北京大学校园", en: "Peking University campus" }, source: "Text 2 · หน้าเล่ม 12–13 · PDF หน้า 26–27", sourcePage: "12–13", sourceRef: campusRef,
     context: "在北京大学，白家月和安妮在参观校园。", contextTh: "ไป๋เจียเยว่และแอนนี่กำลังชมวิทยาเขตมหาวิทยาลัยปักกิ่ง", contextEn: "At Peking University, Bai Jiayue and Annie were touring the campus.",
     characters: [{ role: "A", profile: "bai", noteTh: "ผู้สนใจจำนวนคนในมหาวิทยาลัย", noteZh: "对校园人数感兴趣的学生", noteEn: "The student curious about the campus" }, { role: "B", profile: "annie", noteTh: "ผู้ค้นข้อมูลมหาวิทยาลัยจากอินเทอร์เน็ต", noteZh: "从网上了解学校信息的学生", noteEn: "The student who read about the university online" }],
     lines: [
@@ -85,7 +85,7 @@ const scenes = [
   },
   {
     id: "h2l2-cinema", number: "03", glyph: "票", title: "校园里的电影院", titleTh: "โรงภาพยนตร์ในมหาวิทยาลัย", titleEn: "The cinema on campus", place: "北京大学校园", placeTh: "วิทยาเขตมหาวิทยาลัยปักกิ่ง", ...art("cinema"),
-    imageAlt: { th: "ภาพต้นฉบับ: อาคารโรงภาพยนตร์ในมหาวิทยาลัย", zh: "课本中的北京大学百周年纪念讲堂", en: "Campus cinema building from the textbook" }, source: "Text 3 · หน้าเล่ม 14–15 · PDF หน้า 28–29", sourcePage: "14–15", sourceRef: cinemaRef,
+    imageAlt: { th: "อาคารโรงภาพยนตร์ในมหาวิทยาลัย", zh: "北京大学百周年纪念讲堂", en: "Campus cinema building" }, source: "Text 3 · หน้าเล่ม 14–15 · PDF หน้า 28–29", sourcePage: "14–15", sourceRef: cinemaRef,
     context: "在北京大学，白家月和安妮继续参观校园。", contextTh: "ไป๋เจียเยว่และแอนนี่เดินชมวิทยาเขตต่อและเห็นโรงภาพยนตร์", contextEn: "Bai Jiayue and Annie continued their campus tour and found a cinema.",
     characters: [{ role: "A", profile: "annie", noteTh: "ผู้ชวนดูโรงภาพยนตร์", noteZh: "发现电影院并提议看电影的学生", noteEn: "The student who notices the cinema" }, { role: "B", profile: "bai", noteTh: "ผู้เลือกชมมหาวิทยาลัยต่อ", noteZh: "选择继续参观校园的学生", noteEn: "The student choosing to keep touring" }],
     lines: [

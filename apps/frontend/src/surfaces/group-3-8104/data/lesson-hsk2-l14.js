@@ -22,7 +22,7 @@ const apartmentRef = lessonHsk2L14SourceRef("126", "140");
 const scenes = [
   {
     id: "h2l14-downstairs-visitor", number: "01", glyph: "站", title: "你家楼下站着一个人", titleTh: "มีคนหนึ่งยืนอยู่ใต้ตึกบ้านเธอ", titleEn: "Someone is standing downstairs", place: "回家路上", placeTh: "ระหว่างทางกลับบ้าน", ...art("downstairs-visitor"),
-    imageAlt: { th: "ภาพชายยืนถือกระเป๋าใต้ตึกจากบทเรียน", zh: "课本中男子站在楼下的场景", en: "A man standing downstairs in the textbook" }, source: "Text 1 · หน้าเล่ม 122 · PDF หน้า 136", sourcePage: "122", sourceRef: visitorRef,
+    imageAlt: { th: "ภาพชายยืนถือกระเป๋าใต้ตึก", zh: "男子站在楼下的场景", en: "A man standing downstairs" }, source: "Text 1 · หน้าเล่ม 122 · PDF หน้า 136", sourcePage: "122", sourceRef: visitorRef,
     context: "李文看见王一飞家楼下站着一个人，王一飞认出是男朋友。", contextTh: "หลี่เหวินเห็นคนยืนอยู่ใต้ตึกบ้านหวังอี้เฟย และหวังอี้เฟยจำได้ว่าเป็นแฟนของเธอ", contextEn: "Li Wen spots someone downstairs, and Wang Yifei recognizes her boyfriend.",
     characters: [{ role: "A", profile: "liWen", noteTh: "ผู้สังเกตเห็นชายใต้ตึก", noteZh: "看见楼下男子的人", noteEn: "The person who notices the man" }, { role: "B", profile: "yifei", noteTh: "ผู้จำแฟนของตนได้", noteZh: "认出男朋友的人", noteEn: "The person who recognizes her boyfriend" }],
     lines: [
@@ -37,7 +37,7 @@ const scenes = [
   },
   {
     id: "h2l14-friends-reunion", number: "02", glyph: "年", title: "一个人过年多没意思啊", titleTh: "ฉลองตรุษจีนคนเดียวน่าเบื่อมาก", titleEn: "Spending Spring Festival alone is so boring", place: "楼下", placeTh: "ใต้ตึก", ...art("friends-reunion"),
-    imageAlt: { th: "ภาพหวังอี้เฟยแนะนำเพื่อนสองคนจากบทเรียน", zh: "课本中王一飞介绍朋友的场景", en: "Wang Yifei introducing two friends in the textbook" }, source: "Text 2 · หน้าเล่ม 124 · PDF หน้า 138", sourcePage: "124", sourceRef: reunionRef,
+    imageAlt: { th: "ภาพหวังอี้เฟยแนะนำเพื่อนสองคน", zh: "王一飞介绍朋友的场景", en: "Wang Yifei introducing two friends" }, source: "Text 2 · หน้าเล่ม 124 · PDF หน้า 138", sourcePage: "124", sourceRef: reunionRef,
     context: "杨同乐提前来陪王一飞过年，王一飞把他介绍给李文。", contextTh: "หยางถงเล่อมาเร็วเพื่ออยู่เป็นเพื่อนหวังอี้เฟยช่วงตรุษจีน และหวังอี้เฟยแนะนำเขาให้หลี่เหวินรู้จัก", contextEn: "Yang arrives early for Spring Festival, and Wang Yifei introduces him to Li Wen.",
     characters: [{ role: "A", profile: "yifei", noteTh: "เจ้าบ้านผู้แนะนำเพื่อน", noteZh: "介绍朋友的主人", noteEn: "The host making introductions" }, { role: "B", profile: "yang", noteTh: "แฟนที่มาเยี่ยม", noteZh: "来拜访的男朋友", noteEn: "The visiting boyfriend" }, { role: "C", profile: "liWen", noteTh: "เพื่อนบ้าน", noteZh: "住在前面楼的朋友", noteEn: "The nearby friend" }],
     lines: [
@@ -54,7 +54,7 @@ const scenes = [
   },
   {
     id: "h2l14-apartment-neighbors", number: "03", glyph: "房", title: "楼下住着一家中国人", titleTh: "ชั้นล่างมีครอบครัวชาวจีนอาศัยอยู่", titleEn: "A Chinese family lives downstairs", place: "王一飞家", placeTh: "บ้านหวังอี้เฟย", ...art("apartment-neighbors"),
-    imageAlt: { th: "ภาพหวังอี้เฟยกับหยางถงเล่อในห้องรับแขก", zh: "课本中王一飞家客厅场景", en: "Wang Yifei and Yang Tongle in the living room" }, source: "Text 3 · หน้าเล่ม 126 · PDF หน้า 140", sourcePage: "126", sourceRef: apartmentRef,
+    imageAlt: { th: "ภาพหวังอี้เฟยกับหยางถงเล่อในห้องรับแขก", zh: "王一飞家客厅场景", en: "Wang Yifei and Yang Tongle in the living room" }, source: "Text 3 · หน้าเล่ม 126 · PDF หน้า 140", sourcePage: "126", sourceRef: apartmentRef,
     context: "王一飞介绍楼下的中国邻居，并说自己常帮他们的孩子学中文。", contextTh: "หวังอี้เฟยเล่าเรื่องเพื่อนบ้านชาวจีนชั้นล่าง และบอกว่าเธอมักช่วยลูกของพวกเขาเรียนภาษาจีน", contextEn: "Wang Yifei describes the Chinese neighbors downstairs and how she helps their child learn Chinese.",
     characters: [{ role: "A", profile: "yang", noteTh: "แขกผู้ถามเรื่องเพื่อนบ้าน", noteZh: "询问邻居的客人", noteEn: "The visitor asking about neighbors" }, { role: "B", profile: "yifei", noteTh: "เจ้าบ้านผู้ช่วยสอนภาษาจีน", noteZh: "帮孩子学中文的主人", noteEn: "The host who helps a child learn Chinese" }],
     lines: [

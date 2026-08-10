@@ -43,7 +43,7 @@ const mealRef = lessonHsk2L5SourceRef("42-43", "56-57");
 const scenes = [
   {
     id: "h2l5-hotel-call", number: "01", glyph: "下", title: "在宾馆楼下", titleTh: "ชั้นล่างของโรงแรม", titleEn: "Downstairs at the hotel", place: "宾馆楼下", placeTh: "ชั้นล่างของโรงแรม", ...art("hotel-call"),
-    imageAlt: { th: "ภาพต้นฉบับ: แอนนี่โทรหาไป๋เจียเยว่ที่โรงแรม", zh: "课本中的宾馆楼下打电话场景", en: "Hotel phone-call scene from the textbook" }, source: "Text 1 · หน้าเล่ม 38 · PDF หน้า 52", sourcePage: "38", sourceRef: callRef,
+    imageAlt: { th: "แอนนี่โทรหาไป๋เจียเยว่ที่โรงแรม", zh: "宾馆楼下打电话场景", en: "Hotel phone-call scene" }, source: "Text 1 · หน้าเล่ม 38 · PDF หน้า 52", sourcePage: "38", sourceRef: callRef,
     context: "在宾馆楼下，安妮给白家月打电话。", contextTh: "ชั้นล่างของโรงแรม แอนนี่โทรหาไป๋เจียเยว่", contextEn: "Downstairs in the hotel, Annie called Bai Jiayue.",
     characters: [{ role: "A", profile: "annie", noteTh: "ผู้รออยู่ข้างล่างและเร่งให้เพื่อนลงมา", noteZh: "在楼下等并催朋友下来的人", noteEn: "The friend waiting downstairs" }, { role: "B", profile: "bai", noteTh: "ผู้กำลังจะลงจากห้อง", noteZh: "准备从房间下楼的人", noteEn: "The friend about to come downstairs" }],
     lines: [
@@ -59,7 +59,7 @@ const scenes = [
   },
   {
     id: "h2l5-family-greeting", number: "02", glyph: "礼", title: "到中国朋友家", titleTh: "มาถึงบ้านเพื่อนชาวจีน", titleEn: "Arriving at a Chinese friend’s home", place: "王一雪家", placeTh: "บ้านหวังอี้เสวี่ย", ...art("family-greeting"),
-    imageAlt: { th: "ภาพต้นฉบับ: ครอบครัวหวังอี้เสวี่ยต้อนรับแขก", zh: "课本中的中国家庭迎客场景", en: "Chinese family welcoming guests in the textbook" }, source: "Text 2 · หน้าเล่ม 40–41 · PDF หน้า 54–55", sourcePage: "40–41", sourceRef: greetingRef,
+    imageAlt: { th: "ครอบครัวหวังอี้เสวี่ยต้อนรับแขก", zh: "中国家庭迎客场景", en: "Chinese family welcoming guests" }, source: "Text 2 · หน้าเล่ม 40–41 · PDF หน้า 54–55", sourcePage: "40–41", sourceRef: greetingRef,
     context: "在王一雪家，白家月和安妮来做客。", contextTh: "ไป๋เจียเยว่และแอนนี่มาเยี่ยมบ้านหวังอี้เสวี่ย", contextEn: "Bai Jiayue and Annie were visiting Wang Yixue’s home.",
     characters: [{ role: "A", profile: "wang", noteTh: "เจ้าบ้านที่แนะนำสมาชิกครอบครัว", noteZh: "介绍家人的主人", noteEn: "The host introducing her family" }, { role: "B", profile: "bai", noteTh: "แขกที่นำของขวัญมาให้", noteZh: "带来礼物的客人", noteEn: "The guest bringing presents" }, { role: "C", profile: "grandpaLiu", noteTh: "คุณปู่ที่ต้อนรับแขก", noteZh: "热情招呼客人的爷爷", noteEn: "The grandfather welcoming the guests" }],
     lines: [
@@ -77,7 +77,7 @@ const scenes = [
   },
   {
     id: "h2l5-family-meal", number: "03", glyph: "茶", title: "一起吃午饭", titleTh: "รับประทานอาหารกลางวันด้วยกัน", titleEn: "Having lunch together", place: "王一雪家", placeTh: "บ้านหวังอี้เสวี่ย", ...art("family-meal"),
-    imageAlt: { th: "ภาพต้นฉบับ: ครอบครัวและแขกรับประทานอาหาร", zh: "课本中的家庭聚餐场景", en: "Family meal scene from the textbook" }, source: "Text 3 · หน้าเล่ม 42–43 · PDF หน้า 56–57", sourcePage: "42–43", sourceRef: mealRef,
+    imageAlt: { th: "ครอบครัวและแขกรับประทานอาหาร", zh: "家庭聚餐场景", en: "Family meal scene" }, source: "Text 3 · หน้าเล่ม 42–43 · PDF หน้า 56–57", sourcePage: "42–43", sourceRef: mealRef,
     context: "在王一雪家，白家月和安妮在吃饭。", contextTh: "ที่บ้านหวังอี้เสวี่ย ไป๋เจียเยว่และแอนนี่กำลังกินข้าว", contextEn: "At Wang Yixue’s home, Bai Jiayue and Annie were having a meal.",
     characters: [{ role: "A", profile: "wang", noteTh: "เจ้าบ้านที่ทำอาหารและชวนไปดูร้านชานม", noteZh: "做饭并邀请客人去商场的主人", noteEn: "The host who cooked and suggests visiting the mall" }, { role: "B", profile: "bai", noteTh: "แขกที่ชอบอาหารและชานม", noteZh: "喜欢饭菜和奶茶的客人", noteEn: "The guest enjoying the food and milk tea" }],
     lines: [

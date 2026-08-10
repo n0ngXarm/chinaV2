@@ -50,7 +50,7 @@ const mealRef = lessonHsk2L6SourceRef("50-51", "64-65");
 const scenes = [
   {
     id: "h2l6-gift-plan", number: "01", glyph: "礼", title: "准备生日礼物", titleTh: "เตรียมของขวัญวันเกิด", titleEn: "Planning a birthday gift", place: "刘明家", placeTh: "บ้านหลิวหมิง", ...art("gift-plan"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยและหลิวหมิงคุยเรื่องของขวัญวันเกิด", zh: "课本中的父母商量生日礼物场景", en: "Parents discussing a birthday gift in the textbook" }, source: "Text 1 · หน้าเล่ม 47 · PDF หน้า 61", sourcePage: "47", sourceRef: planRef,
+    imageAlt: { th: "หวังอี้เสวี่ยและหลิวหมิงคุยเรื่องของขวัญวันเกิด", zh: "父母商量生日礼物场景", en: "Parents discussing a birthday gift" }, source: "Text 1 · หน้าเล่ม 47 · PDF หน้า 61", sourcePage: "47", sourceRef: planRef,
     context: "在家里，王一雪和刘明商量给女儿准备什么生日礼物。", contextTh: "ที่บ้าน หวังอี้เสวี่ยกับหลิวหมิงคุยกันว่าจะเตรียมของขวัญอะไรให้ลูกสาว", contextEn: "At home, Wang Yixue and Liu Ming discuss what birthday gift to prepare for their daughter.",
     characters: [
       { role: "A", profile: "wang", noteTh: "คุณแม่ที่เสนอซื้ออุปกรณ์วาดภาพ", noteZh: "提议买画笔的妈妈", noteEn: "The mother suggesting drawing brushes" },
@@ -69,7 +69,7 @@ const scenes = [
   },
   {
     id: "h2l6-birthday-gift", number: "02", glyph: "画", title: "打开生日礼物", titleTh: "เปิดของขวัญวันเกิด", titleEn: "Opening the birthday present", place: "刘明家", placeTh: "บ้านหลิวหมิง", ...art("birthday-gift"),
-    imageAlt: { th: "ภาพต้นฉบับ: ครอบครัวมอบของขวัญวันเกิดให้หลิวเสี่ยวเสวี่ย", zh: "课本中的一家人送生日礼物场景", en: "Family giving Xiaoxue her birthday present in the textbook" }, source: "Text 2 · หน้าเล่ม 48–49 · PDF หน้า 62–63", sourcePage: "48–49", sourceRef: giftRef,
+    imageAlt: { th: "ครอบครัวมอบของขวัญวันเกิดให้หลิวเสี่ยวเสวี่ย", zh: "一家人送生日礼物场景", en: "Family giving Xiaoxue her birthday present" }, source: "Text 2 · หน้าเล่ม 48–49 · PDF หน้า 62–63", sourcePage: "48–49", sourceRef: giftRef,
     context: "在家里，爸爸、妈妈和弟弟祝刘小雪生日快乐。", contextTh: "ที่บ้าน พ่อ แม่ และน้องชายอวยพรวันเกิดให้หลิวเสี่ยวเสวี่ย", contextEn: "At home, Xiaoxue’s parents and younger brother wish her a happy birthday.",
     characters: [
       { role: "A", profile: "liu", noteTh: "คุณพ่อที่อวยพรและชวนเปิดของขวัญ", noteZh: "祝女儿生日快乐并请她打开礼物的爸爸", noteEn: "The father wishing her happy birthday and asking her to open the gift" },
@@ -92,7 +92,7 @@ const scenes = [
   },
   {
     id: "h2l6-birthday-meal", number: "03", glyph: "面", title: "生日餐", titleTh: "อาหารวันเกิด", titleEn: "The birthday meal", place: "刘明家", placeTh: "บ้านหลิวหมิง", ...art("birthday-meal"),
-    imageAlt: { th: "ภาพต้นฉบับ: ครอบครัวเตรียมอาหารฉลองวันเกิด", zh: "课本中的一家人准备生日餐场景", en: "Family birthday meal scene from the textbook" }, source: "Text 3 · หน้าเล่ม 50–51 · PDF หน้า 64–65", sourcePage: "50–51", sourceRef: mealRef,
+    imageAlt: { th: "ครอบครัวเตรียมอาหารฉลองวันเกิด", zh: "一家人准备生日餐场景", en: "Family birthday meal scene" }, source: "Text 3 · หน้าเล่ม 50–51 · PDF หน้า 64–65", sourcePage: "50–51", sourceRef: mealRef,
     context: "在家里，一家人准备吃生日餐，吃完饭还要出去玩。", contextTh: "ที่บ้าน ครอบครัวเตรียมกินอาหารวันเกิด และหลังอาหารจะออกไปเที่ยว", contextEn: "At home, the family prepares to eat a birthday meal and go out afterward.",
     characters: [
       { role: "A", profile: "liu", noteTh: "คุณพ่อที่ชวนดูกับข้าววันเกิด", noteZh: "请女儿看看生日餐的爸爸", noteEn: "The father showing his daughter the birthday meal" },

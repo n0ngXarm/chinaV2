@@ -38,7 +38,7 @@ const birthdayRef = lessonHsk2L8SourceRef("69", "83");
 const scenes = [
   {
     id: "h2l8-watches", number: "01", glyph: "表", title: "比较两块手表", titleTh: "เปรียบเทียบนาฬิกาสองเรือน", titleEn: "Comparing two watches", place: "商场", placeTh: "ห้างสรรพสินค้า", ...art("watches"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยกับหลิวหมิงดูนาฬิกาในห้าง", zh: "课本中的商场看手表场景", en: "Looking at watches in a mall in the textbook" }, source: "Text 1 · หน้าเล่ม 65 · PDF หน้า 79", sourcePage: "65", sourceRef: watchesRef,
+    imageAlt: { th: "หวังอี้เสวี่ยกับหลิวหมิงดูนาฬิกาในห้าง", zh: "商场看手表场景", en: "Looking at watches in a mall" }, source: "Text 1 · หน้าเล่ม 65 · PDF หน้า 79", sourcePage: "65", sourceRef: watchesRef,
     context: "在商场，王一雪和刘明比较两块手表的样子和价格。", contextTh: "ในห้างสรรพสินค้า หวังอี้เสวี่ยกับหลิวหมิงเปรียบเทียบรูปลักษณ์และราคาของนาฬิกาสองเรือน", contextEn: "At a mall, Wang Yixue and Liu Ming compare the appearance and price of two watches.",
     characters: [{ role: "A", profile: "wang", noteTh: "ภรรยาที่ชอบเรือนด้านซ้าย", noteZh: "喜欢左边手表的妻子", noteEn: "The wife who prefers the left watch" }, { role: "B", profile: "liu", noteTh: "สามีที่ดูราคา", noteZh: "查看价格的丈夫", noteEn: "The husband checking the price" }],
     lines: [
@@ -54,7 +54,7 @@ const scenes = [
   },
   {
     id: "h2l8-cinema", number: "02", glyph: "影", title: "网上买电影票", titleTh: "ซื้อตั๋วหนังทางออนไลน์", titleEn: "Buying movie tickets online", place: "电影院外面", placeTh: "หน้าโรงภาพยนตร์", ...art("cinema"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยกับหลิวหมิงเลือกภาพยนตร์", zh: "课本中的电影院外选电影场景", en: "Choosing a film outside the cinema in the textbook" }, source: "Text 2 · หน้าเล่ม 67 · PDF หน้า 81", sourcePage: "67", sourceRef: cinemaRef,
+    imageAlt: { th: "หวังอี้เสวี่ยกับหลิวหมิงเลือกภาพยนตร์", zh: "电影院外选电影场景", en: "Choosing a film outside the cinema" }, source: "Text 2 · หน้าเล่ม 67 · PDF หน้า 81", sourcePage: "67", sourceRef: cinemaRef,
     context: "在电影院外面，两个人比较电影，也决定在网上买票。", contextTh: "หน้าโรงภาพยนตร์ ทั้งสองเปรียบเทียบภาพยนตร์และตัดสินใจซื้อตั๋วทางออนไลน์", contextEn: "Outside the cinema, they compare films and decide to buy tickets online.",
     characters: [{ role: "A", profile: "liu", noteTh: "สามีที่เสนอหนังโรแมนติก", noteZh: "提议看爱情片的丈夫", noteEn: "The husband suggesting a romantic film" }, { role: "B", profile: "wang", noteTh: "ภรรยาที่ดูรีวิวออนไลน์", noteZh: "参考网上介绍的妻子", noteEn: "The wife consulting online information" }],
     lines: [
@@ -70,7 +70,7 @@ const scenes = [
   },
   {
     id: "h2l8-birthday", number: "03", glyph: "忘", title: "虽然你忘了，但是我记得", titleTh: "แม้คุณลืม แต่ผมจำได้", titleEn: "Even though you forgot, I remembered", place: "饭馆", placeTh: "ร้านอาหาร", ...art("birthday"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวหมิงฉลองวันเกิดให้หวังอี้เสวี่ย", zh: "课本中的饭馆生日庆祝场景", en: "Birthday celebration in a restaurant in the textbook" }, source: "Text 3 · หน้าเล่ม 69 · PDF หน้า 83", sourcePage: "69", sourceRef: birthdayRef,
+    imageAlt: { th: "หลิวหมิงฉลองวันเกิดให้หวังอี้เสวี่ย", zh: "饭馆生日庆祝场景", en: "Birthday celebration in a restaurant" }, source: "Text 3 · หน้าเล่ม 69 · PDF หน้า 83", sourcePage: "69", sourceRef: birthdayRef,
     context: "在饭馆，刘明提醒王一雪今天是她的生日，并送给她手表。", contextTh: "ในร้านอาหาร หลิวหมิงเตือนหวังอี้เสวี่ยว่าวันนี้เป็นวันเกิดของเธอและมอบนาฬิกาให้", contextEn: "At a restaurant, Liu reminds Wang that it is her birthday and gives her a watch.",
     characters: [{ role: "A", profile: "liu", noteTh: "สามีที่จำวันเกิดได้", noteZh: "记得妻子生日的丈夫", noteEn: "The husband who remembers the birthday" }, { role: "B", profile: "wang", noteTh: "ภรรยาที่ลืมวันเกิดตัวเอง", noteZh: "忘了自己生日的妻子", noteEn: "The wife who forgot her own birthday" }],
     lines: [

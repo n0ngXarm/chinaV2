@@ -41,7 +41,7 @@ const xianRef = lessonHsk2L3SourceRef("23-24", "37-38");
 const scenes = [
   {
     id: "h2l3-homecoming", number: "01", glyph: "完", title: "下班回家", titleTh: "กลับบ้านหลังเลิกงาน", titleEn: "Coming home from work", place: "家门口", placeTh: "หน้าบ้าน", ...art("homecoming"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวหมิงกลับถึงบ้าน", zh: "课本中的刘明下班回家场景", en: "Liu Ming coming home from work in the textbook" }, source: "Text 1 · หน้าเล่ม 20 · PDF หน้า 34", sourcePage: "20", sourceRef: homecomingRef,
+    imageAlt: { th: "หลิวหมิงกลับถึงบ้าน", zh: "刘明下班回家场景", en: "Liu Ming coming home from work" }, source: "Text 1 · หน้าเล่ม 20 · PDF หน้า 34", sourcePage: "20", sourceRef: homecomingRef,
     context: "在家门口，刘明开门进到家里。", contextTh: "ที่หน้าบ้าน หลิวหมิงเปิดประตูและเข้าบ้าน", contextEn: "At the doorway, Liu Ming opened the door and entered the house.",
     characters: [{ role: "A", profile: "wang", noteTh: "ภรรยาที่เตรียมอาหารเสร็จแล้ว", noteZh: "已经做好饭的妻子", noteEn: "The wife who has dinner ready" }, { role: "B", profile: "liu", noteTh: "สามีที่กลับดึกเพราะงานยังไม่เสร็จ", noteZh: "因为工作没做完而晚回家的丈夫", noteEn: "The husband home late because of unfinished work" }],
     lines: [
@@ -56,7 +56,7 @@ const scenes = [
   },
   {
     id: "h2l3-travel-plan", number: "02", glyph: "旅", title: "商量去旅游", titleTh: "หารือเรื่องท่องเที่ยว", titleEn: "Planning a trip", place: "客厅", placeTh: "ห้องรับแขก", ...art("travel-plan"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวหมิงและหวังอี้เสวี่ยคุยเรื่องท่องเที่ยว", zh: "课本中的客厅旅游计划场景", en: "Travel-planning scene from the textbook" }, source: "Text 2 · หน้าเล่ม 21–22 · PDF หน้า 35–36", sourcePage: "21–22", sourceRef: travelRef,
+    imageAlt: { th: "หลิวหมิงและหวังอี้เสวี่ยคุยเรื่องท่องเที่ยว", zh: "客厅旅游计划场景", en: "Travel-planning scene" }, source: "Text 2 · หน้าเล่ม 21–22 · PDF หน้า 35–36", sourcePage: "21–22", sourceRef: travelRef,
     context: "在客厅，刘明和王一雪在聊天儿。", contextTh: "ในห้องรับแขก หลิวหมิงและหวังอี้เสวี่ยกำลังคุยกัน", contextEn: "In the living room, Liu Ming and Wang Yixue were chatting.",
     characters: [{ role: "A", profile: "liu", noteTh: "ผู้ชวนหาเวลาไปเที่ยว", noteZh: "提议找时间去旅游的人", noteEn: "The one suggesting a trip" }, { role: "B", profile: "wang", noteTh: "ผู้ที่ยังเลือกจุดหมายไม่ได้", noteZh: "还没想好目的地的人", noteEn: "The one still choosing a destination" }],
     lines: [
@@ -71,7 +71,7 @@ const scenes = [
   },
   {
     id: "h2l3-xian-plan", number: "03", glyph: "西", title: "决定去西安", titleTh: "ตัดสินใจไปซีอาน", titleEn: "Deciding to visit Xi’an", place: "客厅", placeTh: "ห้องรับแขก", ...art("xian-plan"),
-    imageAlt: { th: "ภาพต้นฉบับ: เมืองซีอาน", zh: "课本中的西安城市照片", en: "Xi’an city view from the textbook" }, source: "Text 3 · หน้าเล่ม 23–24 · PDF หน้า 37–38", sourcePage: "23–24", sourceRef: xianRef,
+    imageAlt: { th: "เมืองซีอาน", zh: "西安城市照片", en: "Xi’an city view" }, source: "Text 3 · หน้าเล่ม 23–24 · PDF หน้า 37–38", sourcePage: "23–24", sourceRef: xianRef,
     context: "在客厅，刘明和王一雪继续商量旅游。", contextTh: "ในห้องรับแขก ทั้งสองคุยแผนท่องเที่ยวต่อ", contextEn: "In the living room, Liu Ming and Wang Yixue continued planning their trip.",
     characters: [{ role: "A", profile: "liu", noteTh: "ผู้ถามเหตุผลที่เลือกซีอาน", noteZh: "询问选择西安原因的人", noteEn: "The one asking why Xi’an" }, { role: "B", profile: "wang", noteTh: "ผู้ค้นข้อมูลและเสนอซีอาน", noteZh: "查了介绍并提议去西安的人", noteEn: "The one who read about and suggested Xi’an" }],
     lines: [

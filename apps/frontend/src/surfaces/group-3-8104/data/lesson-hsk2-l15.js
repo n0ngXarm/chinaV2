@@ -23,7 +23,7 @@ const airportRef = lessonHsk2L15SourceRef("135", "149");
 const scenes = [
   {
     id: "h2l15-exam-plans", number: "01", glyph: "考", title: "我想再去一次", titleTh: "ฉันอยากไปอีกครั้ง", titleEn: "I want to go again", place: "教室", placeTh: "ห้องเรียน", ...art("exam-plans"),
-    imageAlt: { th: "ภาพนักเรียนกำลังสอบจากบทเรียน", zh: "课本中的学生考试场景", en: "Students taking an exam in the textbook" }, source: "Text 1 · หน้าเล่ม 131 · PDF หน้า 145", sourcePage: "131", sourceRef: examRef,
+    imageAlt: { th: "ภาพนักเรียนกำลังสอบ", zh: "学生考试场景", en: "Students taking an exam" }, source: "Text 1 · หน้าเล่ม 131 · PDF หน้า 145", sourcePage: "131", sourceRef: examRef,
     context: "考试结束后，王一飞问同学们想做什么，白家月说想再去中国。", contextTh: "หลังสอบ หวังอี้เฟยถามนักเรียนว่าอยากทำอะไร และไป๋เจียเยว่บอกว่าอยากไปจีนอีกครั้ง", contextEn: "After the exam, Wang Yifei asks about plans and Bai says she wants to visit China again.",
     characters: [{ role: "A", profile: "yifei", noteTh: "ครูผู้คุมสอบ", noteZh: "监考老师", noteEn: "The exam supervisor" }, { role: "B", profile: "bai", noteTh: "นักเรียนที่อยากไปจีนอีก", noteZh: "想再去中国的学生", noteEn: "The student who wants to return to China" }, { role: "C", profile: "chen", noteTh: "นักเรียนที่ทำข้อสอบเสร็จ", noteZh: "做完试题的学生", noteEn: "The other student finishing the exam" }],
     lines: [
@@ -39,7 +39,7 @@ const scenes = [
   },
   {
     id: "h2l15-beijing-trip", number: "02", glyph: "路", title: "朋友多条路", titleTh: "มีเพื่อนมากก็มีหนทางมาก", titleEn: "More friends, more paths", place: "咖啡店", placeTh: "ร้านกาแฟ", ...art("beijing-trip"),
-    imageAlt: { th: "ฉากสนทนาเรื่องท่องเที่ยวปักกิ่งจากบทเรียน", zh: "课本中谈北京旅游的场景", en: "A conversation about traveling to Beijing" }, source: "Text 2 · หน้าเล่ม 133 · PDF หน้า 147", sourcePage: "133", sourceRef: beijingRef,
+    imageAlt: { th: "ฉากสนทนาเรื่องท่องเที่ยวปักกิ่ง", zh: "谈北京旅游的场景", en: "A conversation about traveling to Beijing" }, source: "Text 2 · หน้าเล่ม 133 · PDF หน้า 147", sourcePage: "133", sourceRef: beijingRef,
     context: "白家月告诉李文她想再去北京，并已经买好颐和园门票。", contextTh: "ไป๋เจียเยว่บอกหลี่เหวินว่าอยากไปปักกิ่งอีกครั้งและซื้อตั๋วพระราชวังฤดูร้อนแล้ว", contextEn: "Bai tells Li Wen she plans to revisit Beijing and has bought a Summer Palace ticket.",
     characters: [{ role: "A", profile: "bai", noteTh: "ผู้วางแผนท่องเที่ยว", noteZh: "计划去北京旅游的人", noteEn: "The traveler planning a Beijing visit" }, { role: "B", profile: "liWen", noteTh: "เพื่อนผู้แนะนำไกด์", noteZh: "介绍导游朋友的人", noteEn: "The friend who suggests a guide" }],
     lines: [
@@ -58,7 +58,7 @@ const scenes = [
   },
   {
     id: "h2l15-airport-memory", number: "03", glyph: "飞", title: "你有一年没回国了吧", titleTh: "เธอไม่ได้กลับประเทศมาเกือบปีแล้วใช่ไหม", titleEn: "You haven’t returned home for almost a year", place: "咖啡店", placeTh: "ร้านกาแฟ", ...art("airport-memory"),
-    imageAlt: { th: "ภาพไป๋เจียเยว่กับหลี่เหวินคุยเรื่องตั๋วเครื่องบิน", zh: "课本中谈机票和机场的场景", en: "Bai Jiayue and Li Wen discussing flights" }, source: "Text 3 · หน้าเล่ม 135 · PDF หน้า 149", sourcePage: "135", sourceRef: airportRef,
+    imageAlt: { th: "ภาพไป๋เจียเยว่กับหลี่เหวินคุยเรื่องตั๋วเครื่องบิน", zh: "谈机票和机场的场景", en: "Bai Jiayue and Li Wen discussing flights" }, source: "Text 3 · หน้าเล่ม 135 · PDF หน้า 149", sourcePage: "135", sourceRef: airportRef,
     context: "白家月和李文回忆上次去机场，并谈这次回北京的机票。", contextTh: "ไป๋เจียเยว่กับหลี่เหวินย้อนความจำเรื่องไปสนามบินครั้งก่อนและคุยเรื่องตั๋วไปปักกิ่งครั้งนี้", contextEn: "Bai and Li recall their last airport trip and discuss this trip’s ticket to Beijing.",
     characters: [{ role: "A", profile: "bai", noteTh: "ผู้จำเรื่องไปส่งสนามบิน", noteZh: "记得送机的人", noteEn: "The person who remembers the airport trip" }, { role: "B", profile: "liWen", noteTh: "ผู้เดินทางกลับประเทศ", noteZh: "准备回国的人", noteEn: "The traveler returning home" }],
     lines: [

@@ -44,7 +44,7 @@ const swimmingRef = lessonHsk2L7SourceRef("61", "75");
 const scenes = [
   {
     id: "h2l7-basketball", number: "01", glyph: "篮", title: "一下课就去打篮球", titleTh: "เลิกเรียนแล้วไปเล่นบาสทันที", titleEn: "Basketball right after class", place: "教室", placeTh: "ห้องเรียน", ...art("basketball"),
-    imageAlt: { th: "ภาพต้นฉบับ: แอนนี่กับเฉินเทียนจงคุยกันเรื่องไปเล่นบาสเกตบอล", zh: "课本中的安妮和陈天中谈打篮球场景", en: "Annie and Chen Tianzhong discussing basketball in the textbook" }, source: "Text 1 · หน้าเล่ม 57 · PDF หน้า 71", sourcePage: "57", sourceRef: basketballRef,
+    imageAlt: { th: "แอนนี่กับเฉินเทียนจงคุยกันเรื่องไปเล่นบาสเกตบอล", zh: "安妮和陈天中谈打篮球场景", en: "Annie and Chen Tianzhong discussing basketball" }, source: "Text 1 · หน้าเล่ม 57 · PDF หน้า 71", sourcePage: "57", sourceRef: basketballRef,
     context: "在教室，安妮和陈天中聊天儿，下课后一起去打篮球。", contextTh: "ในห้องเรียน แอนนี่คุยกับเฉินเทียนจง แล้วตกลงไปเล่นบาสเกตบอลหลังเลิกเรียน", contextEn: "In the classroom, Annie and Chen Tianzhong chat and agree to play basketball after class.",
     characters: [
       { role: "A", profile: "chen", noteTh: "นักเรียนที่นัดเพื่อนไปเล่นบาส", noteZh: "约同学打篮球的学生", noteEn: "The student meeting classmates for basketball" },
@@ -62,7 +62,7 @@ const scenes = [
   },
   {
     id: "h2l7-football", number: "02", glyph: "足", title: "喜欢踢足球", titleTh: "ชอบเล่นฟุตบอล", titleEn: "Enjoying football", place: "校园", placeTh: "ในมหาวิทยาลัย", ...art("football"),
-    imageAlt: { th: "ภาพต้นฉบับ: แอนนี่กับเฉินเทียนจงคุยเรื่องกีฬาระหว่างเดิน", zh: "课本中的校园足球对话场景", en: "Campus conversation about football in the textbook" }, source: "Text 2 · หน้าเล่ม 59 · PDF หน้า 73", sourcePage: "59", sourceRef: footballRef,
+    imageAlt: { th: "แอนนี่กับเฉินเทียนจงคุยเรื่องกีฬาระหว่างเดิน", zh: "校园足球对话场景", en: "Campus conversation about football" }, source: "Text 2 · หน้าเล่ม 59 · PDF หน้า 73", sourcePage: "59", sourceRef: footballRef,
     context: "在校园，安妮问陈天中喜欢哪些运动，也问他足球踢得怎么样。", contextTh: "ในมหาวิทยาลัย แอนนี่ถามเฉินเทียนจงว่าชอบกีฬาอะไรและเล่นฟุตบอลได้ดีแค่ไหน", contextEn: "On campus, Annie asks which sports Chen enjoys and how well he plays football.",
     characters: [{ role: "A", profile: "annie", noteTh: "เพื่อนที่ถามเรื่องกีฬา", noteZh: "询问运动爱好的朋友", noteEn: "The friend asking about sports" }, { role: "B", profile: "chen", noteTh: "นักเรียนที่ชอบบาสและฟุตบอล", noteZh: "喜欢篮球和足球的学生", noteEn: "The student who enjoys basketball and football" }],
     lines: [
@@ -78,7 +78,7 @@ const scenes = [
   },
   {
     id: "h2l7-swimming", number: "03", glyph: "泳", title: "跑步和游泳", titleTh: "วิ่งและว่ายน้ำ", titleEn: "Running and swimming", place: "校园", placeTh: "ในมหาวิทยาลัย", ...art("swimming"),
-    imageAlt: { th: "ภาพต้นฉบับ: นักเรียนคุยกันเรื่องทักษะการวิ่งและว่ายน้ำ", zh: "课本中的跑步和游泳对话场景", en: "Conversation about running and swimming in the textbook" }, source: "Text 3 · หน้าเล่ม 61 · PDF หน้า 75", sourcePage: "61", sourceRef: swimmingRef,
+    imageAlt: { th: "นักเรียนคุยกันเรื่องทักษะการวิ่งและว่ายน้ำ", zh: "跑步和游泳对话场景", en: "Conversation about running and swimming" }, source: "Text 3 · หน้าเล่ม 61 · PDF หน้า 75", sourcePage: "61", sourceRef: swimmingRef,
     context: "陈天中问安妮篮球、跑步和游泳做得怎么样。", contextTh: "เฉินเทียนจงถามแอนนี่ว่าเล่นบาส วิ่ง และว่ายน้ำได้เป็นอย่างไร", contextEn: "Chen asks Annie how well she plays basketball, runs, and swims.",
     characters: [{ role: "A", profile: "chen", noteTh: "เพื่อนที่ถามทักษะกีฬา", noteZh: "询问运动水平的朋友", noteEn: "The friend asking about sports ability" }, { role: "B", profile: "annie", noteTh: "นักเรียนที่บอกระดับของตน", noteZh: "说明自己运动水平的学生", noteEn: "The student describing her ability" }],
     lines: [

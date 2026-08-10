@@ -23,7 +23,7 @@ const runningRef = lessonHsk2L12SourceRef("107", "121");
 const scenes = [
   {
     id: "h2l12-weather-call", number: "01", glyph: "晴", title: "这里比北京冷多了", titleTh: "ที่นี่หนาวกว่าปักกิ่งมาก", titleEn: "It is much colder here than in Beijing", place: "电话中", placeTh: "ทางโทรศัพท์", ...art("weather-call"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยรับโทรศัพท์จากไป๋เจียเยว่", zh: "课本中的王一雪接白家月电话场景", en: "Wang Yixue taking Bai Jiayue’s call in the textbook" }, source: "Text 1 · หน้าเล่ม 103 · PDF หน้า 117", sourcePage: "103", sourceRef: weatherRef,
+    imageAlt: { th: "หวังอี้เสวี่ยรับโทรศัพท์จากไป๋เจียเยว่", zh: "王一雪接白家月电话场景", en: "Wang Yixue taking Bai Jiayue’s call" }, source: "Text 1 · หน้าเล่ม 103 · PDF หน้า 117", sourcePage: "103", sourceRef: weatherRef,
     context: "白家月给王一雪打电话，两个人谈北京和白家月那里的天气。", contextTh: "ไป๋เจียเยว่โทรหาหวังอี้เสวี่ย ทั้งสองคุยเรื่องอากาศที่ปักกิ่งและที่อยู่ของไป๋เจียเยว่", contextEn: "Bai calls Wang and they discuss the weather in Beijing and where Bai is staying.",
     characters: [{ role: "A", profile: "wang", noteTh: "คนที่อยู่ปักกิ่ง", noteZh: "在北京接电话的人", noteEn: "The caller in Beijing" }, { role: "B", profile: "bai", noteTh: "คนที่อยู่ในพื้นที่หิมะตก", noteZh: "在下雪地区的学生", noteEn: "The student where it is snowing" }],
     lines: [
@@ -39,7 +39,7 @@ const scenes = [
   },
   {
     id: "h2l12-snow-call", number: "02", glyph: "雪", title: "昨天比今天下得大", titleTh: "เมื่อวานหิมะตกหนักกว่าวันนี้", titleEn: "It snowed harder yesterday", place: "电话中", placeTh: "ทางโทรศัพท์", ...art("snow-call"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยโทรถามหวังอี้เฟยเรื่องหิมะ", zh: "课本中的姐妹谈下雪场景", en: "Sisters discussing snowfall by phone in the textbook" }, source: "Text 2 · หน้าเล่ม 105 · PDF หน้า 119", sourcePage: "105", sourceRef: snowRef,
+    imageAlt: { th: "หวังอี้เสวี่ยโทรถามหวังอี้เฟยเรื่องหิมะ", zh: "姐妹谈下雪场景", en: "Sisters discussing snowfall by phone" }, source: "Text 2 · หน้าเล่ม 105 · PDF หน้า 119", sourcePage: "105", sourceRef: snowRef,
     context: "王一雪打电话问王一飞下雪的情况，并提醒她少出去。", contextTh: "หวังอี้เสวี่ยโทรถามหวังอี้เฟยเรื่องหิมะและเตือนให้ออกไปข้างนอกให้น้อยลง", contextEn: "Wang Yixue calls Wang Yifei about the snow and reminds her to go out less.",
     characters: [{ role: "A", profile: "wang", noteTh: "พี่สาวที่เป็นห่วงอากาศ", noteZh: "关心天气的姐姐", noteEn: "The older sister concerned about the weather" }, { role: "B", profile: "yifei", noteTh: "น้องสาวที่สอนออนไลน์", noteZh: "在网上上课的妹妹", noteEn: "The younger sister teaching online" }],
     lines: [
@@ -56,7 +56,7 @@ const scenes = [
   },
   {
     id: "h2l12-running", number: "03", glyph: "跑", title: "一起去跑步", titleTh: "ไปวิ่งด้วยกัน", titleEn: "Going for a run together", place: "电话中", placeTh: "ทางโทรศัพท์", ...art("running"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลี่เหวินกับไป๋เจียเยว่วิ่งกลางแจ้ง", zh: "课本中的李文和白家月跑步场景", en: "Li Wen and Bai Jiayue running outdoors in the textbook" }, source: "Text 3 · หน้าเล่ม 107 · PDF หน้า 121", sourcePage: "107", sourceRef: runningRef,
+    imageAlt: { th: "หลี่เหวินกับไป๋เจียเยว่วิ่งกลางแจ้ง", zh: "李文和白家月跑步场景", en: "Li Wen and Bai Jiayue running outdoors" }, source: "Text 3 · หน้าเล่ม 107 · PDF หน้า 121", sourcePage: "107", sourceRef: runningRef,
     context: "天气晴朗，李文邀请白家月一起跑步，并说会慢慢跑等她。", contextTh: "อากาศแจ่มใส หลี่เหวินชวนไป๋เจียเยว่ไปวิ่งและบอกว่าจะวิ่งช้า ๆ รอเธอ", contextEn: "On a sunny day, Li Wen invites Bai for a run and promises to run slowly and wait for her.",
     characters: [{ role: "A", profile: "liWen", noteTh: "เพื่อนที่ชอบวิ่งตั้งแต่เด็ก", noteZh: "从小爱跑步的朋友", noteEn: "The friend who has run since childhood" }, { role: "B", profile: "bai", noteTh: "เพื่อนที่วิ่งช้ากว่า", noteZh: "跑得比较慢的朋友", noteEn: "The friend who runs more slowly" }],
     lines: [

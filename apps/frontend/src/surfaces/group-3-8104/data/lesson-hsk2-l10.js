@@ -23,7 +23,7 @@ const homeRef = lessonHsk2L10SourceRef("89", "103");
 const scenes = [
   {
     id: "h2l10-school-prep", number: "01", glyph: "学", title: "明天就开学", titleTh: "พรุ่งนี้ก็เปิดเทอมแล้ว", titleEn: "School starts tomorrow", place: "刘小明的房间", placeTh: "ห้องของหลิวเสี่ยวหมิง", ...art("school-prep"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวหมิงช่วยลูกชายเตรียมของเปิดเทอม", zh: "课本中的父子准备开学用品场景", en: "Father and son preparing school items in the textbook" }, source: "Text 1 · หน้าเล่ม 85 · PDF หน้า 99", sourcePage: "85", sourceRef: prepRef,
+    imageAlt: { th: "หลิวหมิงช่วยลูกชายเตรียมของเปิดเทอม", zh: "父子准备开学用品场景", en: "Father and son preparing school items" }, source: "Text 1 · หน้าเล่ม 85 · PDF หน้า 99", sourcePage: "85", sourceRef: prepRef,
     context: "在房间，刘明帮刘小明找书包、书和笔，准备明天开学。", contextTh: "ในห้อง หลิวหมิงช่วยหลิวเสี่ยวหมิงหากระเป๋า หนังสือ และปากกาเพื่อเตรียมเปิดเทอมวันพรุ่งนี้", contextEn: "In the room, Liu Ming helps Xiaoming find his schoolbag, books, and pens for school tomorrow.",
     characters: [{ role: "A", profile: "liu", noteTh: "พ่อที่ช่วยเตรียมของ", noteZh: "帮儿子准备东西的爸爸", noteEn: "The father helping prepare" }, { role: "B", profile: "liuXiaoming", noteTh: "ลูกชายที่กำลังหาของ", noteZh: "寻找学习用品的儿子", noteEn: "The son looking for school items" }],
     lines: [
@@ -41,7 +41,7 @@ const scenes = [
   },
   {
     id: "h2l10-exam-review", number: "02", glyph: "考", title: "准备明天的考试", titleTh: "เตรียมสอบวันพรุ่งนี้", titleEn: "Preparing for tomorrow’s exam", place: "刘小雪的房间", placeTh: "ห้องของหลิวเสี่ยวเสวี่ย", ...art("exam-review"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยช่วยลูกสาวทบทวนสอบ", zh: "课本中的母女复习考试场景", en: "Mother and daughter reviewing for an exam in the textbook" }, source: "Text 2 · หน้าเล่ม 87 · PDF หน้า 101", sourcePage: "87", sourceRef: reviewRef,
+    imageAlt: { th: "หวังอี้เสวี่ยช่วยลูกสาวทบทวนสอบ", zh: "母女复习考试场景", en: "Mother and daughter reviewing for an exam" }, source: "Text 2 · หน้าเล่ม 87 · PDF หน้า 101", sourcePage: "87", sourceRef: reviewRef,
     context: "王一雪提醒刘小雪复习词语和本子上做错的题。", contextTh: "หวังอี้เสวี่ยเตือนหลิวเสี่ยวเสวี่ยให้ทบทวนคำศัพท์และโจทย์ที่ทำผิดในสมุด", contextEn: "Wang reminds Xiaoxue to review vocabulary and the questions she answered incorrectly.",
     characters: [{ role: "A", profile: "wang", noteTh: "แม่ที่ช่วยเตือนการทบทวน", noteZh: "提醒女儿复习的妈妈", noteEn: "The mother prompting revision" }, { role: "B", profile: "liuXiaoxue", noteTh: "ลูกสาวที่เตรียมสอบ", noteZh: "准备考试的女儿", noteEn: "The daughter preparing for an exam" }],
     lines: [
@@ -57,7 +57,7 @@ const scenes = [
   },
   {
     id: "h2l10-homecoming", number: "03", glyph: "快", title: "饭菜快要做好了", titleTh: "อาหารใกล้เสร็จแล้ว", titleEn: "The meal is almost ready", place: "客厅", placeTh: "ห้องรับแขก", ...art("homecoming"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยคุยกับลูก ๆ หลังสอบ", zh: "课本中的母亲和孩子们谈考试场景", en: "Mother talking with the children after the exam in the textbook" }, source: "Text 3 · หน้าเล่ม 89 · PDF หน้า 103", sourcePage: "89", sourceRef: homeRef,
+    imageAlt: { th: "หวังอี้เสวี่ยคุยกับลูก ๆ หลังสอบ", zh: "母亲和孩子们谈考试场景", en: "Mother talking with the children after the exam" }, source: "Text 3 · หน้าเล่ม 89 · PDF หน้า 103", sourcePage: "89", sourceRef: homeRef,
     context: "孩子们回家后谈考试，王一雪说饭菜快要做好了，让他们去洗手。", contextTh: "ลูก ๆ กลับบ้านและคุยเรื่องสอบ หวังอี้เสวี่ยบอกว่าอาหารใกล้เสร็จแล้วและให้ไปล้างมือ", contextEn: "After the children return home and discuss their exams, Wang says the meal is almost ready and asks them to wash up.",
     characters: [{ role: "A", profile: "liuXiaoxue", noteTh: "พี่สาวที่เพิ่งสอบเสร็จ", noteZh: "刚考完试的姐姐", noteEn: "The older sister after her exam" }, { role: "B", profile: "wang", noteTh: "แม่ที่เตรียมอาหาร", noteZh: "正在准备饭菜的妈妈", noteEn: "The mother preparing the meal" }, { role: "C", profile: "liuXiaoming", noteTh: "น้องชายที่ล้างมือเสร็จก่อน", noteZh: "先洗完手的弟弟", noteEn: "The younger brother who washes first" }],
     lines: [

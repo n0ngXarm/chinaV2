@@ -24,7 +24,7 @@ const notebookRef = lessonHsk2L13SourceRef("117", "131");
 const scenes = [
   {
     id: "h2l13-new-year-flowers", number: "01", glyph: "花", title: "送给王老师花吧", titleTh: "มอบดอกไม้ให้ครูหวังกันเถอะ", titleEn: "Let’s give Ms. Wang flowers", place: "教室", placeTh: "ห้องเรียน", ...art("new-year-flowers"),
-    imageAlt: { th: "ฉากบทเรียนที่นักเรียนคุยเรื่องของขวัญปีใหม่", zh: "课本中的学生商量新年礼物场景", en: "Students discussing a New Year gift in the textbook" }, source: "Text 1 · หน้าเล่ม 113 · PDF หน้า 127", sourcePage: "113", sourceRef: flowersRef,
+    imageAlt: { th: "ฉากนักเรียนคุยเรื่องของขวัญปีใหม่", zh: "学生商量新年礼物场景", en: "Students discussing a New Year gift" }, source: "Text 1 · หน้าเล่ม 113 · PDF หน้า 127", sourcePage: "113", sourceRef: flowersRef,
     context: "白家月和陈天中想给王老师准备新年礼物。", contextTh: "ไป๋เจียเยว่กับเฉินเทียนจงวางแผนเตรียมของขวัญปีใหม่ให้ครูหวัง", contextEn: "Bai Jiayue and Chen Tianzhong plan a New Year gift for Ms. Wang.",
     characters: [{ role: "A", profile: "bai", noteTh: "นักเรียนผู้เสนอให้ซื้อดอกไม้", noteZh: "提议买花的学生", noteEn: "The student who suggests flowers" }, { role: "B", profile: "chen", noteTh: "เพื่อนผู้ชวนไปดูที่ร้าน", noteZh: "提议去花店的同学", noteEn: "The classmate suggesting a flower-shop visit" }],
     lines: [
@@ -40,7 +40,7 @@ const scenes = [
   },
   {
     id: "h2l13-classroom-characters", number: "02", glyph: "间", title: "“间”字写错了", titleTh: "เขียนตัวอักษร 间 ผิด", titleEn: "The character 间 is written incorrectly", place: "教室", placeTh: "ห้องเรียน", ...art("classroom-characters"),
-    imageAlt: { th: "ฉากบทเรียนที่ครูตรวจตัวอักษรจีน", zh: "课本中的老师讲解汉字场景", en: "A teacher explaining Chinese characters in the textbook" }, source: "Text 2 · หน้าเล่ม 115 · PDF หน้า 129", sourcePage: "115", sourceRef: classroomRef,
+    imageAlt: { th: "ฉากครูตรวจตัวอักษรจีน", zh: "老师讲解汉字场景", en: "A teacher explaining Chinese characters" }, source: "Text 2 · หน้าเล่ม 115 · PDF หน้า 129", sourcePage: "115", sourceRef: classroomRef,
     context: "王一飞让同学们听写生词，并讲解“间”字里面是“日”。", contextTh: "หวังอี้เฟยให้เพื่อนนักเรียนเขียนคำตามคำบอกและอธิบายว่าด้านในของ 间 คือ 日", contextEn: "Wang Yifei dictates vocabulary and explains that the inside of 间 is 日.",
     characters: [{ role: "A", profile: "yifei", noteTh: "ครูผู้ตรวจคำศัพท์", noteZh: "检查生词的老师", noteEn: "The teacher checking vocabulary" }, { role: "B", profile: "bai", noteTh: "นักเรียนผู้ตอบเรื่องจำนวนขีด", noteZh: "回答笔画问题的学生", noteEn: "The student answering about strokes" }, { role: "C", profile: "annie", noteTh: "นักเรียนผู้ตอบว่าเรียนเป็นแล้ว", noteZh: "回答已经学会的学生", noteEn: "The student who says the class has learned the words" }],
     lines: [
@@ -57,7 +57,7 @@ const scenes = [
   },
   {
     id: "h2l13-notebook-gift", number: "03", glyph: "礼", title: "我们都有新年礼物了", titleTh: "เราต่างก็มีของขวัญปีใหม่แล้ว", titleEn: "We both have New Year gifts", place: "教室", placeTh: "ห้องเรียน", ...art("notebook-gift"),
-    imageAlt: { th: "ภาพสมุดแพนด้าจากบทเรียน", zh: "课本中的熊猫本子", en: "The panda notebook shown in the textbook" }, source: "Text 3 · หน้าเล่ม 117 · PDF หน้า 131", sourcePage: "117", sourceRef: notebookRef,
+    imageAlt: { th: "ภาพสมุดแพนด้า", zh: "熊猫本子", en: "The panda notebook" }, source: "Text 3 · หน้าเล่ม 117 · PDF หน้า 131", sourcePage: "117", sourceRef: notebookRef,
     context: "安妮给白家月看在网上买的本子，并送给她一个。", contextTh: "แอนนี่ให้ไป๋เจียเยว่ดูสมุดที่ซื้อออนไลน์และมอบให้เธอหนึ่งเล่ม", contextEn: "Annie shows Bai an online purchase and gives her one notebook.",
     characters: [{ role: "A", profile: "annie", noteTh: "ผู้ซื้อสมุดสองเล่ม", noteZh: "买了两个本子的人", noteEn: "The student who bought two notebooks" }, { role: "B", profile: "bai", noteTh: "ผู้ได้รับสมุดเป็นของขวัญ", noteZh: "收到本子礼物的人", noteEn: "The recipient of the notebook" }],
     lines: [
