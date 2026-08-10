@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Group 3 · Scene Illustration Replacement</title>
+  <style>
+    :root{--paper:#f3ecdf;--ink:#201d1a;--muted:#675f56;--jade:#1f686b;--gold:#8c5b15;--red:#8d3f35;--line:#cbbda7;--card:#fffaf2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Noto Sans Thai",sans-serif}
+    header,main{width:min(1120px,calc(100% - 32px));margin:auto}header{padding:48px 0 24px}.eyebrow{color:var(--red);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h1{font:700 clamp(2.25rem,6vw,5rem)/.98 Georgia,serif;margin:.35rem 0 1rem;max-width:900px}h2{font:700 2rem/1.1 Georgia,serif}h3{margin-bottom:.3rem}.lead{max-width:780px;color:var(--muted);font-size:1.08rem}
+    .meta,.nav,.grid,.numbers{display:grid;gap:12px}.meta{grid-template-columns:repeat(4,1fr);margin-top:24px}.meta span,.pill{border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:12px}.pill{color:var(--jade);font-weight:800}
+    .nav{grid-template-columns:repeat(3,1fr);position:sticky;top:0;z-index:3;padding:12px 0;background:linear-gradient(var(--paper) 75%,transparent)}.nav a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;text-align:center;padding:9px;background:var(--card);font-weight:700}
+    section{padding:34px 0;border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(2,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.wide{grid-column:1/-1}
+    .numbers{grid-template-columns:repeat(4,1fr)}.number{padding:18px;background:#e6d8c3;border-radius:16px}.number b{display:block;font:700 2.2rem/1 Georgia,serif;color:var(--red)}
+    ul,ol{padding-left:1.25rem}.ok{color:var(--jade);font-weight:800}.no{color:var(--red);font-weight:800}code{background:#e8ddcc;padding:.12rem .35rem;border-radius:5px}
+    .diagram{width:100%;height:auto;background:#211d19;border-radius:18px}.button{border:0;border-radius:999px;background:var(--red);color:white;padding:12px 18px;font-weight:800;cursor:pointer}
+    footer{padding:32px;text-align:center;color:var(--muted)}
+    @media(max-width:760px){.meta,.numbers,.grid,.nav{grid-template-columns:1fr}.wide{grid-column:auto}.nav{position:static}header{padding-top:28px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Stage 2 Proposal · Group 3 Reader</div>
+    <h1>เปลี่ยนภาพครอปหนังสือ เป็นภาพประกอบใหม่ทั้งระบบ</h1>
+    <p class="lead">สร้างภาพ narrative illustration สำหรับทุกฉากที่ยังใช้หน้าหนังสือดิบ โดยยึดอารมณ์อบอุ่นและความเป็นบทเรียนของ HSK1 บท 13 แต่ไม่ฝังตัวอักษรจีน คำแปล โลโก้ หรือหน้ากระดาษลงในภาพ</p>
+    <div class="meta">
+      <span><b>Date</b><br />2026-08-10</span>
+      <span><b>Status</b><br /><span class="pill">Draft for Review</span></span>
+      <span><b>Scope</b><br />46 lessons · 138 scenes</span>
+      <span><b>Decision gate</b><br />รอคำว่า “yes”</span>
+    </div>
+  </header>
+
+  <main>
+    <nav class="nav" aria-label="Proposal navigation">
+      <a href="#audit">Audit</a><a href="#direction">Art direction</a><a href="#delivery">Delivery</a>
+    </nav>
+
+    <section id="audit">
+      <h2>1. Audit และขอบเขต</h2>
+      <div class="numbers">
+        <div class="number"><b>48</b>บททั้งหมด</div><div class="number"><b>144</b>ฉากทั้งหมด</div><div class="number"><b>138</b>ฉากครอปหนังสือที่จะเปลี่ยน</div><div class="number"><b>276</b>WebP สองขนาด</div>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <article class="card">
+          <h3 class="no">สิ่งที่จะเลิกใช้</h3>
+          <ul><li>ภาพที่เห็นขอบหน้ากระดาษ ตารางคำศัพท์ หรือกล่องบทสนทนา</li><li>ตัวอักษร/ภาพพิมพ์จากหนังสือที่ถูกครอปมาแบบตรง ๆ</li><li>ภาพที่องค์ประกอบไม่ตรงกับฉากสนทนา</li></ul>
+        </article>
+        <article class="card">
+          <h3 class="ok">สิ่งที่คงไว้</h3>
+          <ul><li>HSK1 บท 10: ภาพถ่ายประกอบ 3 ฉากที่ไม่ใช่หน้าหนังสือ</li><li>HSK1 บท 13: ภาพวาด 3 ฉาก ใช้เป็นมาตรฐานอารมณ์</li><li>เนื้อหา บทสนทนา เสียง เกม route และ layout เดิมทั้งหมด</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="direction">
+      <h2>2. Art direction</h2>
+      <div class="grid">
+        <article class="card wide">
+          <svg class="diagram" viewBox="0 0 1000 220" role="img" aria-label="Art pipeline from lesson dialogue to production illustration">
+            <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d5b57b"/></marker></defs>
+            <g fill="#f3ecdf" font-family="system-ui" text-anchor="middle"><rect x="35" y="55" width="210" height="110" rx="20" fill="#8d3f35"/><text x="140" y="100" font-size="20" font-weight="700">Dialogue + setting</text><text x="140" y="130" font-size="15">อ่านฉากจริงก่อนเจน</text>
+            <rect x="395" y="55" width="210" height="110" rx="20" fill="#1f686b"/><text x="500" y="100" font-size="20" font-weight="700">Editorial illustration</text><text x="500" y="130" font-size="15">คน · สถานที่ · การกระทำ</text>
+            <rect x="755" y="55" width="210" height="110" rx="20" fill="#8c5b15"/><text x="860" y="100" font-size="20" font-weight="700">Responsive WebP</text><text x="860" y="130" font-size="15">1400×788 + 720×405</text></g>
+            <path d="M255 110 H380" stroke="#d5b57b" stroke-width="5" marker-end="url(#arrow)"/><path d="M615 110 H740" stroke="#d5b57b" stroke-width="5" marker-end="url(#arrow)"/>
+          </svg>
+        </article>
+        <article class="card"><h3>Design brief</h3><p><b>Type:</b> editorial language-learning illustration<br /><b>Density:</b> calm, one clear story beat<br /><b>Hierarchy:</b> people/action first, environment second<br /><b>Motion:</b> none in asset<br /><b>Palette:</b> warm paper, jade, muted red, natural skin/fabric<br /><b>Raw moment:</b> visible brush texture</p></article>
+        <article class="card"><h3>Shared visual contract</h3><ul><li>16:9 landscape, eye-level or gentle three-quarter view</li><li>Warm painterly realism, soft daylight, believable modern China</li><li>Recurring characters remain age/clothing-consistent within each lesson</li><li>No embedded text, captions, speech bubbles, watermark, logo or pseudo-Chinese</li><li>Faces/hands readable; no crowded background; safe center crop</li></ul></article>
+        <article class="card wide"><h3>Prompt contract</h3><p><code>illustration-story</code> · scene description derived from the scene title and dialogue · warm editorial gouache/digital painting · clear human interaction · restrained jade/muted-red accents · 16:9 · no text, page layout, textbook elements, watermark, malformed hands or duplicate people.</p></article>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <h2>3. แผนผลิตและ Quality gates</h2>
+      <div class="grid">
+        <article class="card"><h3>Batch plan</h3><ol><li><b>Style pilot:</b> HSK1 บท 1 จำนวน 3 ฉากให้ owner ดูก่อน</li><li><b>HSK1:</b> อีก 12 บท = 36 ฉาก</li><li><b>HSK2:</b> 15 บท = 45 ฉาก</li><li><b>HSK3:</b> 18 บท = 54 ฉาก</li></ol><p>รวม 138 ภาพต้นฉบับ; ใช้ built-in image generation หนึ่ง call ต่อฉาก แล้ว post-process เป็น WebP สองขนาด</p></article>
+        <article class="card"><h3>Asset strategy</h3><ul><li>แทนไฟล์เดิมด้วยชื่อเดิม เพื่อไม่แก้ 46 data modules และไม่กระทบ route</li><li>Git history เก็บภาพเดิมไว้ย้อนกลับได้</li><li>เป้าหมาย ≤160 KiB ต่อภาพ 1400w และ ≤70 KiB ต่อภาพ 720w</li><li>ตรวจ dimensions, sRGB, scene identity และไม่มีตัวอักษรฝัง</li></ul></article>
+        <article class="card"><h3>Runtime gates</h3><ul><li>asset integrity ครบ 144 scenes</li><li>frontend tests และ Group 3 build ผ่าน</li><li>CDP/PIL ตัวแทนทุกระดับ ทั้ง light/dark และ mobile/desktop</li><li>HTTP 200, no console/network error, no layout shift</li></ul></article>
+        <article class="card"><h3>Out of scope</h3><ul><li>ไม่แก้บทสนทนา คำศัพท์ grammar เสียง หรือเกม</li><li>ไม่แตะ Group 1/shared infrastructure/database</li><li>ไม่รวม pinyin draft หรือ raw JPG เกม</li><li>ไม่ deploy production จนได้รับคำยืนยันแยก</li></ul></article>
+        <article class="card wide"><h3>Ready to build — please confirm</h3><p>เริ่มจาก pilot HSK1 บท 1 จำนวน 3 ภาพก่อน ตรวจด้วยสายตาใน reader จริง แล้วจึงเดิน batch ที่เหลือ หาก style ไม่ตรงจะหยุดแก้ที่ pilot โดยไม่ผลิตซ้ำทั้งชุด</p><p><b>Governance:</b> no app redesign · explicit Group 3 asset paths · preserve dirty work · test/build/CDP required · no deploy</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
+      </div>
+    </section>
+  </main>
+  <footer>HuaYun · Group 3 scene illustration replacement proposal</footer>
+  <script>document.getElementById('copy').addEventListener('click',async()=>{await navigator.clipboard.writeText(document.body.innerText);document.getElementById('copy').textContent='Copied';});</script>
+</body>
+</html>

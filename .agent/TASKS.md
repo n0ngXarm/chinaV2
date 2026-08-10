@@ -18,6 +18,26 @@ Status: Completed
 
 ---
 
+## Proposed plan: Group 3 Scene Illustration Replacement
+Initiated: 2026-08-10
+Status: Draft for Review — awaiting explicit `yes`
+
+Scope: เปลี่ยนภาพครอปหน้าหนังสือของ Group 3 จำนวน 46 lessons / 138 scenes เป็นภาพประกอบใหม่ที่ art-direct จากบทสนทนาจริง แล้วทำ WebP 1400×788 + 720×405 รวม 276 ไฟล์; คง HSK1 L10/L13 ที่ไม่ใช่ภาพหน้าหนังสือไว้
+
+| Step | Owner | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | Orchestrator | Audit 48 lessons / 144 scenes and define replacement boundary | done | 138 textbook-crop scenes identified; 6 legacy photo/illustration scenes retained |
+| 2 | Owner | Review proposal and approve the art direction | waiting | `docs/proposals/2026-08-10-group-3-illustration-replacement.html` |
+| 3 | ArtAgent | Generate and runtime-review HSK1 L1 three-scene style pilot | blocked by step 2 | — |
+| 4 | ArtAgent | Produce remaining HSK1, HSK2 and HSK3 scene batches | blocked by step 3 | — |
+| 5 | TestAgent + ReviewAgent | Asset integrity, visual/runtime, tests/build and isolation review | blocked by step 4 | — |
+| 6 | DocsAgent | Reconcile evidence and explicit-path asset commit | blocked by step 5 | — |
+| 7 | InfraAgent | Deploy only after clean-build blocker is resolved and owner confirms separately | blocked | — |
+
+Hard exclusions: Group 1/shared/database, lesson text/audio/game logic, pinyin draft, game JPGs and production deployment.
+
+---
+
 ## Active plan: Group 3 Arcade Completion
 Initiated: 2026-08-10
 Status: Implementation verified — source ready for isolated commit; deployment blocked by external Group 1 dependency and separate approval gate
