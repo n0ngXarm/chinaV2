@@ -26,9 +26,9 @@
     <p class="lead">ใช้ hybrid art pipeline ครบ 48 บท: ถ้าหนังสือมีภาพต้นฉบับที่ชัด ให้ครอปจาก PDF ความละเอียดสูงและปรับ perspective/สี/ความคม; ถ้าภาพเล็ก รก หรือมีตัวหนังสือปนมากจึงสร้างภาพใหม่ โดยใช้ <code>lesson-13-classroom</code>, <code>scene-cups</code> และ <code>lesson-13-dumpling-restaurant</code> เป็น style anchors</p>
     <div class="meta">
       <span><b>Date</b><br />2026-08-10</span>
-      <span><b>Status</b><br /><span class="pill">Draft for Review</span></span>
+      <span><b>Status</b><br /><span class="pill">Approved · In production</span></span>
       <span><b>Scope</b><br />48 lessons · 144 scenes</span>
-      <span><b>Decision gate</b><br />รอคำว่า “yes”</span>
+      <span><b>Decision gate</b><br />Owner approved “yes”</span>
     </div>
   </header>
 
@@ -79,7 +79,7 @@
         <article class="card"><h3>Asset strategy</h3><ul><li>แทนไฟล์เดิมด้วยชื่อเดิม; เพิ่ม mobile srcset ให้ HSK1 บท 10 เพื่อให้ครบสองขนาด</li><li>Git history เก็บภาพเดิมไว้ย้อนกลับได้</li><li>เป้าหมาย ≤160 KiB ต่อภาพ 1400w และ ≤70 KiB ต่อภาพ 720w</li><li>ตรวจ dimensions, sRGB, scene identity และไม่มีตัวอักษรฝัง</li></ul></article>
         <article class="card"><h3>Runtime gates</h3><ul><li>asset integrity ครบ 144 scenes</li><li>frontend tests และ Group 3 build ผ่าน</li><li>CDP/PIL ตัวแทนทุกระดับ ทั้ง light/dark และ mobile/desktop</li><li>HTTP 200, no console/network error, no layout shift</li></ul></article>
         <article class="card"><h3>Out of scope</h3><ul><li>ไม่แก้บทสนทนา คำศัพท์ grammar เสียง หรือเกม</li><li>ไม่แตะ Group 1/shared infrastructure/database</li><li>ไม่รวม pinyin draft หรือ raw JPG เกม</li><li>ไม่ deploy production จนได้รับคำยืนยันแยก</li></ul></article>
-        <article class="card wide"><h3>Ready to build — please confirm</h3><p>ขอบเขตสุดท้ายคือครบ 48 บท / 144 ฉากด้วย hybrid crop–enhance–generate เริ่มจาก HSK1 บท 1 จำนวน 3 ฉาก ตรวจความชัดและโทนใน reader จริง แล้วจึงเดินอีก 141 ฉาก</p><p><b>Governance:</b> no app redesign · explicit Group 3 asset paths · preserve dirty work · test/build/CDP required · no deploy</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
+        <article class="card wide"><h3>Approved — production underway</h3><p>Owner approved the complete 48-lesson / 144-scene hybrid pipeline on 2026-08-10. HSK1 Lesson 1 pilot is complete: all three source images failed the clean 16:9 crop threshold, so they were regenerated as one coherent character-led set and delivered at 1400×788 + 720×405 within asset budgets.</p><p><b>Pilot evidence:</b> 95/95 frontend tests · Group 3 build 324 modules · dark desktop and light mobile reader QA passed · no deployment.</p><p><b>Governance:</b> no app redesign · explicit Group 3 asset paths · preserve dirty work · test/build/CDP required · no deploy</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
       </div>
     </section>
   </main>
