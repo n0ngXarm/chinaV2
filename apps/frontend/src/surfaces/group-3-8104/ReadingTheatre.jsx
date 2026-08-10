@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import Icon from "../../shared/components/ui/Icon.jsx";
@@ -10,7 +10,6 @@ import {
 } from "../../shared/components/ui/iconPaths.js";
 import { QteChallenge, SentenceChallenge } from "./components/challenges.jsx";
 import { SourceStamp } from "./components/layout.jsx";
-import { RolePicker, RoleplayView } from "./components/RoleplayView.jsx";
 import { SceneBriefing } from "./components/story.jsx";
 import { StoryPlaybackDock } from "./components/StoryPlaybackDock.jsx";
 import { GROUP3_PLAYBACK_CONFIG } from "./config.js";
@@ -20,6 +19,12 @@ import { GROUP3_VOICE_PROFILES, dialogueVoicePath } from "./data/voices.js";
 import { speakChinese, stopChineseVoice, unlockChineseAudio } from "./group-3.audio.js";
 
 const SOUND_FAILURE_STATES = new Set(["blocked", "timeout", "unavailable"]);
+const RolePicker = lazy(() => import("./components/RoleplayView.jsx").then((module) => ({
+  default: module.RolePicker,
+})));
+const RoleplayView = lazy(() => import("./components/RoleplayView.jsx").then((module) => ({
+  default: module.RoleplayView,
+})));
 
 function sceneTitle(scene, language) {
   return { th: scene.titleTh, zh: scene.title, en: scene.titleEn || scene.title }[language];
@@ -642,33 +647,37 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
           onRestart={roleplayRole ? restartRoleplay : undefined}
         />
       )}
-      {challenge?.type === "builder" && <SentenceChallenge challenge={challenge.data} language={language} onResolve={resolveChallenge} />}
+      {challenge?.type === "builder" && <SentenceChallenge challenge={challenge.data} language={language} onResolve={resolveChallenge} onRestart={restartScene} />}
 
       {roleplayActive && createPortal(
-        <RoleplayView
-          characters={characterProfiles}
-          language={language}
-          lineIndex={lineIndex}
-          lines={scene.lines}
-          onExit={exitRoleplay}
-          onTogglePlayback={togglePlayback}
-          role={roleplayRole}
-          scene={scene}
-          status={roleplayStatus}
-          text={text}
-        />,
+        <Suspense fallback={null}>
+          <RoleplayView
+            characters={characterProfiles}
+            language={language}
+            lineIndex={lineIndex}
+            lines={scene.lines}
+            onExit={exitRoleplay}
+            onTogglePlayback={togglePlayback}
+            role={roleplayRole}
+            scene={scene}
+            status={roleplayStatus}
+            text={text}
+          />
+        </Suspense>,
         document.body
       )}
 
       {rolePickerOpen && !completed && (
-        <RolePicker
-          characters={characterProfiles}
-          language={language}
-          onCancel={() => setRolePickerOpen(false)}
-          onPick={startRoleplay}
-          scene={scene}
-          text={text}
-        />
+        <Suspense fallback={null}>
+          <RolePicker
+            characters={characterProfiles}
+            language={language}
+            onCancel={() => setRolePickerOpen(false)}
+            onPick={startRoleplay}
+            scene={scene}
+            text={text}
+          />
+        </Suspense>
       )}
     </main>
   );

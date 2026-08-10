@@ -3,6 +3,65 @@
 
 ---
 
+## Active plan: Group 1 (Port 8102) 6-Point Design & Logic Overhaul
+Initiated: 2026-08-10
+Status: Completed
+
+| Step | Agent | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | mascot_cleaner | Remove all mascot references/images in Group 1 except in HSK 1 L01 | done | Removed mascot from L12, L14, L15, L17; L01 preserved |
+| 2 | layout_bg_fixer | Fix background image/color styling so it spans 100% viewport width without container clipping/borders | done | Updated `group1-override.css` and `Group1App.jsx` container for edge-to-edge full width |
+| 3 | emoji_icon_replacer | Replace ALL emojis in Group 1 with Lucide SVG icons or image assets | done | Replaced unicode arrows/emojis across G1 with Lucide SVG icons (`ChevronRight`, `Sparkles`, `MessageSquare`, etc.) |
+| 4 | game_logic_enhancer | Enhance G1 game logic (shuffle choices, dynamic positioning) | done | Shuffled choice option positions in L12 and L01 games |
+| 5 | chat_theme_designer | Unify G1 color tone (Imperial Red & Gold) and redesign Virtual Chat UI in L12, L14, L13, L15, L17 | done | Unified theme variables and redesigned Virtual Chat UI for L12, L14, L13, L15, L17 with chat bubbles and header bar |
+| 6 | Manager | Run build, tests, Docker container rebuild, and CDP/headless verification | done | Vite build exit 0; docker container `china-v2-group1-frontend` running on port 8102 |
+
+---
+
+## Active plan: Group 3 Full HSK1-HSK3 Content Completion (48 Lessons)
+Initiated: 2026-08-08
+Status: Implementation/performance verified — awaiting explicit production deployment confirmation
+
+Current inventory: 48 lessons — HSK1 15, HSK2 15, HSK3 18.
+
+Remaining content scope: 0 lessons.
+
+| Step | Agent | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | DesignAgent | Prepare the expanded 48-lesson proposal and three-line design brief, preserving the established Group 3 reader pattern and defining repeatable content/media batch rules | done | `docs/proposals/2026-08-08-group-3-complete-hsk1-hsk3-content.html` (reviewed; user approved 2026-08-08) |
+| 2 | DevAgent | Finish HSK1 by implementing L12, L14, and L15 with the established source-grounded data, responsive scene-image, voice/audio, and lesson-registration pattern | done | Added L12/L14/L15 lesson data, 18 responsive WebP scene images, 43 MP3 voice assets, and registry coverage for all 15 HSK1 lessons; TTS generation succeeded and the merged manifest contains 313 entries |
+| 3 | TestAgent | Verify the HSK1 batch with lesson contracts, asset/audio checks, frontend tests/build, and representative catalog/reader browser flows | done | Tests PASS 11/11; asset/audio integrity PASS; after the user fixed `.vite-temp`/`dist` ownership, `VITE_GROUP_ID=3` build completed 222 modules in 3.76s with exit 0 |
+| 4 | DevAgent | Complete the 11 remaining HSK2 lessons (L2, L3, L5-L8, L10, L12-L15) in controlled batches using the same reader pattern | done | Completed batches A-C: added all 11 remaining lessons, bringing HSK2 to L1-L15 and the registry to 32 total lessons; added 66 WebP and 216 MP3 assets (76 + 78 + 62) |
+| 5 | TestAgent | Verify each HSK2 batch with lesson contracts, asset/audio checks, frontend tests/build, and representative browser flows | done | Batch checkpoints PASS 81/81, 85/85, and 88/88; final Group 3 build PASS |
+| 6 | DevAgent | Complete the 16 remaining HSK3 lessons (L1, L3-L6, L8-L18) in controlled batches using the same reader pattern | done | Completed all 16 remaining HSK3 lessons across batches A-D, bringing the registry to 48 lessons; added 96 WebP and 339 MP3 in total (Batch D: 24 WebP, 88 MP3) |
+| 7 | TestAgent | Verify each HSK3 batch and run the final all-48 lesson gates, including catalog counts, reader/dialogue/autoplay routes, asset/audio integrity, build, and non-blank browser evidence | done | Targeted remediation tests PASS 33/33; frontend tests PASS 105/105; Group 3 build PASS (249 modules, 9.88s); aggregate gates PASS for 48 lessons, 30 JS lesson files, 90 scenes, 180 WebP, 598 MP3, manifest 868, and generator 838 |
+| 8 | ReviewAgent | Review source fidelity, all-level inventory completeness, Group 3 scope isolation, data/media consistency, runtime behavior, accessibility, and regression risk | done — review remediation passed | Lazy split, async loading, accessibility, and test remediations verified: tests PASS 84/84; asset audit PASS for 144 scenes, 180 new WebP, 598 new MP3, and manifest 868; initial HTML+JS+CSS totals 177.08 KiB (within the 180 KiB budget); browser/CDP reports zero errors |
+| 9 | InfraAgent | Deploy the verified Group 3 frontend only without touching other surfaces, shared infrastructure, or database state | ready — awaiting explicit owner confirmation | Production has NOT been deployed; explicit confirmation is required before the Group 3-only deployment |
+| 10 | TestAgent | Run post-deploy CDP/PIL runtime verification for the 48-lesson catalog, representative reader/dialogue/autoplay routes, audio delivery, and non-blank rendering | blocked by step 9 | — |
+| 11 | DocsAgent | Close out the plan by reconciling TASKS.md and CONTEXT.md with the approved implementation, deployment result, and complete verification evidence | interim state updated; final closeout blocked by step 10 | Implementation/performance evidence recorded; final deployment result and post-deploy evidence remain pending |
+
+Stage 4 approval: user explicitly approved the full 48-lesson implementation on 2026-08-08 (`okay งั้นทำให้ครบบทเลย`).
+
+Deferred: games and reader redesign are out of this plan; address them only after all 48 lessons are complete and separately approved. Current pinyin and game-card dirty diffs are deferred/unverified and explicitly excluded from the Group 3 completion commit and deployment scope.
+
+---
+
+## Superseded plan: Group 3 HSK1 Round 3 (Lessons 12, 14, 15)
+Initiated: 2026-08-08
+Status: Superseded by full 48-lesson plan
+
+| Step | Agent | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | DesignAgent | Prepare the Round 3 proposal and three-line design brief for integrating HSK1 Lessons 12, 14, and 15 into the existing Group 3 story-reader experience without redesigning established lesson behavior | done | `docs/proposals/2026-08-08-group-3-hsk1-round-3.html` (Draft for Review; superseded before approval) |
+| 2 | DevAgent | Implement source-grounded lesson data, extracted responsive scene images, voice profiles/audio assets, lesson registration, and any narrowly required Group 3 integration updates for Lessons 12, 14, and 15 | superseded before implementation | — |
+| 3 | TestAgent | Run Group 3 lesson contracts, frontend tests/build, asset and audio checks, then verify catalog/reader/dialogue/autoplay flows in a browser with non-blank visual evidence | superseded before implementation | — |
+| 4 | ReviewAgent | Review source fidelity, Group 3 scope isolation, lesson/data consistency, media naming, runtime behavior, accessibility, and regression risk | superseded before implementation | — |
+| 5 | DocsAgent | Close out the plan by reconciling TASKS.md and CONTEXT.md with the approved implementation and verified quality-gate evidence | superseded before implementation | — |
+
+Superseded scope retained for history; its three HSK1 lessons are now batch 1 of the full 48-lesson plan.
+
+---
+
 ## Active plan: Stabilize and optimize production domain
 Initiated: 2026-07-29
 Status: In progress

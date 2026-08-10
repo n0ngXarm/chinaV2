@@ -137,16 +137,31 @@ test("Thai and Chinese localization preserve intended source fields and reject u
   assert.throws(() => localizedLesson(lesson, "fr"), RangeError);
 });
 
-test("central, generic group, and Group 3 language controls cycle EN back to TH", async () => {
-  const sources = await Promise.all([
+test("central and generic controls cycle languages while Group 3 exposes direct language controls", async () => {
+  const [centralSource, genericGroupSource, group3AppSource, group3LayoutSource] = await Promise.all([
     readFile(new URL("../../src/surfaces/central-8101/CentralApp.jsx", import.meta.url), "utf8"),
     readFile(new URL("../../src/shared/features/group-portal/GroupPortalApp.jsx", import.meta.url), "utf8"),
     readFile(new URL("../../src/surfaces/group-3-8104/Group3App.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../../src/surfaces/group-3-8104/components/layout.jsx", import.meta.url), "utf8"),
   ]);
 
-  for (const source of sources) {
+  for (const source of [centralSource, genericGroupSource]) {
     assert.match(source, /current === "th"\) return "zh"/);
     assert.match(source, /current === "zh"\) return "en"/);
     assert.match(source, /return "th"/);
+  }
+
+  assert.match(group3AppSource, /onLanguage=\{setLanguage\}/);
+  assert.match(
+    group3LayoutSource,
+    /if \(event\.key !== "Enter" && event\.key !== " "\) return;\s*event\.preventDefault\(\);\s*onLanguage\(nextLanguage\);/,
+  );
+  for (const language of ["th", "zh", "en"]) {
+    assert.match(
+      group3LayoutSource,
+      new RegExp(
+        `onClick=\\{\\(\\) => onLanguage\\("${language}"\\)\\}[\\s\\S]*?role="button"[\\s\\S]*?aria-pressed=\\{language === "${language}"\\}[\\s\\S]*?onKeyDown=\\{\\(event\\) => activateLanguageOnKeyDown\\(event, "${language}"\\)\\}`,
+      ),
+    );
   }
 });

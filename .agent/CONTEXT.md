@@ -17,7 +17,7 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 - **Communication language:** Thai (ภาษาไทย)
 - **Project Scale Profile:** Standard Fullstack (Multi-container Web Application)
 - **Status:** In Development
-- **Last updated:** 2026-07-29 by DocsAgent
+- **Last updated:** 2026-08-10 by DocsAgent
 
 ## Tech stack
 - **Frontend:** React 19.2.7 + Vite 8.1.1 + GSAP 3.15 + Three.js 0.185 + Tailwind CSS 3.4 (อยู่ใน `apps/frontend`)
@@ -41,7 +41,7 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 - [X] การเปลี่ยนโครงสร้าง Port หลัก (8101-8106, 5101) โดยไม่แจ้งทีม
 
 ## Current state snapshot
-**Last action:** อัปเกรด HSK3 Speed Quiz Game สำหรับกลุ่ม 2 (8103) (2026-08-04): user สั่ง "ช่วยตกแต่งหน้า UI ต่างๆ และใส่เอฟเฟกต์ด้วย ใส่ตัวจับเวลาในการตอบด้วย พร้อมบันทึกคะแนนหลังเล่นจบและแสดงแรงค์กิ้งผู้เล่น 5 คนสูงสุด" → ปรับแต่ง `Hsk3SpeedQuizGame.jsx` และ `group2-games.css`: เพิ่มตัวจับเวลาตอบคำถาม 8 วินาที/ข้อ พร้อม progress bar (สีเขียว ➡️ ส้ม ➡️ แดงกะพริบถี่เตือนยามเหลือน้อยกว่า 2.5s) + ระบบคอมโบโบนัสคะแนนคูณ 🔥 x1.2 - x2.0 + ระบบใส่ชื่อผู้เล่น (จำชื่อผ่าน localStorage) + หน้าผลลัพธ์เกมสรุปคะแนน คอมโบ ความแม่นยำ % และเกรดประเมิน + ตาราง Top 5 Leaderboard Rankings (เหรียญ 🥇🥈🥉4️⃣5️⃣) บันทึกลง `huayun_game_speed_leaderboard_group2` → ผ่าน unit tests 79/79 และ build vite ผ่าน 100%
+**Last action:** ปิดการตรวจ implementation/performance ของแผน Group 3 Full HSK1-HSK3 Content Completion (2026-08-10) ที่ 48 บทครบถ้วน — HSK1 15, HSK2 15, HSK3 18, เหลือ 0 บท โดย remediation ด้าน lazy split, async loading, accessibility และ tests ผ่านแล้ว: tests 84/84; asset audit 144 scenes / 180 new WebP / 598 new MP3 / manifest 868; initial HTML+JS+CSS รวม 177.08 KiB ไม่เกิน budget 180 KiB; browser/CDP ไม่พบ error. ยังไม่ได้ deploy production และ dirty diffs ส่วน pinyin/game-card ถูกเลื่อนและตัดออกจาก completion commit/deploy เพราะยังไม่ผ่านการตรวจยืนยัน
 ก่อนหน้า: เริ่มทำ HSK1 ให้ครบ 15 บท — รอบ 1 สำเร็จ L1-L5 (2026-08-04, commit `6eb6f14`): user สั่ง "ทำ HSK1 ให้ครบก่อน" + "แบ่ง 3 รอบ" (L1-5 / L6-9+L11 / L12+L14+L15) → OCR หน้าแรกหิ้วเล่ม: `hsk1-2.pdf` (146 หน้า) = หนังสือเรียน New HSK Course 1 (offset PDF=printed+16, TOC: L1 p1-4 ... L15 p112-119, บทละ 3 课文=3 scenes, L1-3 มี跟读绕口令, L4-15 เพิ่ม热身) / `hsk1.pdf` = workbook **ห้ามใช้** → OCR เนื้อหา L1-L5 (PDF 17-50) + 词语表ท้ายเล่ม (PDF 138-146) → สคริปต์ใหม่ `extract-group3-hsk1-images-8104.py` (crop 16:9 1636x920 จัดแนว saturation band; fix rotate/band-reset) → webp 30 ไฟล์ (15 ฉาก × 1400w/720w) → data ใหม่ 5 ไฟล์ (lesson-hsk1-l1..l5: vocab 13/15/22/21/22, grammar 2/2/3/3/3, 3 scenes, qte+builder+sourceRef ทุกแถว) + ตัวละครใหม่ xiaoyu (AI小语)/students/yang (杨同乐 — เพิ่ม voice profile Yunxi 0.8/0.88) + 60 mp3 (prefix h1l{N}- กันชน HSK2/3) → lessons.js=13 บท (hsk1 ใหม่ 5 บทเรียงก่อน) → **แก้บั๊กเก่า**: header SourceStamp hardcode `SOURCE` (story.js lesson-10) → ใช้ `lesson` prop (ทุกหน้าเคยโชว์ "Lesson 10" ไม่ว่าเปิดบทไหน) + copy.js catalogKicker "8 LESSONS" → `{count}` dynamic → เทสต์ HSK1 contract ใหม่ (lines 2-8, vocab≥10) 79/79 + build + deploy 8104 → verify CDP headless 11/11 (13 tabs, kicker 13, header = บทปัจจุบัน, dialogue 5 บท ถูกเนื้อหา, autoplay h1l1 mp3) + PIL 94% non-blank; commit แบบ explicit paths 104 ไฟล์ (งาน agent อื่น Dockerfile/group-portal/group-2/scratch_*.png ยังไม่แตะ)
 ก่อนหน้า: เพิ่ม 6 บทเรียนใหม่ให้ group-3 reader (8104) ครบ 8 บท (2026-08-04): user สั่ง "ทำ story reader กลุ่ม 3 ให้ครบ 8 บท" (Plan 3 rounds, user เลือก "ทำครบ 6 บทในรอบเดียว") → OCR PDF 6 บท (hsk2 L1/L4/L9/L11, hsk3 L2/L7 จาก `hsk2.pdf`/`hsk3.pdf` — offset hsk2=+14, hsk3=+12; ห้ามใช้ hsk2-2.pdf workbook) → สกัดภาพ 54 JPEG ด้วย pdfimages → สร้าง webp 36 ไฟล์ (18 ฉาก × 1400w/720w) → เขียน data file ใหม่ 6 ไฟล์ (LESSON_HSK2_L1/L4/L9/L11, LESSON_HSK3_L2/L7: 20 vocab/3 grammar/3 scenes 6-7 lines + qte/builder/sourceRef ตามแพตเทิร์น lesson-13) → ลงทะเบียนใน lessons.js (GROUP3_LESSONS=8, FEATURED ยังเป็น lesson-13) → แก้ hardcoded: FRONT_MATTER_ROUTES→`frontMatterRoutes(lesson)`, exit/back/browse ใช้ `GROUP3_CATALOG_PATH` → copy.js เอา "บทที่ 10" ออก (start/frontMatterKicker/contentsTitle/catalogKicker/prefaceBody/vocabularyBody เป็น generic) → เสียง: เพิ่ม 6 โปรไฟล์ (annie/chen/liuXiaoxue/liWen/shopServer/bikeShop — **ระวัง edge-tts 7.2.8 ไม่มี Xiaoyan/Xiaomeng/Yunhao/Xiaohan** ใช้ Xiaoyi/Xiaoxiao/Yunxia/Yunjian แทน) + เจน 110 mp3 ผ่านสคริปต์ใหม่ `scripts/media/generate-group3-voices-8104.py` (ข้ามไฟล์ที่มีอยู่, merge manifest = 140) → เทสต์ 78/78 + build + deploy `china-v2-group3-frontend` (8104) → verify CDP headless: catalog 8 ปุ่ม / preface+front matter nav ของ hsk3 lesson-2 ไปถูก path / vocab 20 คำ / role picker 3 การ์ด → เลือก A → dialogue+hanzi แสดง, autoplay fetch mp3 200, voice labels ครบ, exit → catalog / PIL 2 หน้าไม่ blank
 ก่อนหน้า: สร้าง Game Hub สำหรับกลุ่ม 2 (8103) (2026-08-04): user อนุมัติ proposal `docs/proposals/2026-08-04-group-2-group-2-game-hub.html` ("yes" ผ่าน Stage 2-4) → สร้าง `apps/frontend/src/surfaces/group-2-8103/games/` ใหม่ 9 ไฟล์ (GameHub, Hsk1MatchGame, Hsk2ListenFillGame, Hsk3SpeedQuizGame, WritingPractice canvas 米字格, gameData, strokeCount, useGroup2Lessons, group2-games.css) + แก้ shared `GroupPortalApp`/`navigation`/`group.routes`/`group-portal.css` แบบ backward-compatible ด้วย prop `gameHub` (กลุ่มอื่นไม่ส่ง = พฤติกรรมเดิม, route `/home/games` ตกเป็น overview) + `Group2App.jsx` ส่ง `gameHub` → verify CDP headless: HUB 4 cards / HSK1 match 16 cards / writing canvas+49 chips (ได้ 0% เมื่อยังไม่ลาก) / HSK2 4 options ข้อ 1/18 / HSK3 ตอบถูก +100 / PIL 2 หน้าไม่ blank — 74/74 tests, build clean, deployed `china-v2-group2-frontend` (8103)
@@ -61,7 +61,7 @@ setup_preset_used: Standard (Custom Fullstack Web App)
 ก่อนหน้า: กู้ autoplay คืน (commit `74cb49a`, css 550d616 + 24 rules จาก deployed), แก้ keyframes opacity (commit `0976639`), restore lens (commit `a520b53` — ถูก revert ตามคำยืนยัน user ว่าต้องไม่มี)
 ก่อนหน้า: นักสืบกู้คืนพื้นหลัง (commit `105c405` + `a2ab6b9`): hanscan สลับ `hero-market-v2.webp` (342KB `daeb6749…` จาก `d095354`) เป็น 149KB (`f4f1610a…`) ที่ `3cb9fbc`; เอารูปเดิมกลับ + rebuild/deploy ตรวจ md5 ตรง, ลบ `hero-market-v3.webp` + `.bak` 34 ไฟล์ (เนื้อหายังอยู่ใน git history)
 **Known issues:** ไฟล์ gemini owner `add000` เหลือ `apps/frontend/src/surfaces/group-1-8102/components/{cont,ui}/` (6 ไฟล์) — ต้อง user รัน sudo ลบ; production database ยังไม่ได้รัน migration `007–009` (008 ยังไม่เคย apply — `canonical_group_lessons` ยังไม่มี, `hsk3-l17` อยู่ใน `lessons` แล้ว); `temp-group3/` เก็บอยู่ใน backup branch; image เก่า (c9d6a4095345 = rollback-good) ยังเก็บไว้ใน docker เป็น fallback
-**Next recommended action:** ต่อรอบ 2 HSK1 (L6-L9 + L11, 5 บท): OCR `hsk1-2.pdf` PDF 51-77 (L6 p35-44/PDF 51-60, L7 p45-53/PDF 61-69, L8 p54-60/PDF 70-76, L9 p61-69/PDF 77-85, L11 p78-85/PDF 94-101) → แก้ SCENES ใน `extract-group3-hsk1-images-8104.py` (15 ฉาก: L6 x3, L7 x3, L8 x3, L9 x3, L11 x3) → webp 30 ไฟล์ → data files lesson-hsk1-l6..l9 + l11 (จำ prefix mp3 h1l6-/h1l7-/h1l8-/h1l9-/h1l11-; L7+ มี 爸爸妈妈 ต้องเสียง mom/dad profile ใหม่ — เสียงผู้หญิงวัยผู้ใหญ่/ผู้ชายวัยผู้ใหญ่) → register + เทสต์ + build + deploy + verify CDP/PIL + commit; ยังเหลือ: push local main ไป origin (~31 commits รอ user ยืนยัน)
+**Next recommended action:** ขอคำยืนยันจาก owner แบบชัดเจนก่อนทำ Step 9 เพื่อ deploy เฉพาะ Group 3 production ที่ตรวจผ่านแล้ว โดยไม่รวม dirty diffs ส่วน pinyin/game-card และไม่แตะ surface/shared infrastructure/database อื่น; หลัง deploy จึงทำ Step 10 CDP/PIL post-deploy verification และ Step 11 final docs closeout. จนกว่าจะได้รับคำยืนยัน แผนยังไม่ถือว่า deploy หรือ complete
 
 ## Design tokens
 
@@ -181,7 +181,7 @@ Patterns: top rail, full-screen reading flow, media hero · Accent: structural +
 | WORKFLOW.md | /.agent/WORKFLOW.md | 2026-07-20 |
 | DESIGN.md | /.agent/DESIGN.md | 2026-07-20 |
 | STRUCTURE.md | /.agent/STRUCTURE.md | 2026-07-21 |
-| TASKS.md | /.agent/TASKS.md | 2026-07-29 |
+| TASKS.md | /.agent/TASKS.md | 2026-08-10 |
 | ARCHITECTURE.md | /.agent/ARCHITECTURE.md | 2026-07-21 |
 | API.md | /.agent/API.md | 2026-07-21 |
 | TESTING.md | /.agent/TESTING.md | 2026-07-21 |
@@ -193,6 +193,8 @@ Patterns: top rail, full-screen reading flow, media hero · Accent: structural +
 | Project structure refactor proposal (Implemented — Pending Final Verification) | /docs/proposals/2026-07-21-project-structure-refactor.html | 2026-07-21 |
 | Group 1 custom design proposal (Draft for Review) | /docs/proposals/2026-07-30-group-1-custom-redesign.html | 2026-07-30 |
 | Group 2 Game Hub proposal (Approved 2026-08-04) | /docs/proposals/2026-08-04-group-2-game-hub.html | 2026-08-04 |
+| Group 3 HSK1 Round 3 proposal (Superseded) | /docs/proposals/2026-08-08-group-3-hsk1-round-3.html | 2026-08-08 |
+| Group 3 complete HSK1-HSK3 content proposal (Approved 2026-08-08) | /docs/proposals/2026-08-08-group-3-complete-hsk1-hsk3-content.html | 2026-08-08 |
 
 ---
 
@@ -200,6 +202,7 @@ Patterns: top rail, full-screen reading flow, media hero · Accent: structural +
 
 | Date | Author | Change |
 |---|---|---|
+| 2026-08-10 | DocsAgent | Updated the approved Group 3 48-lesson plan to implementation/performance verified: inventory 15/15/18 with zero lessons remaining, remediation and 84/84 tests passed, asset audit confirmed 144 scenes/180 new WebP/598 new MP3/manifest 868, initial HTML+JS+CSS met the 180 KiB budget at 177.08 KiB, and browser/CDP had zero errors. Production remains undeployed pending explicit owner confirmation; deferred/unverified pinyin and game-card dirty diffs are excluded from completion commit/deploy. |
 | 2026-07-20 | Agent | Integrated agent-system and calibrated CONTEXT.md for HuaYun China-v2 |
 | 2026-07-20 | Agent | Refactored project structure: modular backend routes, frontend lib layer, and cleaned up root docs |
 | 2026-07-21 | Agent | Fixed invalid ThreeBookshelf barrel export, rebuilt Central Hub, and verified the Group 3 lesson flow |

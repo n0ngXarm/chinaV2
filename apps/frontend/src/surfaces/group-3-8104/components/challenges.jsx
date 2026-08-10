@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "../../../shared/components/ui/Icon.jsx";
 import { pauseIcon, playIcon, rotateLeftIcon } from "../../../shared/components/ui/iconPaths.js";
 import { COPY } from "../data/copy.js";
+import PINYIN_MAP from "../data/pinyin-map.json";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -22,6 +23,7 @@ const BUILDER_FOCUS_FALLBACKS = Object.freeze([
   "[data-g3-scene-complete-primary]",
   ".g3-scene-complete button",
   "#g3-scene-title",
+  "#g3-briefing-title",
 ]);
 
 function isMeaningfulFocusTarget(element) {
@@ -228,7 +230,7 @@ export function QteChallenge({ challenge, language, timed, onResolve, onRestart 
   );
 }
 
-export function SentenceChallenge({ challenge, language, onResolve }) {
+export function SentenceChallenge({ challenge, language, onResolve, onRestart }) {
   const text = COPY[language];
   const prompt = { th: challenge.prompt.th, zh: challenge.prompt.zh, en: challenge.prompt.en || text.educationalUnavailable }[language];
   const [selected, setSelected] = useState([]);
@@ -252,20 +254,33 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
     setStatus(correct ? "correct" : "wrong");
   };
 
+  const getPinyin = (word) => PINYIN_MAP[word] || "";
+
   return (
     <div className="g3-challenge-backdrop">
       <section ref={dialogRef} className={`g3-challenge g3-builder is-${status}`} role="dialog" aria-modal="true" aria-labelledby="g3-builder-title">
         <header><div><span>{text.builder}</span><h2 ref={headingRef} id="g3-builder-title" tabIndex="-1">{prompt}</h2></div><i aria-hidden="true">句</i></header>
         <p className="g3-builder-hint">{text.builderHint}</p>
+
         <div className="g3-sentence-track" aria-live="polite">
           {sentence.length ? sentence.map((word, index) => (
-            <span key={`${word}-${index}`}><b>{word}</b>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}<small>{index + 1}</small></span>
+            <span key={`${word}-${index}`}><b>{word}</b><small className="g3-word-pinyin">{getPinyin(word)}</small>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}<small className="g3-word-index">{index + 1}</small></span>
           )) : <em>…</em>}
         </div>
+
+        {/* Hint track (faded answer) */}
+        {status !== "correct" && (
+          <div className="g3-sentence-track is-hint" style={{ opacity: 0.3, marginTop: '-1rem', pointerEvents: 'none' }} aria-hidden="true">
+            {challenge.answer.map((word, index) => (
+              <span key={`hint-${word}-${index}`}><b>{word}</b><small className="g3-word-pinyin">{getPinyin(word)}</small>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}<small className="g3-word-index">{index + 1}</small></span>
+            ))}
+          </div>
+        )}
+
         <div className="g3-word-bank">
           {challenge.tiles.map((word, index) => (
             <button type="button" key={`${word}-${index}`} onClick={() => add(index)} disabled={selected.includes(index) || status === "correct"}>
-              <strong>{word}</strong>{{ th: <small>{challenge.gloss[word]}</small>, zh: null, en: null }[language]}
+              <strong>{word}</strong><small className="g3-word-pinyin">{getPinyin(word)}</small>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}
             </button>
           ))}
         </div>
@@ -288,6 +303,14 @@ export function SentenceChallenge({ challenge, language, onResolve }) {
             </p>
             {status === "correct" && <button className="is-primary" type="button" onClick={onResolve}>{text.continue} →</button>}
           </div>
+        )}
+        {onRestart && (
+          <footer className="g3-qte-restart">
+            <button type="button" onClick={onRestart}>
+              <Icon paths={rotateLeftIcon} />
+              {text.qteRestart || "เริ่มเล่นใหม่"}
+            </button>
+          </footer>
         )}
       </section>
     </div>

@@ -33,6 +33,11 @@ export function StoryHeader({ route, lesson, theme, language, onTheme, onLanguag
   const routeLabel = route.name === "reader"
     ? `${text.stage} 0${route.scene + 1}`
     : text.routeLabels[route.name] || text.routeLabels.home;
+  const activateLanguageOnKeyDown = (event, nextLanguage) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    onLanguage(nextLanguage);
+  };
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -105,24 +110,27 @@ export function StoryHeader({ route, lesson, theme, language, onTheme, onLanguag
             className={language === "th" ? "is-active" : ""} 
             onClick={() => onLanguage("th")} 
             role="button" 
+            aria-pressed={language === "th"}
             tabIndex={0} 
-            onKeyDown={(e) => e.key === 'Enter' && onLanguage("th")}
+            onKeyDown={(event) => activateLanguageOnKeyDown(event, "th")}
             style={{ cursor: 'pointer', display: 'flex', gap: '4px', padding: '0 8px' }}
           >🇹🇭 TH</span>
           <span 
             className={language === "zh" ? "is-active" : ""} 
             onClick={() => onLanguage("zh")} 
             role="button" 
+            aria-pressed={language === "zh"}
             tabIndex={0} 
-            onKeyDown={(e) => e.key === 'Enter' && onLanguage("zh")}
+            onKeyDown={(event) => activateLanguageOnKeyDown(event, "zh")}
             style={{ cursor: 'pointer', display: 'flex', gap: '4px', padding: '0 8px' }}
           >🇨🇳 中</span>
           <span 
             className={language === "en" ? "is-active" : ""} 
             onClick={() => onLanguage("en")} 
             role="button" 
+            aria-pressed={language === "en"}
             tabIndex={0} 
-            onKeyDown={(e) => e.key === 'Enter' && onLanguage("en")}
+            onKeyDown={(event) => activateLanguageOnKeyDown(event, "en")}
             style={{ cursor: 'pointer', display: 'flex', gap: '4px', padding: '0 8px' }}
           >🇬🇧 EN</span>
         </div>

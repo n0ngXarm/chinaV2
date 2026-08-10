@@ -174,33 +174,54 @@ export function StoryHome({ language, navigate, lowData = false }) {
   );
 }
 
-export function StoryCatalog({ language, level = "hsk1", navigate, lowData = false }) {
+export function StoryCatalog({ language, level = "hsk1", navigate, lowData = false, initialLessonId = null, onRetry }) {
   const text = COPY[language];
   const levelLessons = GROUP3_LESSONS
     .filter((item) => item.level === level)
     .sort((first, second) => Number(first.number) - Number(second.number));
   const defaultLesson = levelLessons[0] || FEATURED_LESSON;
-  const [activeLessonId, setActiveLessonId] = useState(defaultLesson.id);
+  const initialLesson = levelLessons.find((item) => item.id === initialLessonId) || defaultLesson;
+  const [activeLessonId, setActiveLessonId] = useState(initialLesson.id);
   const [activeScene, setActiveScene] = useState(0);
-  const [activeLessonData, setActiveLessonData] = useState(defaultLesson);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [activeLessonRequest, setActiveLessonRequest] = useState(() => ({
+    data: initialLesson,
+    error: null,
+    key: initialLesson.id,
+    status: initialLesson.load ? "loading" : "ready",
+  }));
   const lessonIndexRef = useRef(null);
 
   useEffect(() => {
     let active = true;
     const meta = levelLessons.find((item) => item.id === activeLessonId) || defaultLesson;
-    if (meta.load) {
-      meta.load().then(data => {
-        if (active) setActiveLessonData(data);
-      });
-    } else {
-      setActiveLessonData(meta);
+    if (!meta.load) {
+      setActiveLessonRequest({ data: meta, error: null, key: meta.id, status: "ready" });
+      return () => { active = false; };
     }
-    return () => { active = false; };
-  }, [activeLessonId, level]);
 
-  const lesson = activeLessonData;
+    setActiveLessonRequest({ data: meta, error: null, key: meta.id, status: "loading" });
+    Promise.resolve()
+      .then(() => meta.load())
+      .then((data) => {
+        if (active) setActiveLessonRequest({ data, error: null, key: meta.id, status: "ready" });
+      })
+      .catch((error) => {
+        if (active) setActiveLessonRequest({ data: meta, error, key: meta.id, status: "error" });
+      });
+
+    return () => { active = false; };
+  }, [activeLessonId, level, loadAttempt]);
+
+  const activeLessonMeta = levelLessons.find((item) => item.id === activeLessonId) || defaultLesson;
+  const activeRequestMatches = activeLessonRequest.key === activeLessonMeta.id;
+  const activeLessonStatus = activeRequestMatches
+    ? activeLessonRequest.status
+    : activeLessonMeta.load ? "loading" : "ready";
+  const lesson = activeRequestMatches ? activeLessonRequest.data : activeLessonMeta;
+  const lessonReady = activeLessonStatus === "ready";
   const loadingScene = { id: "loading", number: "00", glyph: "...", title: "Loading...", titleTh: "กำลังโหลด...", characters: [], imageAlt: {}, source: "Loading..." };
-  const scene = lesson.scenes?.[activeScene] || loadingScene;
+  const scene = lessonReady ? lesson.scenes?.[activeScene] || loadingScene : loadingScene;
   const activeLessonIndex = Math.max(0, levelLessons.findIndex((item) => item.id === activeLessonId));
   const previousLesson = levelLessons[activeLessonIndex - 1];
   const nextLesson = levelLessons[activeLessonIndex + 1];
@@ -223,8 +244,21 @@ export function StoryCatalog({ language, level = "hsk1", navigate, lowData = fal
   }, [activeLessonId, activeLessonIndex]);
 
   const selectLesson = (lessonId) => {
+    if (lessonId === activeLessonId && activeLessonStatus === "error") {
+      setLoadAttempt((attempt) => attempt + 1);
+      onRetry?.();
+    }
     setActiveLessonId(lessonId);
     setActiveScene(0);
+  };
+  const enterLesson = (sceneNumber = null) => {
+    if (activeLessonStatus === "error") {
+      setLoadAttempt((attempt) => attempt + 1);
+      onRetry?.();
+      return;
+    }
+    if (!lessonReady) return;
+    navigate(lessonPath(lesson, sceneNumber === null ? "preface" : undefined), sceneNumber);
   };
   const moveSceneFocus = (event, index) => {
     const scenes = lesson.scenes || [loadingScene];
@@ -250,10 +284,10 @@ export function StoryCatalog({ language, level = "hsk1", navigate, lowData = fal
         </div>
         <div className="g3-catalog-intro-actions">
           <SourceStamp lesson={lesson} />
-          <button className="g3-primary-action" type="button" onClick={() => navigate(lessonPath(lesson, "preface"))}>{text.readLesson}<i aria-hidden="true">→</i></button>
+          <button className="g3-primary-action" type="button" disabled={activeLessonStatus === "loading"} onClick={() => enterLesson()}>{activeLessonStatus === "error" ? text.retry : text.readLesson}<i aria-hidden="true">→</i></button>
         </div>
       </section>
-      <section className="g3-catalog-browser" aria-label={text.catalogTitle}>
+      <section className="g3-catalog-browser" aria-label={text.catalogTitle} aria-busy={activeLessonStatus === "loading" ? "true" : undefined}>
         <div className="g3-lesson-navigation">
           <button
             type="button"
@@ -290,7 +324,7 @@ export function StoryCatalog({ language, level = "hsk1", navigate, lowData = fal
         </nav>
         <article className="g3-catalog-feature" role="tabpanel" data-source-ref={scene.sourceRef} key={`${scene.id}-${language}`}>
           <figure className="g3-catalog-feature-image">
-            {!lowData && <img src={scene.image} srcSet={scene.imageSrcSet} sizes="(max-width: 760px) 100vw, 66vw" alt={scene.imageAlt[language]} width="1400" height={scene.imageSrcSet ? "788" : "900"} decoding="async" />}
+            {lessonReady && !lowData && <img src={scene.image} srcSet={scene.imageSrcSet} sizes="(max-width: 760px) 100vw, 66vw" alt={scene.imageAlt[language]} width="1400" height={scene.imageSrcSet ? "788" : "900"} decoding="async" />}
             <figcaption><span>{text.sceneLabel} {scene.number}</span><i>{scene.glyph}</i><small>{scene.source}</small></figcaption>
           </figure>
           <div className="g3-catalog-feature-copy">
@@ -306,7 +340,7 @@ export function StoryCatalog({ language, level = "hsk1", navigate, lowData = fal
                 return <span key={character.role}>{!lowData && <img src={profile.image} srcSet={profile.imageSrcSet} alt="" width="640" height="640" loading="lazy" decoding="async" style={{ objectPosition: profile.imageFocus }} />}<b>{character.role}</b><em>{profileName(profile, language)}<small>{voice?.label || "TTS"}</small></em></span>;
               })}
             </div>
-            <button type="button" onClick={() => navigate(lessonPath(lesson), activeScene + 1)}>{text.enterScene}<i aria-hidden="true">↗</i></button>
+            <button type="button" disabled={activeLessonStatus === "loading"} onClick={() => enterLesson(activeScene + 1)}>{activeLessonStatus === "error" ? text.retry : text.enterScene}<i aria-hidden="true">↗</i></button>
           </div>
         </article>
       </section>
@@ -338,7 +372,7 @@ export function SceneBriefing({ characters, scene, language, text, onBegin, lowD
       </figure>
       <div className="g3-briefing-copy">
         <p className="g3-kicker">BEFORE THE DIALOGUE · {scene.number}</p>
-        <h2 id="g3-briefing-title">{text.beforeReading}</h2>
+        <h2 id="g3-briefing-title" tabIndex="-1">{text.beforeReading}</h2>
         <p className="g3-briefing-guide">{text.beforeReadingBody}</p>
         <div className="g3-briefing-context">
           <strong>{sceneContext(scene, language)}</strong>
