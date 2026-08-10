@@ -1,114 +1,96 @@
-import React, { useEffect } from "react";
-import { saveHighScore } from "./group3GameData.js";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { playSynthSound } from "../../../shared/features/games/gameSound.js";
+import {
+  createGameRunId,
+  GAME_COPY,
+  languageCopy,
+  loadHighScores,
+  loadPlayerName,
+  rankHighScores,
+  saveHighScore,
+} from "./group3GameData.js";
 
 export default function GameResults({
-  gameName,
-  gameIcon,
-  correct,
-  total,
-  hskLevel,
+  gameId,
+  lesson,
+  language,
   gameScore,
   stats,
-  leaderboardKey,
   onPlayAgain,
   onBack,
-  scoreData
+  scoreData,
 }) {
-  const { accuracy, thaiGrade, hskBand, stars, cefr, hskRef } = scoreData;
+  const copy = languageCopy(language);
+  const game = (GAME_COPY[language] || GAME_COPY.th).games[gameId];
+  const headingRef = useRef(null);
+  const savedRef = useRef(false);
+  const runIdRef = useRef(createGameRunId(gameId));
+  const scoreScope = useMemo(() => ({ game: gameId, lessonId: lesson.id || lesson.slug, level: lesson.level }), [gameId, lesson.id, lesson.level, lesson.slug]);
+  const currentEntry = useMemo(() => ({
+    runId: runIdRef.current,
+    name: loadPlayerName(copy.guest),
+    score: Math.max(0, Math.floor(Number(gameScore) || 0)),
+    stars: scoreData.stars,
+    accuracy: scoreData.accuracy,
+    date: new Date().toISOString(),
+  }), [copy.guest, gameScore, scoreData.accuracy, scoreData.stars]);
+  const [topScores, setTopScores] = useState(() => rankHighScores([...loadHighScores(scoreScope), currentEntry]));
 
   useEffect(() => {
-    // Save to leaderboard on mount
-    const playerName = localStorage.getItem("huayun_g3_player_name") || "Guest";
-    saveHighScore(leaderboardKey, {
-      name: playerName,
-      score: gameScore,
-      stars,
-      date: new Date().toISOString()
-    });
-    playSynthSound("victory");
-  }, [gameScore, leaderboardKey, stars]);
+    headingRef.current?.focus();
+    if (!savedRef.current) {
+      savedRef.current = true;
+      setTopScores(saveHighScore(scoreScope, currentEntry));
+      playSynthSound("victory");
+    }
+  }, [currentEntry, scoreScope]);
 
-  const top5 = JSON.parse(localStorage.getItem(`huayun_g3_${leaderboardKey}`) || "[]").slice(0, 5);
-
-  const starString = "⭐".repeat(stars);
+  const gradeText = language === "zh" ? scoreData.thaiGrade.zh : language === "en" ? scoreData.thaiGrade.en : scoreData.thaiGrade.th;
+  const bandText = language === "zh" ? scoreData.hskBand.zh : language === "en" ? scoreData.hskBand.en : scoreData.hskBand.th;
 
   return (
-    <div className="g3-results">
-      <div className="g3-results-header">
-        <h2>{gameIcon} ผลการเล่น — {gameName}</h2>
-        <div className="g3-results-stars">{starString || "💔"}</div>
-        <div className="g3-results-accuracy">
-          {accuracy}%
-        </div>
-      </div>
+    <main className="g3-results" aria-labelledby="g3-results-title">
+      <header className="g3-results-header">
+        <p className="g3-game-kicker">{game.title}</p>
+        <h1 id="g3-results-title" ref={headingRef} tabIndex="-1">{copy.resultTitle}</h1>
+        <div className="g3-results-stars" aria-label={`${scoreData.stars} / 3`}>{"★".repeat(scoreData.stars)}{"☆".repeat(3 - scoreData.stars)}</div>
+        <div className="g3-results-accuracy">{scoreData.accuracy}%</div>
+        <p className="g3-results-note">{copy.practiceNote}</p>
+      </header>
 
-      <div className="g3-results-grades">
-        <div className="g3-grade-row">
-          <span className="g3-grade-label">เกรด (Thai Univ.)</span>
-          <span className="g3-grade-value">{thaiGrade.grade} ({thaiGrade.gpa.toFixed(1)}) {thaiGrade.th}</span>
-        </div>
-        <div className="g3-grade-row">
-          <span className="g3-grade-label">HSK Band</span>
-          <span className="g3-grade-value">{hskBand.zh} ({hskBand.en})</span>
-        </div>
-        <div className="g3-grade-row">
-          <span className="g3-grade-label">ระดับ CEFR</span>
-          <span className="g3-grade-value">{hskRef.level} · {cefr}</span>
-        </div>
-        <div className="g3-grade-row">
-          <span className="g3-grade-label">HSK Simulated</span>
-          <span className={`g3-grade-value ${hskRef.passed ? "highlight" : ""}`}>
-            {hskRef.simulatedScore}/{hskRef.maxScore} (ผ่าน &ge; {hskRef.passScore} {hskRef.passed ? "✅" : "❌"})
-          </span>
-        </div>
-      </div>
+      <dl className="g3-results-grades">
+        <div className="g3-grade-row"><dt>{copy.grade}</dt><dd>{scoreData.thaiGrade.grade} · {gradeText}</dd></div>
+        <div className="g3-grade-row"><dt>{copy.accuracy}</dt><dd>{bandText}</dd></div>
+        <div className="g3-grade-row"><dt>{copy.cefrReference}</dt><dd>{scoreData.hskRef.level} · {scoreData.cefr}</dd></div>
+        <div className="g3-grade-row"><dt>{copy.hskPractice}</dt><dd>{scoreData.hskRef.simulatedScore}/{scoreData.hskRef.maxScore}</dd></div>
+      </dl>
 
-      <div className="g3-results-stats">
-        <div className="g3-stat-box">
-          <span className="g3-stat-label">คะแนนรวม</span>
-          <span className="g3-stat-value">{gameScore.toLocaleString()} pts</span>
-        </div>
-        <div className="g3-stat-box">
-          <span className="g3-stat-label">ตอบถูก</span>
-          <span className="g3-stat-value">{correct}/{total}</span>
-        </div>
-        {stats.maxCombo !== undefined && (
-          <div className="g3-stat-box">
-            <span className="g3-stat-label">Combo สูงสุด</span>
-            <span className="g3-stat-value">🔥 x{stats.maxCombo}</span>
-          </div>
-        )}
-        {stats.rounds !== undefined && (
-          <div className="g3-stat-box">
-            <span className="g3-stat-label">รอบที่เล่น</span>
-            <span className="g3-stat-value">{stats.rounds}</span>
-          </div>
-        )}
-      </div>
+      <dl className="g3-results-stats">
+        <div className="g3-stat-box"><dt>{copy.totalScore}</dt><dd>{currentEntry.score.toLocaleString()}</dd></div>
+        <div className="g3-stat-box"><dt>{copy.correct}</dt><dd>{scoreData.correct}/{scoreData.total}</dd></div>
+        {stats.maxCombo !== undefined && <div className="g3-stat-box"><dt>{copy.maxCombo}</dt><dd>{stats.maxCombo}</dd></div>}
+        {stats.rounds !== undefined && <div className="g3-stat-box"><dt>{copy.rounds}</dt><dd>{stats.rounds}</dd></div>}
+      </dl>
 
-      <div className="g3-leaderboard">
-        <h3>🏅 Leaderboard — Top 5</h3>
-        <ul className="g3-leaderboard-list">
-          {top5.length > 0 ? top5.map((entry, idx) => (
-            <li key={idx} className="g3-leaderboard-item">
-              <span className="g3-leaderboard-rank">
-                {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}️⃣`}
-              </span>
-              <span className="g3-leaderboard-name">{entry.name}</span>
-              <span className="g3-leaderboard-score">{entry.score.toLocaleString()} pts</span>
-              <span className="g3-leaderboard-stars">{"⭐".repeat(entry.stars)}</span>
-            </li>
-          )) : (
-            <li className="g3-leaderboard-item">ยังไม่มีสถิติ</li>
-          )}
-        </ul>
-      </div>
+      <section className="g3-leaderboard" aria-labelledby="g3-leaderboard-title">
+        <h2 id="g3-leaderboard-title">{copy.leaderboard}</h2>
+        {topScores.length ? (
+          <ol className="g3-leaderboard-list">
+            {topScores.map((entry) => (
+              <li key={entry.runId} className={entry.runId === currentEntry.runId ? "is-current" : ""}>
+                <span className="g3-leaderboard-name">{entry.name}</span>
+                <span className="g3-leaderboard-score">{entry.score.toLocaleString()}</span>
+                <span className="g3-leaderboard-stars" aria-label={`${entry.stars} / 3`}>{"★".repeat(entry.stars)}{"☆".repeat(3 - entry.stars)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : <p>{copy.emptyLeaderboard}</p>}
+      </section>
 
       <div className="g3-results-actions">
-        <button className="primary" onClick={onPlayAgain}>🔄 เล่นอีกครั้ง</button>
-        <button className="secondary" onClick={onBack}>🏠 กลับ Arcade Hub</button>
+        <button className="g3-game-primary" type="button" onClick={onPlayAgain}>{copy.playAgain}</button>
+        <button className="g3-game-secondary" type="button" onClick={onBack}>{copy.backHub}</button>
       </div>
-    </div>
+    </main>
   );
 }

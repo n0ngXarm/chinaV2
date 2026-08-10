@@ -18,7 +18,29 @@ Status: Completed
 
 ---
 
-## Active plan: Group 3 Full HSK1-HSK3 Content Completion (48 Lessons)
+## Active plan: Group 3 Arcade Completion
+Initiated: 2026-08-10
+Status: Implementation verified — source ready for isolated commit; deployment blocked by external Group 1 dependency and separate approval gate
+
+Scope: ทำ 4 เกมเดิมให้เล่นจบได้จริงทุกบท พร้อม lesson-scoped scoring, safe timer/storage, TH/ZH/EN, keyboard/touch accessibility และ text-free responsive illustrations ตาม proposal ที่ owner อนุมัติด้วย `yes` เมื่อ 2026-08-10
+
+| Step | Agent | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | DesignAgent | Audit live/source UI, define measurable design brief and acceptance criteria | done | Editorial education + arcade utility; balanced hub/tight gameplay; typography/state-first; native controls, persistent exit, semantic timer, responsive text-free art |
+| 2 | Art/DevAgent | Create four coherent text-free illustrations and production WebP variants within image budgets | done | 8 generated WebP assets: 640×360 = 23–27 KiB, 960×540 = 45–56 KiB; text-free ink/gold/jade art reviewed as a coherent set |
+| 3 | DevAgent | Implement hub, four game flows, scoped scoring/storage, localization, safe timers and accessibility | done | Intro → play → results → replay/exit complete for 4 games; TH/ZH/EN, native controls, focus restore, finite deduped questions, lesson-scoped safe storage, visibility pause, semantic HUD; temp build PASS 324 modules |
+| 4 | TestAgent | Add 48-lesson game contracts and run unit/runtime/mobile/asset gates | done | Targeted game contracts PASS; full frontend tests 95/95; Group 3 temp build PASS 324 modules in 4.97s; CDP full-flow passed 4 games with correct/wrong/results/save-once/replay/focus, TH/ZH/EN, light/dark, 320/768/1440, no overflow, console errors 0 and failed network 0; synthetic Visibility API evidence paused 5/5 then resumed 4/5 because headless timing limits direct background-tab observation |
+| 5 | ReviewAgent | Review correctness, accessibility, performance, scope isolation and regression risk | done | APPROVED after lifecycle, contrast and live-region remediation; lesson-scoped state/storage, timer cleanup, focus, responsive art budgets and exclusion boundaries accepted with no blocking finding |
+| 6 | DocsAgent | Reconcile CONTEXT/TASKS/proposal for the verified source implementation | done | Approval, design status, verification evidence and deployment blocker reconciled; exact-path staging and isolated source commit remain with Orchestrator |
+| 7 | InfraAgent + TestAgent | Deploy only after separate production confirmation, then post-deploy CDP/PIL | blocked | Clean-archive build remains blocked by the pre-existing Group 1 tracked import of untracked `nav-bottom.jsx`; after its owner makes the dependency reproducible, deployment still requires separate explicit confirmation |
+
+Proposal: `docs/proposals/2026-08-10-group-3-arcade-completion.html` (Approved 2026-08-10).
+
+Hard exclusions: pinyin challenge draft, Group 1/shared infrastructure/database, raw 3.70 MiB JPG runtime assets, and production deployment without a separate confirmation.
+
+---
+
+## Previous plan: Group 3 Full HSK1-HSK3 Content Completion (48 Lessons)
 Initiated: 2026-08-08
 Status: Group 3 implementation verified — deployment blocked by a pre-existing clean-checkout build failure in Group 1
 

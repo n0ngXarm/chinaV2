@@ -1,160 +1,156 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { playSynthSound } from "../../../shared/features/games/gameSound.js";
 import { playChineseTTS } from "../group-3.audio.js";
-import { buildMatchCards, evaluateScore } from "./group3GameData.js";
+import { buildMatchCards, evaluateScore, GAME_COPY, languageCopy } from "./group3GameData.js";
+import { GameFeedback, GameHud, GameIntro, useGameLifecycle, useGameVisibilityPause } from "./GameIntro.jsx";
 import GameResults from "./GameResults.jsx";
 
-export default function CardFrenzyGame({ lesson, onBack }) {
+export default function CardFrenzyGame({ lesson, language, onBack }) {
   const [cards, setCards] = useState([]);
-  const [flippedIds, setFlippedIds] = useState([]);
+  const [selection, setSelection] = useState([]);
   const [matchedPairs, setMatchedPairs] = useState([]);
-  
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
   const [moves, setMoves] = useState(0);
-  
-  const [status, setStatus] = useState("playing");
-  const [pairCount, setPairCount] = useState(6); // Default 6 pairs (12 cards)
+  const [status, setStatus] = useState("intro");
+  const [feedback, setFeedback] = useState("");
+  const [liveStatus, setLiveStatus] = useState("");
+  const gridRef = useRef(null);
+  const copy = languageCopy(language);
+  const game = (GAME_COPY[language] || GAME_COPY.th).games.frenzy;
+  const paused = useGameVisibilityPause(status === "playing");
+  const pairCount = cards.length / 2;
+  const completed = new Set(matchedPairs);
+  const { cancelTimer, capture, invalidate, schedule } = useGameLifecycle();
 
-  const initGame = useCallback(() => {
-    // Generate 6 pairs
-    const gameCards = buildMatchCards(lesson.vocabulary, 6);
-    setCards(gameCards);
-    setFlippedIds([]);
+  const enterResults = useCallback(() => {
+    invalidate();
+    setStatus("results");
+  }, [invalidate]);
+
+  const exitGame = useCallback(() => {
+    invalidate();
+    onBack();
+  }, [invalidate, onBack]);
+
+  const prepareGame = useCallback(() => {
+    invalidate();
+    setCards(buildMatchCards(lesson.vocabulary, 6));
+    setSelection([]);
     setMatchedPairs([]);
     setScore(0);
     setCombo(0);
     setMaxCombo(0);
     setMoves(0);
-    setPairCount(6);
-    setStatus("playing");
-  }, [lesson.vocabulary]);
+    setFeedback("");
+    setLiveStatus("");
+    setStatus("intro");
+  }, [invalidate, lesson.vocabulary]);
 
   useEffect(() => {
-    initGame();
-  }, [initGame]);
+    prepareGame();
+  }, [prepareGame]);
 
   useEffect(() => {
-    if (flippedIds.length === 2) {
-      setMoves(m => m + 1);
-      const [id1, id2] = flippedIds;
-      const card1 = cards.find(c => c.id === id1);
-      const card2 = cards.find(c => c.id === id2);
+    if (status === "playing") gridRef.current?.querySelector("button:not(:disabled)")?.focus();
+  }, [status]);
 
-      if (card1.matchId === card2.matchId) {
-        // Match!
-        setTimeout(() => {
-          playSynthSound("correct");
-          // Play TTS if there is a Chinese card
-          const zhCard = card1.type === 'zh' ? card1 : card2.type === 'zh' ? card2 : null;
-          if (zhCard) playChineseTTS(zhCard.content);
-
-          setMatchedPairs(prev => {
-            const newPairs = [...prev, card1.matchId];
-            if (newPairs.length === pairCount) {
-              setTimeout(() => {
-                setStatus("results");
-                playSynthSound("victory");
-              }, 1000);
-            }
-            return newPairs;
-          });
-
-          const newCombo = combo + 1;
-          setCombo(newCombo);
-          setMaxCombo(m => Math.max(m, newCombo));
-
-          let multiplier = 1;
-          if (newCombo >= 5) multiplier = 3;
-          else if (newCombo >= 3) multiplier = 2;
-          else if (newCombo >= 2) multiplier = 1.5;
-
-          setScore(s => s + Math.round(200 * multiplier));
-          setFlippedIds([]);
-        }, 500);
-      } else {
-        // No match
-        setTimeout(() => {
-          playSynthSound("wrong");
-          setCombo(0);
-          setScore(s => Math.max(0, s - 20));
-          setFlippedIds([]);
-        }, 1000);
-      }
-    }
-  }, [flippedIds, cards, combo, pairCount]);
-
-  const handleCardClick = (id) => {
-    if (flippedIds.length >= 2 || flippedIds.includes(id)) return;
-    
-    const card = cards.find(c => c.id === id);
-    if (matchedPairs.includes(card.matchId)) return;
-
-    playSynthSound("pop");
-    setFlippedIds(prev => [...prev, id]);
+  const startGame = () => {
+    invalidate();
+    setStatus(cards.length ? "playing" : "results");
   };
 
-  if (status === "results") {
-    // Scoring logic for Memory Match based on moves/accuracy
-    const minMoves = pairCount; // 6 moves is perfect
-    const correctCount = minMoves;
-    let computedTotal = moves; // Less moves = better accuracy
-    if (computedTotal < minMoves) computedTotal = minMoves;
-    
-    // Memory Match Accuracy = (MinMoves / ActualMoves) * 100
-    // But we pass it to evaluateScore which expects correct/total
-    // So we pass minMoves as correct, and moves as total
-    
-    const scoreData = evaluateScore(correctCount, computedTotal, lesson.level);
+  useEffect(() => {
+    if (status !== "playing" || paused || selection.length !== 2) return undefined;
+    const [firstId, secondId] = selection;
+    const first = cards.find((card) => card.id === firstId);
+    const second = cards.find((card) => card.id === secondId);
+    if (!first || !second) {
+      setSelection([]);
+      return undefined;
+    }
+    const matched = first.matchId === second.matchId;
+    const epoch = capture();
+    const timerId = schedule(() => {
+      if (matched) {
+        const nextCombo = combo + 1;
+        const multiplier = nextCombo >= 5 ? 3 : nextCombo >= 3 ? 2 : nextCombo >= 2 ? 1.5 : 1;
+        const nextPairs = [...matchedPairs, first.matchId];
+        const nextScore = score + Math.round(200 * multiplier);
+        setMatchedPairs(nextPairs);
+        setCombo(nextCombo);
+        setMaxCombo((value) => Math.max(value, nextCombo));
+        setScore(nextScore);
+        setFeedback(copy.correctStatus);
+        setLiveStatus(`${copy.correctStatus}. ${copy.score}: ${nextScore}. ${copy.progress}: ${nextPairs.length}/${pairCount}. ${copy.moves}: ${moves}`);
+        playSynthSound("correct");
+        const chineseCard = first.type === "zh" ? first : second;
+        playChineseTTS(chineseCard.content);
+        setSelection([]);
+        if (nextPairs.length >= pairCount) {
+          playSynthSound("victory");
+          enterResults();
+        }
+      } else {
+        const nextScore = Math.max(0, score - 20);
+        setCombo(0);
+        setScore(nextScore);
+        setFeedback(copy.wrongStatus);
+        setLiveStatus(`${copy.wrongStatus}. ${copy.score}: ${nextScore}. ${copy.progress}: ${matchedPairs.length}/${pairCount}. ${copy.moves}: ${moves}`);
+        setSelection([]);
+        playSynthSound("wrong");
+      }
+    }, matched ? 500 : 850, epoch);
+    return () => cancelTimer(timerId);
+  }, [cancelTimer, capture, cards, combo, copy.correctStatus, copy.moves, copy.progress, copy.score, copy.wrongStatus, enterResults, matchedPairs, moves, pairCount, paused, schedule, score, selection, status]);
 
-    return (
-      <GameResults
-        gameName="Card Frenzy"
-        gameIcon="🎴"
-        correct={correctCount}
-        total={computedTotal}
-        hskLevel={lesson.level}
-        gameScore={score}
-        stats={{ maxCombo, rounds: moves }}
-        leaderboardKey="frenzy"
-        onPlayAgain={initGame}
-        onBack={onBack}
-        scoreData={scoreData}
-      />
-    );
+  const chooseCard = (card) => {
+    if (status !== "playing" || paused || selection.length >= 2 || selection.includes(card.id) || matchedPairs.includes(card.matchId)) return;
+    playSynthSound("pop");
+    setFeedback("");
+    if (selection.length === 1) setMoves((value) => value + 1);
+    setSelection((current) => [...current, card.id]);
+  };
+
+  if (status === "intro") return <GameIntro game={{ id: "frenzy", ...game }} language={language} onBack={exitGame} onStart={startGame} />;
+
+  if (status === "results") {
+    const safeMoves = Math.max(pairCount, moves);
+    return <GameResults gameId="frenzy" correct={pairCount} total={safeMoves} lesson={lesson} language={language} gameScore={score} stats={{ maxCombo, rounds: moves }} onPlayAgain={prepareGame} onBack={exitGame} scoreData={evaluateScore(pairCount, safeMoves, lesson.level)} />;
   }
 
   return (
-    <div className="g3-arcade-game">
-      <div className="g3-game-header">
-        <div className="g3-game-score">{score.toLocaleString()} pts</div>
-        {combo >= 2 && <div className="g3-game-combo is-active">🔥 x{combo}</div>}
-        <div className="g3-game-lives" style={{ fontSize: '1rem', color: 'var(--g3-muted)' }}>
-          Moves: {moves}
-        </div>
-      </div>
-
-      <div className="g3-match-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
-        {cards.map(card => {
-          const isFlipped = flippedIds.includes(card.id) || matchedPairs.includes(card.matchId);
-          const isMatched = matchedPairs.includes(card.matchId);
-          
+    <main className="g3-arcade-game">
+      <GameHud gameTitle={game.title} language={language} liveStatus={liveStatus} onBack={exitGame} paused={paused}>
+        <span>{copy.score}: <strong>{score.toLocaleString()}</strong></span>
+        <span>{copy.combo}: <strong>{combo}</strong></span>
+        <span>{copy.moves}: <strong>{moves}</strong></span>
+        <span>{copy.progress}: <strong>{matchedPairs.length}/{pairCount}</strong></span>
+      </GameHud>
+      <GameFeedback message={paused ? copy.paused : feedback} />
+      <section className="g3-match-grid" ref={gridRef} aria-label={`${copy.progress} ${matchedPairs.length}/${pairCount}`}>
+        {cards.map((card) => {
+          const isFlipped = selection.includes(card.id) || completed.has(card.matchId);
+          const isMatched = completed.has(card.matchId);
           return (
-            <div 
-              key={card.id} 
-              className={`g3-match-card ${isFlipped ? 'flipped' : ''} ${isMatched ? 'matched' : ''}`}
-              onClick={() => handleCardClick(card.id)}
+            <button
+              key={card.id}
+              className={`g3-match-card ${isFlipped ? "flipped" : ""} ${isMatched ? "matched" : ""}`}
+              type="button"
+              onClick={() => chooseCard(card)}
+              disabled={paused || selection.length >= 2 || isMatched}
+              aria-pressed={isFlipped}
+              aria-label={isFlipped ? `${card.content}${card.pinyin ? `, ${card.pinyin}` : ""}` : `${copy.play} ${card.id}`}
             >
-              <div className="g3-match-card-front" />
-              <div className={`g3-match-card-back type-${card.type}`}>
-                {card.content}
-                {card.type === 'zh' && <small>{card.pinyin}</small>}
-              </div>
-            </div>
+              <span className="g3-match-card-front" aria-hidden="true"><span>华韵</span></span>
+              <span className={`g3-match-card-back type-${card.type}`} aria-hidden={!isFlipped}>
+                <span>{card.content}{card.type === "zh" && <small>{card.pinyin}</small>}</span>
+              </span>
+            </button>
           );
         })}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

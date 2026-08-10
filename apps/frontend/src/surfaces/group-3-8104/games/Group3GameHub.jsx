@@ -1,92 +1,106 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./group3-games.css";
-import { loadHighScores } from "./group3GameData.js";
+import { group3AssetPath } from "../config.js";
+import {
+  GAME_COPY,
+  GAME_DEFINITIONS,
+  languageCopy,
+  lessonTitle,
+  loadHighScores,
+} from "./group3GameData.js";
 import VocabBlitzGame from "./VocabBlitzGame.jsx";
 import CardFrenzyGame from "./CardFrenzyGame.jsx";
 import SoundSprintGame from "./SoundSprintGame.jsx";
 import PinyinDashGame from "./PinyinDashGame.jsx";
 
+const GAME_COMPONENTS = Object.freeze({
+  blitz: VocabBlitzGame,
+  frenzy: CardFrenzyGame,
+  sprint: SoundSprintGame,
+  dash: PinyinDashGame,
+});
+
 export default function Group3GameHub({ lesson, language, onBack }) {
   const [activeGame, setActiveGame] = useState(null);
+  const returnFocusRef = useRef(null);
+  const restoreTimerRef = useRef(null);
+  const copy = languageCopy(language);
 
-  // Quick helper to read best score
-  const getTopStars = (key) => {
-    const scores = loadHighScores(key);
-    if (scores.length === 0) return 0;
-    return scores[0].stars || 0;
+  useEffect(() => () => window.clearTimeout(restoreTimerRef.current), []);
+
+  const scoreScope = (game) => ({ game, lessonId: lesson.id || lesson.slug, level: lesson.level });
+  const games = useMemo(() => GAME_DEFINITIONS.map((definition) => {
+    const localized = (GAME_COPY[language] || GAME_COPY.th).games[definition.id];
+    const topScore = loadHighScores(scoreScope(definition.id))[0] || null;
+    const assetBase = `/assets/group3/games/${definition.asset}`;
+    return {
+      ...definition,
+      ...localized,
+      image: group3AssetPath(`${assetBase}-960w.webp`),
+      imageSrcSet: `${group3AssetPath(`${assetBase}-640w.webp`)} 640w, ${group3AssetPath(`${assetBase}-960w.webp`)} 960w`,
+      topScore,
+    };
+  }), [language, lesson.id, lesson.level, lesson.slug]);
+
+  const closeGame = () => {
+    const gameId = activeGame;
+    setActiveGame(null);
+    restoreTimerRef.current = window.setTimeout(() => {
+      returnFocusRef.current?.querySelector(`[data-game-id="${gameId}"]`)?.focus();
+    }, 0);
   };
 
-  const games = [
-    {
-      id: "blitz",
-      title: language === "th" ? "Vocab Blitz (ความหมาย)" : "Vocab Blitz",
-      desc: language === "th" ? "ทดสอบความเร็ว เลือกความหมายให้ถูกก่อนหมดเวลา!" : "Test your speed, pick the right meaning before time runs out!",
-      icon: "🔥",
-      stars: getTopStars("blitz")
-    },
-    {
-      id: "frenzy",
-      title: language === "th" ? "Card Frenzy (จับคู่)" : "Card Frenzy",
-      desc: language === "th" ? "ทดสอบความจำ จับคู่คำศัพท์จีนกับไทยให้ไวที่สุด" : "Test your memory, match Chinese and Thai words fast.",
-      icon: "🎴",
-      stars: getTopStars("frenzy")
-    },
-    {
-      id: "sprint",
-      title: language === "th" ? "Sound Sprint (ฟังเสียง)" : "Sound Sprint",
-      desc: language === "th" ? "ฟังเสียงแล้วเลือกคำตอบ ฝึกทักษะการฟังแบบเร่งด่วน" : "Listen and choose, train your ear in a sprint.",
-      icon: "🎧",
-      stars: getTopStars("sprint")
-    },
-    {
-      id: "dash",
-      title: language === "th" ? "Pinyin Dash (พินอิน)" : "Pinyin Dash",
-      desc: language === "th" ? "ลุยด่านพินอิน ตอบไวต่อเนื่องเพื่อเปิดโหมดเทอร์โบ!" : "Dash through pinyin, answer fast to activate turbo!",
-      icon: "💨",
-      stars: getTopStars("dash")
-    }
-  ];
-
-  if (activeGame === "blitz") return <VocabBlitzGame lesson={lesson} onBack={() => setActiveGame(null)} />;
-  if (activeGame === "frenzy") return <CardFrenzyGame lesson={lesson} onBack={() => setActiveGame(null)} />;
-  if (activeGame === "sprint") return <SoundSprintGame lesson={lesson} onBack={() => setActiveGame(null)} />;
-  if (activeGame === "dash") return <PinyinDashGame lesson={lesson} onBack={() => setActiveGame(null)} />;
+  if (activeGame) {
+    const ActiveGame = GAME_COMPONENTS[activeGame];
+    return <ActiveGame lesson={lesson} language={language} onBack={closeGame} />;
+  }
 
   return (
-    <div className="g3-arcade-hub">
+    <main className="g3-arcade-hub" ref={returnFocusRef}>
       <header className="g3-arcade-header">
-        <h1>🎮 {language === "th" ? "เกมเสริม Arcade" : "Bonus Arcade"}</h1>
-        <p>{language === "th" ? `บทที่ ${lesson.id} - ${lesson.th}` : `Lesson ${lesson.id} - ${lesson.en}`}</p>
-        <button 
-          onClick={onBack} 
-          style={{
-            marginTop: '1rem',
-            padding: '0.5rem 1.5rem',
-            borderRadius: '99px',
-            border: '1px solid var(--g3-line)',
-            background: 'transparent',
-            color: 'var(--g3-fg)',
-            cursor: 'pointer',
-            fontWeight: 'bold'
-          }}
-        >
-          ← {language === "th" ? "กลับหน้าหลัก" : "Back to Home"}
-        </button>
+        <p className="g3-game-kicker">{lesson.level?.toUpperCase()} · {lesson.number}</p>
+        <h1>{copy.arcadeTitle}</h1>
+        <p className="g3-arcade-lesson-title">
+          {language === "zh" ? lessonTitle(lesson, language) : <><span lang="zh-CN">{lesson.title?.zh}</span> · {lessonTitle(lesson, language)}</>}
+        </p>
+        <p className="g3-arcade-intro">{copy.arcadeIntro}</p>
+        <button className="g3-game-secondary" type="button" onClick={onBack}>{copy.backLesson}</button>
       </header>
 
-      <div className="g3-arcade-grid">
-        {games.map(game => (
-          <div key={game.id} className="g3-arcade-card" onClick={() => setActiveGame(game.id)}>
-            <span className="g3-arcade-card-icon">{game.icon}</span>
-            <h2>{game.title}</h2>
-            <p>{game.desc}</p>
-            <div className="g3-arcade-card-score">
-              <span>Best Score:</span>
-              <span className="stars">{game.stars > 0 ? "⭐".repeat(game.stars) : "---"}</span>
-            </div>
-          </div>
+      <div className="g3-arcade-grid" aria-label={copy.arcadeTitle}>
+        {games.map((game) => (
+          <button
+            key={game.id}
+            className="g3-arcade-card"
+            data-game-id={game.id}
+            type="button"
+            onClick={() => setActiveGame(game.id)}
+            aria-label={`${game.title}: ${game.desc}`}
+          >
+            <img
+              className="g3-arcade-card-image"
+              src={game.image}
+              srcSet={game.imageSrcSet}
+              sizes="(max-width: 700px) calc(100vw - 32px), 420px"
+              width="960"
+              height="540"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+            <span className="g3-arcade-card-content">
+              <span className="g3-arcade-card-glyph" aria-hidden="true">{game.icon}</span>
+              <span className="g3-arcade-card-title">{game.title}</span>
+              <span className="g3-arcade-card-desc">{game.desc}</span>
+              <span className="g3-arcade-card-score">
+                <span>{copy.bestScore}</span>
+                <span>{game.topScore ? `${game.topScore.score.toLocaleString()} · ${"★".repeat(game.topScore.stars)}${"☆".repeat(3 - game.topScore.stars)}` : copy.noScore}</span>
+              </span>
+              <span className="g3-arcade-card-cta">{copy.play}<span aria-hidden="true"> →</span></span>
+            </span>
+          </button>
         ))}
       </div>
-    </div>
+    </main>
   );
 }

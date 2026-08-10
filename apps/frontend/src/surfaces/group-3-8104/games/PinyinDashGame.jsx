@@ -1,204 +1,169 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { playSynthSound } from "../../../shared/features/games/gameSound.js";
 import { playChineseTTS } from "../group-3.audio.js";
-import { buildPinyinQuestions, evaluateScore } from "./group3GameData.js";
+import { buildPinyinQuestions, evaluateScore, GAME_COPY, languageCopy } from "./group3GameData.js";
+import { GameFeedback, GameHud, GameIntro, GameTimer, useGameLifecycle, useGameVisibilityPause } from "./GameIntro.jsx";
 import GameResults from "./GameResults.jsx";
 
-export default function PinyinDashGame({ lesson, onBack }) {
+const DASH_TIME = 60000;
+const TURBO_COMBO = 5;
+
+export default function PinyinDashGame({ lesson, language, onBack }) {
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
   const [lives, setLives] = useState(3);
   const [correctCount, setCorrectCount] = useState(0);
-  
-  const [status, setStatus] = useState("playing");
-  const [timeLeft, setTimeLeft] = useState(60000); // 60s
-  const [isTurbo, setIsTurbo] = useState(false);
+  const [attempted, setAttempted] = useState(0);
+  const [status, setStatus] = useState("intro");
+  const [timeLeft, setTimeLeft] = useState(DASH_TIME);
   const [selectedOption, setSelectedOption] = useState(null);
-  
-  const timerRef = useRef(null);
-  const lastTickTime = useRef(Date.now());
+  const [feedback, setFeedback] = useState("");
+  const [liveStatus, setLiveStatus] = useState("");
+  const optionsRef = useRef(null);
+  const copy = languageCopy(language);
+  const game = (GAME_COPY[language] || GAME_COPY.th).games.dash;
+  const paused = useGameVisibilityPause(status === "playing");
+  const isTurbo = combo >= TURBO_COMBO;
+  const { cancelFrame, capture, invalidate, requestFrame, schedule } = useGameLifecycle();
 
-  const initGame = useCallback(() => {
-    const q = buildPinyinQuestions(lesson.vocabulary);
-    setQuestions(q);
+  const enterResults = useCallback(() => {
+    invalidate();
+    setStatus("results");
+  }, [invalidate]);
+
+  const exitGame = useCallback(() => {
+    invalidate();
+    onBack();
+  }, [invalidate, onBack]);
+
+  const prepareGame = useCallback(() => {
+    invalidate();
+    setQuestions(buildPinyinQuestions(lesson.vocabulary));
     setCurrentIndex(0);
     setScore(0);
     setCombo(0);
     setMaxCombo(0);
     setLives(3);
     setCorrectCount(0);
-    setTimeLeft(60000);
-    setStatus("playing");
-    setIsTurbo(false);
+    setAttempted(0);
+    setTimeLeft(DASH_TIME);
     setSelectedOption(null);
-  }, [lesson.vocabulary]);
+    setFeedback("");
+    setLiveStatus("");
+    setStatus("intro");
+  }, [invalidate, lesson.vocabulary]);
 
   useEffect(() => {
-    initGame();
-  }, [initGame]);
-
-  const handleGameOver = useCallback(() => {
-    setStatus("gameover");
-    playSynthSound("wrong");
-    setIsTurbo(false);
-    setTimeout(() => setStatus("results"), 1500);
-  }, []);
+    prepareGame();
+  }, [prepareGame]);
 
   useEffect(() => {
-    if (status !== "playing" || selectedOption !== null) return;
+    if (status === "playing" && selectedOption === null) optionsRef.current?.querySelector("button")?.focus();
+  }, [currentIndex, selectedOption, status]);
 
-    lastTickTime.current = Date.now();
-    timerRef.current = requestAnimationFrame(updateTimer);
-
-    function updateTimer() {
-      const now = Date.now();
-      const delta = now - lastTickTime.current;
-      lastTickTime.current = now;
-      
-      // Timer drains 2x fast if not in turbo, normal if in turbo (bonus time)
-      const drain = isTurbo ? delta * 0.5 : delta * 1.5;
-
-      setTimeLeft((prev) => {
-        const next = prev - drain;
-        if (next <= 0) {
-          handleGameOver();
-          return 0;
-        }
-        timerRef.current = requestAnimationFrame(updateTimer);
-        return next;
-      });
-    }
-
-    return () => cancelAnimationFrame(timerRef.current);
-  }, [status, selectedOption, isTurbo, handleGameOver]);
-
-  const handleOptionClick = (option, index) => {
-    if (selectedOption !== null) return;
-    
-    setSelectedOption(index);
-    
-    if (option.isCorrect) {
-      playSynthSound("correct");
-      playChineseTTS(questions[currentIndex].hanzi);
-      
-      const newCombo = combo + 1;
-      setCombo(newCombo);
-      setMaxCombo(m => Math.max(m, newCombo));
-      setCorrectCount(c => c + 1);
-      
-      if (newCombo >= 10 && !isTurbo) {
-        setIsTurbo(true);
-        playSynthSound("victory"); // Turbo sound indicator
-      }
-      
-      let base = 100;
-      if (isTurbo) base = 300;
-      else if (newCombo >= 5) base = 200;
-      
-      setScore(s => s + base);
-      
-      setTimeout(() => {
-        setCurrentIndex(i => i + 1);
-        setSelectedOption(null);
-      }, 500);
-    } else {
-      playSynthSound("wrong");
-      setCombo(0);
-      setIsTurbo(false);
-      
-      setLives(l => {
-        const next = l - 1;
-        if (next <= 0) setTimeout(handleGameOver, 500);
-        else {
-          setTimeout(() => {
-            setCurrentIndex(i => i + 1);
-            setSelectedOption(null);
-          }, 800);
-        }
-        return next;
-      });
-    }
+  const startGame = () => {
+    invalidate();
+    setStatus(questions.length ? "playing" : "results");
   };
 
+  useEffect(() => {
+    if (status !== "playing" || paused) return undefined;
+    const epoch = capture();
+    let previous = performance.now();
+    let ended = false;
+    let frameId = 0;
+    const tick = (now) => {
+      const delta = now - previous;
+      previous = now;
+      setTimeLeft((value) => {
+        const next = Math.max(0, value - delta * (isTurbo ? 0.55 : 1));
+        if (next <= 0 && !ended) {
+          ended = true;
+          schedule(enterResults, 0, epoch);
+        } else if (!ended) {
+          frameId = requestFrame(tick, epoch);
+        }
+        return next;
+      });
+    };
+    frameId = requestFrame(tick, epoch);
+    return () => cancelFrame(frameId);
+  }, [cancelFrame, capture, enterResults, isTurbo, paused, requestFrame, schedule, status]);
+
+  const nextQuestion = useCallback((nextAttempted, nextLives) => {
+    if (nextLives <= 0 || nextAttempted >= questions.length) {
+      enterResults();
+      return;
+    }
+    setCurrentIndex((value) => value + 1);
+    setSelectedOption(null);
+    setFeedback("");
+  }, [enterResults, questions.length]);
+
+  const handleOption = (option, index) => {
+    if (selectedOption !== null || status !== "playing" || paused) return;
+    const epoch = invalidate();
+    setSelectedOption(index);
+    const nextAttempted = attempted + 1;
+    setAttempted(nextAttempted);
+    let nextLives = lives;
+    if (option.isCorrect) {
+      const nextCombo = combo + 1;
+      const turboActivated = nextCombo === TURBO_COMBO;
+      const earned = nextCombo >= TURBO_COMBO ? 300 : nextCombo >= 3 ? 200 : 100;
+      const nextScore = score + earned;
+      setCombo(nextCombo);
+      setMaxCombo((value) => Math.max(value, nextCombo));
+      setCorrectCount((value) => value + 1);
+      setScore(nextScore);
+      setFeedback(turboActivated ? `${copy.correctStatus} · ${copy.turbo}` : copy.correctStatus);
+      setLiveStatus(`${turboActivated ? `${copy.correctStatus} · ${copy.turbo}` : copy.correctStatus}. ${copy.score}: ${nextScore}. ${copy.lives}: ${nextLives}/3. ${copy.progress}: ${nextAttempted}/${questions.length}`);
+      playSynthSound(turboActivated ? "victory" : "correct");
+      playChineseTTS(questions[currentIndex].hanzi);
+    } else {
+      nextLives -= 1;
+      setLives(nextLives);
+      setCombo(0);
+      setFeedback(copy.wrongStatus);
+      setLiveStatus(`${copy.wrongStatus}. ${copy.score}: ${score}. ${copy.lives}: ${nextLives}/3. ${copy.progress}: ${nextAttempted}/${questions.length}`);
+      playSynthSound("wrong");
+    }
+    schedule(() => nextQuestion(nextAttempted, nextLives), 600, epoch);
+  };
+
+  if (status === "intro") return <GameIntro game={{ id: "dash", ...game }} language={language} onBack={exitGame} onStart={startGame} />;
+
   if (status === "results") {
-    const scoreData = evaluateScore(correctCount, currentIndex + 1, lesson.level);
-    return (
-      <GameResults
-        gameName="Pinyin Dash"
-        gameIcon="💨"
-        correct={correctCount}
-        total={currentIndex + 1}
-        hskLevel={lesson.level}
-        gameScore={score}
-        stats={{ maxCombo, rounds: currentIndex + 1 }}
-        leaderboardKey="dash"
-        onPlayAgain={initGame}
-        onBack={onBack}
-        scoreData={scoreData}
-      />
-    );
+    return <GameResults gameId="dash" correct={correctCount} total={attempted} lesson={lesson} language={language} gameScore={score} stats={{ maxCombo, rounds: attempted }} onPlayAgain={prepareGame} onBack={exitGame} scoreData={evaluateScore(correctCount, attempted, lesson.level)} />;
   }
 
-  const currentQ = questions[currentIndex];
-  if (!currentQ) return null;
-
-  const timerPercent = (timeLeft / 60000) * 100;
-  const isUrgent = timerPercent < 20;
+  const question = questions[currentIndex];
+  if (!question) return <GameResults gameId="dash" correct={correctCount} total={attempted} lesson={lesson} language={language} gameScore={score} stats={{ maxCombo, rounds: attempted }} onPlayAgain={prepareGame} onBack={exitGame} scoreData={evaluateScore(correctCount, attempted, lesson.level)} />;
 
   return (
-    <div className={`g3-arcade-game ${isTurbo ? 'g3-turbo-mode' : ''}`}>
-      <div className="g3-game-header">
-        <div className="g3-game-score">{score.toLocaleString()} pts</div>
-        {isTurbo ? (
-          <div className="g3-game-combo is-active" style={{color: '#ff00ff'}}>⚡ TURBO ⚡</div>
-        ) : combo >= 3 ? (
-          <div className="g3-game-combo is-active">🔥 x{combo}</div>
-        ) : null}
-        <div className="g3-game-lives">
-          {[1, 2, 3].map(life => (
-            <span key={life} className={lives >= life ? "" : "lost"}>❤️</span>
+    <main className={`g3-arcade-game ${isTurbo ? "g3-turbo-mode" : ""}`}>
+      <GameHud gameTitle={game.title} language={language} liveStatus={liveStatus} onBack={exitGame} paused={paused}>
+        <span>{copy.score}: <strong>{score.toLocaleString()}</strong></span>
+        <span>{isTurbo ? copy.turbo : copy.combo}: <strong>{isTurbo ? "⚡" : combo}</strong></span>
+        <span>{copy.lives}: <strong>{lives}/3</strong></span>
+        <span>{copy.progress}: <strong>{Math.min(attempted + 1, questions.length)}/{questions.length}</strong></span>
+      </GameHud>
+      <GameTimer duration={DASH_TIME} language={language} onThreshold={(seconds) => setLiveStatus(`${copy.time}: ${seconds}s`)} timeLeft={timeLeft} warningAt={0.2} />
+      <GameFeedback message={paused ? copy.paused : feedback} />
+      <section className="g3-game-stage" aria-labelledby="g3-dash-question">
+        <div className="g3-game-question">
+          <h1 className="g3-game-hanzi" id="g3-dash-question" lang="zh-CN">{question.hanzi}</h1>
+          <p className="g3-game-meaning">{question.th}</p>
+        </div>
+        <div className="g3-game-options g3-pinyin-options" ref={optionsRef}>
+          {question.options.map((option, index) => (
+            <button key={option.text} className={`g3-game-option ${selectedOption !== null && option.isCorrect ? "correct" : selectedOption === index ? "wrong" : ""}`} type="button" disabled={selectedOption !== null || paused} onClick={() => handleOption(option, index)}>{option.text}</button>
           ))}
         </div>
-      </div>
-
-      <div className="g3-game-timer-track">
-        <div 
-          className={`g3-game-timer-bar ${isUrgent && !isTurbo ? 'urgent' : ''}`}
-          style={{ width: `${Math.max(0, timerPercent)}%` }}
-        />
-      </div>
-
-      <div className="g3-game-stage">
-        <div className="g3-game-question">
-          <h2 className="g3-game-hanzi" key={currentIndex}>{currentQ.hanzi}</h2>
-          <p className="g3-game-meaning" style={{ marginTop: '0.5rem' }}>{currentQ.th}</p>
-        </div>
-
-        <div className="g3-game-options" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
-          {currentQ.options.map((opt, i) => {
-            let className = "g3-game-option";
-            if (selectedOption !== null) {
-              if (opt.isCorrect) className += " correct";
-              else if (selectedOption === i) className += " wrong";
-            }
-            return (
-              <button
-                key={i}
-                className={className}
-                style={{ fontFamily: 'var(--font-mono)', fontSize: '1.5rem', letterSpacing: '1px' }}
-                onClick={() => handleOptionClick(opt, i)}
-                disabled={selectedOption !== null}
-              >
-                {opt.text}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

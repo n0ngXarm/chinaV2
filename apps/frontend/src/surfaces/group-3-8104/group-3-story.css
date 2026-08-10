@@ -5431,3 +5431,12 @@ body:has(.g3-roleplay) {
 html[lang="en"] {
   font-size: clamp(92%, 0.7vw + 85%, 110%);
 }
+
+.g3-scene-complete button.is-game {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g3-scene-complete button.is-game { animation: none; }
+}

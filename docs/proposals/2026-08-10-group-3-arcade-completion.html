@@ -116,9 +116,9 @@
       <div class="meta" aria-label="Proposal metadata">
         <span><b>Date:</b> 2026-08-10</span>
         <span><b>Author:</b> Orchestrator + DesignAgent + TestAgent</span>
-        <span><b>Status:</b> <span class="pill">Draft for Review</span></span>
+        <span><b>Status:</b> <span class="pill">Approved &amp; source verified 2026-08-10</span></span>
         <span><b>Scope:</b> Group 3 game route · 4 modes · 48 lessons</span>
-        <span><b>Decision gate:</b> รอคำว่า “yes” ก่อนเขียน app code</span>
+        <span><b>Decision gate:</b> ผ่านแล้ว — owner ตอบ “yes”; implementation ผ่าน test/review และรอ isolated commit</span>
       </div>
       <div class="actions"><button class="button" id="copy-prompt" type="button">Copy as prompt</button></div>
     </div>
@@ -285,9 +285,9 @@
           </ul>
         </article>
         <article class="card approval wide">
-          <h3>Ready to build — please confirm</h3>
-          <p>เมื่อพิมพ์ <b>yes</b> จะเริ่มตามลำดับ DesignAgent → DevAgent → TestAgent → ReviewAgent → DocsAgent โดยแก้เฉพาะ Group 3 game scope ด้านบน รักษา dirty work อื่นทั้งหมด และหยุดทันทีหาก gate ใดล้ม</p>
-          <p><b>Governance:</b> ไม่มี hard-constraint violation · no deploy · no database · explicit paths only · build/test/CDP required</p>
+          <h3>Approved and source verified</h3>
+          <p>Owner ตอบ <b>yes</b> เมื่อ 2026-08-10 และ implementation ผ่าน targeted contracts, frontend 95/95, Group 3 temp build 324 modules/4.97s, CDP full-flow ทั้ง 4 เกม และ ReviewAgent APPROVED หลัง lifecycle/contrast/live-region remediation. Source พร้อม isolated commit โดยต้องรักษา exclusions ด้านบน</p>
+          <p><b>Deployment:</b> ยังไม่ได้ดำเนินการ; clean-archive build ติด dependency <code>nav-bottom.jsx</code> ของ Group 1 ซึ่งอยู่นอก scope และหลังแก้ blocker แล้ว production ยังต้องได้รับคำยืนยันแยกต่างหาก</p>
         </article>
       </div>
     </section>
