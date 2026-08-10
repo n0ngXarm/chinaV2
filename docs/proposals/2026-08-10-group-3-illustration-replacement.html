@@ -23,11 +23,11 @@
   <header>
     <div class="eyebrow">Stage 2 Proposal · Group 3 Reader</div>
     <h1>เปลี่ยนภาพครอปหนังสือ เป็นภาพประกอบใหม่ทั้งระบบ</h1>
-    <p class="lead">สร้างภาพ narrative illustration สำหรับทุกฉากที่ยังใช้หน้าหนังสือดิบ โดยยึดอารมณ์อบอุ่นและความเป็นบทเรียนของ HSK1 บท 13 แต่ไม่ฝังตัวอักษรจีน คำแปล โลโก้ หรือหน้ากระดาษลงในภาพ</p>
+    <p class="lead">สร้างภาพ narrative illustration ใหม่ครบทุกฉากของ 48 บท โดยใช้ <code>lesson-13-classroom</code>, <code>scene-cups</code> และ <code>lesson-13-dumpling-restaurant</code> เป็น style anchors แต่ไม่ฝังตัวอักษรจีน คำแปล โลโก้ หรือหน้ากระดาษลงในภาพ</p>
     <div class="meta">
       <span><b>Date</b><br />2026-08-10</span>
       <span><b>Status</b><br /><span class="pill">Draft for Review</span></span>
-      <span><b>Scope</b><br />46 lessons · 138 scenes</span>
+      <span><b>Scope</b><br />48 lessons · 144 scenes</span>
       <span><b>Decision gate</b><br />รอคำว่า “yes”</span>
     </div>
   </header>
@@ -40,7 +40,7 @@
     <section id="audit">
       <h2>1. Audit และขอบเขต</h2>
       <div class="numbers">
-        <div class="number"><b>48</b>บททั้งหมด</div><div class="number"><b>144</b>ฉากทั้งหมด</div><div class="number"><b>138</b>ฉากครอปหนังสือที่จะเปลี่ยน</div><div class="number"><b>276</b>WebP สองขนาด</div>
+        <div class="number"><b>48</b>บทที่จะทำใหม่</div><div class="number"><b>144</b>ภาพต้นฉบับ</div><div class="number"><b>288</b>WebP สองขนาด</div><div class="number"><b>3</b>style anchors จาก owner</div>
       </div>
       <div class="grid" style="margin-top:16px">
         <article class="card">
@@ -48,8 +48,8 @@
           <ul><li>ภาพที่เห็นขอบหน้ากระดาษ ตารางคำศัพท์ หรือกล่องบทสนทนา</li><li>ตัวอักษร/ภาพพิมพ์จากหนังสือที่ถูกครอปมาแบบตรง ๆ</li><li>ภาพที่องค์ประกอบไม่ตรงกับฉากสนทนา</li></ul>
         </article>
         <article class="card">
-          <h3 class="ok">สิ่งที่คงไว้</h3>
-          <ul><li>HSK1 บท 10: ภาพถ่ายประกอบ 3 ฉากที่ไม่ใช่หน้าหนังสือ</li><li>HSK1 บท 13: ภาพวาด 3 ฉาก ใช้เป็นมาตรฐานอารมณ์</li><li>เนื้อหา บทสนทนา เสียง เกม route และ layout เดิมทั้งหมด</li></ul>
+          <h3 class="ok">สิ่งที่ใช้เป็นมาตรฐาน</h3>
+          <ul><li><code>lesson-13-classroom</code>: ฉากสนทนาคนแบบ editorial อบอุ่น</li><li><code>scene-cups</code>: ฉากสิ่งของแบบ still-life ที่อ่านรูปทรงง่าย</li><li><code>lesson-13-dumpling-restaurant</code>: ฉากร้านอาหารและปฏิสัมพันธ์</li><li>คงเนื้อหา บทสนทนา เสียง เกม route และ layout เดิมทั้งหมด</li></ul>
         </article>
       </div>
     </section>
@@ -67,7 +67,7 @@
           </svg>
         </article>
         <article class="card"><h3>Design brief</h3><p><b>Type:</b> editorial language-learning illustration<br /><b>Density:</b> calm, one clear story beat<br /><b>Hierarchy:</b> people/action first, environment second<br /><b>Motion:</b> none in asset<br /><b>Palette:</b> warm paper, jade, muted red, natural skin/fabric<br /><b>Raw moment:</b> visible brush texture</p></article>
-        <article class="card"><h3>Shared visual contract</h3><ul><li>16:9 landscape, eye-level or gentle three-quarter view</li><li>Warm painterly realism, soft daylight, believable modern China</li><li>Recurring characters remain age/clothing-consistent within each lesson</li><li>No embedded text, captions, speech bubbles, watermark, logo or pseudo-Chinese</li><li>Faces/hands readable; no crowded background; safe center crop</li></ul></article>
+        <article class="card"><h3>Shared visual contract</h3><ul><li>16:9 landscape, eye-level or gentle three-quarter view</li><li>ฉากคน: warm painterly realism; ฉากสิ่งของ: art-directed still-life</li><li>Soft daylight, believable modern China, recurring characters consistent within each lesson</li><li>No embedded text, captions, speech bubbles, watermark, logo or pseudo-Chinese</li><li>Faces/hands readable; no crowded background; safe center crop</li></ul></article>
         <article class="card wide"><h3>Prompt contract</h3><p><code>illustration-story</code> · scene description derived from the scene title and dialogue · warm editorial gouache/digital painting · clear human interaction · restrained jade/muted-red accents · 16:9 · no text, page layout, textbook elements, watermark, malformed hands or duplicate people.</p></article>
       </div>
     </section>
@@ -75,11 +75,11 @@
     <section id="delivery">
       <h2>3. แผนผลิตและ Quality gates</h2>
       <div class="grid">
-        <article class="card"><h3>Batch plan</h3><ol><li><b>Style pilot:</b> HSK1 บท 1 จำนวน 3 ฉากให้ owner ดูก่อน</li><li><b>HSK1:</b> อีก 12 บท = 36 ฉาก</li><li><b>HSK2:</b> 15 บท = 45 ฉาก</li><li><b>HSK3:</b> 18 บท = 54 ฉาก</li></ol><p>รวม 138 ภาพต้นฉบับ; ใช้ built-in image generation หนึ่ง call ต่อฉาก แล้ว post-process เป็น WebP สองขนาด</p></article>
-        <article class="card"><h3>Asset strategy</h3><ul><li>แทนไฟล์เดิมด้วยชื่อเดิม เพื่อไม่แก้ 46 data modules และไม่กระทบ route</li><li>Git history เก็บภาพเดิมไว้ย้อนกลับได้</li><li>เป้าหมาย ≤160 KiB ต่อภาพ 1400w และ ≤70 KiB ต่อภาพ 720w</li><li>ตรวจ dimensions, sRGB, scene identity และไม่มีตัวอักษรฝัง</li></ul></article>
+        <article class="card"><h3>Batch plan</h3><ol><li><b>Style pilot:</b> HSK1 บท 1 จำนวน 3 ฉากให้ owner ดูก่อน</li><li><b>HSK1:</b> อีก 14 บท = 42 ฉาก</li><li><b>HSK2:</b> 15 บท = 45 ฉาก</li><li><b>HSK3:</b> 18 บท = 54 ฉาก</li></ol><p>รวม 144 ภาพต้นฉบับ; ใช้ built-in image generation หนึ่ง callต่อฉาก แล้ว post-process เป็น WebP สองขนาด</p></article>
+        <article class="card"><h3>Asset strategy</h3><ul><li>แทนไฟล์เดิมด้วยชื่อเดิม; เพิ่ม mobile srcset ให้ HSK1 บท 10 เพื่อให้ครบสองขนาด</li><li>Git history เก็บภาพเดิมไว้ย้อนกลับได้</li><li>เป้าหมาย ≤160 KiB ต่อภาพ 1400w และ ≤70 KiB ต่อภาพ 720w</li><li>ตรวจ dimensions, sRGB, scene identity และไม่มีตัวอักษรฝัง</li></ul></article>
         <article class="card"><h3>Runtime gates</h3><ul><li>asset integrity ครบ 144 scenes</li><li>frontend tests และ Group 3 build ผ่าน</li><li>CDP/PIL ตัวแทนทุกระดับ ทั้ง light/dark และ mobile/desktop</li><li>HTTP 200, no console/network error, no layout shift</li></ul></article>
         <article class="card"><h3>Out of scope</h3><ul><li>ไม่แก้บทสนทนา คำศัพท์ grammar เสียง หรือเกม</li><li>ไม่แตะ Group 1/shared infrastructure/database</li><li>ไม่รวม pinyin draft หรือ raw JPG เกม</li><li>ไม่ deploy production จนได้รับคำยืนยันแยก</li></ul></article>
-        <article class="card wide"><h3>Ready to build — please confirm</h3><p>เริ่มจาก pilot HSK1 บท 1 จำนวน 3 ภาพก่อน ตรวจด้วยสายตาใน reader จริง แล้วจึงเดิน batch ที่เหลือ หาก style ไม่ตรงจะหยุดแก้ที่ pilot โดยไม่ผลิตซ้ำทั้งชุด</p><p><b>Governance:</b> no app redesign · explicit Group 3 asset paths · preserve dirty work · test/build/CDP required · no deploy</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
+        <article class="card wide"><h3>Ready to build — please confirm</h3><p>ขอบเขตสุดท้ายคือครบ 48 บท / 144 ฉาก เริ่มจาก pilot HSK1 บท 1 จำนวน 3 ภาพก่อน ตรวจด้วยสายตาใน reader จริง แล้วจึงเดิน batch ที่เหลือ หาก style ไม่ตรงจะหยุดแก้ที่ pilot โดยไม่ผลิตซ้ำทั้งชุด</p><p><b>Governance:</b> no app redesign · explicit Group 3 asset paths · preserve dirty work · test/build/CDP required · no deploy</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
       </div>
     </section>
   </main>

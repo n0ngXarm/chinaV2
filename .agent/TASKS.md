@@ -22,14 +22,14 @@ Status: Completed
 Initiated: 2026-08-10
 Status: Draft for Review — awaiting explicit `yes`
 
-Scope: เปลี่ยนภาพครอปหน้าหนังสือของ Group 3 จำนวน 46 lessons / 138 scenes เป็นภาพประกอบใหม่ที่ art-direct จากบทสนทนาจริง แล้วทำ WebP 1400×788 + 720×405 รวม 276 ไฟล์; คง HSK1 L10/L13 ที่ไม่ใช่ภาพหน้าหนังสือไว้
+Scope: เจนภาพประกอบ Group 3 ใหม่ครบ 48 lessons / 144 scenes โดย art-direct จากบทสนทนาจริงและ style anchors 3 ภาพที่ owner ระบุ แล้วทำ WebP 1400×788 + 720×405 รวม 288 ไฟล์
 
 | Step | Owner | Task | Status | Output |
 |---|---|---|---|---|
-| 1 | Orchestrator | Audit 48 lessons / 144 scenes and define replacement boundary | done | 138 textbook-crop scenes identified; 6 legacy photo/illustration scenes retained |
+| 1 | Orchestrator | Audit all 48 lessons / 144 scenes and incorporate owner style anchors | done | Owner expanded scope to regenerate every scene, including HSK1 L10/L13; anchors are lesson-13-classroom, scene-cups and lesson-13-dumpling-restaurant |
 | 2 | Owner | Review proposal and approve the art direction | waiting | `docs/proposals/2026-08-10-group-3-illustration-replacement.html` |
 | 3 | ArtAgent | Generate and runtime-review HSK1 L1 three-scene style pilot | blocked by step 2 | — |
-| 4 | ArtAgent | Produce remaining HSK1, HSK2 and HSK3 scene batches | blocked by step 3 | — |
+| 4 | ArtAgent | Produce remaining 141 HSK1, HSK2 and HSK3 scene images | blocked by step 3 | — |
 | 5 | TestAgent + ReviewAgent | Asset integrity, visual/runtime, tests/build and isolation review | blocked by step 4 | — |
 | 6 | DocsAgent | Reconcile evidence and explicit-path asset commit | blocked by step 5 | — |
 | 7 | InfraAgent | Deploy only after clean-build blocker is resolved and owner confirms separately | blocked | — |
