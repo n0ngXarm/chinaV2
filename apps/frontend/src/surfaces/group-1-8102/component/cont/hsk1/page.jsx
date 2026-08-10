@@ -221,7 +221,7 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
               HSK LEVEL 1 (5 บทเรียน)
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[var(--fg)] tracking-tight">
-              การทักทาย ประโยคพื้นฐาน & ตัวเลข
+              การทักทายแนะนำตัว และประโยชน์ต่างๆ ในชีวิตประจำวัน
             </h2>
             <p className="text-xs sm:text-sm text-[var(--muted)] font-medium leading-relaxed max-w-3xl lg:max-w-4xl">
               เรียนรู้รูปประโยคทักทาย การแนะนำตัว การสอบถามสภาพอากาศ และประโยคประจำวันง่ายๆ HSK 1

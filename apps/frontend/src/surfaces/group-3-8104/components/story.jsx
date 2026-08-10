@@ -11,7 +11,7 @@ import {
 } from "../../../shared/components/ui/iconPaths.js";
 import { useDeferredMedia } from "../../../shared/hooks/index.js";
 import { COPY } from "../data/copy.js";
-import { FEATURED_LESSON, GROUP3_CATALOG_PATH, GROUP3_LESSONS, lessonPath } from "../data/lessons.js";
+import { FEATURED_LESSON, FEATURED_SCENES, GROUP3_CATALOG_PATH, GROUP3_LESSONS, lessonPath } from "../data/lessons.js";
 import { GROUP3_VOICE_PROFILES } from "../data/voices.js";
 import { MarketIllustration, SourceStamp } from "./layout.jsx";
 
@@ -56,6 +56,54 @@ export function StoryHome({ language, navigate, lowData = false }) {
     ["03", text.methodBuild, text.methodBuildBody],
   ];
 
+  const duplicatedScenes = [...FEATURED_SCENES, ...FEATURED_SCENES];
+  const sliderRef = useRef(null);
+  const isDown = useRef(false);
+  const startX = useRef(0);
+  const scrollLeft = useRef(0);
+  const animationRef = useRef(null);
+
+  const playScroll = () => {
+    const slider = sliderRef.current;
+    if (slider && !isDown.current) {
+      slider.scrollLeft += 0.5; // Auto-scroll speed
+      if (slider.scrollLeft >= slider.scrollWidth / 2) {
+        slider.scrollLeft -= slider.scrollWidth / 2;
+      }
+    }
+    animationRef.current = requestAnimationFrame(playScroll);
+  };
+
+  useEffect(() => {
+    animationRef.current = requestAnimationFrame(playScroll);
+    return () => cancelAnimationFrame(animationRef.current);
+  }, []);
+
+  const onMouseDown = (e) => {
+    isDown.current = true;
+    startX.current = e.pageX - sliderRef.current.offsetLeft;
+    scrollLeft.current = sliderRef.current.scrollLeft;
+  };
+  const onMouseLeave = () => {
+    isDown.current = false;
+    sliderRef.current.classList.remove("is-dragging");
+  };
+  const onMouseUp = () => {
+    isDown.current = false;
+    sliderRef.current.classList.remove("is-dragging");
+  };
+  const onMouseMove = (e) => {
+    if (!isDown.current) return;
+    e.preventDefault();
+    const x = e.pageX - sliderRef.current.offsetLeft;
+    const walk = (x - startX.current);
+    if (Math.abs(walk) > 5) {
+      sliderRef.current.classList.add("is-dragging");
+    }
+    sliderRef.current.scrollLeft = scrollLeft.current - walk * 1.5;
+  };
+
+
   return (
     <main className="g3-home">
       <section className="g3-home-hero" aria-labelledby="g3-home-title">
@@ -86,11 +134,11 @@ export function StoryHome({ language, navigate, lowData = false }) {
         <div className="g3-section-heading"><p>{text.shelfKicker}</p><h2 id="g3-book-title">{text.shelfTitle}</h2></div>
         <div className="g3-book-lines">
           {[1, 2, 3].map((number) => {
-            const active = number === 1;
+            const active = true;
             return (
-              <button key={number} type="button" className={active ? "is-ready" : "is-waiting"} onClick={() => active && navigate(GROUP3_CATALOG_PATH)} disabled={!active}>
+              <button key={number} type="button" className={active ? "is-ready" : "is-waiting"} onClick={() => active && navigate(`/home/hsk${number}/`)} disabled={!active}>
                 <span className="g3-book-number">0{number}</span>
-                <span className="g3-book-name"><small>NEW HSK COURSE</small><strong>HSK {number}</strong></span>
+                <span className="g3-book-name"><small>{text.hskCourseLabel}</small><strong>HSK {number}</strong></span>
                 <span className="g3-book-status">{active ? text.ready : text.awaiting}</span>
                 <span className="g3-book-arrow" aria-hidden="true">{active ? "↗" : "—"}</span>
               </button>
@@ -100,13 +148,21 @@ export function StoryHome({ language, navigate, lowData = false }) {
         <p className="g3-source-policy"><Icon paths={bookIcon} />{text.sourceOnly}</p>
       </section>
 
-      <section className="g3-scene-preview" aria-label={text.catalogTitle}>
-        {featured.scenes.map((scene, index) => (
+      <section
+        className="g3-scene-preview"
+        aria-label={text.catalogTitle}
+        ref={sliderRef}
+        onMouseDown={onMouseDown}
+        onMouseLeave={onMouseLeave}
+        onMouseUp={onMouseUp}
+        onMouseMove={onMouseMove}
+      >
+        {duplicatedScenes.map((scene, i) => (
           <StoryPreview
-            index={index}
-            key={scene.id}
+            index={scene.sceneIndex}
+            key={`${scene.lesson.id}-${scene.id}-${i}`}
             language={language}
-            lesson={featured}
+            lesson={scene.lesson}
             lowData={lowData}
             navigate={navigate}
             scene={scene}
@@ -118,18 +174,61 @@ export function StoryHome({ language, navigate, lowData = false }) {
   );
 }
 
-export function StoryCatalog({ language, navigate, lowData = false }) {
+export function StoryCatalog({ language, level = "hsk1", navigate, lowData = false }) {
   const text = COPY[language];
-  const [activeLessonId, setActiveLessonId] = useState(FEATURED_LESSON.id);
+  const levelLessons = GROUP3_LESSONS
+    .filter((item) => item.level === level)
+    .sort((first, second) => Number(first.number) - Number(second.number));
+  const defaultLesson = levelLessons[0] || FEATURED_LESSON;
+  const [activeLessonId, setActiveLessonId] = useState(defaultLesson.id);
   const [activeScene, setActiveScene] = useState(0);
-  const lesson = GROUP3_LESSONS.find((item) => item.id === activeLessonId) || FEATURED_LESSON;
-  const scene = lesson.scenes[activeScene];
+  const [activeLessonData, setActiveLessonData] = useState(defaultLesson);
+  const lessonIndexRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    const meta = levelLessons.find((item) => item.id === activeLessonId) || defaultLesson;
+    if (meta.load) {
+      meta.load().then(data => {
+        if (active) setActiveLessonData(data);
+      });
+    } else {
+      setActiveLessonData(meta);
+    }
+    return () => { active = false; };
+  }, [activeLessonId, level]);
+
+  const lesson = activeLessonData;
+  const loadingScene = { id: "loading", number: "00", glyph: "...", title: "Loading...", titleTh: "กำลังโหลด...", characters: [], imageAlt: {}, source: "Loading..." };
+  const scene = lesson.scenes?.[activeScene] || loadingScene;
+  const activeLessonIndex = Math.max(0, levelLessons.findIndex((item) => item.id === activeLessonId));
+  const previousLesson = levelLessons[activeLessonIndex - 1];
+  const nextLesson = levelLessons[activeLessonIndex + 1];
+
+  useEffect(() => {
+    const lessonIndex = lessonIndexRef.current;
+    const activeButton = lessonIndex?.children[activeLessonIndex];
+    if (!lessonIndex || !activeButton) return undefined;
+
+    const frame = window.requestAnimationFrame(() => {
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const centeredLeft = activeButton.offsetLeft - ((lessonIndex.clientWidth - activeButton.offsetWidth) / 2);
+      lessonIndex.scrollTo({
+        behavior: reducedMotion ? "auto" : "smooth",
+        left: Math.max(0, centeredLeft),
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeLessonId, activeLessonIndex]);
+
   const selectLesson = (lessonId) => {
     setActiveLessonId(lessonId);
     setActiveScene(0);
   };
   const moveSceneFocus = (event, index) => {
-    const last = lesson.scenes.length - 1;
+    const scenes = lesson.scenes || [loadingScene];
+    const last = scenes.length - 1;
     let next = index;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index === last ? 0 : index + 1;
     else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index === 0 ? last : index - 1;
@@ -145,7 +244,7 @@ export function StoryCatalog({ language, navigate, lowData = false }) {
       <section className="g3-catalog-intro">
         <button className="g3-back-link" type="button" onClick={() => navigate("/home/")}>← {text.back}</button>
         <div className="g3-catalog-intro-copy">
-          <p className="g3-kicker">{text.catalogKicker.replace("{count}", String(GROUP3_LESSONS.length))}</p>
+          <p className="g3-kicker">{text.catalogKicker.replace("{count}", String(levelLessons.length))}</p>
           <h1 tabIndex="-1">{text.catalogTitle}</h1>
           <p>{text.catalogBody}</p>
         </div>
@@ -155,15 +254,35 @@ export function StoryCatalog({ language, navigate, lowData = false }) {
         </div>
       </section>
       <section className="g3-catalog-browser" aria-label={text.catalogTitle}>
-        <nav className="g3-lesson-index" aria-label={language === "th" ? "เลือกบทเรียน" : language === "zh" ? "选择课文" : "Choose lesson"}>
-          {GROUP3_LESSONS.map((item) => (
-            <button type="button" className={item.id === lesson.id ? "is-active" : ""} aria-current={item.id === lesson.id ? "true" : undefined} key={item.id} onClick={() => selectLesson(item.id)}>
-              <span>{item.number}</span><small>LESSON</small><strong>{{ th: item.title.thAid, zh: item.title.zh, en: item.title.en }[language]}</strong>
-            </button>
-          ))}
-        </nav>
+        <div className="g3-lesson-navigation">
+          <button
+            type="button"
+            className="g3-lesson-step"
+            aria-label={previousLesson ? `${text.lessonLabel} ${previousLesson.number}` : text.lessonLabel}
+            disabled={!previousLesson}
+            onClick={() => previousLesson && selectLesson(previousLesson.id)}
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <nav ref={lessonIndexRef} className="g3-lesson-index" aria-label={language === "th" ? "เลือกบทเรียน" : language === "zh" ? "选择课文" : "Choose lesson"}>
+            {levelLessons.map((item) => (
+              <button type="button" className={item.id === activeLessonId ? "is-active" : ""} aria-current={item.id === activeLessonId ? "true" : undefined} key={item.id} onClick={() => selectLesson(item.id)}>
+                <span>{item.number}</span><small>{text.lessonLabel}</small><strong>{{ th: item.title.thAid, zh: item.title.zh, en: item.title.en }[language]}</strong>
+              </button>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="g3-lesson-step"
+            aria-label={nextLesson ? `${text.lessonLabel} ${nextLesson.number}` : text.lessonLabel}
+            disabled={!nextLesson}
+            onClick={() => nextLesson && selectLesson(nextLesson.id)}
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
         <nav className="g3-catalog-tabs" role="tablist" aria-label={text.scenePicker}>
-          {lesson.scenes.map((item, index) => (
+          {(lesson.scenes || [loadingScene]).map((item, index) => (
             <button type="button" role="tab" aria-selected={activeScene === index} tabIndex={activeScene === index ? 0 : -1} className={activeScene === index ? "is-active" : ""} key={item.id} onClick={() => setActiveScene(index)} onKeyDown={(event) => moveSceneFocus(event, index)}>
               <span>{item.number}</span><i>{item.glyph}</i><strong>{sceneTitle(item, language)}</strong>
             </button>
@@ -172,7 +291,7 @@ export function StoryCatalog({ language, navigate, lowData = false }) {
         <article className="g3-catalog-feature" role="tabpanel" data-source-ref={scene.sourceRef} key={`${scene.id}-${language}`}>
           <figure className="g3-catalog-feature-image">
             {!lowData && <img src={scene.image} srcSet={scene.imageSrcSet} sizes="(max-width: 760px) 100vw, 66vw" alt={scene.imageAlt[language]} width="1400" height={scene.imageSrcSet ? "788" : "900"} decoding="async" />}
-            <figcaption><span>SCENE {scene.number}</span><i>{scene.glyph}</i><small>{scene.source}</small></figcaption>
+            <figcaption><span>{text.sceneLabel} {scene.number}</span><i>{scene.glyph}</i><small>{scene.source}</small></figcaption>
           </figure>
           <div className="g3-catalog-feature-copy">
             <p>{{ th: scene.placeTh, zh: scene.place, en: scene.place }[language]} · TEXT {activeScene + 1}</p>

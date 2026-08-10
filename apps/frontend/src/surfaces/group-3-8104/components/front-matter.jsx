@@ -13,7 +13,7 @@ export function PrefacePage({ language, lesson, navigate }) {
       <FrontMatterIndex current="preface" language={language} lesson={lesson} navigate={navigate} />
       <article className="g3-book-spread" data-source-ref={source.sourceRef}>
         <section className="g3-preface-lead">
-          <span className="g3-book-corner">LESSON <b>{lesson.number}</b></span>
+          <span className="g3-book-corner">{text.lessonLabel} <b>{lesson.number}</b></span>
           <p className="g3-kicker">{text.frontMatterKicker}</p>
           <h1 tabIndex="-1">{text.prefaceTitle}</h1>
           <strong>{lesson.title.zh}</strong>
@@ -23,7 +23,7 @@ export function PrefacePage({ language, lesson, navigate }) {
           {language === "th" && <small className="g3-editorial-aid">{lesson.translationPolicy.labelTh}</small>}
         </section>
         <section className="g3-objective-page">
-          <header><span>目标</span><div><p>OBJECTIVES</p><h2>{text.objectiveTitle}</h2></div></header>
+          <header><span>目标</span><div><p>{text.objectivesLabel}</p><h2>{text.objectiveTitle}</h2></div></header>
           <ol>
             {lesson.objectives.map((objective, index) => (
               <li key={objective.zh} data-source-ref={objective.sourceRef}>
@@ -40,7 +40,7 @@ export function PrefacePage({ language, lesson, navigate }) {
       </article>
       {lesson.grammarFocus.length > 0 && (
         <section className="g3-grammar-ledger" aria-labelledby="g3-grammar-title">
-          <div className="g3-section-heading"><p>LANGUAGE FOCUS · 语法</p><h2 id="g3-grammar-title">{language === "th" ? "โครงสร้างสำคัญในบท" : language === "zh" ? "本课语言点" : "Language focus"}</h2></div>
+          <div className="g3-section-heading"><p>{text.languageFocusLabel} · 语法</p><h2 id="g3-grammar-title">{language === "th" ? "โครงสร้างสำคัญในบท" : language === "zh" ? "本课语言点" : "Language focus"}</h2></div>
           {lesson.grammarFocus.map((grammar, index) => (
             <article key={grammar.title} data-source-ref={grammar.sourceRef}>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -62,8 +62,8 @@ export function ContentsPage({ language, lesson, navigate }) {
       <FrontMatterIndex current="contents" language={language} lesson={lesson} navigate={navigate} />
       <article className="g3-book-spread is-single-page" data-source-ref={source.sourceRef}>
         <header className="g3-front-title">
-          <div><p className="g3-kicker">LESSON {lesson.number} · {text.frontMatterKicker}</p><h1 tabIndex="-1">{text.contentsTitle}</h1><span>{text.contentsBody}</span></div>
-          <b>目录</b>
+          <div><p className="g3-kicker">{text.lessonLabel} {lesson.number} · {text.frontMatterKicker}</p><h1 tabIndex="-1">{text.contentsTitle}</h1><span>{text.contentsBody}</span></div>
+          <b>{text.contentsLabel}</b>
         </header>
         <div className="g3-toc-lines">
           {lesson.contents.map((item) => {
@@ -95,8 +95,8 @@ export function VocabularyPage({ language, lesson, navigate }) {
       <FrontMatterIndex current="vocabulary" language={language} lesson={lesson} navigate={navigate} />
       <article className="g3-book-spread is-single-page" data-source-ref={lesson.source.sourceRef}>
         <header className="g3-front-title">
-          <div><p className="g3-kicker">NEW WORDS · LESSON {lesson.number}</p><h1 tabIndex="-1">{text.vocabularyTitle}</h1><span>{lesson.vocabulary.length} words · pp. {pages}</span></div>
-          <b>生词</b>
+          <div><p className="g3-kicker">{text.newWordsLabel} · {text.lessonLabel} {lesson.number}</p><h1 tabIndex="-1">{text.vocabularyTitle}</h1><span>{lesson.vocabulary.length} {{th: "คำ", zh: "个生词", en: "words"}[language]} · pp. {pages}</span></div>
+          <b>{text.vocabularyLabel}</b>
         </header>
         <div className="g3-vocabulary-ledger">
           {lesson.vocabulary.map((word) => (

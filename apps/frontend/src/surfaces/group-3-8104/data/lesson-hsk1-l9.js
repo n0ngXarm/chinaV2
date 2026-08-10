@@ -60,13 +60,13 @@ const vocabularyPages = [
   [2, "家", "jiā", "m.", "measure word for families/enterprises", "ครอบครัว / บริษัท (ลักษณนาม)", 62, 78],
   [3, "那个", "nàge", "pron.", "that", "นั้น / นั่น", 62, 78],
   [4, "外边", "wàibiān", "n.", "outside", "ด้านนอก", 62, 78],
-  [5, "椅子", "yǐzi", "n.", "chair", "เก้าอี้", 64, 81],
-  [6, "上", "shàng", "n.", "on; above", "บน", 64, 81],
-  [7, "本", "běn", "m.", "measure word for books", "เล่ม (ลักษณนามหนังสือ)", 64, 81],
-  [8, "书", "shū", "n.", "book", "หนังสือ", 64, 81],
-  [9, "那", "nà", "pron.", "that", "นั้น", 64, 81],
-  [10, "第", "dì", "pref.", "prefix of ordinal numbers", "ที่ (ลำดับที่)", 64, 81],
-  [11, "学习", "xuéxí", "v.", "study; learn", "เรียน / ศึกษา", 64, 81],
+  [5, "椅子", "yǐzi", "n.", "chair", "เก้าอี้", 64, 80],
+  [6, "上", "shàng", "n.", "on; above", "บน", 64, 80],
+  [7, "本", "běn", "m.", "measure word for books", "เล่ม (ลักษณนามหนังสือ)", 64, 80],
+  [8, "书", "shū", "n.", "book", "หนังสือ", 64, 80],
+  [9, "那", "nà", "pron.", "that", "นั้น", 64, 80],
+  [10, "第", "dì", "pref.", "prefix of ordinal numbers", "ที่ (ลำดับที่)", 64, 80],
+  [11, "学习", "xuéxí", "v.", "study; learn", "เรียน / ศึกษา", 64, 80],
   [12, "做", "zuò", "v.", "do; engage in", "ทำ", 66, 82],
   [13, "白天", "báitiān", "n.", "day; daytime", "ตอนกลางวัน", 66, 82],
   [14, "读书", "dúshū", "v.", "read a book; study", "อ่านหนังสือ", 66, 82],
@@ -98,7 +98,7 @@ function line(source, value) {
 }
 
 const frontRef = lessonHsk1L9SourceRef("62", "78");
-const bookRef = lessonHsk1L9SourceRef("64", "81");
+const bookRef = lessonHsk1L9SourceRef("64", "80");
 const saturdayRef = lessonHsk1L9SourceRef("66", "82");
 
 const scenes = [
@@ -310,7 +310,7 @@ export const LESSON_HSK1_L9 = {
   contents: [
     { number: "00", title: "目标与热身", titleTh: "เป้าหมายและการเตรียมบท", detail: "Objectives · Warm-Up", pages: "61", route: "/home/hsk1/lesson-9/preface/", sourceRef: lessonHsk1L9SourceRef("61", "77") },
     { number: "01", title: "在学校前边约看电影", titleTh: "นัดดูหนังหน้ามหาวิทยาลัย", detail: "Text 1 · New Words 1–4", pages: "62", scene: 1, sourceRef: lessonHsk1L9SourceRef("62", "78") },
-    { number: "02", title: "在教室里问椅子上的书", titleTh: "ถามเรื่องหนังสือบนเก้าอี้ในห้องเรียน", detail: "Text 2 · New Words 5–11", pages: "64", scene: 2, sourceRef: lessonHsk1L9SourceRef("64", "81") },
+    { number: "02", title: "在教室里问椅子上的书", titleTh: "ถามเรื่องหนังสือบนเก้าอี้ในห้องเรียน", detail: "Text 2 · New Words 5–11", pages: "64", scene: 2, sourceRef: lessonHsk1L9SourceRef("64", "80") },
     { number: "03", title: "聊星期六做什么", titleTh: "คุยว่าวันเสาร์จะทำอะไร", detail: "Text 3 · New Words 12–22", pages: "66", scene: 3, sourceRef: lessonHsk1L9SourceRef("66", "82") },
     { number: "04", title: "综合练习与活动", titleTh: "แบบฝึกรวมและกิจกรรม", detail: "Comprehensive Exercises (source trail)", pages: "67–69", sourceRef: lessonHsk1L9SourceRef("67-69", "83-85") },
   ],
@@ -318,7 +318,7 @@ export const LESSON_HSK1_L9 = {
   grammarFocus: [
     { title: "存现句（1）", titleEn: "Existential Sentences (1)", explanationZh: "存现句表示某个地方存在某人或某物，一般以“有”或“是”为标记。否定时，宾语前不能使用数量词语。例如：学校前边有一家电影院。", explanationEn: "Existential sentences indicate the existence of someone or something in a specific place, marked by 有 or 是. When negating, no numeral-measure word is used before the object. For example: 学校前边有一家电影院。", thAid: "ประโยคบอกการมีอยู่ ใช้ 有/是 เช่น 学校前边有一家电影院 (หน้ามหาวิทยาลัยมีโรงหนังแห่งหนึ่ง)", examples: ["学校前边有一家电影院。", "电影院前边是一家超市。", "桌子上没有小猫。"], sourceRef: lessonHsk1L9SourceRef("63", "79") },
     { title: "时间词语和处所词语的顺序", titleEn: "Sequence of Time and Location Expressions", explanationZh: "时间词语和处所词语同时作状语时，时间词语要在处所词语前。例如：我们七点在电影院外边见。", explanationEn: "When time and location expressions function as adverbials simultaneously, the time expression precedes the location expression. For example: 我们七点在电影院外边见。", thAid: "คำบอกเวลาต้องอยู่หน้าคำบอกสถานที่ เช่น 七点在电影院外边 (หนึ่งทุ่มที่หน้าร้านหนัง)", examples: ["我们七点在电影院外边见。", "安妮下午在家里学中文。", "陈天中明天中午在学校吃午饭。"], sourceRef: lessonHsk1L9SourceRef("63", "79") },
-    { title: "“第”表示序数", titleEn: "The Ordinal Prefix 第", explanationZh: "“第”加数字表示序数，如“第一本”“第二天”。例如：这是我的第二本中文书。", explanationEn: "第 followed by a number forms ordinal numbers, e.g., 第一本, 第二天. For example: 这是我的第二本中文书。", thAid: "第 + เลข = ลำดับที่ เช่น 第二本 (เล่มที่สอง)", examples: ["这是我的第二本中文书。", "这是陈天中的第一本中文书。", "他在第二天去了学校。"], sourceRef: lessonHsk1L9SourceRef("64", "81") },
+    { title: "“第”表示序数", titleEn: "The Ordinal Prefix 第", explanationZh: "“第”加数字表示序数，如“第一本”“第二天”。例如：这是我的第二本中文书。", explanationEn: "第 followed by a number forms ordinal numbers, e.g., 第一本, 第二天. For example: 这是我的第二本中文书。", thAid: "第 + เลข = ลำดับที่ เช่น 第二本 (เล่มที่สอง)", examples: ["这是我的第二本中文书。", "这是陈天中的第一本中文书。", "他在第二天去了学校。"], sourceRef: lessonHsk1L9SourceRef("64", "80") },
   ],
   characters,
   scenes,

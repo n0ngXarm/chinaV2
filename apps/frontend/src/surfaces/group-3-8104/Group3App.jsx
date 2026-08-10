@@ -11,7 +11,7 @@ import { COPY } from "./data/copy.js";
 import { STORY_SCENES } from "./data/story.js";
 import { getInitialTheme, routeFromLocation } from "./group-3.routes.js";
 import { stopChineseVoice } from "./group-3.audio.js";
-import { findLesson, FEATURED_LESSON } from "./data/lessons.js";
+import { findLesson, FEATURED_LESSON, GROUP3_CATALOG_PATH } from "./data/lessons.js";
 import {
   AboutModal,
   ContentsPage,
@@ -23,6 +23,7 @@ import {
   StoryHome,
   VocabularyPage,
 } from "./components/index.js";
+import Group3GameHub from "./games/Group3GameHub.jsx";
 
 export default function Group3App() {
   const [route, setRoute] = useState(routeFromLocation);
@@ -33,11 +34,20 @@ export default function Group3App() {
     const policy = getBrowserAdaptiveThreePolicy();
     return policy.saveData || policy.lowEnd;
   }, []);
-  const lesson = useMemo(() => {
-    if (route.level && route.lessonSlug) {
-      return findLesson(route.level, route.lessonSlug);
+  const [lesson, setLesson] = useState(FEATURED_LESSON);
+  useEffect(() => {
+    let active = true;
+    const meta = (route.level && route.lessonSlug) ? findLesson(route.level, route.lessonSlug) || FEATURED_LESSON : FEATURED_LESSON;
+    if (meta.load) {
+      meta.load().then(data => {
+        if (active) {
+          setLesson(data);
+        }
+      });
+    } else {
+      setLesson(meta);
     }
-    return FEATURED_LESSON;
+    return () => { active = false; };
   }, [route.level, route.lessonSlug]);
 
   useEffect(() => {
@@ -155,10 +165,11 @@ export default function Group3App() {
 
   const content = useMemo(() => {
     if (route.name === "reader") return <ReadingTheatre initialScene={route.scene} language={language} lesson={lesson} navigate={navigate} lowData={lowData} />;
-    if (route.name === "catalog") return <StoryCatalog language={language} navigate={navigate} lowData={lowData} />;
+    if (route.name === "catalog") return <StoryCatalog key={route.level} language={language} level={route.level} navigate={navigate} lowData={lowData} />;
     if (route.name === "preface") return <PrefacePage language={language} lesson={lesson} navigate={navigate} />;
     if (route.name === "contents") return <ContentsPage language={language} lesson={lesson} navigate={navigate} />;
     if (route.name === "vocabulary") return <VocabularyPage language={language} lesson={lesson} navigate={navigate} />;
+    if (route.name === "games") return <Group3GameHub lesson={lesson} language={language} onBack={() => navigate(GROUP3_CATALOG_PATH)} />;
     return <StoryHome language={language} navigate={navigate} lowData={lowData} />;
   }, [language, lowData, route, theme, lesson]);
 
@@ -171,11 +182,7 @@ export default function Group3App() {
         language={language}
         lesson={lesson}
         onTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")}
-        onLanguage={() => setLanguage((current) => {
-          if (current === "th") return "zh";
-          if (current === "zh") return "en";
-          return "th";
-        })}
+        onLanguage={setLanguage}
         onHome={() => navigate("/home/")}
         onCentral={centralHome}
         onAbout={() => setAboutOpen(true)}

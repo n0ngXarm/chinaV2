@@ -35,6 +35,7 @@ export function routeFromLocation(location = window.location) {
     if (leaf === "preface") return { name: "preface", level, lessonSlug: slug };
     if (leaf === "contents") return { name: "contents", level, lessonSlug: slug };
     if (leaf === "vocabulary") return { name: "vocabulary", level, lessonSlug: slug };
+    if (leaf === "games") return { name: "games", level, lessonSlug: slug };
     
     const sceneCount = lesson.scenes ? lesson.scenes.length : GROUP3_SCENE_COUNT;
     return { 
@@ -45,7 +46,7 @@ export function routeFromLocation(location = window.location) {
     };
   }
   
-  if (home === "home" && level === "hsk1") return { name: "catalog" };
+  if (home === "home" && (level === "hsk1" || level === "hsk2" || level === "hsk3")) return { name: "catalog", level };
   return { name: "home" };
 }
 

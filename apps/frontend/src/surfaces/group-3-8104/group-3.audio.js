@@ -264,3 +264,8 @@ export function speakChinese(text, {
   }
   return playViaWebAudio(playback, audioSrc, maxDurationMs, session, text, profileId, rate);
 }
+
+export function playChineseTTS(text, options = {}) {
+  return speakChinese(text, options);
+}
+

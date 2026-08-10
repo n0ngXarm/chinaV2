@@ -16,9 +16,9 @@ import { frontMatterRoutes } from "../group-3.routes.js";
 import { surfaceAssetPath, surfaceHref } from "../../../shared/lib/surface-url.js";
 
 export function SourceStamp({ compact = false, lesson = FEATURED_LESSON }) {
-  const source = lesson.source;
+  const source = lesson.source || { title: "Loading...", lesson: "...", printedPages: "..." };
   return (
-    <span className={`g3-source-stamp${compact ? " is-compact" : ""}`} data-source-ref={lesson.sourceRef}>
+    <span className={`g3-source-stamp${compact ? " is-compact" : ""}`} data-source-ref={lesson.sourceRef || ""}>
       <i aria-hidden="true">PDF</i>
       <span><b>{source.title}</b><small>{source.lesson} · pp. {source.printedPages}</small></span>
     </span>
@@ -100,11 +100,32 @@ export function StoryHeader({ route, lesson, theme, language, onTheme, onLanguag
         <button type="button" onClick={onTheme} aria-label={theme === "dark" ? text.light : text.dark} title={theme === "dark" ? text.light : text.dark}>
           <Icon paths={theme === "dark" ? sunIcon : moonIcon} />
         </button>
-        <button className="g3-language-control" type="button" onClick={onLanguage} aria-label={text.switchLanguage} title={text.switchLanguage}>
-          <span className={language === "th" ? "is-active" : ""}>TH</span>
-          <span className={language === "zh" ? "is-active" : ""}>中</span>
-          <span className={language === "en" ? "is-active" : ""}>EN</span>
-        </button>
+        <div className="g3-language-control" aria-label={text.switchLanguage} title={text.switchLanguage}>
+          <span 
+            className={language === "th" ? "is-active" : ""} 
+            onClick={() => onLanguage("th")} 
+            role="button" 
+            tabIndex={0} 
+            onKeyDown={(e) => e.key === 'Enter' && onLanguage("th")}
+            style={{ cursor: 'pointer', display: 'flex', gap: '4px', padding: '0 8px' }}
+          >🇹🇭 TH</span>
+          <span 
+            className={language === "zh" ? "is-active" : ""} 
+            onClick={() => onLanguage("zh")} 
+            role="button" 
+            tabIndex={0} 
+            onKeyDown={(e) => e.key === 'Enter' && onLanguage("zh")}
+            style={{ cursor: 'pointer', display: 'flex', gap: '4px', padding: '0 8px' }}
+          >🇨🇳 中</span>
+          <span 
+            className={language === "en" ? "is-active" : ""} 
+            onClick={() => onLanguage("en")} 
+            role="button" 
+            tabIndex={0} 
+            onKeyDown={(e) => e.key === 'Enter' && onLanguage("en")}
+            style={{ cursor: 'pointer', display: 'flex', gap: '4px', padding: '0 8px' }}
+          >🇬🇧 EN</span>
+        </div>
         {onAbout && (
           <button type="button" onClick={onAbout} aria-label={text.about} title={text.about}>
             <Icon paths={circleInfoIcon} />
@@ -205,10 +226,10 @@ export function BookPageControls({ language, navigate, backPath, backLabel, next
 
 export function StoryFooter({ language, lesson = FEATURED_LESSON }) {
   const text = COPY[language];
-  const source = lesson.source;
+  const source = lesson.source || { title: "Loading...", lesson: "...", printedPages: "...", pdfPages: "..." };
   return (
     <footer className="g3-footer">
-      <span>读 · GROUP 03</span>
+      <span>读 · {text.routeLabels.home}</span>
       <p>{text.sourceOnly}</p>
       <small>{source.title} · {source.lesson} · pp. {source.printedPages} · PDF {source.pdfPages}</small>
     </footer>

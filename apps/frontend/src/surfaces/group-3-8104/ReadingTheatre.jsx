@@ -588,12 +588,17 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
 
             {completed && (
               <section className="g3-scene-complete" aria-live="polite">
-                <span aria-hidden="true">读</span><div><p>SCENE {scene.number} COMPLETE</p><h2>{text.completed}</h2><strong>{text.completedBody}</strong></div>
+                <span aria-hidden="true">读</span><div><p>{text.sceneCompleteLabel} {scene.number}</p><h2>{text.completed}</h2><strong>{text.completedBody}</strong></div>
                 <div>
                   <button type="button" onClick={restartScene}>{text.restart}</button>
                   {sceneIndex < scenes.length - 1
                     ? <button className="is-primary" data-g3-scene-complete-primary type="button" onClick={() => selectScene(sceneIndex + 1)}>{text.continueScene} →</button>
-                    : <button className="is-primary" data-g3-scene-complete-primary type="button" onClick={() => navigate(GROUP3_CATALOG_PATH)}>{text.back} →</button>}
+                    : (
+                      <>
+                        <button className="is-game" type="button" onClick={() => navigate(`/home/${lesson.level}/${lesson.slug}/games`)}>🎮 {text.bonusGames}</button>
+                        <button className="is-primary" data-g3-scene-complete-primary type="button" onClick={() => navigate(GROUP3_CATALOG_PATH)}>{text.back} →</button>
+                      </>
+                    )}
                 </div>
               </section>
             )}

@@ -5,6 +5,6 @@ export const surfaceConfig = Object.freeze({
   color: "#d85b47",
   glyph: "你",
   visual: "standard",
-  labelTh: "การทักทายและแนะนำตัว",
+  labelTh: "การทักทายแนะนำตัว และประโยชน์ต่างๆ ในชีวิตประจำวัน",
   labelZh: "问候与自我介绍",
 });
