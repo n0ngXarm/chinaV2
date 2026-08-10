@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ข้อเสนอปรับระบบเกม Group 3 ให้ครบ 4 โหมด พร้อมภาพ responsive, scoring แยกบท, accessibility และ quality gates">
+  <title>Proposal · Group 3 Arcade Completion</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7f1;
+      --surface: #fffdf9;
+      --soft: #f2ecdd;
+      --line: #e7dfd0;
+      --ink: #2b241c;
+      --muted: #7c7264;
+      --gold: #b99a65;
+      --gold-fill: #86693b;
+      --inverse: #fdfbf6;
+      --green: #4e6440;
+      --blue: #4c6478;
+      --red: #8a3e2e;
+      --shadow: 0 14px 36px -20px rgb(43 36 28 / 0.32);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 88% 0%, rgb(185 154 101 / 0.11), transparent 26rem), var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.7 "Prompt", "Noto Sans Thai", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(76rem, calc(100% - 2rem)); margin-inline: auto; }
+    .hero { position: relative; overflow: hidden; padding: clamp(3.5rem, 8vw, 6rem) 0 3rem; background: #1f211e; color: var(--inverse); }
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitchTiles'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+      content: "";
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .hero .shell { position: relative; z-index: 1; }
+    .eyebrow { display: inline-block; border-bottom: 1px solid rgb(201 170 116 / 0.45); padding-bottom: 0.25rem; color: #c9aa74; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    h1, h2 { font-family: Fraunces, "Noto Serif Thai", Georgia, serif; font-weight: 400; }
+    h1 { max-width: 65rem; margin: 1rem 0; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.12; letter-spacing: -0.015em; }
+    .lede { max-width: 56rem; margin: 0; color: #d8d0c2; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.55rem 1.2rem; margin-top: 1.5rem; color: #d8d0c2; font-size: 0.84rem; }
+    .meta b { color: var(--inverse); }
+    .pill { display: inline-flex; border: 1px solid rgb(201 170 116 / 0.45); border-radius: 999px; padding: 0.04rem 0.55rem; color: #c9aa74; }
+    .actions { margin-top: 1.4rem; }
+    .button { min-height: 48px; border: 1px solid var(--gold-fill); border-radius: 0.25rem; background: var(--gold-fill); color: var(--inverse); cursor: pointer; padding: 0.66rem 1rem; font-weight: 700; }
+    .button:focus-visible, nav a:focus-visible { outline: 3px solid #c9aa74; outline-offset: 3px; }
+    nav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgb(250 247 241 / 0.94); backdrop-filter: blur(12px); }
+    nav .shell { display: flex; gap: 0.35rem; overflow-x: auto; padding-block: 0.55rem; }
+    nav a { flex: 0 0 auto; border-radius: 999px; padding: 0.5rem 0.86rem; color: var(--muted); font-size: 0.86rem; font-weight: 700; text-decoration: none; }
+    nav a:hover { background: var(--soft); color: var(--ink); }
+    main { padding-bottom: 4rem; }
+    section { padding: 3.6rem 0 0.5rem; scroll-margin-top: 4rem; }
+    .section-head { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: baseline; }
+    .section-no { color: var(--gold-fill); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; }
+    h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.25; }
+    h3 { margin: 0 0 0.55rem; font-size: 1rem; }
+    p { margin-top: 0; }
+    ul, ol { margin: 0; padding-left: 1.2rem; }
+    li + li { margin-top: 0.35rem; }
+    .sub { max-width: 58rem; margin: 0.5rem 0 1.4rem 2.8rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card { border: 1px solid var(--line); border-radius: 0.25rem; background: var(--surface); box-shadow: var(--shadow); padding: 1.25rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.92rem; }
+    .card b { color: var(--ink); }
+    .wide { grid-column: 1 / -1; }
+    .fact { border-left: 3px solid var(--green); }
+    .warn { border-left: 3px solid var(--gold-fill); }
+    .danger { border-left: 3px solid var(--red); }
+    .brief { border-left: 3px solid var(--gold); background: #1f211e; color: #e9e3d8; }
+    .brief p { margin: 0; color: #e9e3d8; }
+    .brief p + p { margin-top: 0.18rem; }
+    .brief b { color: #c9aa74; }
+    code, .path { border: 1px solid var(--line); border-radius: 0.25rem; background: var(--soft); padding: 0.08rem 0.38rem; font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.86rem; }
+    th, td { border: 1px solid var(--line); padding: 0.72rem 0.78rem; text-align: left; vertical-align: top; }
+    th { background: var(--soft); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    td { color: var(--muted); }
+    td b { color: var(--ink); }
+    .tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0.02rem 0.48rem; color: var(--muted); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .tag.create { border-color: rgb(78 100 64 / 0.35); color: var(--green); }
+    .tag.modify { border-color: rgb(76 100 120 / 0.35); color: var(--blue); }
+    .tag.exclude { border-color: rgb(138 62 46 / 0.35); color: var(--red); }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .metric { border: 1px solid var(--line); background: var(--surface); padding: 1rem; text-align: center; }
+    .metric strong { display: block; color: var(--gold-fill); font: 400 clamp(1.5rem, 4vw, 2.4rem)/1.1 Fraunces, Georgia, serif; }
+    .metric span { color: var(--muted); font-size: 0.8rem; }
+    .approval { border: 1px solid rgb(185 154 101 / 0.55); background: rgb(185 154 101 / 0.08); }
+    footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.82rem; }
+    @media (max-width: 780px) {
+      .shell { width: min(100% - 1.2rem, 76rem); }
+      .grid, .metrics { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .sub { margin-left: 0; }
+      .section-head { grid-template-columns: 1fr; gap: 0.2rem; }
+      th, td { min-width: 9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <span class="eyebrow">HuaYun · Complex proposal · Workflow Stage 2</span>
+      <h1>Group 3 — Arcade Completion พร้อมภาพประกอบ</h1>
+      <p class="lede">ทำ 4 เกมเดิมให้เป็นระบบที่เล่นจบได้จริงทุกบท แยกสถิติตามบท มี flow เริ่ม–เล่น–ผลลัพธ์–เล่นซ้ำ–ออก รองรับคีย์บอร์ด/สัมผัส/จอเล็ก และใช้ภาพประกอบ responsive ที่อยู่ในงบโหลด</p>
+      <div class="meta" aria-label="Proposal metadata">
+        <span><b>Date:</b> 2026-08-10</span>
+        <span><b>Author:</b> Orchestrator + DesignAgent + TestAgent</span>
+        <span><b>Status:</b> <span class="pill">Draft for Review</span></span>
+        <span><b>Scope:</b> Group 3 game route · 4 modes · 48 lessons</span>
+        <span><b>Decision gate:</b> รอคำว่า “yes” ก่อนเขียน app code</span>
+      </div>
+      <div class="actions"><button class="button" id="copy-prompt" type="button">Copy as prompt</button></div>
+    </div>
+  </header>
+
+  <nav aria-label="หัวข้อ proposal">
+    <div class="shell">
+      <a href="#evidence">1. หลักฐานและ design brief</a>
+      <a href="#delivery">2. ระบบที่จะทำ</a>
+      <a href="#gates">3. Gates และ exclusions</a>
+    </div>
+  </nav>
+
+  <main class="shell" id="proposal-content">
+    <section id="evidence">
+      <div class="section-head"><span class="section-no">01</span><h2>Baseline จากหน้าจริงและ source ปัจจุบัน</h2></div>
+      <p class="sub">เส้นทางเกมเปิดได้และมีภาพครบ 4 ใบแล้ว แต่ยังเป็น draft ที่มี correctness, accessibility, state และ performance gaps ซึ่งทำให้ยังเรียกว่า “สมบูรณ์” ไม่ได้</p>
+      <div class="grid">
+        <article class="card fact">
+          <h3>สิ่งที่มีและจะรักษาไว้</h3>
+          <ul>
+            <li>4 โหมด: Vocab Blitz, Card Frenzy, Sound Sprint และ Pinyin Dash</li>
+            <li>สร้างโจทย์จาก vocabulary ของบทปัจจุบัน ครอบคลุม 48 บท (13–28 คำต่อบท)</li>
+            <li>มี score, combo, lives, results, replay และ local leaderboard เป็นฐานเดิม</li>
+            <li>ใช้ visual language, top rail, theme และ typography ของ Group 3 เดิม</li>
+          </ul>
+        </article>
+        <article class="card danger">
+          <h3>Blockers ที่ตรวจพบ</h3>
+          <ul>
+            <li>หัวข้อบทอ่าน field ผิดจนแสดง <b>undefined</b>; HSK2/3 กดกลับแล้วไป catalog HSK1</li>
+            <li>คะแนนปะปนข้ามบท; result รอบล่าสุดไม่อัปเดตทันที และ storage เสียทำหน้า crash ได้</li>
+            <li>Hub/Card ใช้ <code>div onClick</code>; ไม่มี in-game exit, live status หรือ semantic timer</li>
+            <li>ตัวเลือกซ้ำทำโจทย์กำกวม; question pool หมดแล้วบางเกมคืนหน้าว่าง</li>
+            <li>timeout/rAF ไม่ cleanup ครบและไม่ pause เมื่อ tab ถูกซ่อน</li>
+          </ul>
+        </article>
+        <article class="card warn">
+          <h3>ภาพประกอบและโหลดหน้าแรก</h3>
+          <p>ภาพต้นฉบับ 4 JPG ขนาด 1024×1024 รวม <b>3.70 MiB</b>, ถูกโหลดพร้อมกัน, ไม่มี width/height, srcset, sizes หรือ surface-aware path และแต่ละไฟล์เกิน budget 160 KiB ราว 6 เท่า</p>
+          <p>conversion trial แบบ 16:9 WebP 960×540 ได้ประมาณ <b>94 KiB</b> จึงใช้แนวนี้ได้โดยไม่ต้องลดคุณภาพการ์ดอย่างรุนแรง</p>
+        </article>
+        <article class="card warn">
+          <h3>Test confidence</h3>
+          <p>frontend baseline ผ่าน 84/84 แต่ไม่มี unit/runtime test ใดครอบคลุม Group 3 games โดยตรง เส้นทาง 4 เกม, scoring, storage, replay, duplicate data และ mobile overflow จึงยังไม่มี regression guard</p>
+        </article>
+        <article class="card brief wide" aria-label="Design brief ตาม DESIGN.md Section 10 Step 5">
+          <h3>Design brief · DESIGN.md §10 Step 5</h3>
+          <p><b>Type:</b> editorial education + arcade utility</p>
+          <p><b>Density:</b> balanced hub / tight gameplay · <b>Hierarchy:</b> typography-first ที่ hub และ state-first ระหว่างเล่น · <b>Motion:</b> functional</p>
+          <p><b>Patterns:</b> top rail, game-card catalog, focused single-stage · <b>Accent role:</b> state/feedback only · <b>Raw moment:</b> Group 3 backdrop เดิมเท่านั้น</p>
+          <p><b>Note:</b> รักษาอัตลักษณ์โรงละครการอ่านเดิม ภาพและ feedback เพิ่มพลังให้เกมได้แต่ต้องไม่กลายเป็น neon visual system แยกอีกชุด; motion ทุกชนิดต้องมี reduced-motion fallback</p>
+        </article>
+      </div>
+      <div class="metrics" aria-label="เป้าหมายระบบเกม">
+        <div class="metric"><strong>4/4</strong><span>เกมเล่นจบ + replay/exit</span></div>
+        <div class="metric"><strong>48</strong><span>บทที่ data audit ต้องผ่าน</span></div>
+        <div class="metric"><strong>≤160 KiB</strong><span>ต่อ production image</span></div>
+        <div class="metric"><strong>0</strong><span>keyboard dead ends / blank states</span></div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="section-head"><span class="section-no">02</span><h2>Implementation contract และไฟล์ในขอบเขต</h2></div>
+      <p class="sub">ใช้โครงสร้างเกมเดิมและเพิ่ม shared contract เท่าที่จำเป็น ไม่มี dependency ใหม่ และไม่ขยายไปแก้ reader/pinyin feature ที่ไม่เกี่ยวข้อง</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Hub + illustrated entry</h3>
+          <ul>
+            <li>แก้ title จาก <code>lesson.title.thAid/en/zh</code> และ back path ให้กลับบท/ระดับเดิม</li>
+            <li>การ์ดเป็น semantic button มี CTA, focus-visible, Enter/Space และ touch target ≥48px</li>
+            <li>TH/ZH/EN copy ครบ พร้อม best points + stars ที่แยก <code>level/lesson/game</code></li>
+            <li>ใช้ 4 concept เดิมเป็น art direction แล้วสร้าง/เก็บงานภาพใหม่แบบ text-free: speed tokens, paired cards, sound waves/headphones และ pinyin runner; ไม่มี pseudo-Chinese หรือคำที่ไม่ได้ตรวจ</li>
+            <li>ส่งออก responsive 960×540 + 640×360 WebP; ใส่ dimensions, srcset/sizes, lazy loading และ surface-aware URLs</li>
+            <li>ภาพเป็น decorative support; ชื่อเกม/กติกายังคงเป็น HTML ไม่ฝังความหมายสำคัญไว้ในภาพ</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Shared game flow</h3>
+          <ul>
+            <li>ทุกเกมมี intro/rules ก่อนเริ่มจับเวลา เพื่อให้ผู้เล่นพร้อมและ unlock audio จาก user gesture</li>
+            <li>มีชื่อเกม, progress, score, lives/combo, pause-on-hidden และปุ่มออกกลับ hub ตลอดเวลา</li>
+            <li>semantic progressbar + aria-live สำหรับเวลา, คะแนน, ถูก/ผิด และผลลัพธ์ โดยไม่ใช้สีเพียงอย่างเดียว</li>
+            <li>timeout/rAF ทุกตัว cleanup ตอน replay, back และ unmount; ไม่มี state update หลังออกจากเกม</li>
+            <li>question pool เติมต่อหรือจบเป็น results อย่างชัดเจน ห้าม render <code>null</code> เป็นหน้าว่าง</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Data, scoring และ storage</h3>
+          <ul>
+            <li>dedupe visible hanzi/pinyin/meaning; Card Frenzy ห้ามมีหน้าการ์ดเหมือนกันแต่ matchId ต่างกัน</li>
+            <li>injectable/seedable RNG สำหรับ tests โดย runtime ยังสุ่มตามปกติ</li>
+            <li><code>evaluateScore</code> clamp 0–100 และ reject/normalize invalid totals</li>
+            <li>storage helper safe ต่อ malformed JSON, blocked localStorage และ legacy keys</li>
+            <li>ผลล่าสุดปรากฏทันทีและบันทึกครั้งเดียว; top 5 sort deterministic</li>
+            <li>ผล HSK ระบุชัดว่าเป็น <b>คะแนนฝึกซ้อม ไม่ใช่ผลสอบทางการ</b></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Per-game completion</h3>
+          <ul>
+            <li><b>Vocab Blitz:</b> correct/wrong/timeout, ramp speed, finite completion และ keyboard choices</li>
+            <li><b>Card Frenzy:</b> button cards, pair labels, lock ระหว่างตรวจคู่, duplicate-safe deck และ responsive grid</li>
+            <li><b>Sound Sprint:</b> explicit play/replay audio, blocked/unavailable status และไม่ให้คะแนน reaction ก่อนเสียงพร้อม</li>
+            <li><b>Pinyin Dash:</b> turbo state มี text/icon backup, mobile grid ไม่ถูก inline style บังคับ 4 คอลัมน์</li>
+            <li><b>Results:</b> localized summary, current run, scoped top 5, replay และกลับ hub พร้อม focus restoration</li>
+          </ul>
+        </article>
+        <article class="card wide">
+          <h3>Expected file set</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Action</th><th>Files</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">games/Group3GameHub.jsx</span>, 4 game components, <span class="path">GameResults.jsx</span></td><td>flow, localization, semantic UI, cleanup และ result behavior</td></tr>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">games/group3GameData.js</span>, <span class="path">games/group3-games.css</span></td><td>dedupe/scoring/storage contract, responsive styles, focus/reduced-motion states</td></tr>
+                <tr><td><span class="tag modify">Modify</span></td><td><span class="path">Group3App.jsx</span>, game-entry/touch-target portions of <span class="path">group-3-story.css</span></td><td>lesson-aware navigation/title, approved game CTA styles และ header controls ≥44px บน game route โดยไม่ redesign reader</td></tr>
+                <tr><td><span class="tag create">Create</span></td><td><span class="path">games/GameIntro.jsx</span> and/or one small shared timer/session helper if repetition proves real</td><td>shared accessible start/pause/cleanup behavior without framework expansion</td></tr>
+                <tr><td><span class="tag create">Create</span></td><td><span class="path">public/assets/group3/games/*-960w.webp</span> + <span class="path">*-640w.webp</span></td><td>8 text-free runtime assets จาก 4 concept ที่ผ่าน art review</td></tr>
+                <tr><td><span class="tag create">Create</span></td><td><span class="path">tests/unit/group-3.games.test.js</span></td><td>48-lesson data, scoring/storage, route/static/a11y/image budget contracts</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gates">
+      <div class="section-head"><span class="section-no">03</span><h2>Acceptance gates, isolation และ approval</h2></div>
+      <p class="sub">งานจะยังไม่ถือว่าสมบูรณ์จนทั้ง 4 flow ผ่าน normal/failure/replay/back และไม่มี blank/console/network error บน desktop/mobile</p>
+      <div class="grid">
+        <article class="card fact">
+          <h3>Automated gates</h3>
+          <ol>
+            <li>Group 3 game unit tests: builders, duplicates, scoring bounds, storage failure, scoped top 5</li>
+            <li>route/contracts: HSK1/2/3 games, current lesson title/back, surface asset paths และ tracked assets</li>
+            <li>asset gates: dimensions, non-empty, ≤160 KiB/ภาพ และ first-view ≤650 KiB desktop / ≤450 KiB mobile</li>
+            <li>full frontend tests ตาม gate order แล้ว <code>VITE_GROUP_ID=3 npm run build</code> ไป temp outDir</li>
+            <li><code>git diff --check</code>, explicit staging และ verify ไม่มี pinyin/Group 1 draft ปน</li>
+          </ol>
+        </article>
+        <article class="card fact">
+          <h3>Runtime playtest</h3>
+          <ul>
+            <li>จบ 4 เกมอย่างน้อย correct + wrong/timeout; results บันทึกครั้งเดียว</li>
+            <li>replay reset ทุก state; back กลับ hub/บทเดิมและ focus ถูกจุด</li>
+            <li>keyboard-only, touch และ viewport 320/390/768/1440 ไม่มี dead end/overflow</li>
+            <li>TH/ZH/EN, dark/light, reduced motion และ hidden-tab pause</li>
+            <li>direct port + gateway assets HTTP 200; console errors 0, failed network 0</li>
+          </ul>
+        </article>
+        <article class="card danger">
+          <h3>Known external blocker</h3>
+          <p>Clean checkout production build ยังติด tracked Group 1 import ของ untracked <code>nav-bottom.jsx</code> ซึ่งอยู่นอก scope นี้ เราจะไม่กวาดไฟล์ Group 1 เข้า commit เพื่อทำให้ gate ดูผ่าน ต้องให้ owner/ผู้รับผิดชอบ Group 1 ปิด dependency นี้ก่อน clean-build/deploy evidence ขั้นสุดท้าย</p>
+        </article>
+        <article class="card danger">
+          <h3>Explicit exclusions</h3>
+          <ul>
+            <li>ไม่รวม pinyin hint draft ใน <span class="path">components/challenges.jsx</span>, <span class="path">data/pinyin-map.json</span> หรือ generator</li>
+            <li>ไม่แก้ Group 1, shared infrastructure, database หรือ production containers</li>
+            <li>ไม่เพิ่ม dependency/3D/particle system และไม่ redesign Story Reader</li>
+            <li>ไม่ commit raw JPG 3.70 MiB เป็น runtime assets; เก็บเฉพาะ WebP ที่ผ่าน budget</li>
+            <li>ไม่ deploy จนกว่าจะได้รับคำยืนยัน production แยกต่างหากหลังทุก gate ผ่าน</li>
+          </ul>
+        </article>
+        <article class="card approval wide">
+          <h3>Ready to build — please confirm</h3>
+          <p>เมื่อพิมพ์ <b>yes</b> จะเริ่มตามลำดับ DesignAgent → DevAgent → TestAgent → ReviewAgent → DocsAgent โดยแก้เฉพาะ Group 3 game scope ด้านบน รักษา dirty work อื่นทั้งหมด และหยุดทันทีหาก gate ใดล้ม</p>
+          <p><b>Governance:</b> ไม่มี hard-constraint violation · no deploy · no database · explicit paths only · build/test/CDP required</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">Group 3 Arcade Completion · Stage 2 proposal · 2026-08-10</footer>
+  <script>
+    document.getElementById("copy-prompt").addEventListener("click", async (event) => {
+      const text = document.getElementById("proposal-content").innerText;
+      await navigator.clipboard.writeText(text);
+      event.currentTarget.textContent = "Copied";
+      window.setTimeout(() => { event.currentTarget.textContent = "Copy as prompt"; }, 1400);
+    });
+  </script>
+</body>
+</html>
