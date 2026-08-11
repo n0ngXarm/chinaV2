@@ -3,6 +3,22 @@
 
 ---
 
+## Completed hotfix: Group 3 Arcade canonical game routes
+Initiated: 2026-08-11
+Status: Completed — production deployed and verified
+
+Scope: แก้หน้า Group 3 Arcade ที่ปุ่มเกมส่ง internal IDs (`blitz/frenzy/sprint/dash`) แต่ canonical router และ direct URLs ใช้ `vocab-blitz/card-frenzy/sound-sprint/pinyin-dash` ทำให้คลิกแล้วอยู่ Hub และ direct game route เกิด React error #130
+
+| Step | Owner | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | Orchestrator | Reproduce production Hub/direct-route failure and identify the slug mismatch | done | Firecrawl rendered Hub แต่ direct scrape failed; Chromium captured React error #130; source audit confirmed button and component map used internal IDs against canonical slugs |
+| 2 | Orchestrator | Add canonical slugs, align Hub navigation/component resolver and add regression coverage | done | Commit `e1d7ec7`; unknown active slug safely falls back to Hub; targeted 2/2, frontend 99/99 and isolated 339-module build passed |
+| 3 | Orchestrator | Playtest and deploy only Group 3 | done | Local CDP clicked, started and exited all four games with theme preserved, exceptions/network failures 0. Production image `sha256:12469cd71674...` is healthy with restart 0; public Firecrawl click reached the game intro, Chromium direct route passed, full-stack smoke passed and Nginx errors were empty. Rollback: `china-v2-group3-frontend:rollback-pre-game-route-20260811` → `sha256:69dcc2f154df...` |
+
+Hard exclusions preserved: no Group 2 dirty work, visual/gameplay rule change, shared routing/infrastructure, database or persistent-state mutation.
+
+---
+
 ## Proposed plan: Group 3 One Character, One Voice
 Initiated: 2026-08-11
 Status: Completed — production deployed and verified
