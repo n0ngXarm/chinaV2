@@ -9,6 +9,7 @@ import { GROUP3_LESSONS as GROUP3_LESSONS_META } from "../../src/surfaces/group-
 import {
   GROUP3_PERSONA_COUNT,
   GROUP3_VOICE_CAST_VERSION,
+  GROUP3_VOICE_CAST_REVISION,
   GROUP3_VOICE_PROFILES,
   dialogueVoicePath,
 } from "../../src/surfaces/group-3-8104/services/audio/voices.js";
@@ -39,6 +40,7 @@ test("Group 3 exposes exactly 28 stable and audibly distinct persona signatures"
   const baseVoices = new Set(profiles.map(([, profile]) => profile.voice));
 
   assert.equal(GROUP3_VOICE_CAST_VERSION, 1);
+  assert.equal(GROUP3_VOICE_CAST_REVISION, "voice-cast-20260811-v1");
   assert.equal(GROUP3_PERSONA_COUNT, 28);
   assert.equal(profiles.length, 28);
   assert.equal(signatures.size, 28, "every persona has a unique base/pitch/tempo signature");

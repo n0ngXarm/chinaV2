@@ -10,7 +10,10 @@ import {
   GROUP3_LESSONS as GROUP3_LESSONS_META,
   findLesson,
 } from "../../src/surfaces/group-3-8104/content/registry.js";
-import { dialogueVoicePath } from "../../src/surfaces/group-3-8104/services/audio/voices.js";
+import {
+  GROUP3_VOICE_CAST_REVISION,
+  dialogueVoicePath,
+} from "../../src/surfaces/group-3-8104/services/audio/voices.js";
 import {
   GROUP3_WEBP_REVISION,
   group3AssetPath,
@@ -156,7 +159,7 @@ test("all 48 lessons resolve every scene image and srcset candidate from public"
   }
 });
 
-test("Group 3 WebP assets carry the current cache revision without changing audio paths", () => {
+test("Group 3 media uses independent WebP and dialogue voice cache revisions", () => {
   const lesson = { level: "hsk3", number: 18 };
   assert.equal(
     group3LessonAssetPath(lesson, "scenes/scene-03-1400w.webp"),
@@ -165,6 +168,10 @@ test("Group 3 WebP assets carry the current cache revision without changing audi
   assert.equal(
     group3LessonAssetPath(lesson, "audio/scene-03/line-01.mp3"),
     "/assets/group3/lessons/hsk3/lesson-18/audio/scene-03/line-01.mp3",
+  );
+  assert.equal(
+    dialogueVoicePath(lesson, 2, 0),
+    `/assets/group3/lessons/hsk3/lesson-18/audio/scene-03/line-01.mp3?v=${GROUP3_VOICE_CAST_REVISION}`,
   );
   assert.deepEqual(group3SceneMedia(lesson, 2), {
     image: `/assets/group3/lessons/hsk3/lesson-18/scenes/scene-03-1400w.webp?v=${GROUP3_WEBP_REVISION}`,
@@ -191,7 +198,9 @@ test("every dialogueVoicePath resolves to an MP3 and a consistent manifest entry
 
         assert.match(filename, /\.mp3$/, `${lesson.id}/${scene.id} line ${lineIndex + 1}`);
         assert.ok(entry, `${filename} is mapped in the voice manifest`);
-        assert.equal(entry.canonicalFile, voicePath.split("/assets/group3/")[1], `${filename} canonical path`);
+        const canonicalPath = new URL(voicePath, "http://group3.test").pathname
+          .split("/assets/group3/")[1];
+        assert.equal(entry.canonicalFile, canonicalPath, `${filename} canonical path`);
         assert.equal(entry.level, lesson.level, `${filename} level`);
         assert.equal(entry.lesson, lesson.number, `${filename} lesson`);
         assert.equal(entry.scene, sceneIndex + 1, `${filename} scene`);
