@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 import { surfaceAssetPath } from "../../src/shared/lib/surface-url.js";
 import { GROUP3_LESSONS } from "../../src/surfaces/group-3-8104/data/lessons.js";
-import { routeFromLocation } from "../../src/surfaces/group-3-8104/group-3.routes.js";
+import { routeFromLocation } from "../../src/surfaces/group-3-8104/routing/routes.js";
 import {
   buildBlitzQuestions,
   buildListenQuestions,
@@ -244,7 +244,10 @@ test("[P1] lesson title/back contract and runtime game sources avoid undefined/n
   assert.equal(lessonTitle({}, "en"), "—");
 
   const app = await readFile(path.join(FRONTEND_ROOT, "src/surfaces/group-3-8104/Group3App.jsx"), "utf8");
-  assert.match(app, /route\.name === "games"[\s\S]*?<Group3GameHub lesson=\{lesson\}[\s\S]*?navigate\(lessonPath\(lesson\)\)/);
+  assert.match(app, /route\.name === "games" \|\| route\.name === "game"/);
+  assert.match(app, /activeGame=\{route\.name === "game" \? route\.gameSlug : null\}/);
+  assert.match(app, /onSelectGame=\{\(gameSlug\) => navigate\(gamePath\(lesson, gameSlug\)\)\}/);
+  assert.match(app, /onShowHub=\{\(\) => navigate\(gamesPath\(lesson\)\)\}/);
   for (const component of GAME_COMPONENTS) {
     const source = await readFile(path.join(GAME_SOURCE_ROOT, component), "utf8");
     assert.doesNotMatch(source, /return\s+null\s*;/, `${component}: must not render a blank null pool`);

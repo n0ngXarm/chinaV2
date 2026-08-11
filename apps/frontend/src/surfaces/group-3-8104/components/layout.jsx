@@ -12,7 +12,7 @@ import {
 import { GROUP_MENU } from "../../../shared/features/group-portal/data/group-content.js";
 import { COPY } from "../data/copy.js";
 import { FEATURED_LESSON } from "../data/lessons.js";
-import { frontMatterRoutes } from "../group-3.routes.js";
+import { frontMatterRoutes } from "../routing/routes.js";
 import { surfaceAssetPath, surfaceHref } from "../../../shared/lib/surface-url.js";
 
 export function SourceStamp({ compact = false, lesson = FEATURED_LESSON }) {
@@ -221,12 +221,12 @@ export function FrontMatterIndex({ current, language, navigate, lesson }) {
 }
 
 
-export function BookPageControls({ language, navigate, backPath, backLabel, nextPath, nextLabel, nextScene = null }) {
+export function BookPageControls({ language, navigate, backPath, backLabel, nextPath, nextLabel }) {
   const text = COPY[language];
   return (
     <footer className="g3-book-page-controls">
       <button type="button" onClick={() => navigate(backPath)}><i aria-hidden="true">←</i><span><small>{text.previousPage}</small>{backLabel}</span></button>
-      <button className="is-next" type="button" onClick={() => navigate(nextPath, nextScene)}><span><small>{text.nextPage}</small>{nextLabel}</span><i aria-hidden="true">→</i></button>
+      <button className="is-next" type="button" onClick={() => navigate(nextPath)}><span><small>{text.nextPage}</small>{nextLabel}</span><i aria-hidden="true">→</i></button>
     </footer>
   );
 }

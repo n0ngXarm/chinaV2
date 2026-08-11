@@ -1,86 +1,120 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { GROUP3_LESSONS, findLesson } from "../../src/surfaces/group-3-8104/data/lessons.js";
 import {
+  GROUP3_GAME_SLUGS,
+  canonicalPathForRoute,
   frontMatterRoutes,
+  gamePath,
+  gamesPath,
+  lessonPath,
   locationForRoute,
   normalizeSceneIndex,
   routeFromLocation,
-} from "../../src/surfaces/group-3-8104/group-3.routes.js";
-import { findLesson } from "../../src/surfaces/group-3-8104/data/lessons.js";
+  scenePath,
+} from "../../src/surfaces/group-3-8104/routing/routes.js";
 
-/*
-Route theme cases:
-1. Group 3 receives the live theme instead of rereading a stale query.
-2. Gateway paths retain the Group 3 mount and strip retired learning params.
-*/
-
-test("normalizeSceneIndex accepts valid one-based scene numbers", () => {
+test("legacy scene query normalization stays bounded", () => {
   assert.equal(normalizeSceneIndex("?scene=1"), 0);
   assert.equal(normalizeSceneIndex("?scene=2"), 1);
   assert.equal(normalizeSceneIndex("?scene=3"), 2);
-});
-
-test("normalizeSceneIndex falls back for malformed scene values", () => {
-  for (const search of ["", "?scene=", "?scene=foo", "?scene=1.5", "?scene=Infinity"]) {
+  for (const search of ["", "?scene=", "?scene=foo", "?scene=1.5", "?scene=Infinity", "?scene=-4"]) {
     assert.equal(normalizeSceneIndex(search), 0);
   }
-});
-
-test("normalizeSceneIndex clamps out-of-range scene values", () => {
-  assert.equal(normalizeSceneIndex("?scene=-4"), 0);
   assert.equal(normalizeSceneIndex("?scene=999"), 2);
 });
 
-test("routeFromLocation returns a safe reader route without browser globals", () => {
+test("all 48 lessons expose canonical overview, section, scene, and game routes", () => {
+  assert.equal(GROUP3_LESSONS.length, 48);
+  for (const lesson of GROUP3_LESSONS) {
+    const lessonNumber = String(lesson.number).padStart(2, "0");
+    const base = `/home/${lesson.level}/lessons/lesson-${lessonNumber}/`;
+    assert.equal(lessonPath(lesson), `${base}overview/`);
+    assert.equal(gamesPath(lesson), `${base}games/`);
+    assert.deepEqual(frontMatterRoutes(lesson).map((item) => item.path), [
+      `${base}overview/`,
+      `${base}contents/`,
+      `${base}vocabulary/`,
+    ]);
+
+    for (let scene = 1; scene <= 3; scene += 1) {
+      const path = scenePath(lesson, scene);
+      assert.equal(path, `${base}scenes/scene-0${scene}/`);
+      assert.deepEqual(routeFromLocation({ pathname: path, search: "" }), {
+        level: lesson.level,
+        lessonSlug: lesson.slug,
+        name: "reader",
+        scene: scene - 1,
+      });
+    }
+
+    for (const gameSlug of GROUP3_GAME_SLUGS) {
+      const path = gamePath(lesson, gameSlug);
+      assert.equal(path, `${base}games/${gameSlug}/`);
+      assert.deepEqual(routeFromLocation({ pathname: path, search: "" }), {
+        gameSlug,
+        level: lesson.level,
+        lessonSlug: lesson.slug,
+        name: "game",
+      });
+    }
+  }
+});
+
+test("canonical parser supports gateway mounts and lesson sections", () => {
   assert.deepEqual(
-    routeFromLocation({
-      pathname: "/home/hsk1/lesson-10/",
-      search: "?scene=not-a-scene",
-    }),
-    { level: "hsk1", lessonSlug: "lesson-10", name: "reader", scene: 0 },
+    routeFromLocation({ pathname: "/group3/home/hsk3/lessons/lesson-02/overview/", search: "" }),
+    { level: "hsk3", lessonSlug: "lesson-2", name: "preface" },
+  );
+  assert.deepEqual(
+    routeFromLocation({ pathname: "/home/hsk3/lessons/lesson-02/contents/", search: "" }),
+    { level: "hsk3", lessonSlug: "lesson-2", name: "contents" },
+  );
+  assert.deepEqual(
+    routeFromLocation({ pathname: "/home/hsk3/lessons/lesson-02/vocabulary/", search: "" }),
+    { level: "hsk3", lessonSlug: "lesson-2", name: "vocabulary" },
+  );
+  assert.deepEqual(
+    routeFromLocation({ pathname: "/home/hsk3/lessons/lesson-02/games/", search: "" }),
+    { level: "hsk3", lessonSlug: "lesson-2", name: "games" },
   );
 });
 
-test("routeFromLocation resolves Lesson 13 front matter and reader scenes", () => {
-  assert.deepEqual(
-    routeFromLocation({ pathname: "/home/hsk1/lesson-13/preface/", search: "" }),
-    { level: "hsk1", lessonSlug: "lesson-13", name: "preface" },
+test("legacy lesson URLs map to canonical resources without losing lesson identity", () => {
+  const legacyReader = routeFromLocation({
+    pathname: "/group3/home/hsk1/lesson-10/",
+    search: "?scene=3&theme=dark",
+  });
+  assert.deepEqual(legacyReader, {
+    level: "hsk1",
+    lessonSlug: "lesson-10",
+    name: "reader",
+    scene: 2,
+  });
+  assert.equal(
+    canonicalPathForRoute(legacyReader),
+    "/home/hsk1/lessons/lesson-10/scenes/scene-03/",
   );
-  assert.deepEqual(
-    routeFromLocation({ pathname: "/home/hsk1/lesson-13/", search: "?scene=3" }),
-    { level: "hsk1", lessonSlug: "lesson-13", name: "reader", scene: 2 },
-  );
+
+  const legacyPreface = routeFromLocation({ pathname: "/home/hsk2/lesson-9/preface/", search: "" });
+  assert.equal(canonicalPathForRoute(legacyPreface), "/home/hsk2/lessons/lesson-09/overview/");
+  const legacyGames = routeFromLocation({ pathname: "/home/hsk3/lesson-7/games/", search: "" });
+  assert.equal(canonicalPathForRoute(legacyGames), "/home/hsk3/lessons/lesson-07/games/");
 });
 
-test("routeFromLocation sends an unknown lesson to the catalog", () => {
+test("unknown lessons fall back to their level catalog", () => {
+  assert.deepEqual(
+    routeFromLocation({ pathname: "/home/hsk1/lessons/lesson-99/scenes/scene-01/", search: "" }),
+    { level: "hsk1", name: "catalog" },
+  );
   assert.deepEqual(
     routeFromLocation({ pathname: "/home/hsk1/lesson-999/", search: "" }),
     { name: "catalog" },
   );
 });
 
-test("routeFromLocation resolves HSK2 and HSK3 lessons", () => {
-  assert.deepEqual(
-    routeFromLocation({ pathname: "/home/hsk2/lesson-9/", search: "?scene=2" }),
-    { level: "hsk2", lessonSlug: "lesson-9", name: "reader", scene: 1 },
-  );
-  assert.deepEqual(
-    routeFromLocation({ pathname: "/home/hsk3/lesson-7/vocabulary/", search: "" }),
-    { level: "hsk3", lessonSlug: "lesson-7", name: "vocabulary" },
-  );
-});
-
-test("frontMatterRoutes follow the lesson level and slug", () => {
-  const lesson = findLesson("hsk3", "lesson-2");
-  assert.deepEqual(frontMatterRoutes(lesson).map((item) => item.path), [
-    "/home/hsk3/lesson-2/preface/",
-    "/home/hsk3/lesson-2/contents/",
-    "/home/hsk3/lesson-2/vocabulary/",
-  ]);
-});
-
-test("locationForRoute preserves the live theme, scene, hash, and gateway mount", () => {
+test("locationForRoute preserves live theme, hash, and gateway mount", () => {
   const location = {
     hash: "#old",
     hostname: "www.nongmodels.com",
@@ -89,14 +123,13 @@ test("locationForRoute preserves the live theme, scene, hash, and gateway mount"
     protocol: "https:",
     search: "?theme=light&learner=abc&level=1&lesson=10",
   };
-
+  const lesson = findLesson("hsk1", "lesson-10");
   assert.equal(
-    locationForRoute("/home/hsk1/lesson-10/", {
+    locationForRoute(scenePath(lesson, 3), {
       hash: "#dialogue",
       location,
-      scene: 3,
       theme: "dark",
     }),
-    "/group3/home/hsk1/lesson-10/?theme=dark&scene=3#dialogue",
+    "/group3/home/hsk1/lessons/lesson-10/scenes/scene-03/?theme=dark#dialogue",
   );
 });

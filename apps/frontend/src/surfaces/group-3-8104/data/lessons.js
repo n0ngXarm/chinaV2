@@ -385,8 +385,3 @@ export const FEATURED_SCENES = [
 export function findLesson(level, slug) {
   return GROUP3_LESSONS.find((lesson) => lesson.level === level && lesson.slug === slug) || null;
 }
-
-export function lessonPath(lesson, leaf = "") {
-  const suffix = leaf ? `${leaf.replace(/^\/+|\/+$/g, "")}/` : "";
-  return `/home/${lesson.level}/${lesson.slug}/${suffix}`;
-}

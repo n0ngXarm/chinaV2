@@ -11,8 +11,9 @@ import {
 } from "../../../shared/components/ui/iconPaths.js";
 import { useDeferredMedia } from "../../../shared/hooks/index.js";
 import { COPY } from "../data/copy.js";
-import { FEATURED_LESSON, FEATURED_SCENES, GROUP3_CATALOG_PATH, GROUP3_LESSONS, lessonPath } from "../data/lessons.js";
+import { FEATURED_LESSON, FEATURED_SCENES, GROUP3_CATALOG_PATH, GROUP3_LESSONS } from "../data/lessons.js";
 import { GROUP3_VOICE_PROFILES } from "../data/voices.js";
+import { lessonPath, levelPath, scenePath } from "../routing/routes.js";
 import { MarketIllustration, SourceStamp } from "./layout.jsx";
 
 function sceneTitle(scene, language) {
@@ -38,7 +39,7 @@ function profileName(profile, language) {
 function StoryPreview({ lesson, scene, index, language, navigate, text, lowData }) {
   const { ref, shouldLoad } = useDeferredMedia({ disabled: lowData });
   return (
-    <button ref={ref} type="button" onClick={() => navigate(lessonPath(lesson), index + 1)}>
+    <button ref={ref} type="button" onClick={() => navigate(scenePath(lesson, index + 1))}>
       {shouldLoad && <img src={scene.image} srcSet={scene.imageSrcSet} sizes="(max-width: 760px) 100vw, 34vw" alt="" width="1400" height="788" loading="lazy" decoding="async" />}
       <span>{scene.number}</span><i aria-hidden="true">{scene.glyph}</i>
       <strong>{sceneTitle(scene, language)}</strong>
@@ -112,7 +113,7 @@ export function StoryHome({ language, navigate, lowData = false }) {
           <h1 id="g3-home-title" tabIndex="-1">{text.heroTitle.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>
           <p className="g3-hero-body">{text.heroBody}</p>
           <div className="g3-hero-actions">
-            <button className="g3-primary-action" type="button" onClick={() => navigate(lessonPath(featured, "preface"))}>{text.start}<i aria-hidden="true">↗</i></button>
+            <button className="g3-primary-action" type="button" onClick={() => navigate(lessonPath(featured, "overview"))}>{text.start}<i aria-hidden="true">↗</i></button>
             <button className="g3-text-action" type="button" onClick={() => navigate(GROUP3_CATALOG_PATH)}>{text.browse}<i aria-hidden="true">→</i></button>
           </div>
           <p className="g3-privacy-note"><Icon paths={eyeSlashIcon} />{text.noStorage}</p>
@@ -136,7 +137,7 @@ export function StoryHome({ language, navigate, lowData = false }) {
           {[1, 2, 3].map((number) => {
             const active = true;
             return (
-              <button key={number} type="button" className={active ? "is-ready" : "is-waiting"} onClick={() => active && navigate(`/home/hsk${number}/`)} disabled={!active}>
+              <button key={number} type="button" className={active ? "is-ready" : "is-waiting"} onClick={() => active && navigate(levelPath(`hsk${number}`))} disabled={!active}>
                 <span className="g3-book-number">0{number}</span>
                 <span className="g3-book-name"><small>{text.hskCourseLabel}</small><strong>HSK {number}</strong></span>
                 <span className="g3-book-status">{active ? text.ready : text.awaiting}</span>
@@ -258,7 +259,7 @@ export function StoryCatalog({ language, level = "hsk1", navigate, lowData = fal
       return;
     }
     if (!lessonReady) return;
-    navigate(lessonPath(lesson, sceneNumber === null ? "preface" : undefined), sceneNumber);
+    navigate(sceneNumber === null ? lessonPath(lesson, "overview") : scenePath(lesson, sceneNumber));
   };
   const moveSceneFocus = (event, index) => {
     const scenes = lesson.scenes || [loadingScene];

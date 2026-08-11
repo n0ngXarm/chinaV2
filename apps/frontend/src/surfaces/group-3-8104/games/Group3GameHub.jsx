@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import "./group3-games.css";
 import { group3AssetPath } from "../config.js";
 import {
@@ -20,13 +20,23 @@ const GAME_COMPONENTS = Object.freeze({
   dash: PinyinDashGame,
 });
 
-export default function Group3GameHub({ lesson, language, onBack }) {
-  const [activeGame, setActiveGame] = useState(null);
+export default function Group3GameHub({ activeGame = null, lesson, language, onBack, onSelectGame, onShowHub }) {
   const returnFocusRef = useRef(null);
   const restoreTimerRef = useRef(null);
+  const previousGameRef = useRef(activeGame);
   const copy = languageCopy(language);
 
   useEffect(() => () => window.clearTimeout(restoreTimerRef.current), []);
+
+  useEffect(() => {
+    const previousGame = previousGameRef.current;
+    previousGameRef.current = activeGame;
+    if (!previousGame || activeGame) return undefined;
+    restoreTimerRef.current = window.setTimeout(() => {
+      returnFocusRef.current?.querySelector(`[data-game-id="${previousGame}"]`)?.focus();
+    }, 0);
+    return () => window.clearTimeout(restoreTimerRef.current);
+  }, [activeGame]);
 
   const scoreScope = (game) => ({ game, lessonId: lesson.id || lesson.slug, level: lesson.level });
   const games = useMemo(() => GAME_DEFINITIONS.map((definition) => {
@@ -42,17 +52,9 @@ export default function Group3GameHub({ lesson, language, onBack }) {
     };
   }), [language, lesson.id, lesson.level, lesson.slug]);
 
-  const closeGame = () => {
-    const gameId = activeGame;
-    setActiveGame(null);
-    restoreTimerRef.current = window.setTimeout(() => {
-      returnFocusRef.current?.querySelector(`[data-game-id="${gameId}"]`)?.focus();
-    }, 0);
-  };
-
   if (activeGame) {
     const ActiveGame = GAME_COMPONENTS[activeGame];
-    return <ActiveGame lesson={lesson} language={language} onBack={closeGame} />;
+    return <ActiveGame lesson={lesson} language={language} onBack={onShowHub} />;
   }
 
   return (
@@ -74,7 +76,7 @@ export default function Group3GameHub({ lesson, language, onBack }) {
             className="g3-arcade-card"
             data-game-id={game.id}
             type="button"
-            onClick={() => setActiveGame(game.id)}
+            onClick={() => onSelectGame(game.id)}
             aria-label={`${game.title}: ${game.desc}`}
           >
             <img

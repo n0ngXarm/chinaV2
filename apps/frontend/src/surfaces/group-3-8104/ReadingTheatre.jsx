@@ -14,9 +14,9 @@ import { SceneBriefing } from "./components/story.jsx";
 import { StoryPlaybackDock } from "./components/StoryPlaybackDock.jsx";
 import { GROUP3_PLAYBACK_CONFIG } from "./config.js";
 import { COPY } from "./data/copy.js";
-import { GROUP3_CATALOG_PATH } from "./data/lessons.js";
 import { GROUP3_VOICE_PROFILES, dialogueVoicePath } from "./data/voices.js";
 import { speakChinese, stopChineseVoice, unlockChineseAudio } from "./group-3.audio.js";
+import { gamesPath, levelPath } from "./routing/routes.js";
 
 const SOUND_FAILURE_STATES = new Set(["blocked", "timeout", "unavailable"]);
 const RolePicker = lazy(() => import("./components/RoleplayView.jsx").then((module) => ({
@@ -503,7 +503,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
   return (
     <main className={`g3-reader${roleplayActive ? " is-roleplay" : ""}`} data-status={playbackStatus}>
       <aside className="g3-reader-rail" aria-label={text.catalogTitle}>
-        <button className="g3-reader-exit" type="button" onClick={() => navigate(GROUP3_CATALOG_PATH)} aria-label={text.exitReader}>←<span>{text.exitReader}</span></button>
+        <button className="g3-reader-exit" type="button" onClick={() => navigate(levelPath(lesson.level))} aria-label={text.exitReader}>←<span>{text.exitReader}</span></button>
         <div className="g3-rail-scenes">
           {scenes.map((item, index) => (
             <button type="button" key={item.id} className={sceneIndex === index ? "active" : ""} onClick={() => selectScene(index)}>
@@ -600,8 +600,8 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
                     ? <button className="is-primary" data-g3-scene-complete-primary type="button" onClick={() => selectScene(sceneIndex + 1)}>{text.continueScene} →</button>
                     : (
                       <>
-                        <button className="is-game" type="button" onClick={() => navigate(`/home/${lesson.level}/${lesson.slug}/games`)}>🎮 {text.bonusGames}</button>
-                        <button className="is-primary" data-g3-scene-complete-primary type="button" onClick={() => navigate(GROUP3_CATALOG_PATH)}>{text.back} →</button>
+                        <button className="is-game" type="button" onClick={() => navigate(gamesPath(lesson))}>🎮 {text.bonusGames}</button>
+                        <button className="is-primary" data-g3-scene-complete-primary type="button" onClick={() => navigate(levelPath(lesson.level))}>{text.back} →</button>
                       </>
                     )}
                 </div>

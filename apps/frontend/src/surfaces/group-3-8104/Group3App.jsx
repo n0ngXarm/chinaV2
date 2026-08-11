@@ -8,9 +8,16 @@ import {
   surfaceHref,
 } from "../../shared/lib/surface-url.js";
 import { COPY } from "./data/copy.js";
-import { getInitialTheme, routeFromLocation } from "./group-3.routes.js";
+import {
+  canonicalPathForRoute,
+  gamePath,
+  gamesPath,
+  getInitialTheme,
+  lessonPath,
+  routeFromLocation,
+} from "./routing/routes.js";
 import { stopChineseVoice } from "./group-3.audio.js";
-import { findLesson, FEATURED_LESSON, lessonPath } from "./data/lessons.js";
+import { findLesson, FEATURED_LESSON } from "./data/lessons.js";
 import { ContentsPage, PrefacePage, VocabularyPage } from "./components/front-matter.jsx";
 import { AboutModal, StoryFooter, StoryHeader } from "./components/layout.jsx";
 import { StoryCatalog, StoryHome } from "./components/story.jsx";
@@ -24,7 +31,7 @@ const ReadingTheatre = lazy(() => import("./ReadingTheatre.jsx").then((module) =
   default: StoryCatalog,
 })));
 
-const LESSON_ROUTE_NAMES = new Set(["reader", "preface", "contents", "vocabulary", "games"]);
+const LESSON_ROUTE_NAMES = new Set(["reader", "preface", "contents", "vocabulary", "games", "game"]);
 
 export default function Group3App() {
   const [route, setRoute] = useState(routeFromLocation);
@@ -104,30 +111,20 @@ export default function Group3App() {
   useEffect(() => {
     stopChineseVoice();
     return () => stopChineseVoice();
-  }, [language, route.name, route.scene]);
+  }, [language, route.gameSlug, route.name, route.scene]);
 
   useEffect(() => {
     const sync = () => setRoute(routeFromLocation());
     const initial = routeFromLocation();
     setRoute(initial);
-    const pathWithoutMount = window.location.pathname.replace(/^\/group3(?=\/|$)/i, "") || "/";
-    if (pathWithoutMount === "/") {
-      history.replaceState(
-        { ...(history.state || {}), g3: true },
-        "",
-        canonicalSurfaceLocation(3, "/home/", { theme: getInitialTheme() }),
-      );
-    } else {
-      history.replaceState(
-        { ...(history.state || {}), g3: true },
-        "",
-        canonicalSurfaceLocation(3, pathWithoutMount, {
-          hash: window.location.hash,
-          scene: initial.name === "reader" ? initial.scene + 1 : null,
-          theme: getInitialTheme(),
-        }),
-      );
-    }
+    history.replaceState(
+      { ...(history.state || {}), g3: true },
+      "",
+      canonicalSurfaceLocation(3, canonicalPathForRoute(initial), {
+        hash: window.location.hash,
+        theme: getInitialTheme(),
+      }),
+    );
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
@@ -181,7 +178,7 @@ export default function Group3App() {
         ? `${text.catalogTitle} · ${text.brand}`
         : frontTitles[route.name]
           ? `${frontTitles[route.name]} · ${lessonTitle} · ${text.brand}`
-          : route.name === "games"
+          : route.name === "games" || route.name === "game"
             ? `${lessonTitle} · ${text.brand}`
             : `${text.brand} · 华韵`;
     document.title = title;
@@ -189,11 +186,11 @@ export default function Group3App() {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [language, lesson, lessonStatus, route]);
 
-  const navigate = (pathname, scene = null) => {
+  const navigate = (pathname) => {
     history.pushState(
       { g3: true },
       "",
-      canonicalSurfaceLocation(3, pathname, { scene, theme }),
+      canonicalSurfaceLocation(3, pathname, { theme }),
     );
     setRoute(routeFromLocation());
   };
@@ -214,7 +211,7 @@ export default function Group3App() {
     if (route.name === "preface") return <PrefacePage language={language} lesson={lesson} navigate={navigate} />;
     if (route.name === "contents") return <ContentsPage language={language} lesson={lesson} navigate={navigate} />;
     if (route.name === "vocabulary") return <VocabularyPage language={language} lesson={lesson} navigate={navigate} />;
-    if (route.name === "games") return <Group3GameHub lesson={lesson} language={language} onBack={() => navigate(lessonPath(lesson))} />;
+    if (route.name === "games" || route.name === "game") return <Group3GameHub activeGame={route.name === "game" ? route.gameSlug : null} lesson={lesson} language={language} onBack={() => navigate(lessonPath(lesson))} onSelectGame={(gameSlug) => navigate(gamePath(lesson, gameSlug))} onShowHub={() => navigate(gamesPath(lesson))} />;
     return <StoryHome language={language} navigate={navigate} lowData={lowData} />;
   }, [language, lowData, route, theme, lesson, lessonStatus, requestedLesson, requestedLessonKey, retryLesson, routeNeedsLesson]);
 

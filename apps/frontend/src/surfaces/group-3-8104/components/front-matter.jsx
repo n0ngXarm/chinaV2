@@ -1,8 +1,8 @@
 import Icon from "../../../shared/components/ui/Icon.jsx";
 import { volumeHighIcon } from "../../../shared/components/ui/iconPaths.js";
 import { COPY } from "../data/copy.js";
-import { lessonPath } from "../data/lessons.js";
 import { speakChinese } from "../group-3.audio.js";
+import { lessonPath, scenePath } from "../routing/routes.js";
 import { BookPageControls, FrontMatterIndex, SourceStamp } from "./layout.jsx";
 
 export function PrefacePage({ language, lesson, navigate }) {
@@ -73,10 +73,12 @@ export function ContentsPage({ language, lesson, navigate }) {
               zh: item.detail,
               en: item.title,
             }[language];
-            const interactive = item.route || item.scene;
+            const targetPath = item.scene
+              ? scenePath(lesson, item.scene)
+              : item.route ? lessonPath(lesson, "overview") : null;
             const content = <><span className="g3-toc-number">{item.number}</span><span className="g3-toc-copy"><strong>{title}</strong><small>{supportingTitle}</small></span><i aria-hidden="true" /><span className="g3-toc-page">{item.pages}</span></>;
-            return interactive
-              ? <button type="button" key={item.number} onClick={() => item.route ? navigate(item.route) : navigate(lessonPath(lesson), item.scene)}>{content}</button>
+            return targetPath
+              ? <button type="button" key={item.number} onClick={() => navigate(targetPath)}>{content}</button>
               : <div key={item.number}>{content}</div>;
           })}
         </div>
@@ -114,7 +116,7 @@ export function VocabularyPage({ language, lesson, navigate }) {
         </div>
         <p className="g3-page-source">{text.bookSourceNote} · {text.printedPage} {pages}</p>
       </article>
-      <BookPageControls language={language} navigate={navigate} backPath={lessonPath(lesson, "contents")} backLabel={text.contentsTitle} nextPath={lessonPath(lesson)} nextLabel={text.startReading} nextScene={1} />
+      <BookPageControls language={language} navigate={navigate} backPath={lessonPath(lesson, "contents")} backLabel={text.contentsTitle} nextPath={scenePath(lesson, 1)} nextLabel={text.startReading} />
     </main>
   );
 }
