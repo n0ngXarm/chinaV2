@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { playChineseTTS } from "../../../shared/features/games/gameSound.js";
+import { playChineseTTS, playSynthSound } from "../../../shared/features/games/gameSound.js";
 import { hasStrokeData, strokeCountOf } from "./strokeCount.js";
+import "./group2-game-polish.css";
 
 const CANVAS_SIZE = 420;
 const GRID_PADDING = 40;
@@ -25,6 +26,7 @@ function drawGrid(ctx, size) {
   ctx.lineTo(size - GRID_PADDING, size - GRID_PADDING);
   ctx.moveTo(size - GRID_PADDING, GRID_PADDING);
   ctx.lineTo(GRID_PADDING, size - GRID_PADDING);
+  ctx.stroke();
   ctx.setLineDash([]);
 }
 
@@ -48,13 +50,20 @@ function drawGuide(ctx, hanzi, size) {
 export function WritingPractice({ words, onExit }) {
   const canvasRef = useRef(null);
   const drawLayerRef = useRef(null);
+  const historyRef = useRef([]);
   const drawingRef = useRef(false);
   const [selected, setSelected] = useState(words[0] || null);
   const [coverage, setCoverage] = useState(null);
   const [isDrawing, setIsDrawing] = useState(false);
+  const [hasInk, setHasInk] = useState(false);
+  const [historySize, setHistorySize] = useState(0);
+  const [attempts, setAttempts] = useState(0);
+  const [bestCoverage, setBestCoverage] = useState(0);
+  const [completedWords, setCompletedWords] = useState(new Set());
 
   const hanzi = selected?.hanzi || "";
   const hasData = hasStrokeData(hanzi);
+  const selectedKey = selected ? `${selected.hanzi}-${selected.lessonId}` : "";
 
   const sortedByLevel = useMemo(() => {
     const order = ["HSK1", "HSK2", "HSK3"];
@@ -73,9 +82,22 @@ export function WritingPractice({ words, onExit }) {
     drawLayerRef.current = document.createElement("canvas");
     drawLayerRef.current.width = CANVAS_SIZE;
     drawLayerRef.current.height = CANVAS_SIZE;
+    historyRef.current = [];
+    setHistorySize(0);
+    setHasInk(false);
     setCoverage(null);
     return undefined;
   }, [hanzi, selected]);
+
+  const redraw = () => {
+    const canvas = canvasRef.current;
+    const layer = drawLayerRef.current;
+    if (!canvas || !layer) return;
+    const ctx = canvas.getContext("2d");
+    drawGrid(ctx, CANVAS_SIZE);
+    drawGuide(ctx, hanzi, CANVAS_SIZE);
+    ctx.drawImage(layer, 0, 0);
+  };
 
   const toLocalPoint = (event) => {
     const canvas = canvasRef.current;
@@ -92,6 +114,9 @@ export function WritingPractice({ words, onExit }) {
     const layer = drawLayerRef.current;
     if (!layer) return;
     const ctx = layer.getContext("2d");
+    historyRef.current.push(ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE));
+    if (historyRef.current.length > 20) historyRef.current.shift();
+    setHistorySize(historyRef.current.length);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.lineWidth = 14;
@@ -101,8 +126,10 @@ export function WritingPractice({ words, onExit }) {
     ctx.moveTo(point.x, point.y);
     ctx.lineTo(point.x + 0.01, point.y + 0.01);
     ctx.stroke();
+    redraw();
     drawingRef.current = true;
     setIsDrawing(true);
+    setHasInk(true);
     setCoverage(null);
     canvasRef.current.setPointerCapture?.(event.pointerId);
   };
@@ -115,6 +142,7 @@ export function WritingPractice({ words, onExit }) {
     const point = toLocalPoint(event);
     ctx.lineTo(point.x, point.y);
     ctx.stroke();
+    redraw();
   };
 
   const finishStroke = () => {
@@ -131,27 +159,32 @@ export function WritingPractice({ words, onExit }) {
     }
   };
 
-  const redraw = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    drawGrid(ctx, CANVAS_SIZE);
-    drawGuide(ctx, hanzi, CANVAS_SIZE);
-    ctx.drawImage(drawLayerRef.current, 0, 0);
-  };
-
   const clearBoard = () => {
     const layer = drawLayerRef.current;
     if (!layer) return;
     layer.getContext("2d").clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+    historyRef.current = [];
+    setHistorySize(0);
+    setHasInk(false);
     redraw();
     setCoverage(null);
+  };
+
+  const undoStroke = () => {
+    const layer = drawLayerRef.current;
+    const previous = historyRef.current.pop();
+    if (!layer || !previous) return;
+    layer.getContext("2d").putImageData(previous, 0, 0);
+    setHistorySize(historyRef.current.length);
+    setHasInk(historyRef.current.length > 0);
+    setCoverage(null);
+    redraw();
   };
 
   const checkBoard = () => {
     const layer = drawLayerRef.current;
     const canvas = canvasRef.current;
-    if (!layer || !canvas) return;
+    if (!layer || !canvas || !hasInk) return;
     const guideCanvas = document.createElement("canvas");
     guideCanvas.width = CANVAS_SIZE;
     guideCanvas.height = CANVAS_SIZE;
@@ -171,8 +204,24 @@ export function WritingPractice({ words, onExit }) {
     }
     const ratio = guidePixels === 0 ? 0 : Math.min(1, matchedPixels / guidePixels);
     setCoverage(ratio);
+    setAttempts((current) => current + 1);
+    setBestCoverage((current) => Math.max(current, ratio));
+    if (ratio >= 0.65) {
+      setCompletedWords((current) => new Set(current).add(selectedKey));
+      playSynthSound("correct");
+    } else {
+      playSynthSound("wrong");
+    }
     playChineseTTS(hanzi);
   };
+
+  const selectNextWord = () => {
+    if (!words.length) return;
+    const currentIndex = words.findIndex((word) => `${word.hanzi}-${word.lessonId}` === selectedKey);
+    setSelected(words[(currentIndex + 1) % words.length]);
+  };
+
+  const starCount = coverage === null ? 0 : coverage >= 0.75 ? 3 : coverage >= 0.5 ? 2 : 1;
 
   const message = coverage === null
     ? "ลากตามรอยตัวอักษรสีทอง แล้วกด 'ตรวจผล'"
@@ -191,8 +240,9 @@ export function WritingPractice({ words, onExit }) {
         </div>
         {selected && (
           <div className="g2-game-stats">
-            <span>คำ <b>{selected.hanzi}</b></span>
-            <span>ขีด <b>{hasData ? strokeCountOf(hanzi) : "?"}</b></span>
+            <span>ฝึกสำเร็จ <b>{completedWords.size} คำ</b></span>
+            <span>สถิติ <b>{Math.round(bestCoverage * 100)}%</b></span>
+            <span>ลองแล้ว <b>{attempts} ครั้ง</b></span>
           </div>
         )}
       </header>
@@ -208,7 +258,9 @@ export function WritingPractice({ words, onExit }) {
                   key={`${word.hanzi}-${word.lessonId}`}
                   className={`g2-chip ${selected?.hanzi === word.hanzi && selected?.lessonId === word.lessonId ? "is-active" : ""}`}
                   onClick={() => setSelected(word)}
+                  aria-pressed={selected?.hanzi === word.hanzi && selected?.lessonId === word.lessonId}
                 >
+                  {completedWords.has(`${word.hanzi}-${word.lessonId}`) && <span aria-hidden="true">✓ </span>}
                   {word.hanzi}
                 </button>
               ))}
@@ -229,7 +281,7 @@ export function WritingPractice({ words, onExit }) {
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
           />
-          <p className="g2-canvas-hint">ลากบนกระดานตามรอย ใช้เมาส์หรือนิ้วก็ได้</p>
+          <p className="g2-canvas-hint">ลากตามรอยสีทองบนกระดาน · ใช้เมาส์หรือนิ้วก็ได้</p>
         </div>
 
         <aside className="g2-writing-info">
@@ -241,6 +293,10 @@ export function WritingPractice({ words, onExit }) {
               {hasData && <p className="g2-writing-strokes">จำนวนขีด {strokeCountOf(hanzi)} ขีด</p>}
               {!hasData && <p className="g2-writing-strokes">ยังไม่มีข้อมูลจำนวนขีด</p>}
               {selected.example && <p className="g2-writing-example">例：{selected.example}</p>}
+              <div className="g2-writing-mission">
+                <span>ภารกิจ</span>
+                <b>เขียนให้ได้อย่างน้อย 65%</b>
+              </div>
               <button
                 type="button"
                 className="g2-btn g2-btn-ghost g2-listen-row"
@@ -254,18 +310,30 @@ export function WritingPractice({ words, onExit }) {
       </div>
 
       {coverage !== null && (
-        <div className="g2-coverage">
+        <div className={`g2-writing-result ${coverage >= 0.65 ? "is-success" : "is-practice"}`} role="status" aria-live="polite">
+          <div className="g2-writing-score">
+            <strong>{Math.round(coverage * 100)}%</strong>
+            <div>
+              <div className="g2-result-stars" aria-label={`ได้ ${starCount} ดาว`}>
+                {[1, 2, 3].map((star) => <span key={star} className={star <= starCount ? "is-earned" : ""}>★</span>)}
+              </div>
+              <p>{message}</p>
+            </div>
+          </div>
           <span className="g2-coverage-meter" aria-hidden="true">
             <i style={{ width: `${Math.round(coverage * 100)}%` }} />
           </span>
-          <b>{Math.round(coverage * 100)}%</b> · {message}
         </div>
       )}
 
       <footer className="g2-game-actions">
         <button type="button" className="g2-btn g2-btn-ghost" onClick={onExit}>← กลับเมนูเกม</button>
+        <button type="button" className="g2-btn g2-btn-ghost" onClick={undoStroke} disabled={historySize === 0}>↶ ย้อนเส้นล่าสุด</button>
         <button type="button" className="g2-btn g2-btn-ghost" onClick={clearBoard}>ล้างกระดาน</button>
-        <button type="button" className="g2-btn g2-btn-primary" onClick={checkBoard}>ตรวจผล</button>
+        <button type="button" className="g2-btn g2-btn-primary" onClick={checkBoard} disabled={!hasInk}>ตรวจผล</button>
+        {coverage >= 0.65 && (
+          <button type="button" className="g2-btn g2-btn-primary g2-next-word" onClick={selectNextWord}>คำถัดไป →</button>
+        )}
       </footer>
     </section>
   );

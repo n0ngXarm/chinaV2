@@ -1,0 +1,296 @@
+/* Scoped polish for Group 2 games 1 (match) and 4 (writing). */
+
+.g2-match-game,
+.g2-writing-game {
+  --g2-gold: var(--group-accent, rgb(var(--color-gold)));
+  max-width: 980px;
+}
+
+/* Match game HUD and feedback */
+.g2-match-hud {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--g2-gold) 6%, transparent);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.g2-match-hud b { color: var(--fg); }
+
+.g2-match-progress {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--g2-gold) 16%, transparent);
+}
+
+.g2-match-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--g2-gold);
+  transition: width 0.24s ease-out;
+}
+
+.g2-combo-badge {
+  min-width: 7.4rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 700;
+  text-align: center;
+}
+
+.g2-combo-badge.is-hot {
+  border-color: var(--g2-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--g2-gold) 12%, transparent);
+}
+
+.g2-match-feedback {
+  min-height: 2rem;
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.g2-match-feedback span {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.g2-match-feedback .is-correct {
+  background: color-mix(in srgb, var(--g2-gold) 12%, transparent);
+  color: var(--fg);
+}
+
+.g2-match-feedback .is-wrong { border: 1px dashed var(--border); }
+
+.g2-match-game .g2-flip-inner {
+  transition-duration: 0.28s;
+}
+
+.g2-match-game .g2-flip-back-icon { animation: none; }
+
+.g2-match-game .g2-flip-card.is-matched .g2-flip-back {
+  animation-duration: 0.28s;
+  animation-timing-function: ease-out;
+}
+
+.g2-result-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+  color: var(--border);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+.g2-result-stars .is-earned {
+  color: var(--g2-gold);
+  filter: drop-shadow(0 2px 5px color-mix(in srgb, var(--g2-gold) 25%, transparent));
+}
+
+/* Writing studio */
+.g2-writing-select {
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--g2-gold) 4%, transparent);
+}
+
+.g2-writing-level {
+  align-items: center;
+  flex-wrap: nowrap;
+  margin: 0.35rem 0;
+}
+
+.g2-writing-level-label { padding-top: 0; }
+
+.g2-writing-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 0.2rem 0.15rem 0.35rem;
+  scrollbar-width: none;
+}
+
+.g2-writing-chips::-webkit-scrollbar { display: none; }
+
+.g2-chip {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  font-weight: 650;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.g2-chip:hover {
+  border-color: var(--g2-gold);
+  transform: translateY(-1px);
+}
+
+.g2-writing-body {
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 270px);
+}
+
+.g2-writing-canvas {
+  box-shadow:
+    inset 0 2px 8px color-mix(in srgb, var(--fg) 6%, transparent),
+    0 14px 32px color-mix(in srgb, var(--fg) 8%, transparent);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.g2-writing-canvas.is-drawing {
+  border-color: var(--g2-gold);
+  box-shadow:
+    inset 0 2px 8px color-mix(in srgb, var(--fg) 6%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--g2-gold) 14%, transparent),
+    0 14px 32px color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.g2-canvas-hint {
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.g2-writing-mission {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-left: 3px solid var(--g2-gold);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.g2-writing-mission b {
+  color: var(--fg);
+  font-size: 0.84rem;
+}
+
+.g2-writing-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--g2-gold) 5%, transparent);
+}
+
+.g2-writing-result.is-success {
+  border-style: solid;
+  border-color: var(--g2-gold);
+  background: color-mix(in srgb, var(--g2-gold) 11%, transparent);
+}
+
+.g2-writing-score {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.g2-writing-score > strong {
+  min-width: 4.5rem;
+  color: var(--fg);
+  font-size: clamp(1.55rem, 4vw, 2.2rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.g2-writing-score .g2-result-stars {
+  justify-content: flex-start;
+  font-size: 1.05rem;
+}
+
+.g2-writing-score p {
+  margin: 0.15rem 0 0;
+  color: var(--fg);
+  font-size: 0.86rem;
+}
+
+.g2-writing-result .g2-coverage-meter {
+  width: 100%;
+  max-width: none;
+}
+
+.g2-writing-game .g2-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+  transform: none;
+}
+
+.g2-next-word { margin-left: auto; }
+
+.g2-match-game .g2-flip-card:focus-visible,
+.g2-writing-game .g2-chip:focus-visible,
+.g2-match-game .g2-btn:focus-visible,
+.g2-writing-game .g2-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--g2-gold) 75%, var(--fg));
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .g2-match-hud { grid-template-columns: 1fr auto; }
+  .g2-match-progress { grid-column: 1 / -1; }
+  .g2-match-feedback { min-height: 2.7rem; }
+
+  .g2-writing-body { grid-template-columns: 1fr; }
+
+  .g2-writing-select {
+    margin-inline: -0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  .g2-writing-level-label { width: 46px; }
+
+  .g2-writing-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.8rem;
+  }
+
+  .g2-writing-hanzi { grid-row: span 4; }
+
+  .g2-writing-mission,
+  .g2-listen-row { grid-column: 1 / -1; }
+
+  .g2-writing-game .g2-game-actions .g2-btn {
+    flex: 1 1 calc(50% - 0.6rem);
+    min-height: 48px;
+  }
+
+  .g2-next-word { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g2-match-game .g2-flip-inner,
+  .g2-match-game .g2-flip-card.is-matched .g2-flip-back,
+  .g2-match-progress i,
+  .g2-chip,
+  .g2-writing-canvas,
+  .g2-coverage-meter i {
+    animation: none;
+    transition: none;
+  }
+}
