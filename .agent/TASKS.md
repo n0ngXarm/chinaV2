@@ -15,7 +15,7 @@ Scope: เปลี่ยน dialogue audio ทั้ง 48 lessons จาก 29
 | 2 | Owner | Review one-character-one-voice proposal | done | Owner approved with `yes` on 2026-08-11; `docs/proposals/2026-08-11-group-3-one-character-one-voice.html` |
 | 3 | Owner + Orchestrator | Approve revised 28-persona design and add canonical casting registry | done | Owner approved `28 personas`; registry has 28 unique base/pitch/tempo signatures from six native Mandarin voices, with `teacherWang` absorbing legacy `yifei` |
 | 4 | Orchestrator | Normalize identity references and regenerate all 868 canonical MP3 assets atomically | done | 868/868 MP3 regenerated through staging/backup promotion; mixed `白家月、安妮` line combines Bai and Annie personas; target loudness -23 LUFS |
-| 5 | Orchestrator | Run identity/audio/manifest, loudness, tests/build and browser gates | done | Checksums 868/868; codec mono MP3 24 kHz 868/868; 28 sampled personas -23.6…-21.6 LUFS, peak max -1.8 dBFS; targeted 3/3, frontend 99/99, Group 3 build 339 modules, static HTTP 30/30 |
+| 5 | Orchestrator | Run identity/audio/manifest, loudness, tests/build and browser gates | done | Commit `c91f5a5`; checksums 868/868; codec mono MP3 24 kHz 868/868; 28 sampled personas -23.6…-21.6 LUFS, peak max -1.8 dBFS; targeted 3/3, frontend 99/99, Group 3 build 339 modules, static HTTP 30/30 |
 | 6 | Owner + InfraAgent | Approve production upload separately | blocked | Source completion does not authorize deployment |
 
 Hard exclusions: volume increase, lesson text/images/game/visual changes, other surfaces/shared infrastructure/database, pinyin draft, raw game JPGs and production deployment without separate confirmation.
