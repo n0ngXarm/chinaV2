@@ -5,7 +5,7 @@
 
 ## Proposed plan: Group 3 One Character, One Voice
 Initiated: 2026-08-11
-Status: Source implemented and verified — production upload awaits separate owner approval
+Status: Completed — production deployed and verified
 
 Scope: เปลี่ยน dialogue audio ทั้ง 48 lessons จาก 29 profiles ที่แชร์เสียงจริงเพียง 6 แบบ ให้เหลือ 28 canonical character identities และ 28 engineered personas จาก 6 native Mandarin base voices; regenerate canonical MP3 ครบ 868 บรรทัดโดยคุม loudness เท่ากัน
 
@@ -16,9 +16,9 @@ Scope: เปลี่ยน dialogue audio ทั้ง 48 lessons จาก 29
 | 3 | Owner + Orchestrator | Approve revised 28-persona design and add canonical casting registry | done | Owner approved `28 personas`; registry has 28 unique base/pitch/tempo signatures from six native Mandarin voices, with `teacherWang` absorbing legacy `yifei` |
 | 4 | Orchestrator | Normalize identity references and regenerate all 868 canonical MP3 assets atomically | done | 868/868 MP3 regenerated through staging/backup promotion; mixed `白家月、安妮` line combines Bai and Annie personas; target loudness -23 LUFS |
 | 5 | Orchestrator | Run identity/audio/manifest, loudness, tests/build and browser gates | done | Commit `c91f5a5`; checksums 868/868; codec mono MP3 24 kHz 868/868; 28 sampled personas -23.6…-21.6 LUFS, peak max -1.8 dBFS; targeted 3/3, frontend 99/99, Group 3 build 339 modules, static HTTP 30/30 |
-| 6 | Owner + InfraAgent | Approve production upload separately | blocked | Source completion does not authorize deployment |
+| 6 | Owner + InfraAgent | Approve production upload separately, deploy Group 3 only and verify public delivery | done | Owner explicitly instructed production upload on 2026-08-11. Commit `52c6809` adds the independent `voice-cast-20260811-v1` cache revision and patches indirect `nanoid` to 3.3.18 (`npm audit`: 0 vulnerabilities). Only `group3-frontend` was recreated with image `sha256:69dcc2f154df...`; rollback is `china-v2-group3-frontend:rollback-pre-voice-20260811` (`sha256:0367a084d9e5...`). Direct/gateway/public routes returned 200, public manifest reports 28 profiles/868 files, one production MP3 per persona passed checksum 28/28, full-stack smoke passed, Chromium render was non-blank, container remained healthy with restart 0 and no Nginx errors. |
 
-Hard exclusions: volume increase, lesson text/images/game/visual changes, other surfaces/shared infrastructure/database, pinyin draft, raw game JPGs and production deployment without separate confirmation.
+Hard exclusions preserved: no volume increase, lesson text/image/game/visual change, other surface/shared infrastructure/database mutation, pinyin draft or raw game JPG inclusion. Production deployment proceeded only after separate explicit owner confirmation and was limited to Group 3.
 
 ---
 
