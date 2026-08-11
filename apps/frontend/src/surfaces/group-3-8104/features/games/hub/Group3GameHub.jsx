@@ -14,10 +14,10 @@ import SoundSprintGame from "../sound-sprint/index.js";
 import PinyinDashGame from "../pinyin-dash/index.js";
 
 const GAME_COMPONENTS = Object.freeze({
-  blitz: VocabBlitzGame,
-  frenzy: CardFrenzyGame,
-  sprint: SoundSprintGame,
-  dash: PinyinDashGame,
+  "vocab-blitz": VocabBlitzGame,
+  "card-frenzy": CardFrenzyGame,
+  "sound-sprint": SoundSprintGame,
+  "pinyin-dash": PinyinDashGame,
 });
 
 export default function Group3GameHub({ activeGame = null, lesson, language, onBack, onSelectGame, onShowHub }) {
@@ -52,7 +52,7 @@ export default function Group3GameHub({ activeGame = null, lesson, language, onB
     };
   }), [language, lesson.id, lesson.level, lesson.slug]);
 
-  if (activeGame) {
+  if (activeGame && GAME_COMPONENTS[activeGame]) {
     const ActiveGame = GAME_COMPONENTS[activeGame];
     return <ActiveGame lesson={lesson} language={language} onBack={onShowHub} />;
   }
@@ -74,9 +74,9 @@ export default function Group3GameHub({ activeGame = null, lesson, language, onB
           <button
             key={game.id}
             className="g3-arcade-card"
-            data-game-id={game.id}
+            data-game-id={game.slug}
             type="button"
-            onClick={() => onSelectGame(game.id)}
+            onClick={() => onSelectGame(game.slug)}
             aria-label={`${game.title}: ${game.desc}`}
           >
             <img

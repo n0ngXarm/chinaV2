@@ -6,8 +6,12 @@ import { test } from "node:test";
 
 import { surfaceAssetPath } from "../../src/shared/lib/surface-url.js";
 import { GROUP3_LESSONS } from "../../src/surfaces/group-3-8104/content/registry.js";
-import { routeFromLocation } from "../../src/surfaces/group-3-8104/routing/routes.js";
 import {
+  GROUP3_GAME_SLUGS,
+  routeFromLocation,
+} from "../../src/surfaces/group-3-8104/routing/routes.js";
+import {
+  GAME_DEFINITIONS,
   buildBlitzQuestions,
   buildListenQuestions,
   buildListenQuestionSet,
@@ -267,6 +271,19 @@ test("[P1] lesson title/back contract and runtime game sources avoid undefined/n
 
 test("[P1] game hub uses native buttons and surface-aware responsive image references", async () => {
   const hub = await readFile(path.join(GAME_SOURCE_ROOT, "hub/Group3GameHub.jsx"), "utf8");
+  assert.deepEqual(GAME_DEFINITIONS.map((game) => game.slug), GROUP3_GAME_SLUGS);
+  assert.deepEqual(GAME_DEFINITIONS.map(({ id, slug }) => [id, slug]), [
+    ["blitz", "vocab-blitz"],
+    ["frenzy", "card-frenzy"],
+    ["sprint", "sound-sprint"],
+    ["dash", "pinyin-dash"],
+  ]);
+  assert.match(hub, /"vocab-blitz": VocabBlitzGame/);
+  assert.match(hub, /"card-frenzy": CardFrenzyGame/);
+  assert.match(hub, /"sound-sprint": SoundSprintGame/);
+  assert.match(hub, /"pinyin-dash": PinyinDashGame/);
+  assert.match(hub, /data-game-id=\{game\.slug\}/);
+  assert.match(hub, /onClick=\{\(\) => onSelectGame\(game\.slug\)\}/);
   assert.match(hub, /<button[\s\S]*?className="g3-arcade-card"/);
   assert.doesNotMatch(hub, /<div[^>]*onClick=/);
   assert.match(hub, /group3AssetPath\(`\$\{assetBase\}-960w\.webp`\)/);

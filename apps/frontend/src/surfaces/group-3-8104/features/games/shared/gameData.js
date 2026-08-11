@@ -5,10 +5,10 @@
 export const GAME_ROUND_LIMITS = Object.freeze({ blitz: 15, dash: 15, sprint: 12 });
 
 export const GAME_DEFINITIONS = Object.freeze([
-  { id: "blitz", icon: "速", asset: "vocab-blitz" },
-  { id: "frenzy", icon: "对", asset: "card-frenzy" },
-  { id: "sprint", icon: "听", asset: "sound-sprint" },
-  { id: "dash", icon: "音", asset: "pinyin-dash" },
+  { id: "blitz", slug: "vocab-blitz", icon: "速", asset: "vocab-blitz" },
+  { id: "frenzy", slug: "card-frenzy", icon: "对", asset: "card-frenzy" },
+  { id: "sprint", slug: "sound-sprint", icon: "听", asset: "sound-sprint" },
+  { id: "dash", slug: "pinyin-dash", icon: "音", asset: "pinyin-dash" },
 ]);
 
 export const GAME_COPY = Object.freeze({
