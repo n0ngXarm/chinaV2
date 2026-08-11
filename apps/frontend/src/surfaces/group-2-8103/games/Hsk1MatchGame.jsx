@@ -11,6 +11,8 @@ export function Hsk1MatchGame({ words, onExit }) {
   const [isLocked, setIsLocked] = useState(false);
   const lockTimer = useRef(null);
 
+  const wordsKey = words.map((w) => w.hanzi).join(",");
+
   useEffect(() => {
     setCards(buildMatchPairs(words));
     setFlippedIds([]);
@@ -18,7 +20,7 @@ export function Hsk1MatchGame({ words, onExit }) {
     setMoves(0);
     setIsLocked(false);
     if (lockTimer.current) clearTimeout(lockTimer.current);
-  }, [words]);
+  }, [wordsKey]);
 
   const cardById = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
 

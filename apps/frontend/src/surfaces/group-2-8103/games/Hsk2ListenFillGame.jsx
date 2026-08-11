@@ -12,13 +12,15 @@ export function Hsk2ListenFillGame({ words, onExit }) {
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(null);
 
+  const wordsKey = words.map((w) => w.hanzi).join(",");
+
   useEffect(() => {
     setQuestions(buildListenQuestions(words));
     setIndex(0);
     setReplays(0);
     setScore(0);
     setAnswered(null);
-  }, [words]);
+  }, [wordsKey]);
 
   const question = questions[index];
   const hasMore = index + 1 < questions.length;
@@ -81,9 +83,10 @@ export function Hsk2ListenFillGame({ words, onExit }) {
 
       <div className="g2-listen-stage">
         <button type="button" className="g2-listen-button" onClick={handleReplay} aria-label="เล่นเสียงคำศัพท์">
-          <span aria-hidden="true">🔊</span>
+          <span className="g2-listen-char" aria-hidden="true">{question.word.hanzi}</span>
+          <span className="g2-listen-icon-sub" aria-hidden="true">🔊</span>
         </button>
-        <span className="g2-listen-hint">แตะลำโพงเพื่อฟังคำศัพท์</span>
+        <span className="g2-listen-hint">แตะเพื่อฟังเสียงคำศัพท์ ({question.word.pinyin})</span>
       </div>
 
       <div className="g2-option-grid">

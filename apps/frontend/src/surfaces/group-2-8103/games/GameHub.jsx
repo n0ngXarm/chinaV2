@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import "./group2-games.css";
 import { Hsk1MatchGame } from "./Hsk1MatchGame.jsx";
@@ -50,6 +50,10 @@ export function GameHub({ onExit }) {
   const { status, byLevel, error, reload } = useGroup2Lessons();
   const [activeGame, setActiveGame] = useState(null);
 
+  const hsk1Words = useMemo(() => byLevel["HSK1"] || [], [byLevel]);
+  const hsk2Words = useMemo(() => byLevel["HSK2"] || [], [byLevel]);
+  const hsk3Words = useMemo(() => byLevel["HSK3"] || [], [byLevel]);
+
   const wordsFor = (level) => byLevel[level] || [];
 
   if (status === "loading") {
@@ -72,10 +76,10 @@ export function GameHub({ onExit }) {
     );
   }
 
-  if (activeGame === "hsk1") return <Hsk1MatchGame words={wordsFor("HSK1")} onExit={() => setActiveGame(null)} />;
-  if (activeGame === "hsk2") return <Hsk2ListenFillGame words={wordsFor("HSK2")} onExit={() => setActiveGame(null)} />;
-  if (activeGame === "hsk3") return <Hsk3SpeedQuizGame words={wordsFor("HSK3")} onExit={() => setActiveGame(null)} />;
-  if (activeGame === "writing") return <WritingPractice words={[...wordsFor("HSK1"), ...wordsFor("HSK2"), ...wordsFor("HSK3")]} onExit={() => setActiveGame(null)} />;
+  if (activeGame === "hsk1") return <Hsk1MatchGame words={hsk1Words} onExit={() => setActiveGame(null)} />;
+  if (activeGame === "hsk2") return <Hsk2ListenFillGame words={hsk2Words} onExit={() => setActiveGame(null)} />;
+  if (activeGame === "hsk3") return <Hsk3SpeedQuizGame words={hsk3Words} onExit={() => setActiveGame(null)} />;
+  if (activeGame === "writing") return <WritingPractice words={[...hsk1Words, ...hsk2Words, ...hsk3Words]} onExit={() => setActiveGame(null)} />;
 
   const counts = {
     HSK1: wordsFor("HSK1").length,

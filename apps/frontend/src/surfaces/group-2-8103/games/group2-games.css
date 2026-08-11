@@ -2028,6 +2028,466 @@
   max-width: 360px;
 }
 
+/* ==========================================================================
+   🏮 Chinese Theme for HSK2 Listen & Fill Game (.g2-listen-game) 🏮
+   ========================================================================== */
+
+/* ── 1. Base Container & Theme overrides ── */
+.g2-listen-game {
+  position: relative;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Light Theme overrides for the container */
+:root[data-theme="light"] .g2-listen-game,
+.g2-listen-game {
+  background-color: #fcf9f2; /* Rice Paper background */
+  background-image: 
+    radial-gradient(circle at 100% 150%, rgba(199, 150, 70, 0.09) 24%, transparent 24.5%),
+    radial-gradient(circle at 0% -50%, rgba(140, 29, 29, 0.06) 30%, transparent 30.5%);
+  border: 2px solid #8c1d1d; /* Imperial Red Border */
+  box-shadow: 
+    0 20px 45px rgba(140, 29, 29, 0.08), 
+    inset 0 0 40px rgba(199, 150, 70, 0.08);
+}
+
+/* Dark Theme overrides for the container */
+:root[data-theme="dark"] .g2-listen-game {
+  background-color: #1a1512; /* Ink Charcoal background */
+  background-image: 
+    radial-gradient(circle at 100% 150%, rgba(199, 150, 70, 0.06) 24%, transparent 24.5%),
+    radial-gradient(circle at 0% -50%, rgba(189, 59, 59, 0.04) 30%, transparent 30.5%);
+  border: 2px solid #9c2a2a; /* Muted Crimson Border */
+  box-shadow: 
+    0 20px 45px rgba(0, 0, 0, 0.4), 
+    inset 0 0 40px rgba(199, 150, 70, 0.04);
+}
+
+/* Chinese Fretwork / Inner Border Line */
+.g2-listen-game::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border: 1px solid rgba(140, 29, 29, 0.2);
+  pointer-events: none;
+  border-radius: 0.95rem;
+  z-index: 1;
+}
+:root[data-theme="dark"] .g2-listen-game::before {
+  border: 1px solid rgba(199, 150, 70, 0.15);
+}
+
+/* Corner ornaments */
+.g2-listen-game::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px solid rgba(199, 150, 70, 0.25);
+  pointer-events: none;
+  border-radius: 1.1rem;
+  z-index: 1;
+}
+:root[data-theme="dark"] .g2-listen-game::after {
+  border: 1px solid rgba(140, 29, 29, 0.15);
+}
+
+/* ── 2. Topbar & Header ── */
+.g2-listen-game .g2-game-kicker {
+  color: #8c1d1d;
+  font-family: 'Noto Serif TH', serif;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-game-kicker {
+  color: #d4af37;
+}
+
+.g2-listen-game .g2-game-title {
+  color: var(--fg);
+  font-family: 'Noto Serif TH', serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.g2-listen-game .g2-game-stats span {
+  background: rgba(140, 29, 29, 0.06);
+  border: 1px solid rgba(140, 29, 29, 0.2);
+  color: #8c1d1d;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-game-stats span {
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: #d4af37;
+}
+.g2-listen-game .g2-game-stats b {
+  color: #8c1d1d;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-game-stats b {
+  color: #e9c46a;
+}
+
+.g2-listen-game .g2-game-desc {
+  color: var(--muted);
+  font-family: 'Noto Serif TH', serif;
+  opacity: 0.95;
+  border-bottom: 1px dashed rgba(199, 150, 70, 0.2);
+  padding-bottom: 0.75rem;
+}
+
+/* ── 3. Listening Stage & Speaker Button ── */
+.g2-listen-game .g2-listen-stage {
+  padding: 2.2rem 1.5rem;
+  background: linear-gradient(180deg, #f3ebda 0%, #e7dcbe 100%);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(199, 150, 70, 0.35);
+  box-shadow: 
+    inset 0 4px 10px rgba(0, 0, 0, 0.04),
+    0 4px 15px rgba(199, 150, 70, 0.05);
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-listen-stage {
+  background: linear-gradient(180deg, #28201a 0%, #1e1814 100%);
+  border: 1px solid rgba(199, 150, 70, 0.2);
+  box-shadow: 
+    inset 0 4px 15px rgba(0, 0, 0, 0.3),
+    0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Cloud ornaments inside stage */
+.g2-listen-game .g2-listen-stage::before {
+  content: "☁️";
+  position: absolute;
+  left: 12%;
+  top: 35%;
+  font-size: 2.8rem;
+  opacity: 0.12;
+  transform: scaleX(-1);
+  pointer-events: none;
+  filter: sepia(100%) hue-rotate(340deg) saturate(300%);
+}
+.g2-listen-game .g2-listen-stage::after {
+  content: "☁️";
+  position: absolute;
+  right: 12%;
+  top: 25%;
+  font-size: 2.8rem;
+  opacity: 0.12;
+  pointer-events: none;
+  filter: sepia(100%) hue-rotate(340deg) saturate(300%);
+}
+:root[data-theme="dark"] .g2-listen-game .g2-listen-stage::before,
+:root[data-theme="dark"] .g2-listen-game .g2-listen-stage::after {
+  filter: sepia(100%) hue-rotate(30deg) saturate(100%) brightness(0.6);
+  opacity: 0.08;
+}
+
+/* Large Speaker button styled as a Chinese Imperial Bell / Seal medallion */
+.g2-listen-game .g2-listen-button {
+  min-width: 104px;
+  height: 104px;
+  width: auto;
+  padding: 0 1.5rem;
+  border-radius: 999px !important;
+  border: 4px double #d4af37;
+  background: radial-gradient(circle, #a02828 0%, #6f1212 100%);
+  color: #f7d070;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 
+    0 10px 24px rgba(111, 18, 18, 0.35),
+    inset 0 0 20px rgba(247, 208, 112, 0.4);
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+:root[data-theme="dark"] .g2-listen-game .g2-listen-button {
+  background: radial-gradient(circle, #851c1c 0%, #4f0808 100%);
+  border-color: #c79646;
+  color: #e9c46a;
+}
+
+.g2-listen-game .g2-listen-button:hover {
+  transform: scale(1.08) rotate(5deg);
+  box-shadow: 
+    0 14px 32px rgba(111, 18, 18, 0.45),
+    0 0 0 8px rgba(212, 175, 55, 0.2),
+    inset 0 0 25px rgba(247, 208, 112, 0.6);
+  border-color: #fff0a8;
+}
+
+/* Chinese character inside the speaker button */
+.g2-listen-game .g2-listen-char {
+  font-family: 'Ma Shan Zheng', 'KaiTi', 'Noto Serif SC', serif;
+  font-weight: bold;
+  font-size: clamp(1.6rem, 5.5vw, 2.5rem);
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+/* Small absolute speaker icon overlay inside button */
+.g2-listen-game .g2-listen-icon-sub {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 0.9rem;
+  background: rgba(0, 0, 0, 0.2);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff0a8;
+}
+
+.g2-listen-game .g2-listen-hint {
+  color: #6f1212;
+  font-weight: 700;
+  font-family: 'Noto Serif TH', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-listen-hint {
+  color: #e9c46a;
+}
+
+/* ── 4. Option Cards (Bamboo Slip Style) ── */
+.g2-listen-game .g2-option-grid {
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  z-index: 2;
+  position: relative;
+}
+
+.g2-listen-game .g2-option-card {
+  background: #fdfdfc;
+  border: 1.5px solid #dcd7ca;
+  color: #2b241c;
+  font-family: 'Noto Serif TH', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 1.1rem 0.9rem;
+  border-radius: 0.65rem;
+  box-shadow: 0 4px 12px rgba(43, 36, 28, 0.03);
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-option-card {
+  background: #251e1a;
+  border: 1.5px solid #443c36;
+  color: #e5dec9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Elegant left border stripe on hover */
+.g2-listen-game .g2-option-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #8c1d1d;
+  transition: width 0.2s ease;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-option-card::before {
+  background: #d4af37;
+}
+
+.g2-listen-game .g2-option-card:hover:not(:disabled) {
+  border-color: #8c1d1d;
+  background: #fffdf7;
+  color: #8c1d1d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(140, 29, 29, 0.08);
+}
+:root[data-theme="dark"] .g2-listen-game .g2-option-card:hover:not(:disabled) {
+  border-color: #d4af37;
+  background: #2d241f;
+  color: #f7d070;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.g2-listen-game .g2-option-card:hover:not(:disabled)::before {
+  width: 5px;
+}
+
+/* Option is correct (Jade Green style) */
+.g2-listen-game .g2-option-card.is-correct {
+  border-color: #2e593a !important;
+  background: #eff6f0 !important;
+  color: #2e593a !important;
+  box-shadow: 0 4px 14px rgba(46, 89, 58, 0.12) !important;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-option-card.is-correct {
+  border-color: #3b754c !important;
+  background: #18281d !important;
+  color: #80c793 !important;
+}
+.g2-listen-game .g2-option-card.is-correct::before {
+  width: 5px !important;
+  background: #2e593a !important;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-option-card.is-correct::before {
+  background: #468c5b !important;
+}
+
+/* Option is wrong (Cinnabar Red style) */
+.g2-listen-game .g2-option-card.is-wrong {
+  border-color: #bd3b3b !important;
+  background: #fdf3f3 !important;
+  color: #bd3b3b !important;
+  box-shadow: 0 4px 14px rgba(189, 59, 59, 0.12) !important;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-option-card.is-wrong {
+  border-color: #e55252 !important;
+  background: #331616 !important;
+  color: #ff9191 !important;
+}
+.g2-listen-game .g2-option-card.is-wrong::before {
+  width: 5px !important;
+  background: #bd3b3b !important;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-option-card.is-wrong::before {
+  background: #e55252 !important;
+}
+
+/* ── 5. Feedback Box ── */
+.g2-listen-game .g2-feedback {
+  border: 1px solid;
+  border-radius: 0.8rem;
+  font-family: 'Noto Serif TH', serif;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.1rem;
+  z-index: 2;
+  position: relative;
+}
+
+.g2-listen-game .g2-feedback.is-correct {
+  background: #eef6ee;
+  border-color: rgba(46, 89, 58, 0.25);
+  color: #2e593a;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-feedback.is-correct {
+  background: rgba(46, 89, 58, 0.15);
+  border-color: rgba(70, 140, 91, 0.3);
+  color: #80c793;
+}
+
+.g2-listen-game .g2-feedback.is-wrong {
+  background: #fdf2f2;
+  border-color: rgba(189, 59, 59, 0.25);
+  color: #bd3b3b;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-feedback.is-wrong {
+  background: rgba(189, 59, 59, 0.12);
+  border-color: rgba(229, 82, 82, 0.3);
+  color: #ff9191;
+}
+
+.g2-listen-game .g2-inline-listen {
+  font-weight: 700;
+  text-underline-offset: 3px;
+  color: #8c1d1d;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-inline-listen {
+  color: #f7d070;
+}
+
+/* ── 6. Game Over / Result screen ── */
+.g2-listen-game .g2-game-result {
+  background: linear-gradient(135deg, #fffdf8 0%, #f6eedb 100%);
+  border: 1.5px solid #d4af37;
+  box-shadow: 
+    0 12px 30px rgba(199, 150, 70, 0.12),
+    inset 0 0 25px rgba(199, 150, 70, 0.05);
+  border-radius: 1rem;
+  z-index: 2;
+  position: relative;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-game-result {
+  background: linear-gradient(135deg, #251d18 0%, #171210 100%);
+  border: 1.5px solid #a07830;
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 25px rgba(0, 0, 0, 0.2);
+}
+
+.g2-listen-game .g2-game-result h3 {
+  font-family: 'Noto Serif TH', serif;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.g2-listen-game .g2-game-result p {
+  color: #8c1d1d;
+  font-family: 'Noto Serif TH', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-game-result p {
+  color: #e9c46a;
+}
+
+/* ── 7. Action buttons ── */
+.g2-listen-game .g2-btn-primary {
+  background: #8c1d1d;
+  border-color: #8c1d1d;
+  color: #ffffff;
+  font-family: 'Noto Serif TH', serif;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(140, 29, 29, 0.2);
+}
+.g2-listen-game .g2-btn-primary:hover {
+  background: #6f1212;
+  border-color: #6f1212;
+  transform: translateY(-1px);
+}
+:root[data-theme="dark"] .g2-listen-game .g2-btn-primary {
+  background: #9c2a2a;
+  border-color: #9c2a2a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+:root[data-theme="dark"] .g2-listen-game .g2-btn-primary:hover {
+  background: #bd3b3b;
+  border-color: #bd3b3b;
+}
+
+.g2-listen-game .g2-btn-ghost {
+  border-color: #dcd7ca;
+  font-family: 'Noto Serif TH', serif;
+}
+:root[data-theme="dark"] .g2-listen-game .g2-btn-ghost {
+  border-color: #443c36;
+}
+.g2-listen-game .g2-btn-ghost:hover {
+  border-color: #8c1d1d;
+  color: #8c1d1d;
+  background: rgba(140, 29, 29, 0.03);
+}
+:root[data-theme="dark"] .g2-listen-game .g2-btn-ghost:hover {
+  border-color: #d4af37;
+  color: #f7d070;
+  background: rgba(212, 175, 55, 0.04);
+}
+
 
 
 

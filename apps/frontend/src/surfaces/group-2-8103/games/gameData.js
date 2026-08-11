@@ -1,9 +1,13 @@
 export function groupVocabByLevel(lessons) {
   const levels = { HSK1: [], HSK2: [], HSK3: [] };
+  const seen = new Set();
   for (const lesson of lessons || []) {
     const bookId = lesson?.book_id;
     if (!levels[bookId]) continue;
     for (const item of lesson.vocabulary || []) {
+      const key = `${bookId}-${item.hanzi}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       levels[bookId].push({
         hanzi: item.hanzi,
         pinyin: item.pinyin,
