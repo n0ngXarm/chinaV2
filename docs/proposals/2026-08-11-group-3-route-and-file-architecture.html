@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Group 3 · Route and File Architecture Refactor</title>
+  <style>
+    :root{--paper:#f3ecdf;--ink:#201d1a;--muted:#675f56;--jade:#1f686b;--gold:#8c5b15;--red:#8d3f35;--line:#cbbda7;--card:#fffaf2;--code:#211d19}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Noto Sans Thai",sans-serif}
+    header,main{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:48px 0 24px}.eyebrow{color:var(--red);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h1{font:700 clamp(2.25rem,6vw,5rem)/.98 Georgia,serif;margin:.35rem 0 1rem;max-width:1000px}h2{font:700 2rem/1.1 Georgia,serif}h3{margin:.1rem 0 .45rem}.lead{max-width:860px;color:var(--muted);font-size:1.08rem}
+    .meta,.nav,.grid,.numbers{display:grid;gap:12px}.meta{grid-template-columns:repeat(4,1fr);margin-top:24px}.meta>span,.pill{border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:12px}.pill{color:var(--gold);font-weight:800}
+    .nav{grid-template-columns:repeat(3,1fr);position:sticky;top:0;z-index:3;padding:12px 0;background:linear-gradient(var(--paper) 75%,transparent)}.nav a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;text-align:center;padding:9px;background:var(--card);font-weight:700}
+    section{padding:34px 0;border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(2,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.wide{grid-column:1/-1}
+    .numbers{grid-template-columns:repeat(5,1fr)}.number{padding:18px;background:#e6d8c3;border-radius:16px}.number b{display:block;font:700 2.2rem/1 Georgia,serif;color:var(--red)}
+    table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--jade)}
+    ul,ol{padding-left:1.25rem}.ok{color:var(--jade);font-weight:800}.warn{color:var(--gold);font-weight:800}.no{color:var(--red);font-weight:800}code{background:#e8ddcc;padding:.12rem .35rem;border-radius:5px;overflow-wrap:anywhere}
+    .diagram{width:100%;height:auto;background:var(--code);border-radius:18px}.path{display:block;background:var(--code);color:#f3ecdf;padding:10px 12px;border-radius:10px;margin:.4rem 0;overflow:auto}.folder{border-left:4px solid var(--jade);padding-left:14px;margin:.8rem 0}.button{border:0;border-radius:999px;background:var(--red);color:white;padding:12px 18px;font-weight:800;cursor:pointer}
+    footer{padding:32px;text-align:center;color:var(--muted)}
+    @media(max-width:780px){.meta,.numbers,.grid,.nav{grid-template-columns:1fr}.wide{grid-column:auto}.nav{position:static}header{padding-top:28px}table{display:block;overflow-x:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Stage 2 Proposal · Group 3 Architecture</div>
+    <h1>จัด URL และโค้ดใหม่ทั้งระบบ แบบหาเจอและขยายต่อได้</h1>
+    <p class="lead">เปลี่ยน Group 3 จาก path และไฟล์แบบแบนให้เป็น resource hierarchy ชัดเจน: HSK → lesson → section/scene/game พร้อมแยก source code แบบ feature-first และ media แบบ lesson-first โดยรักษาลิงก์เก่า ธีม เนื้อหา เสียง เกม และภาพ production เดิมทั้งหมด</p>
+    <div class="meta"><span><b>Date</b><br />2026-08-11</span><span><b>Status</b><br /><span class="pill">Draft · awaiting owner approval</span></span><span><b>Scope</b><br />Group 3 only · port 8104</span><span><b>Class</b><br />Complex structural refactor</span></div>
+  </header>
+  <main>
+    <nav class="nav" aria-label="Proposal navigation"><a href="#audit">Audit</a><a href="#routes">Canonical paths</a><a href="#structure">Files &amp; delivery</a></nav>
+    <section id="audit">
+      <h2>1. Audit และหลักออกแบบ</h2>
+      <div class="numbers"><div class="number"><b>48</b>lesson modules</div><div class="number"><b>144</b>reader scenes</div><div class="number"><b>4</b>games</div><div class="number"><b>1,175</b>public assets</div><div class="number"><b>5,449</b>CSS lines ในไฟล์เดียว</div></div>
+      <div class="grid" style="margin-top:16px">
+        <article class="card"><h3>ปัญหาปัจจุบัน</h3><ul><li>lesson data 48 ไฟล์กองรวมใน <code>data/</code> และมี legacy names <code>story.js</code>/<code>lesson-13.js</code></li><li>scene ใช้ query <code>?scene=</code> แทน path; เกมทั้ง 4 ใช้ local state จึง deep-link รายเกมไม่ได้</li><li>component หลักยาว 400–684 บรรทัด และ CSS reader 5,449 บรรทัด</li><li>media root แบนเกือบทั้งหมด; voice 869 artifacts แยกจาก lesson identity</li></ul></article>
+        <article class="card"><h3>Design brief</h3><p><b>Type:</b> information architecture for editorial learning<br /><b>Density:</b> explicit, shallow within each feature<br /><b>Hierarchy:</b> route/resource first, implementation detail second<br /><b>Motion:</b> no visual change<br /><b>Pattern:</b> feature-first source + lesson-first content/media<br /><b>Raw moment:</b> existing Group 3 reader identity remains untouched</p></article>
+        <article class="card wide"><h3>Agent opinion</h3><ul><li><span class="ok">Fact:</span> plural resource segments เช่น <code>lessons</code>, <code>scenes</code>, <code>games</code> อ่านง่ายและรองรับรายการ/รายละเอียดสม่ำเสมอกว่า singular ที่ซ้ำกัน</li><li><span class="ok">Fact:</span> gateway มี prefix <code>/group3</code> แต่ direct port/subdomain ไม่มี; route contract ต้องทำงานได้ทั้งสองแบบโดยไม่แก้ locked shared router</li><li><span class="warn">Risk:</span> CDN เก็บ bundle/asset เก่าได้ 30 วัน จึงห้ามย้าย media แล้วลบ path เดิมใน release เดียว</li><li><span class="warn">Dirty overlap:</span> <code>challenges.jsx</code> และ <code>group-3-story.css</code> มี pinyin draft ที่ยังไม่ commit; migration ต้องรักษา exact patch และแยกออกจาก refactor commits</li></ul></article>
+      </div>
+    </section>
+    <section id="routes">
+      <h2>2. Canonical URL contract</h2>
+      <article class="card wide">
+        <svg class="diagram" viewBox="0 0 1120 240" role="img" aria-label="Canonical Group 3 route hierarchy">
+          <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 Z" fill="#d5b57b"/></marker></defs>
+          <g font-family="system-ui" text-anchor="middle" fill="#f3ecdf"><rect x="25" y="62" width="170" height="110" rx="20" fill="#8d3f35"/><text x="110" y="105" font-size="19" font-weight="700">home</text><text x="110" y="136" font-size="14">Group 3 entry</text><rect x="250" y="62" width="170" height="110" rx="20" fill="#1f686b"/><text x="335" y="105" font-size="19" font-weight="700">hsk1</text><text x="335" y="136" font-size="14">level catalog</text><rect x="475" y="62" width="210" height="110" rx="20" fill="#8c5b15"/><text x="580" y="103" font-size="18" font-weight="700">lessons / lesson-01</text><text x="580" y="136" font-size="14">lesson resource</text><rect x="740" y="22" width="165" height="86" rx="18" fill="#5d4940"/><text x="822" y="58" font-size="17" font-weight="700">scenes / scene-01</text><text x="822" y="83" font-size="13">reader deep link</text><rect x="740" y="132" width="165" height="86" rx="18" fill="#5d4940"/><text x="822" y="168" font-size="17" font-weight="700">games</text><text x="822" y="193" font-size="13">game catalog</text><rect x="950" y="132" width="145" height="86" rx="18" fill="#1f686b"/><text x="1022" y="168" font-size="16" font-weight="700">vocab-blitz</text><text x="1022" y="193" font-size="13">playable route</text></g>
+          <g stroke="#d5b57b" stroke-width="5" fill="none" marker-end="url(#arrow)"><path d="M205 117 H238"/><path d="M430 117 H463"/><path d="M695 100 L727 76"/><path d="M695 139 L727 164"/><path d="M915 175 H938"/></g>
+        </svg>
+      </article>
+      <div class="grid" style="margin-top:16px">
+        <article class="card"><h3>เส้นทางใหม่</h3><span class="path">/home/hsk1/</span><span class="path">/home/hsk1/lessons/lesson-01/overview/</span><span class="path">/home/hsk1/lessons/lesson-01/contents/</span><span class="path">/home/hsk1/lessons/lesson-01/vocabulary/</span><span class="path">/home/hsk1/lessons/lesson-01/scenes/scene-01/</span><span class="path">/home/hsk1/lessons/lesson-01/games/</span><span class="path">/home/hsk1/lessons/lesson-01/games/vocab-blitz/</span></article>
+        <article class="card"><h3>เกมที่มี deep link</h3><ul><li><code>vocab-blitz</code></li><li><code>card-frenzy</code></li><li><code>sound-sprint</code></li><li><code>pinyin-dash</code></li></ul><p>Back/Forward ของ browser ต้องเข้า–ออกเกมได้, refresh แล้วอยู่เกมเดิม และ focus กลับ card ต้นทางเมื่อออกเกม</p></article>
+        <article class="card wide"><h3>Legacy compatibility matrix</h3><table><thead><tr><th>Old URL</th><th>Canonical URL</th><th>Behavior</th></tr></thead><tbody><tr><td><code>/home/hsk1/lesson-1/?scene=2&amp;theme=dark</code></td><td><code>/home/hsk1/lessons/lesson-01/scenes/scene-02/?theme=dark</code></td><td>Parse old URL, preserve theme/hash, replaceState once</td></tr><tr><td><code>/home/hsk1/lesson-1/preface/</code></td><td><code>/home/hsk1/lessons/lesson-01/overview/</code></td><td>Render same content; no redirect loop</td></tr><tr><td><code>/home/hsk1/lesson-1/games/</code></td><td><code>/home/hsk1/lessons/lesson-01/games/</code></td><td>Open game hub for the same lesson</td></tr></tbody></table><p>Gateway เพิ่ม <code>/group3</code> ผ่าน surface helper เดิม; direct port และ Group 3 subdomain ใช้ path ชุดเดียวกันโดยไม่แก้ <code>shared/lib/surface-url.js</code>.</p></article>
+      </div>
+    </section>
+    <section id="structure">
+      <h2>3. File architecture และแผนส่งมอบ</h2>
+      <div class="grid">
+        <article class="card"><h3>Source: feature-first</h3><div class="folder"><code>app/</code><br />Group3App, entry, providers</div><div class="folder"><code>routing/</code><br />contract, parser, builders, legacy adapter</div><div class="folder"><code>features/catalog/</code><br />level + lesson catalog</div><div class="folder"><code>features/reader/</code><br />scene, playback, roleplay, challenges</div><div class="folder"><code>features/games/</code><br />hub, shared lifecycle, one folder per game</div><div class="folder"><code>services/audio/</code><br />voice runtime + manifest helpers</div><div class="folder"><code>styles/</code><br />tokens, shell, catalog, lesson, reader, challenges, responsive</div></article>
+        <article class="card"><h3>Content: lesson-first</h3><div class="folder"><code>content/registry.js</code><br />48 lazy metadata entries</div><div class="folder"><code>content/lessons/hsk1/lesson-01/content.js</code></div><div class="folder"><code>content/lessons/hsk2/lesson-01/content.js</code></div><div class="folder"><code>content/lessons/hsk3/lesson-18/content.js</code></div><p>Normalize legacy <code>story.js</code> และ <code>lesson-13.js</code> ให้ใช้ชื่อ/ตำแหน่งเดียวกับอีก 46 บท โดยคง exports ชั่วคราวเพื่อ compatibility tests.</p></article>
+        <article class="card"><h3>Public media: lesson-first</h3><div class="folder"><code>assets/group3/lessons/hsk1/lesson-01/scenes/scene-01-720w.webp</code></div><div class="folder"><code>assets/group3/lessons/hsk1/lesson-01/scenes/scene-01-1400w.webp</code></div><div class="folder"><code>assets/group3/lessons/hsk1/lesson-01/audio/scene-01/line-01.mp3</code></div><div class="folder"><code>assets/group3/games/vocab-blitz/</code></div><div class="folder"><code>assets/group3/shared/</code></div><p class="warn">Release A เก็บ legacy asset aliases ไว้ 30 วัน; Release B ค่อยลบหลังตรวจว่า bundle เก่าหมดอายุ เพื่อไม่สร้าง 404 ระหว่าง CDN rollout.</p></article>
+        <article class="card"><h3>Measurable boundaries</h3><ul><li>component/controller เป้าหมายไม่เกิน 350 lines</li><li>CSS แต่ละไฟล์ไม่เกิน 1,200 lines และ import order คง cascade เดิม</li><li>หนึ่ง lesson = หนึ่งโฟลเดอร์; ไม่มี 48 sibling files ใน folder เดียว</li><li>route builders เป็น single source of truth; ห้าม hardcode lesson URL ใน component/data</li><li>content, route และ media manifests ตรวจซ้ำกันครบ 48/144/868</li></ul></article>
+        <article class="card wide"><h3>Delivery phases</h3><ol><li><b>Snapshot:</b> checksum dirty files และเก็บ pinyin draft แยก; ห้ามรวม Group 1/raw game JPG</li><li><b>Route contract:</b> parser/builders/canonicalization + legacy compatibility + game deep links</li><li><b>Source migration:</b> app/routing/features/content/services/styles; update every import in the same commit</li><li><b>Media migration A:</b> new hierarchy + manifests/generators; keep legacy aliases for 30-day CDN grace</li><li><b>Verification:</b> unit route matrix, 48-lesson asset/audio integrity, 96+ full tests, Group 3 clean isolated build, bundle budget, CDP direct/gateway/public, Back/Forward/theme/hash/focus</li><li><b>Media cleanup B:</b> separate approved release after grace period; remove aliases only when old URLs show no active dependency</li></ol></article>
+        <article class="card"><h3 class="ok">Will modify after approval</h3><ul><li><code>src/surfaces/group-3-8104/**</code></li><li><code>public/assets/group3/**</code></li><li>Group 3 unit/runtime tests</li><li>Group 3 media generators/manifests</li><li>Architecture ADR and project handoff docs</li></ul></article>
+        <article class="card"><h3 class="no">Will not modify</h3><ul><li>Group 1/2/4/5 or Central source</li><li>locked shared URL/theme/Nginx/Compose files</li><li>database/API contracts or volumes</li><li>lesson text, scoring rules, audio content, visual design</li><li>production until a separate explicit deploy approval</li></ul></article>
+        <article class="card wide"><h3>Decision requested</h3><p>แนะนำอนุมัติ canonical plural-resource paths ตาม proposal นี้ และทำ migration เป็นสอง releases เพื่อความปลอดภัยของ CDN. หลังได้รับ <code>yes</code> จะเริ่ม Phase 1–2 โดยทำ commit ย่อยที่ย้อนกลับได้และหยุดทันทีเมื่อ gate ใด fail.</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
+      </div>
+    </section>
+  </main>
+  <footer>HuaYun · Group 3 route and file architecture proposal</footer>
+  <script>document.getElementById('copy').addEventListener('click',async()=>{await navigator.clipboard.writeText(document.body.innerText);document.getElementById('copy').textContent='Copied';});</script>
+</body>
+</html>

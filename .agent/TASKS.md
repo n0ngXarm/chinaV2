@@ -18,6 +18,26 @@ Status: Completed
 
 ---
 
+## Proposed plan: Group 3 Route and File Architecture Refactor
+Initiated: 2026-08-11
+Status: Draft — awaiting owner approval
+
+Scope: ปรับ Group 3 เท่านั้นให้ใช้ canonical resource paths แบบ HSK → lesson → scene/game และจัด source/content/public media แบบ feature-first + lesson-first โดยรักษา legacy URLs, theme/hash, 48 lessons, 144 scenes, 4 games, audio และภาพ production เดิม
+
+| Step | Owner | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | Orchestrator | Audit route contract, source tree, media inventory and dirty ownership | done | Current route uses `/home/hskN/lesson-N/` + scene query; games are internal state; 48 flat lesson files, 1,175 Group 3 assets, 869 voice artifacts, 5,449-line CSS; two dirty overlapping Group 3 files identified |
+| 2 | Owner | Review canonical paths, compatibility strategy and two-release media migration | waiting | `docs/proposals/2026-08-11-group-3-route-and-file-architecture.html` |
+| 3 | Orchestrator | Implement route contract, legacy adapter and deep-linked games | blocked by step 2 | — |
+| 4 | Orchestrator | Migrate source/content/styles into feature-first and lesson-first folders | blocked by step 2 | Preserve exact dirty pinyin patch outside refactor commits |
+| 5 | Orchestrator | Migrate media/manifests with 30-day legacy alias grace | blocked by step 2 | Release A adds canonical paths; Release B cleanup requires later approval |
+| 6 | Orchestrator | Run full route/content/asset/audio/build/runtime gates and document ADR | blocked by step 2 | — |
+| 7 | Owner + InfraAgent | Approve and deploy Group 3 separately | blocked | No production change in proposal stage |
+
+Hard exclusions: Group 1/2/4/5/Central, locked shared router/theme/Nginx/Compose, database/API, learning content/game rules/visual redesign, unrelated dirty drafts and production deployment without separate confirmation.
+
+---
+
 ## Proposed plan: Group 3 Art-Directed Scene Restoration
 Initiated: 2026-08-10
 Status: Completed — production deployed and verified
