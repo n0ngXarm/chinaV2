@@ -27,7 +27,7 @@ const officeRef = lessonHsk3L10SourceRef("90-91", "102-103");
 const scenes = [
   {
     id: "h3l10-notes", number: "01", glyph: "记", title: "介绍学习方法", titleTh: "แนะนำวิธีเรียน", titleEn: "Sharing study methods", place: "教室", placeTh: "ห้องเรียน", ...art("notes"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวเสี่ยวเสวี่ยคุยกับเพื่อนเรื่องวิธีเรียน", zh: "课本中的教室学习方法场景", en: "Classmates discussing study methods" }, source: "Text 1 · หน้าเล่ม 87 · PDF หน้า 99", sourcePage: "87", sourceRef: notesRef,
+    imageAlt: { th: "หลิวเสี่ยวเสวี่ยคุยกับเพื่อนเรื่องวิธีเรียน", zh: "教室学习方法场景", en: "Classmates discussing study methods" }, source: "Text 1 · หน้าเล่ม 87 · PDF หน้า 99", sourcePage: "87", sourceRef: notesRef,
     context: "在教室里，刘小雪跟同学聊学习方法。", contextTh: "ในห้องเรียน หลิวเสี่ยวเสวี่ยคุยกับเพื่อนเรื่องวิธีเรียน", contextEn: "In the classroom, Liu Xiaoxue discussed study methods with a classmate.",
     characters: [{ role: "A", profile: "classmate", noteTh: "ผู้ขอคำแนะนำเรื่องการเรียนคณิตศาสตร์", noteZh: "请教数学学习方法的同学", noteEn: "The classmate asking for mathematics advice" }, { role: "B", profile: "liuXiaoxue", noteTh: "ผู้แนะนำการจดและทบทวนบันทึก", noteZh: "介绍记笔记方法的人", noteEn: "The student sharing note-taking methods" }],
     lines: [
@@ -44,7 +44,7 @@ const scenes = [
   },
   {
     id: "h3l10-exam", number: "02", glyph: "考", title: "聊昨天的考试", titleTh: "คุยเรื่องข้อสอบเมื่อวาน", titleEn: "Discussing yesterday’s exams", place: "教室", placeTh: "ห้องเรียน", ...art("exam"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวเสี่ยวเสวี่ยกับเพื่อนคุยเรื่องข้อสอบ", zh: "课本中的教室考试场景", en: "Classmates discussing exams" }, source: "Text 2 · หน้าเล่ม 88–89 · PDF หน้า 100–101", sourcePage: "88–89", sourceRef: examRef,
+    imageAlt: { th: "หลิวเสี่ยวเสวี่ยกับเพื่อนคุยเรื่องข้อสอบ", zh: "教室考试场景", en: "Classmates discussing exams" }, source: "Text 2 · หน้าเล่ม 88–89 · PDF หน้า 100–101", sourcePage: "88–89", sourceRef: examRef,
     context: "在教室里，刘小雪跟同学聊昨天的考试。", contextTh: "ในห้องเรียน หลิวเสี่ยวเสวี่ยคุยกับเพื่อนเรื่องการสอบเมื่อวาน", contextEn: "In the classroom, Liu Xiaoxue and a classmate discussed yesterday’s exams.",
     characters: [{ role: "A", profile: "classmate", noteTh: "ผู้ที่ทำข้อสอบผิดเพราะอ่านคำสั่งไม่ชัด", noteZh: "因为没看清要求而做错题的同学", noteEn: "The classmate who misread the requirements" }, { role: "B", profile: "liuXiaoxue", noteTh: "ผู้แนะนำให้ทบทวนภาษาต่างประเทศก่อน", noteZh: "建议先复习外语的人", noteEn: "The student suggesting foreign-language review" }],
     lines: [
@@ -61,7 +61,7 @@ const scenes = [
   },
   {
     id: "h3l10-office", number: "03", glyph: "问", title: "去办公室问问题", titleTh: "ไปถามปัญหาที่ห้องพักครู", titleEn: "Asking questions in the office", place: "李老师办公室", placeTh: "ห้องพักอาจารย์หลี่", ...art("office"),
-    imageAlt: { th: "ภาพต้นฉบับ: นักเรียนสองคนถามโจทย์อาจารย์หลี่", zh: "课本中的李老师办公室问问题场景", en: "Students asking Teacher Li questions" }, source: "Text 3 · หน้าเล่ม 90–91 · PDF หน้า 102–103", sourcePage: "90–91", sourceRef: officeRef,
+    imageAlt: { th: "นักเรียนสองคนถามโจทย์อาจารย์หลี่", zh: "李老师办公室问问题场景", en: "Students asking Teacher Li questions" }, source: "Text 3 · หน้าเล่ม 90–91 · PDF หน้า 102–103", sourcePage: "90–91", sourceRef: officeRef,
     context: "在李老师办公室，刘小雪跟同学问问题。", contextTh: "ในห้องพักอาจารย์หลี่ หลิวเสี่ยวเสวี่ยกับเพื่อนถามปัญหา", contextEn: "In Teacher Li’s office, Liu Xiaoxue and her classmate asked questions.",
     characters: [{ role: "A", profile: "classmate", noteTh: "ผู้ถามบทสนทนาในหนังสือ", noteZh: "询问课本对话的同学", noteEn: "The classmate asking about the textbook dialogue" }, { role: "B", profile: "teacherLi", noteTh: "อาจารย์ที่อธิบายโจทย์อีกครั้ง", noteZh: "再讲一遍题目的老师", noteEn: "The teacher explaining the material again" }, { role: "C", profile: "liuXiaoxue", noteTh: "ผู้เรียนที่เข้าใจหลังฟังคำอธิบาย", noteZh: "听完讲解后明白的学生", noteEn: "The student who understands after the explanation" }],
     lines: [

@@ -27,7 +27,7 @@ const footballRef = lessonHsk3L9SourceRef("80", "92");
 const scenes = [
   {
     id: "h3l9-card", number: "01", glyph: "卡", title: "归还校园卡", titleTh: "คืนบัตรมหาวิทยาลัย", titleEn: "Returning a campus card", place: "图书馆门口", placeTh: "หน้าห้องสมุด", ...art("card"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลี่เหวินนำบัตรมหาวิทยาลัยมาคืนไป๋เจียเยว่", zh: "课本中的图书馆门口还卡场景", en: "Returning a campus card outside the library" }, source: "Text 1 · หน้าเล่ม 77 · PDF หน้า 89", sourcePage: "77", sourceRef: cardRef,
+    imageAlt: { th: "หลี่เหวินนำบัตรมหาวิทยาลัยมาคืนไป๋เจียเยว่", zh: "图书馆门口还卡场景", en: "Returning a campus card outside the library" }, source: "Text 1 · หน้าเล่ม 77 · PDF หน้า 89", sourcePage: "77", sourceRef: cardRef,
     context: "在图书馆门口，李文向白家月跑过去。", contextTh: "หน้าห้องสมุด หลี่เหวินวิ่งไปหาไป๋เจียเยว่", contextEn: "Outside the library, Li Wen ran toward Bai Jiayue.",
     characters: [{ role: "A", profile: "liWen", noteTh: "ผู้ที่รีบนำบัตรมาคืน", noteZh: "跑来还校园卡的人", noteEn: "The person rushing over to return the card" }, { role: "B", profile: "bai", noteTh: "ผู้ที่มารับบัตรและคุยเรื่องกีฬา", noteZh: "来拿卡并谈运动会的人", noteEn: "The card owner discussing the sports meet" }],
     lines: [
@@ -44,7 +44,7 @@ const scenes = [
   },
   {
     id: "h3l9-badminton", number: "02", glyph: "球", title: "一起打羽毛球", titleTh: "ชวนกันเล่นแบดมินตัน", titleEn: "Playing badminton together", place: "校园", placeTh: "ในมหาวิทยาลัย", ...art("badminton"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลี่เหวินชวนไป๋เจียเยว่เล่นแบดมินตัน", zh: "课本中的校园羽毛球场景", en: "A badminton invitation on campus" }, source: "Text 2 · หน้าเล่ม 78–79 · PDF หน้า 90–91", sourcePage: "78–79", sourceRef: badmintonRef,
+    imageAlt: { th: "หลี่เหวินชวนไป๋เจียเยว่เล่นแบดมินตัน", zh: "校园羽毛球场景", en: "A badminton invitation on campus" }, source: "Text 2 · หน้าเล่ม 78–79 · PDF หน้า 90–91", sourcePage: "78–79", sourceRef: badmintonRef,
     context: "在校园里，李文和白家月在聊天儿。", contextTh: "ในมหาวิทยาลัย หลี่เหวินกับไป๋เจียเยว่กำลังคุยกัน", contextEn: "On campus, Li Wen and Bai Jiayue were chatting.",
     characters: [{ role: "A", profile: "liWen", noteTh: "ผู้ชวนเล่นแบดมินตันเพื่อออกกำลัง", noteZh: "邀请同学打羽毛球锻炼的人", noteEn: "The classmate inviting someone to exercise" }, { role: "B", profile: "bai", noteTh: "ผู้ที่กังวลว่าจะรับลูกไม่ได้", noteZh: "担心接不住球的人", noteEn: "The person worried about missing the shuttle" }],
     lines: [
@@ -61,7 +61,7 @@ const scenes = [
   },
   {
     id: "h3l9-football", number: "03", glyph: "赛", title: "看足球比赛", titleTh: "ดูการแข่งขันฟุตบอล", titleEn: "Watching a football match", place: "李文家", placeTh: "บ้านหลี่เหวิน", ...art("football"),
-    imageAlt: { th: "ภาพต้นฉบับ: เพื่อนสามคนดูการแข่งขันฟุตบอล", zh: "课本中的看足球比赛场景", en: "Friends watching a football match" }, source: "Text 3 · หน้าเล่ม 80 · PDF หน้า 92", sourcePage: "80", sourceRef: footballRef,
+    imageAlt: { th: "เพื่อนสามคนดูการแข่งขันฟุตบอล", zh: "看足球比赛场景", en: "Friends watching a football match" }, source: "Text 3 · หน้าเล่ม 80 · PDF หน้า 92", sourcePage: "80", sourceRef: footballRef,
     context: "在李文家，李文、白家月和陈天中一起看电视。", contextTh: "ที่บ้านหลี่เหวิน หลี่เหวิน ไป๋เจียเยว่ และเฉินเทียนจงดูโทรทัศน์ด้วยกัน", contextEn: "At Li Wen’s home, Li Wen, Bai Jiayue, and Chen Tianzhong watched television together.",
     characters: [{ role: "A", profile: "chen", noteTh: "ผู้ชวนดูฟุตบอลและอธิบายสถานการณ์", noteZh: "招呼看球并说明情况的人", noteEn: "The viewer explaining the match" }, { role: "B", profile: "liWen", noteTh: "เจ้าบ้านที่ไปหยิบเครื่องดื่ม", noteZh: "去拿饮料的主人", noteEn: "The host getting drinks" }, { role: "C", profile: "bai", noteTh: "ผู้ชมที่ยิ่งดูก็ยิ่งกังวล", noteZh: "越看越着急的观众", noteEn: "The increasingly anxious viewer" }],
     lines: [

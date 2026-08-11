@@ -26,7 +26,7 @@ const stationRef = lessonHsk3L6SourceRef("51", "63");
 const scenes = [
   {
     id: "h3l6-tickets", number: "01", glyph: "铁", title: "商量坐高铁去上海", titleTh: "วางแผนนั่งรถไฟความเร็วสูงไปเซี่ยงไฮ้", titleEn: "Planning a high-speed train trip", place: "咖啡厅", placeTh: "ร้านกาแฟ", ...art("tickets"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลี่เหวินกับไป๋เจียเยว่คุยเรื่องรถไฟความเร็วสูง", zh: "课本中的高铁出行场景", en: "High-speed train planning in the textbook" }, source: "Text 1 · หน้าเล่ม 48 · PDF หน้า 60", sourcePage: "48", sourceRef: ticketsRef,
+    imageAlt: { th: "หลี่เหวินกับไป๋เจียเยว่คุยเรื่องรถไฟความเร็วสูง", zh: "高铁出行场景", en: "High-speed train planning" }, source: "Text 1 · หน้าเล่ม 48 · PDF หน้า 60", sourcePage: "48", sourceRef: ticketsRef,
     context: "在咖啡厅里，李文和白家月在聊天儿。", contextTh: "ในร้านกาแฟ หลี่เหวินกับไป๋เจียเยว่กำลังคุยกัน", contextEn: "In the café, Li Wen and Bai Jiayue were chatting.",
     characters: [{ role: "A", profile: "liWen", noteTh: "ผู้เตือนให้ซื้อตั๋วและช่วยซื้อผ่านแอป", noteZh: "提醒买票并用手机帮助购票的人", noteEn: "The person reminding and helping buy tickets" }, { role: "B", profile: "bai", noteTh: "ผู้ที่อยากลองนั่งรถไฟความเร็วสูง", noteZh: "想第一次坐高铁的人", noteEn: "The first-time high-speed train passenger" }],
     lines: [
@@ -43,7 +43,7 @@ const scenes = [
   },
   {
     id: "h3l6-drive", number: "02", glyph: "灯", title: "开车去高铁站", titleTh: "ขับรถไปสถานีรถไฟความเร็วสูง", titleEn: "Driving to the station", place: "车上", placeTh: "บนรถ", ...art("drive"),
-    imageAlt: { th: "ภาพต้นฉบับ: ระหว่างขับรถไปสถานีรถไฟ", zh: "课本中的开车去高铁站场景", en: "Driving to the high-speed train station in the textbook" }, source: "Text 2 · หน้าเล่ม 49–50 · PDF หน้า 61–62", sourcePage: "49–50", sourceRef: driveRef,
+    imageAlt: { th: "ระหว่างขับรถไปสถานีรถไฟ", zh: "开车去高铁站场景", en: "Driving to the high-speed train station" }, source: "Text 2 · หน้าเล่ม 49–50 · PDF หน้า 61–62", sourcePage: "49–50", sourceRef: driveRef,
     context: "在车上，刘明开车送白家月和李文去高铁站。", contextTh: "บนรถ หลิวหมิงขับรถไปส่งไป๋เจียเยว่กับหลี่เหวินที่สถานีรถไฟความเร็วสูง", contextEn: "In the car, Liu Ming was driving Bai Jiayue and Li Wen to the high-speed train station.",
     characters: [{ role: "A", profile: "liu", noteTh: "คนขับที่เลี้ยวผิดเพราะรีบ", noteZh: "因为着急走错路的司机", noteEn: "The driver who took a wrong turn in a hurry" }, { role: "B", profile: "bai", noteTh: "ผู้โดยสารที่สังเกตการจราจร", noteZh: "注意路上交通情况的乘客", noteEn: "The passenger watching the traffic" }],
     lines: [
@@ -60,7 +60,7 @@ const scenes = [
   },
   {
     id: "h3l6-station", number: "03", glyph: "检", title: "在高铁站安检检票", titleTh: "ตรวจความปลอดภัยและตั๋วที่สถานี", titleEn: "Security and ticket checks", place: "高铁站", placeTh: "สถานีรถไฟความเร็วสูง", ...art("station"),
-    imageAlt: { th: "ภาพต้นฉบับ: ไป๋เจียเยว่กับหลี่เหวินต่อแถวที่สถานี", zh: "课本中的高铁站排队场景", en: "Queuing at the high-speed train station in the textbook" }, source: "Text 3 · หน้าเล่ม 51 · PDF หน้า 63", sourcePage: "51", sourceRef: stationRef,
+    imageAlt: { th: "ไป๋เจียเยว่กับหลี่เหวินต่อแถวที่สถานี", zh: "高铁站排队场景", en: "Queuing at the high-speed train station" }, source: "Text 3 · หน้าเล่ม 51 · PDF หน้า 63", sourcePage: "51", sourceRef: stationRef,
     context: "在高铁站，李文和白家月排队安检、检票。", contextTh: "ที่สถานีรถไฟความเร็วสูง หลี่เหวินกับไป๋เจียเยว่ต่อแถวตรวจความปลอดภัยและตั๋ว", contextEn: "At the station, Li Wen and Bai Jiayue were queuing for security and ticket inspection.",
     characters: [{ role: "A", profile: "bai", noteTh: "ผู้ที่หูฟังแบตหมดและถามทางไปจุดตรวจตั๋ว", noteZh: "耳机没电并询问检票地点的人", noteEn: "The passenger with dead earphones asking where to check in" }, { role: "B", profile: "liWen", noteTh: "ผู้มีพาวเวอร์แบงก์และอธิบายการสแกนหนังสือเดินทาง", noteZh: "带充电宝并说明刷护照检票的人", noteEn: "The passenger with a power bank explaining passport scanning" }],
     lines: [

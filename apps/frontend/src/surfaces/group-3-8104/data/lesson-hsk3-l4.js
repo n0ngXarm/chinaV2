@@ -31,7 +31,7 @@ const driverRef = lessonHsk3L4SourceRef("33", "45");
 const scenes = [
   {
     id: "h3l4-grassland", number: "01", glyph: "原", title: "商量假期去哪儿", titleTh: "วางแผนเที่ยววันหยุด", titleEn: "Planning a holiday", place: "王一飞家", placeTh: "บ้านหวังอี้เฟย", ...art("grassland"),
-    imageAlt: { th: "ภาพต้นฉบับ: วางแผนไปเที่ยวทุ่งหญ้า", zh: "课本中的假期计划场景", en: "Holiday planning in the textbook" }, source: "Text 1 · หน้าเล่ม 30 · PDF หน้า 42", sourcePage: "30", sourceRef: grasslandRef,
+    imageAlt: { th: "วางแผนไปเที่ยวทุ่งหญ้า", zh: "假期计划场景", en: "Holiday planning" }, source: "Text 1 · หน้าเล่ม 30 · PDF หน้า 42", sourcePage: "30", sourceRef: grasslandRef,
     context: "在王一飞家客厅，杨同乐和王一飞在聊天儿。", contextTh: "ในห้องรับแขกบ้านหวังอี้เฟย หยางถงเล่อกับหวังอี้เฟยกำลังวางแผนเที่ยว", contextEn: "In Wang Yifei’s living room, Yang Tongle and Wang Yifei were planning a trip.",
     characters: [{ role: "A", profile: "yang", noteTh: "ผู้เสนอไปทะเลแล้วเปลี่ยนเป็นทุ่งหญ้า", noteZh: "先提议海边再提议草原的人", noteEn: "The person suggesting the seaside and then the grassland" }, { role: "B", profile: "yifei", noteTh: "ผู้เลือกทุ่งหญ้าเพราะอากาศและกิจกรรม", noteZh: "因为天气和活动选择草原的人", noteEn: "The person choosing the grassland" }],
     lines: [
@@ -48,7 +48,7 @@ const scenes = [
   },
   {
     id: "h3l4-hotel-plan", number: "02", glyph: "馆", title: "准备机票和宾馆", titleTh: "เตรียมตั๋วและโรงแรม", titleEn: "Preparing flights and hotel", place: "王一飞家", placeTh: "บ้านหวังอี้เฟย", ...art("hotel-plan"),
-    imageAlt: { th: "ภาพต้นฉบับ: เตรียมตั๋ว โรงแรม และสัมภาระ", zh: "课本中的旅行准备场景", en: "Travel preparation in the textbook" }, source: "Text 2 · หน้าเล่ม 31–32 · PDF หน้า 43–44", sourcePage: "31–32", sourceRef: hotelPlanRef,
+    imageAlt: { th: "เตรียมตั๋ว โรงแรม และสัมภาระ", zh: "旅行准备场景", en: "Travel preparation" }, source: "Text 2 · หน้าเล่ม 31–32 · PDF หน้า 43–44", sourcePage: "31–32", sourceRef: hotelPlanRef,
     context: "在王一飞家客厅，杨同乐和王一飞在聊天儿。", contextTh: "ที่บ้านหวังอี้เฟย ทั้งคู่กำลังตรวจแผนเดินทาง", contextEn: "At Wang Yifei’s home, they were checking their travel plans.",
     characters: [{ role: "A", profile: "yang", noteTh: "ผู้ตรวจเรื่องตั๋ว โรงแรม และเตรียมสัมภาระ", noteZh: "确认机票宾馆并准备行李的人", noteEn: "The person checking bookings and packing" }, { role: "B", profile: "yifei", noteTh: "ผู้ซื้อตั๋ว เลือกโรงแรม และเตือนกล้อง", noteZh: "买票选宾馆并提醒带相机的人", noteEn: "The person booking the trip and reminding about the camera" }],
     lines: [
@@ -65,7 +65,7 @@ const scenes = [
   },
   {
     id: "h3l4-airport-driver", number: "03", glyph: "司", title: "在机场见司机", titleTh: "พบคนขับรถที่สนามบิน", titleEn: "Meeting the driver at the airport", place: "机场", placeTh: "สนามบิน", ...art("airport-driver"),
-    imageAlt: { th: "ภาพต้นฉบับ: นักเดินทางพบคนขับรถที่สนามบิน", zh: "课本中的机场见司机场景", en: "Meeting the driver at the airport in the textbook" }, source: "Text 3 · หน้าเล่ม 33 · PDF หน้า 45", sourcePage: "33", sourceRef: driverRef,
+    imageAlt: { th: "นักเดินทางพบคนขับรถที่สนามบิน", zh: "机场见司机场景", en: "Meeting the driver at the airport" }, source: "Text 3 · หน้าเล่ม 33 · PDF หน้า 45", sourcePage: "33", sourceRef: driverRef,
     context: "在机场，杨同乐和王一飞走出来，跟预约的司机兼导游见面。", contextTh: "ที่สนามบิน หยางถงเล่อกับหวังอี้เฟยออกมาพบคนขับรถและไกด์ที่จองไว้", contextEn: "At the airport, Yang Tongle and Wang Yifei met their pre-booked driver-guide.",
     characters: [{ role: "A", profile: "driverLi", noteTh: "คนขับรถและไกด์ที่มาต้อนรับ", noteZh: "来机场欢迎客人的司机兼导游", noteEn: "The driver-guide welcoming the guests" }, { role: "B", profile: "yang", noteTh: "ผู้โดยสารที่ขอโทษเรื่องเที่ยวบินล่าช้า", noteZh: "为飞机晚点道歉的旅客", noteEn: "The traveler apologizing for the delayed flight" }],
     lines: [

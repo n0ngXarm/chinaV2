@@ -26,7 +26,7 @@ const wardRef = lessonHsk3L8SourceRef("71", "83");
 const scenes = [
   {
     id: "h3l8-gym", number: "01", glyph: "健", title: "在体育馆谈运动习惯", titleTh: "คุยเรื่องนิสัยออกกำลังกายในโรงยิม", titleEn: "Exercise habits at the gym", place: "学校体育馆", placeTh: "โรงยิมของโรงเรียน", ...art("gym"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลี่เหวินพบเฉินเทียนจงในโรงยิม", zh: "课本中的体育馆场景", en: "The school gym scene in the textbook" }, source: "Text 1 · หน้าเล่ม 68 · PDF หน้า 80", sourcePage: "68", sourceRef: gymRef,
+    imageAlt: { th: "หลี่เหวินพบเฉินเทียนจงในโรงยิม", zh: "体育馆场景", en: "The school gym scene" }, source: "Text 1 · หน้าเล่ม 68 · PDF หน้า 80", sourcePage: "68", sourceRef: gymRef,
     context: "在学校的体育馆，李文遇到了陈天中。", contextTh: "ที่โรงยิมของโรงเรียน หลี่เหวินพบเฉินเทียนจง", contextEn: "In the school gymnasium, Li Wen met Chen Tianzhong.",
     characters: [{ role: "A", profile: "liWen", noteTh: "ผู้ชวนเล่นแบดมินตันและเสนอจะสอน", noteZh: "邀请打羽毛球并愿意教的人", noteEn: "The badminton player offering to teach" }, { role: "B", profile: "chen", noteTh: "ผู้วิ่งทุกวันเพื่อควบคุมน้ำหนัก", noteZh: "为了健康每天跑步的人", noteEn: "The person running daily for health" }],
     lines: [
@@ -43,7 +43,7 @@ const scenes = [
   },
   {
     id: "h3l8-classroom", number: "02", glyph: "烧", title: "安妮关心发烧的同学", titleTh: "แอนนี่ห่วงเพื่อนที่เป็นไข้", titleEn: "Annie checks on a sick classmate", place: "教室", placeTh: "ห้องเรียน", ...art("classroom"),
-    imageAlt: { th: "ภาพต้นฉบับ: แอนนี่ถามอาการเฉินเทียนจง", zh: "课本中的教室问候场景", en: "Annie asking about Chen’s health in the textbook" }, source: "Text 2 · หน้าเล่ม 69–70 · PDF หน้า 81–82", sourcePage: "69–70", sourceRef: classroomRef,
+    imageAlt: { th: "แอนนี่ถามอาการเฉินเทียนจง", zh: "教室问候场景", en: "Annie asking about Chen’s health" }, source: "Text 2 · หน้าเล่ม 69–70 · PDF หน้า 81–82", sourcePage: "69–70", sourceRef: classroomRef,
     context: "在教室，安妮问候陈天中。", contextTh: "ในห้องเรียน แอนนี่ถามไถ่อาการเฉินเทียนจง", contextEn: "In the classroom, Annie expressed concern for Chen Tianzhong.",
     characters: [{ role: "A", profile: "annie", noteTh: "ผู้ห่วงใยและแนะนำให้ไปหาหมอ", noteZh: "关心同学并建议看医生的人", noteEn: "The concerned classmate recommending a doctor" }, { role: "B", profile: "chen", noteTh: "ผู้ป่วยที่อยากกลับไปนอนพักก่อน", noteZh: "想先回去休息的病人", noteEn: "The sick student wanting to rest first" }],
     lines: [
@@ -61,7 +61,7 @@ const scenes = [
   },
   {
     id: "h3l8-ward", number: "03", glyph: "院", title: "在病房探望陈天中", titleTh: "เยี่ยมเฉินเทียนจงในห้องผู้ป่วย", titleEn: "Visiting Chen in hospital", place: "医院病房", placeTh: "ห้องผู้ป่วยในโรงพยาบาล", ...art("ward"),
-    imageAlt: { th: "ภาพต้นฉบับ: แอนนี่เยี่ยมเฉินเทียนจงในโรงพยาบาล", zh: "课本中的医院病房探望场景", en: "A hospital ward visit in the textbook" }, source: "Text 3 · หน้าเล่ม 71 · PDF หน้า 83", sourcePage: "71", sourceRef: wardRef,
+    imageAlt: { th: "แอนนี่เยี่ยมเฉินเทียนจงในโรงพยาบาล", zh: "医院病房探望场景", en: "A hospital ward visit" }, source: "Text 3 · หน้าเล่ม 71 · PDF หน้า 83", sourcePage: "71", sourceRef: wardRef,
     context: "在医院病房，安妮探望陈天中。", contextTh: "ในห้องผู้ป่วย แอนนี่มาเยี่ยมเฉินเทียนจง", contextEn: "In the hospital ward, Annie visited Chen Tianzhong.",
     characters: [{ role: "A", profile: "annie", noteTh: "ผู้มาเยี่ยมและให้กำลังใจ", noteZh: "探望病人并鼓励休息的人", noteEn: "The visitor encouraging rest" }, { role: "B", profile: "chen", noteTh: "ผู้ป่วยขาที่ต้องตรวจเพิ่มเติม", noteZh: "因腿疼住院检查的人", noteEn: "The patient hospitalized for leg tests" }],
     lines: [

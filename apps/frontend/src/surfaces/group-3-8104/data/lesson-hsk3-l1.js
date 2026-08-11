@@ -33,7 +33,7 @@ const arrivalRef = lessonHsk3L1SourceRef("5-6", "17-18");
 const scenes = [
   {
     id: "h3l1-home", number: "01", glyph: "接", title: "在家里聊天儿", titleTh: "คุยกันที่บ้าน", titleEn: "Chatting at home", place: "家里", placeTh: "บ้าน", ...art("home"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวหมิงกับหวังอี้เสวี่ยคุยกันที่บ้าน", zh: "课本中的家里聊天场景", en: "At-home conversation from the textbook" }, source: "Text 1 · หน้าเล่ม 2 · PDF หน้า 14", sourcePage: "2", sourceRef: homeRef,
+    imageAlt: { th: "หลิวหมิงกับหวังอี้เสวี่ยคุยกันที่บ้าน", zh: "家里聊天场景", en: "At-home conversation" }, source: "Text 1 · หน้าเล่ม 2 · PDF หน้า 14", sourcePage: "2", sourceRef: homeRef,
     context: "在家里，刘明和王一雪在沙发上聊天儿。", contextTh: "ที่บ้าน หลิวหมิงกับหวังอี้เสวี่ยกำลังคุยกันบนโซฟา", contextEn: "At home, Liu Ming and Wang Yixue were chatting on the sofa.",
     characters: [{ role: "A", profile: "liu", noteTh: "ผู้ที่เข้าใจผิดว่าหลี่เหวินคือหยางถงเล่อ", noteZh: "把李文认成杨同乐的人", noteEn: "The person who mistakes Li Wen for Yang Tongle" }, { role: "B", profile: "wang", noteTh: "ผู้บอกลักษณะของหลี่เหวินและแผนไปรับที่สนามบิน", noteZh: "介绍李文并计划接机的人", noteEn: "The person describing Li Wen and the airport plan" }],
     lines: [
@@ -50,7 +50,7 @@ const scenes = [
   },
   {
     id: "h3l1-baggage", number: "02", glyph: "箱", title: "在行李领取处", titleTh: "ที่จุดรับสัมภาระ", titleEn: "At baggage claim", place: "机场行李领取处", placeTh: "จุดรับสัมภาระสนามบิน", ...art("baggage"),
-    imageAlt: { th: "ภาพต้นฉบับ: กระเป๋าบนสายพานรับสัมภาระ", zh: "课本中的机场行李领取处", en: "Airport baggage claim shown in the textbook" }, source: "Text 2 · หน้าเล่ม 3–4 · PDF หน้า 15–16", sourcePage: "3–4", sourceRef: baggageRef,
+    imageAlt: { th: "กระเป๋าบนสายพานรับสัมภาระ", zh: "机场行李领取处", en: "Airport baggage claim" }, source: "Text 2 · หน้าเล่ม 3–4 · PDF หน้า 15–16", sourcePage: "3–4", sourceRef: baggageRef,
     context: "在机场，李文和白家月在行李领取处。", contextTh: "ที่สนามบิน หลี่เหวินกับไป๋เจียเยว่อยู่ที่จุดรับสัมภาระ", contextEn: "At the airport, Li Wen and Bai Jiayue were at baggage claim.",
     characters: [{ role: "A", profile: "bai", noteTh: "ผู้ที่กำลังกังวลว่ากระเป๋าหาย", noteZh: "担心行李丢失的人", noteEn: "The traveler worried about missing luggage" }, { role: "B", profile: "liWen", noteTh: "เพื่อนที่ช่วยถามรายละเอียดและเสนอไปเคาน์เตอร์บริการ", noteZh: "帮忙询问并建议去服务台的人", noteEn: "The friend suggesting the service desk" }],
     lines: [
@@ -66,7 +66,7 @@ const scenes = [
   },
   {
     id: "h3l1-arrival", number: "03", glyph: "站", title: "在机场接人", titleTh: "รอรับเพื่อนที่สนามบิน", titleEn: "Meeting friends at the airport", place: "机场大厅", placeTh: "โถงผู้โดยสารขาเข้า", ...art("arrival"),
-    imageAlt: { th: "ภาพต้นฉบับ: เพื่อนเดินออกจากโถงผู้โดยสารขาเข้า", zh: "课本中的机场接机场景", en: "Airport pickup scene from the textbook" }, source: "Text 3 · หน้าเล่ม 5–6 · PDF หน้า 17–18", sourcePage: "5–6", sourceRef: arrivalRef,
+    imageAlt: { th: "เพื่อนเดินออกจากโถงผู้โดยสารขาเข้า", zh: "机场接机场景", en: "Airport pickup scene" }, source: "Text 3 · หน้าเล่ม 5–6 · PDF หน้า 17–18", sourcePage: "5–6", sourceRef: arrivalRef,
     context: "在机场大厅，刘明和王一雪接机。", contextTh: "ในโถงสนามบิน หลิวหมิงกับหวังอี้เสวี่ยกำลังรอรับเพื่อน", contextEn: "In the airport arrival hall, Liu Ming and Wang Yixue were waiting for their friends.",
     characters: [{ role: "A", profile: "liu", noteTh: "ผู้ช่วยมองหาหลี่เหวิน", noteZh: "帮忙寻找李文的人", noteEn: "The person helping to spot Li Wen" }, { role: "B", profile: "wang", noteTh: "ผู้จำหลี่เหวินได้จากลักษณะและเห็นเจียเยว่", noteZh: "认出李文并看到家月的人", noteEn: "The person recognizing Li Wen and Jiayue" }],
     lines: [

@@ -31,7 +31,7 @@ const mountainRef = lessonHsk3L5SourceRef("42", "54");
 const scenes = [
   {
     id: "h3l5-walk", number: "01", glyph: "山", title: "商量去爬山", titleTh: "ชวนกันไปปีนเขา", titleEn: "Planning a hike", place: "街上", placeTh: "ถนน", ...art("walk"),
-    imageAlt: { th: "ภาพต้นฉบับ: ไป๋เจียเยว่กับหลี่เหวินเดินคุยกัน", zh: "课本中的街上散步场景", en: "Walking and chatting in the textbook" }, source: "Text 1 · หน้าเล่ม 39 · PDF หน้า 51", sourcePage: "39", sourceRef: walkRef,
+    imageAlt: { th: "ไป๋เจียเยว่กับหลี่เหวินเดินคุยกัน", zh: "街上散步场景", en: "Walking and chatting" }, source: "Text 1 · หน้าเล่ม 39 · PDF หน้า 51", sourcePage: "39", sourceRef: walkRef,
     context: "在街上，白家月和李文边散步边聊天儿。", contextTh: "บนถนน ไป๋เจียเยว่กับหลี่เหวินเดินเล่นไปคุยไป", contextEn: "On the street, Bai Jiayue and Li Wen were chatting while walking.",
     characters: [{ role: "A", profile: "bai", noteTh: "ผู้เสนอข้อดีของการปีนเขาและเตรียมรองเท้า", noteZh: "说明爬山好处并准备运动鞋的人", noteEn: "The person preparing shoes and explaining the hike’s benefits" }, { role: "B", profile: "liWen", noteTh: "ผู้ชวนไปปีนเขาและเตรียมน้ำกับอาหาร", noteZh: "提议爬山并准备水和食物的人", noteEn: "The person suggesting the hike and bringing supplies" }],
     lines: [
@@ -47,7 +47,7 @@ const scenes = [
   },
   {
     id: "h3l5-photos", number: "02", glyph: "照", title: "在出租车上看照片", titleTh: "ดูรูปบนรถแท็กซี่", titleEn: "Looking at photos in a taxi", place: "出租车上", placeTh: "บนรถแท็กซี่", ...art("photos"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยกับไป๋เจียเยว่ดูรูปถ่าย", zh: "课本中的出租车上看照片场景", en: "Looking at photos in a taxi in the textbook" }, source: "Text 2 · หน้าเล่ม 40–41 · PDF หน้า 52–53", sourcePage: "40–41", sourceRef: photosRef,
+    imageAlt: { th: "หวังอี้เสวี่ยกับไป๋เจียเยว่ดูรูปถ่าย", zh: "出租车上看照片场景", en: "Looking at photos in a taxi" }, source: "Text 2 · หน้าเล่ม 40–41 · PDF หน้า 52–53", sourcePage: "40–41", sourceRef: photosRef,
     context: "在出租车上，王一雪和白家月在聊天儿。", contextTh: "บนรถแท็กซี่ หวังอี้เสวี่ยกับไป๋เจียเยว่กำลังคุยและดูรูป", contextEn: "In a taxi, Wang Yixue and Bai Jiayue were looking at photos and chatting.",
     characters: [{ role: "A", profile: "bai", noteTh: "ผู้ชมรูปและเสนอถ่ายรูปให้ตอนปีนเขา", noteZh: "看照片并主动提出拍照的人", noteEn: "The person admiring the photos and offering to take some" }, { role: "B", profile: "wang", noteTh: "ผู้เล่าว่าหวังอี้เฟยเป็นคนถ่ายรูป", noteZh: "说明照片由王一飞拍摄的人", noteEn: "The person explaining Wang Yifei took the photos" }],
     lines: [
@@ -63,7 +63,7 @@ const scenes = [
   },
   {
     id: "h3l5-mountain", number: "03", glyph: "树", title: "在山上拍照", titleTh: "ถ่ายรูปบนเขา", titleEn: "Taking photos on the hill", place: "山上", placeTh: "บนเขา", ...art("mountain"),
-    imageAlt: { th: "ภาพต้นฉบับ: หวังอี้เสวี่ยกับไป๋เจียเยว่ถ่ายรูปบนเขา", zh: "课本中的山上拍照场景", en: "Taking photos on the hill in the textbook" }, source: "Text 3 · หน้าเล่ม 42 · PDF หน้า 54", sourcePage: "42", sourceRef: mountainRef,
+    imageAlt: { th: "หวังอี้เสวี่ยกับไป๋เจียเยว่ถ่ายรูปบนเขา", zh: "山上拍照场景", en: "Taking photos on the hill" }, source: "Text 3 · หน้าเล่ม 42 · PDF หน้า 54", sourcePage: "42", sourceRef: mountainRef,
     context: "在山上，王一雪和白家月边走边聊。", contextTh: "บนเขา หวังอี้เสวี่ยกับไป๋เจียเยว่เดินไปคุยไป", contextEn: "On the hill, Wang Yixue and Bai Jiayue were chatting while walking.",
     characters: [{ role: "A", profile: "wang", noteTh: "ผู้เลือกจุดยืนและเตรียมเป็นแบบ", noteZh: "选择位置并准备当模特的人", noteEn: "The person choosing where to pose" }, { role: "B", profile: "bai", noteTh: "ช่างภาพที่รอคนเดินผ่านและพบว่าโทรศัพท์แบตหมด", noteZh: "等路人走过后拍照但手机没电的人", noteEn: "The photographer whose phone battery dies" }],
     lines: [

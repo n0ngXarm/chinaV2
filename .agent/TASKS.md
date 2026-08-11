@@ -20,7 +20,7 @@ Status: Completed
 
 ## Proposed plan: Group 3 Art-Directed Scene Restoration
 Initiated: 2026-08-10
-Status: Approved — implementation in progress
+Status: Approved — source implementation verified
 
 Scope: ปรับภาพ Group 3 ครบ 48 lessons / 144 scenes ด้วย hybrid crop–enhance–generate โดยเลือกภาพที่ชัดที่สุดต่อฉาก คุมโทนเว็บจาก style anchors 3 ภาพ และส่ง WebP 1400×788 + 720×405 รวม 288 ไฟล์
 
@@ -29,9 +29,9 @@ Scope: ปรับภาพ Group 3 ครบ 48 lessons / 144 scenes ด้ว
 | 1 | Orchestrator | Audit all 48 lessons / 144 scenes and incorporate owner production feedback | done | Hybrid rule: retain/crop clear PDF art, enhance when recoverable, generate only when source quality/composition fails; theme anchors remain lesson-13-classroom, scene-cups and lesson-13-dumpling-restaurant |
 | 2 | Owner | Review proposal and approve the art direction | done | Owner approved with `yes` on 2026-08-10; `docs/proposals/2026-08-10-group-3-illustration-replacement.html` |
 | 3 | ArtAgent | Produce and runtime-review HSK1 L1 three-scene hybrid pilot | done | PDF scenes failed clean-crop threshold; generated coherent Teacher Wang/Xiaoyu/student set, delivered 6 WebPs at 1400×788 + 720×405 (20–90 KiB), corrected alt/caption, passed 95/95 tests, 324-module build and dark desktop/light mobile QA |
-| 4 | ArtAgent | Audit and produce remaining 141 HSK1, HSK2 and HSK3 scenes | in progress | HSK1 and HSK2 checkpoints complete, 90/144 scenes total. HSK1: 39 Generate + 3 Enhance + 3 Retain. HSK2: all 45 raw page captures failed the clean-crop threshold and were regenerated as coherent character-led illustrations. 180 responsive assets pass dimensions/sRGB/size/contact-sheet QA; each checkpoint passed targeted contract, full 95/95 tests, 324-module Group 3 build and representative mobile/desktop light/dark CDP with no overflow, console errors or network failures. HSK3 54 scenes remain |
-| 5 | TestAgent + ReviewAgent | Asset integrity, visual/runtime, tests/build and isolation review | blocked by step 4 | — |
-| 6 | DocsAgent | Reconcile evidence and explicit-path asset commit | blocked by step 5 | — |
+| 4 | ArtAgent | Audit and produce remaining 141 HSK1, HSK2 and HSK3 scenes | done | Completed all 144 scenes: HSK1 = 39 Generate + 3 Enhance + 3 Retain; HSK2 = 45 Generate; HSK3 = 54 Generate because every legacy HSK2/3 scene was a full textbook-page capture. Delivered 288 responsive WebPs in one warm-paper/jade/muted-red character-led system and removed textbook-capture language from HSK3 alt copy |
+| 5 | TestAgent + ReviewAgent | Asset integrity, visual/runtime, tests/build and isolation review | done | 288/288 assets pass 1400×788/720×405, sRGB and 160/70 KiB budgets; largest file 145,006 bytes. Level contact sheets passed; targeted lesson contract and full frontend tests passed 95/95; Group 3 build passed 324 modules; HSK3 L1/L8/L13/L18 light/dark mobile/desktop CDP passed with no overflow, console errors or failed requests |
+| 6 | DocsAgent | Reconcile evidence and explicit-path asset commit | done | Evidence reconciled in CONTEXT/TASKS/proposal; completion change is isolated to Group 3 HSK3 lesson alt copy, scene WebPs and these three docs. Game JPG, pinyin and Group 1 dirty work remain excluded |
 | 7 | InfraAgent | Deploy only after clean-build blocker is resolved and owner confirms separately | blocked | — |
 
 Hard exclusions: Group 1/shared/database, lesson text/audio/game logic, pinyin draft, game JPGs and production deployment.

@@ -31,7 +31,7 @@ const bankRef = lessonHsk3L3SourceRef("23", "35");
 const scenes = [
   {
     id: "h3l3-neighborhood", number: "01", glyph: "房", title: "上网看新房", titleTh: "ดูบ้านใหม่ทางออนไลน์", titleEn: "Looking for a new home online", place: "家里", placeTh: "บ้าน", ...art("neighborhood"),
-    imageAlt: { th: "ภาพต้นฉบับ: หลิวหมิงกับหวังอี้เสวี่ยดูข้อมูลบ้านใหม่", zh: "课本中的上网看房场景", en: "Looking for a new home in the textbook" }, source: "Text 1 · หน้าเล่ม 20 · PDF หน้า 32", sourcePage: "20", sourceRef: neighborhoodRef,
+    imageAlt: { th: "หลิวหมิงกับหวังอี้เสวี่ยดูข้อมูลบ้านใหม่", zh: "上网看房场景", en: "Looking for a new home" }, source: "Text 1 · หน้าเล่ม 20 · PDF หน้า 32", sourcePage: "20", sourceRef: neighborhoodRef,
     context: "在家里，刘明和王一雪在聊天儿。", contextTh: "ที่บ้าน หลิวหมิงกับหวังอี้เสวี่ยกำลังคุยเรื่องย้ายบ้าน", contextEn: "At home, Liu Ming and Wang Yixue were discussing a move.",
     characters: [{ role: "A", profile: "wang", noteTh: "ผู้เสนอให้ย้ายไปอยู่ใกล้โรงเรียน", noteZh: "建议搬到学校附近的人", noteEn: "The person suggesting a move closer to school" }, { role: "B", profile: "liu", noteTh: "ผู้ค้นหาบ้านและสนใจสวนชั้นล่าง", noteZh: "上网找房并喜欢小花园的人", noteEn: "The person searching online and liking the garden" }],
     lines: [
@@ -47,7 +47,7 @@ const scenes = [
   },
   {
     id: "h3l3-new-home", number: "02", glyph: "搬", title: "收拾新家", titleTh: "จัดบ้านใหม่", titleEn: "Tidying the new home", place: "新家", placeTh: "บ้านใหม่", ...art("new-home"),
-    imageAlt: { th: "ภาพต้นฉบับ: การเก็บกวาดบ้านใหม่", zh: "课本中的收拾新家场景", en: "Tidying the new home in the textbook" }, source: "Text 2 · หน้าเล่ม 21–22 · PDF หน้า 33–34", sourcePage: "21–22", sourceRef: newHomeRef,
+    imageAlt: { th: "การเก็บกวาดบ้านใหม่", zh: "收拾新家场景", en: "Tidying the new home" }, source: "Text 2 · หน้าเล่ม 21–22 · PDF หน้า 33–34", sourcePage: "21–22", sourceRef: newHomeRef,
     context: "在新家，王一雪在收拾房间，刘明进来了。", contextTh: "ที่บ้านใหม่ หวังอี้เสวี่ยกำลังจัดห้องและหลิวหมิงเดินเข้ามา", contextEn: "At the new home, Wang Yixue was tidying the room when Liu Ming came in.",
     characters: [{ role: "A", profile: "wang", noteTh: "ผู้ตรวจงานบ้านและถามเรื่องเครื่องใช้", noteZh: "检查房间和家电的人", noteEn: "The person checking the rooms and appliances" }, { role: "B", profile: "liu", noteTh: "ผู้ยุ่งจนลืมปิดไฟและเตรียมย้ายบ้าน", noteZh: "忙得忘关灯并准备搬家的人", noteEn: "The person busy preparing the move" }],
     lines: [
@@ -64,7 +64,7 @@ const scenes = [
   },
   {
     id: "h3l3-bank", number: "03", glyph: "卡", title: "商量办信用卡", titleTh: "ปรึกษาเรื่องทำบัตรเครดิต", titleEn: "Discussing a credit card", place: "家里", placeTh: "บ้าน", ...art("bank"),
-    imageAlt: { th: "ภาพต้นฉบับ: ทั้งคู่คุยเรื่องค่าใช้จ่ายและธนาคาร", zh: "课本中的商量办信用卡场景", en: "Discussing a credit card in the textbook" }, source: "Text 3 · หน้าเล่ม 23 · PDF หน้า 35", sourcePage: "23", sourceRef: bankRef,
+    imageAlt: { th: "ทั้งคู่คุยเรื่องค่าใช้จ่ายและธนาคาร", zh: "商量办信用卡场景", en: "Discussing a credit card" }, source: "Text 3 · หน้าเล่ม 23 · PDF หน้า 35", sourcePage: "23", sourceRef: bankRef,
     context: "在家里，刘明和王一雪在客厅聊天儿。", contextTh: "ที่บ้าน หลิวหมิงกับหวังอี้เสวี่ยกำลังคุยกันในห้องรับแขก", contextEn: "At home, Liu Ming and Wang Yixue were chatting in the living room.",
     characters: [{ role: "A", profile: "wang", noteTh: "ผู้เสนอทำบัตรเครดิตและจะไปธนาคาร", noteZh: "建议办信用卡并准备去银行的人", noteEn: "The person proposing a credit card" }, { role: "B", profile: "liu", noteTh: "ผู้บอกระยะทางและติดนัดโรงพยาบาล", noteZh: "说明银行很近但要去医院的人", noteEn: "The person noting the bank is nearby but visiting hospital" }],
     lines: [
