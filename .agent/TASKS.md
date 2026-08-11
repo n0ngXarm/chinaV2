@@ -18,21 +18,21 @@ Status: Completed
 
 ---
 
-## Proposed plan: Group 3 Route and File Architecture Refactor
+## Active plan: Group 3 Route and File Architecture Refactor
 Initiated: 2026-08-11
-Status: Draft — awaiting owner approval
+Status: Source implemented and verified — production deploy awaits separate owner approval
 
 Scope: ปรับ Group 3 เท่านั้นให้ใช้ canonical resource paths แบบ HSK → lesson → scene/game และจัด source/content/public media แบบ feature-first + lesson-first โดยรักษา legacy URLs, theme/hash, 48 lessons, 144 scenes, 4 games, audio และภาพ production เดิม
 
 | Step | Owner | Task | Status | Output |
 |---|---|---|---|---|
 | 1 | Orchestrator | Audit route contract, source tree, media inventory and dirty ownership | done | Current route uses `/home/hskN/lesson-N/` + scene query; games are internal state; 48 flat lesson files, 1,175 Group 3 assets, 869 voice artifacts, 5,449-line CSS; two dirty overlapping Group 3 files identified |
-| 2 | Owner | Review canonical paths, compatibility strategy and two-release media migration | waiting | `docs/proposals/2026-08-11-group-3-route-and-file-architecture.html` |
-| 3 | Orchestrator | Implement route contract, legacy adapter and deep-linked games | blocked by step 2 | — |
-| 4 | Orchestrator | Migrate source/content/styles into feature-first and lesson-first folders | blocked by step 2 | Preserve exact dirty pinyin patch outside refactor commits |
-| 5 | Orchestrator | Migrate media/manifests with 30-day legacy alias grace | blocked by step 2 | Release A adds canonical paths; Release B cleanup requires later approval |
-| 6 | Orchestrator | Run full route/content/asset/audio/build/runtime gates and document ADR | blocked by step 2 | — |
-| 7 | Owner + InfraAgent | Approve and deploy Group 3 separately | blocked | No production change in proposal stage |
+| 2 | Owner | Review canonical paths, compatibility strategy and two-release media migration | done | Owner approved with `yes` on 2026-08-11; `docs/proposals/2026-08-11-group-3-route-and-file-architecture.html` |
+| 3 | Orchestrator | Implement route contract, legacy adapter and deep-linked games | done | Commit `96e75c6`; canonical plural routes across 48 lessons, three scenes and four game deep links; legacy routes preserve theme/hash/gateway mount |
+| 4 | Orchestrator | Migrate source/content/styles into feature-first and lesson-first folders | done | Commits `967e94b`, `6e4b982`; feature-first source, 48 lesson folders and 11 bounded style files; pinyin draft preserved unstaged |
+| 5 | Orchestrator | Migrate media/manifests with 30-day legacy alias grace | done (Release A) | Commit `063bdde`; 1,156 canonical lesson media files, canonical 868-line audio manifest and 1,171 relative aliases with zero broken links; generators now write canonical paths |
+| 6 | Orchestrator | Run full route/content/asset/audio/build/runtime gates and document ADR | done | Targeted 3/3, frontend 95/95, Vite build 338 modules, canonical/legacy preview HTTP 200 with matching bytes; ADR at `docs/adr/2026-08-11-group-3-route-file-architecture.md` |
+| 7 | Owner + InfraAgent | Approve and deploy Group 3 separately | blocked | Source commits exist; no production change in this plan yet. Requires separate explicit owner deploy approval, then post-deploy checks and a 30-day grace before Release B alias cleanup |
 
 Hard exclusions: Group 1/2/4/5/Central, locked shared router/theme/Nginx/Compose, database/API, learning content/game rules/visual redesign, unrelated dirty drafts and production deployment without separate confirmation.
 

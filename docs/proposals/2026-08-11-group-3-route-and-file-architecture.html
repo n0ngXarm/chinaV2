@@ -22,10 +22,10 @@
 </head>
 <body>
   <header>
-    <div class="eyebrow">Stage 2 Proposal · Group 3 Architecture</div>
+    <div class="eyebrow">Approved &amp; Implemented · Group 3 Architecture</div>
     <h1>จัด URL และโค้ดใหม่ทั้งระบบ แบบหาเจอและขยายต่อได้</h1>
     <p class="lead">เปลี่ยน Group 3 จาก path และไฟล์แบบแบนให้เป็น resource hierarchy ชัดเจน: HSK → lesson → section/scene/game พร้อมแยก source code แบบ feature-first และ media แบบ lesson-first โดยรักษาลิงก์เก่า ธีม เนื้อหา เสียง เกม และภาพ production เดิมทั้งหมด</p>
-    <div class="meta"><span><b>Date</b><br />2026-08-11</span><span><b>Status</b><br /><span class="pill">Draft · awaiting owner approval</span></span><span><b>Scope</b><br />Group 3 only · port 8104</span><span><b>Class</b><br />Complex structural refactor</span></div>
+    <div class="meta"><span><b>Date</b><br />2026-08-11</span><span><b>Status</b><br /><span class="pill">Source verified · deploy pending</span></span><span><b>Scope</b><br />Group 3 only · port 8104</span><span><b>Class</b><br />Complex structural refactor</span></div>
   </header>
   <main>
     <nav class="nav" aria-label="Proposal navigation"><a href="#audit">Audit</a><a href="#routes">Canonical paths</a><a href="#structure">Files &amp; delivery</a></nav>
@@ -63,7 +63,7 @@
         <article class="card wide"><h3>Delivery phases</h3><ol><li><b>Snapshot:</b> checksum dirty files และเก็บ pinyin draft แยก; ห้ามรวม Group 1/raw game JPG</li><li><b>Route contract:</b> parser/builders/canonicalization + legacy compatibility + game deep links</li><li><b>Source migration:</b> app/routing/features/content/services/styles; update every import in the same commit</li><li><b>Media migration A:</b> new hierarchy + manifests/generators; keep legacy aliases for 30-day CDN grace</li><li><b>Verification:</b> unit route matrix, 48-lesson asset/audio integrity, 96+ full tests, Group 3 clean isolated build, bundle budget, CDP direct/gateway/public, Back/Forward/theme/hash/focus</li><li><b>Media cleanup B:</b> separate approved release after grace period; remove aliases only when old URLs show no active dependency</li></ol></article>
         <article class="card"><h3 class="ok">Will modify after approval</h3><ul><li><code>src/surfaces/group-3-8104/**</code></li><li><code>public/assets/group3/**</code></li><li>Group 3 unit/runtime tests</li><li>Group 3 media generators/manifests</li><li>Architecture ADR and project handoff docs</li></ul></article>
         <article class="card"><h3 class="no">Will not modify</h3><ul><li>Group 1/2/4/5 or Central source</li><li>locked shared URL/theme/Nginx/Compose files</li><li>database/API contracts or volumes</li><li>lesson text, scoring rules, audio content, visual design</li><li>production until a separate explicit deploy approval</li></ul></article>
-        <article class="card wide"><h3>Decision requested</h3><p>แนะนำอนุมัติ canonical plural-resource paths ตาม proposal นี้ และทำ migration เป็นสอง releases เพื่อความปลอดภัยของ CDN. หลังได้รับ <code>yes</code> จะเริ่ม Phase 1–2 โดยทำ commit ย่อยที่ย้อนกลับได้และหยุดทันทีเมื่อ gate ใด fail.</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
+        <article class="card wide"><h3 class="ok">Implementation evidence</h3><p>Owner อนุมัติด้วย <code>yes</code> เมื่อ 2026-08-11 และ Release A เสร็จเป็น 4 commits: route <code>96e75c6</code>, feature/content tree <code>967e94b</code>, style split <code>6e4b982</code>, media hierarchy <code>063bdde</code>. ระบบมี canonical routes ครบ 48 lessons, 144 scenes และ 4 game deep links; media จริง 1,156 lesson filesอยู่ใต้ lesson-first tree พร้อม 1,171 relative aliases ที่ไม่มี broken link. Targeted tests 3/3, frontend 95/95, Vite build 338 modules และ HTTP direct checks ของ canonical/legacy image, audio และ game art ผ่าน 200 โดยไม่รวม Group 1, pinyin draft หรือ raw JPG.</p><p class="warn">Source พร้อมแล้วแต่ยังไม่ deploy. Production ต้องได้รับ owner approval แยกต่างหาก; legacy media aliases จะคงไว้ 30 วันหลัง deploy ก่อนเสนอ Release B cleanup.</p><button class="button" id="copy" type="button">Copy implementation record</button></article>
       </div>
     </section>
   </main>
