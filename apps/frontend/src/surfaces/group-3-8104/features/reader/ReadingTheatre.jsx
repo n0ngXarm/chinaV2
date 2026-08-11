@@ -564,8 +564,8 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
             <div className="g3-dialogue-stage">
               {visibleLines.map((line, index) => {
                 const character = scene.characters.find((item) => characterProfiles[item.profile].hanzi === line.speaker);
-                const profile = character ? characterProfiles[character.profile] : null;
-                const voiceProfile = character?.profile || "wang";
+                const voiceProfile = line.voiceProfiles?.[0] || character?.profile || "wang";
+                const profile = character ? characterProfiles[character.profile] : characterProfiles[voiceProfile];
                 const voice = GROUP3_VOICE_PROFILES[voiceProfile];
                 const isLeft = line.role === leftRole;
                 return (

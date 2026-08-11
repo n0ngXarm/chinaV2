@@ -13,8 +13,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 from pathlib import Path
+import shutil
+import subprocess
 
 import edge_tts
 
@@ -22,44 +25,50 @@ import edge_tts
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_ROOT = ROOT / "apps/frontend/public/assets/group3"
 MANIFEST = ASSET_ROOT / "audio/manifest.json"
+VOICE_CAST = ROOT / "apps/frontend/src/surfaces/group-3-8104/services/audio/voice-cast.json"
+STAGING_ROOT = ASSET_ROOT / ".voice-persona-staging"
+BACKUP_ROOT = ASSET_ROOT / ".voice-persona-backup"
 MAX_CONCURRENT_REQUESTS = 3
 MAX_ATTEMPTS = 3
 SYNTHESIS_TIMEOUT_SECONDS = 45
 MIN_AUDIO_BYTES = 1_000
 
-VOICE_PROFILES = {
-    "wang": {"name": "Wang Yixue", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-12%", "pitch": "+10Hz", "character": "王一雪"},
-    "bai": {"name": "Bai Jiayue", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-12%", "pitch": "+10Hz", "character": "白家月"},
-    "teacherWang": {"name": "Teacher Wang", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "-5Hz", "character": "王一飞"},
-    "shopAssistant": {"name": "Shop Assistant", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "-5Hz", "character": "售货员"},
-    "cafeServer": {"name": "Cafe Server", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "-5Hz", "character": "咖啡馆服务员"},
-    "restaurantServer": {"name": "Restaurant Server", "voice": "zh-CN-YunyangNeural", "rate": "-8%", "pitch": "-10Hz", "character": "餐馆服务员"},
-    "fruitVendor": {"name": "Fruit Vendor", "voice": "zh-CN-YunyangNeural", "rate": "-8%", "pitch": "-10Hz", "character": "水果售货员"},
-    "liu": {"name": "Liu Ming", "voice": "zh-CN-YunxiNeural", "rate": "-5%", "pitch": "+3Hz", "character": "刘明"},
-    "annie": {"name": "Annie", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "+8Hz", "character": "安妮"},
-    "chen": {"name": "Chen Tianzhong", "voice": "zh-CN-YunjianNeural", "rate": "-4%", "pitch": "-8Hz", "character": "陈天中"},
-    "liuXiaoxue": {"name": "Liu Xiaoxue", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-8%", "pitch": "+12Hz", "character": "刘小雪"},
-    "liWen": {"name": "Li Wen", "voice": "zh-CN-YunxiaNeural", "rate": "-2%", "pitch": "+5Hz", "character": "李文"},
-    "shopServer": {"name": "Waitress", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "+4Hz", "character": "服务员"},
-    "bikeShop": {"name": "Bike Shop Owner", "voice": "zh-CN-YunyangNeural", "rate": "-8%", "pitch": "-10Hz", "character": "自行车店老板"},
-    "xiaoyu": {"name": "AI Xiaoyu", "voice": "zh-CN-XiaoyiNeural", "rate": "-4%", "pitch": "+6Hz", "character": "小语"},
-    "students": {"name": "The Students", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-8%", "pitch": "+8Hz", "character": "学生们"},
-    "yang": {"name": "Yang Tongle", "voice": "zh-CN-YunxiNeural", "rate": "-4%", "pitch": "+8Hz", "character": "杨同乐"},
-    "liuXiaoming": {"name": "Liu Xiaoming", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-6%", "pitch": "+18Hz", "character": "刘小明"},
-    "hu": {"name": "Dr. Hu", "voice": "zh-CN-YunyangNeural", "rate": "-8%", "pitch": "-12Hz", "character": "胡医生"},
-    "yifei": {"name": "Wang Yifei", "voice": "zh-CN-YunjianNeural", "rate": "-4%", "pitch": "-6Hz", "character": "王一飞"},
-    "hotelReceptionist": {"name": "Hotel Receptionist", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "+2Hz", "character": "宾馆服务员"},
-    "grandpaLiu": {"name": "Grandpa Liu", "voice": "zh-CN-YunyangNeural", "rate": "-10%", "pitch": "-14Hz", "character": "刘爷爷"},
-    "driverLi": {"name": "Xiao Li", "voice": "zh-CN-YunyangNeural", "rate": "-8%", "pitch": "-10Hz", "character": "小李"},
-    "classmate": {"name": "Classmate", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "+4Hz", "character": "同学"},
-    "colleague": {"name": "Colleague", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "+4Hz", "character": "同事"},
-    "teacherLi": {"name": "Teacher Li", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-8%", "pitch": "+0Hz", "character": "李老师"},
-    "petWorker": {"name": "Pet Adoption Attendant", "voice": "zh-CN-XiaoyiNeural", "rate": "-6%", "pitch": "+4Hz", "character": "宠物领养店服务员"},
-    "liUncle": {"name": "Uncle Li", "voice": "zh-CN-YunyangNeural", "rate": "-8%", "pitch": "-10Hz", "character": "李叔叔"},
-    "zhangAunt": {"name": "Aunt Zhang", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-8%", "pitch": "+0Hz", "character": "张阿姨"},
-}
+VOICE_CAST_DATA = json.loads(VOICE_CAST.read_text(encoding="utf-8"))
+VOICE_PROFILES = VOICE_CAST_DATA["profiles"]
+LOUDNESS_TARGET_LUFS = VOICE_CAST_DATA["loudnessTargetLufs"]
+MIXED_LINE_PROFILES = {"h2l5-family-greeting-02": ("bai", "annie")}
 
 LINES = [
+    ('cup-01', 'wang', '请问，有杯子吗？'),
+    ('cup-02', 'shopAssistant', '有，杯子在这边。'),
+    ('cup-03', 'wang', '多少钱一个？'),
+    ('cup-04', 'shopAssistant', '这些五块钱一个，那些十块钱一个。'),
+    ('cup-05', 'wang', '我买这个吧。'),
+    ('fruit-01', 'wang', '这儿的水果真不少！'),
+    ('fruit-02', 'fruitVendor', '您想买什么？'),
+    ('fruit-03', 'wang', '我想买两斤苹果。'),
+    ('fruit-04', 'fruitVendor', '苹果三块五一斤。这些七块二，七块钱吧。'),
+    ('fruit-05', 'wang', '好的，这儿的苹果真便宜！'),
+    ('clothes-01', 'wang', '这家商店衣服真多！这件一百元，怎么样？'),
+    ('clothes-02', 'liu', '好看，也不贵。'),
+    ('clothes-03', 'wang', '小雪能穿，买一件吧。'),
+    ('clothes-04', 'liu', '好的。小明能穿吗？'),
+    ('clothes-05', 'wang', '不能。这些是女孩子穿的衣服，男孩子的衣服在那儿。'),
+    ('clothes-06', 'liu', '好的。'),
+    ('l13-classroom-01', 'bai', '王老师，我可以再问您一个问题吗？'),
+    ('l13-classroom-02', 'teacherWang', '可以。你有什么问题？'),
+    ('l13-classroom-03', 'bai', '那个小店卖不卖手机？'),
+    ('l13-classroom-04', 'teacherWang', '我不知道。你可以打电话问一下。'),
+    ('l13-cafe-01', 'cafeServer', '女士，请坐！您喝什么？'),
+    ('l13-cafe-02', 'wang', '我看一下。请给我一杯牛奶。'),
+    ('l13-cafe-03', 'cafeServer', '好的。您还要什么？'),
+    ('l13-cafe-04', 'wang', '我还没吃早饭，再要这个面包和鸡蛋吧。'),
+    ('l13-dumplings-01', 'restaurantServer', '先生，请坐！您要什么？'),
+    ('l13-dumplings-02', 'liu', '我要一斤饺子。'),
+    ('l13-dumplings-03', 'restaurantServer', '好的。一斤饺子40个。'),
+    ('l13-dumplings-04', 'liu', '40个太多了，我要一半吧。'),
+    ('l13-dumplings-05', 'restaurantServer', '半斤20个。您想喝什么？'),
+    ('l13-dumplings-06', 'liu', '请给我一杯茶吧。'),
     ('l1-airport-01', 'bai', '请问，您是王一飞老师的姐姐吗？'),
     ('l1-airport-02', 'wang', '是的，你们就是她的学生吧？'),
     ('l1-airport-03', 'bai', '对。我是白家月，她是安妮。'),
@@ -286,13 +295,13 @@ LINES = [
     ('h1l9-saturday-04', 'yang', '谢谢！您星期六做什么？'),
     ('h1l9-saturday-05', 'wang', '我在家里做饭、看电视，和孩子们、小狗玩。'),
     ('h1l9-saturday-06', 'yang', '我也有一只小狗。'),
-    ('h1l11-taxi-01', 'yifei', '喂，李文，你什么时候能到饭店？'),
+    ('h1l11-taxi-01', 'teacherWang', '喂，李文，你什么时候能到饭店？'),
     ('h1l11-taxi-02', 'liWen', '还不知道，正在找呢。它是不是在超市后边？'),
-    ('h1l11-taxi-03', 'yifei', '是的。你开车没开车？'),
+    ('h1l11-taxi-03', 'teacherWang', '是的。你开车没开车？'),
     ('h1l11-taxi-04', 'liWen', '我没开车，坐车呢。'),
-    ('h1l11-restaurant-01', 'yifei', '你还在读大学吗？'),
+    ('h1l11-restaurant-01', 'teacherWang', '你还在读大学吗？'),
     ('h1l11-restaurant-02', 'liWen', '对，我读大学呢，还是大学生。'),
-    ('h1l11-restaurant-03', 'yifei', '你们学习忙不忙？'),
+    ('h1l11-restaurant-03', 'teacherWang', '你们学习忙不忙？'),
     ('h1l11-restaurant-04', 'liWen', '非常忙，我学医，我们的课很多。'),
     ('h1l11-brother-01', 'liu', '弟弟起床没起床呢？'),
     ('h1l11-brother-02', 'liuXiaoxue', '没起床呢，还在睡觉。'),
@@ -484,11 +493,11 @@ LINES = [
     ('h2l12-weather-call-05', 'wang', '北京这几天虽然是晴天，但是有点儿冷。'),
     ('h2l12-weather-call-06', 'bai', '我这里比北京冷多了，外边还正下着雪呢！'),
     ('h2l12-snow-call-01', 'wang', '喂，一飞，听家月说你那边下雪了，下得大不大？'),
-    ('h2l12-snow-call-02', 'yifei', '今天不大，昨天比今天下得大。'),
+    ('h2l12-snow-call-02', 'teacherWang', '今天不大，昨天比今天下得大。'),
     ('h2l12-snow-call-03', 'wang', '天气不好，你去外面的时候多穿点儿衣服。'),
-    ('h2l12-snow-call-04', 'yifei', '这几天我在网上上课，没出去过。'),
+    ('h2l12-snow-call-04', 'teacherWang', '这几天我在网上上课，没出去过。'),
     ('h2l12-snow-call-05', 'wang', '那就好，有事记得给我打电话。'),
-    ('h2l12-snow-call-06', 'yifei', '好的。现在不下雪了，我出去买点儿吃的。'),
+    ('h2l12-snow-call-06', 'teacherWang', '好的。现在不下雪了，我出去买点儿吃的。'),
     ('h2l12-snow-call-07', 'wang', '一次多买点儿，阴天下雪什么的就少出去吧。'),
     ('h2l12-running-01', 'liWen', '喂，家月，今天天气不错，我们去跑步吧！'),
     ('h2l12-running-02', 'bai', '你跑步跑得比我快，我们能一起跑吗？'),
@@ -504,12 +513,12 @@ LINES = [
     ('h2l13-new-year-flowers-05', 'bai', '王老师喜欢花，就送给她花吧。'),
     ('h2l13-new-year-flowers-06', 'chen', '那我们去花店看看，现在买花的人多，希望花店还有漂亮的花。'),
     ('h2l13-classroom-characters-01', 'bai', '王老师，今天的词比昨天多了十个。'),
-    ('h2l13-classroom-characters-02', 'yifei', '是啊！你们都学会了吗？'),
+    ('h2l13-classroom-characters-02', 'teacherWang', '是啊！你们都学会了吗？'),
     ('h2l13-classroom-characters-03', 'annie', '学会了，没有问题。'),
-    ('h2l13-classroom-characters-04', 'yifei', '好。现在我来说，你们在本子上面写。'),
-    ('h2l13-classroom-characters-05', 'yifei', '同学们，“洗手间”的“间”字写错了，它的里面是“日”，不是“口”。'),
+    ('h2l13-classroom-characters-04', 'teacherWang', '好。现在我来说，你们在本子上面写。'),
+    ('h2l13-classroom-characters-05', 'teacherWang', '同学们，“洗手间”的“间”字写错了，它的里面是“日”，不是“口”。'),
     ('h2l13-classroom-characters-06', 'bai', '“日”比“口”多一笔，写“口”就是“问题”的“问”了。'),
-    ('h2l13-classroom-characters-07', 'yifei', '没错，你说得很对。'),
+    ('h2l13-classroom-characters-07', 'teacherWang', '没错，你说得很对。'),
     ('h2l13-notebook-gift-01', 'annie', '家月，你觉得这个本子怎么样？'),
     ('h2l13-notebook-gift-02', 'bai', '很漂亮，多少钱一个？'),
     ('h2l13-notebook-gift-03', 'annie', '比我们一起买的那个本子贵一点儿。'),
@@ -519,30 +528,30 @@ LINES = [
     ('h2l13-notebook-gift-07', 'annie', '咖啡杯吧，我最喜欢喝咖啡了。'),
     ('h2l13-notebook-gift-08', 'bai', '好，那样我们就都有新年礼物了！'),
     ('h2l14-downstairs-visitor-01', 'liWen', '王老师，你家楼下站着一个人。'),
-    ('h2l14-downstairs-visitor-02', 'yifei', '我家楼下？我看看。'),
+    ('h2l14-downstairs-visitor-02', 'teacherWang', '我家楼下？我看看。'),
     ('h2l14-downstairs-visitor-03', 'liWen', '那个人穿着黑色的裤子，手里还拿着一个黑色的包。'),
-    ('h2l14-downstairs-visitor-04', 'yifei', '我看见那个人了，他是我男朋友。'),
+    ('h2l14-downstairs-visitor-04', 'teacherWang', '我看见那个人了，他是我男朋友。'),
     ('h2l14-downstairs-visitor-05', 'liWen', '那我们快过去吧。'),
-    ('h2l14-friends-reunion-01', 'yifei', '同乐，真是你啊！上次打电话，你说有时间过来看我，没想到这么快就来了！'),
+    ('h2l14-friends-reunion-01', 'teacherWang', '同乐，真是你啊！上次打电话，你说有时间过来看我，没想到这么快就来了！'),
     ('h2l14-friends-reunion-02', 'yang', '就要过年了，你一个人在这儿多没意思啊，所以我就早早过来了。'),
-    ('h2l14-friends-reunion-03', 'yifei', '你能来，我太高兴了！'),
+    ('h2l14-friends-reunion-03', 'teacherWang', '你能来，我太高兴了！'),
     ('h2l14-friends-reunion-04', 'yang', '一飞，你旁边这位是？'),
-    ('h2l14-friends-reunion-05', 'yifei', '同乐，这是李文，他在我们医学院学医。李文，这是我男朋友杨同乐。'),
+    ('h2l14-friends-reunion-05', 'teacherWang', '同乐，这是李文，他在我们医学院学医。李文，这是我男朋友杨同乐。'),
     ('h2l14-friends-reunion-06', 'yang', '李文，很高兴认识你！'),
     ('h2l14-friends-reunion-07', 'liWen', '认识你我也很高兴！我家就在前面那个楼，有时间来玩。'),
     ('h2l14-apartment-neighbors-01', 'yang', '一飞，你住的房子真不错，很大，离学校也不远。'),
-    ('h2l14-apartment-neighbors-02', 'yifei', '是啊！我楼下还住着一家中国人，他们人很好。'),
+    ('h2l14-apartment-neighbors-02', 'teacherWang', '是啊！我楼下还住着一家中国人，他们人很好。'),
     ('h2l14-apartment-neighbors-03', 'yang', '这样你有事情就可以找他们帮忙。'),
-    ('h2l14-apartment-neighbors-04', 'yifei', '对，我也帮他们家的小孩儿学中文。'),
+    ('h2l14-apartment-neighbors-04', 'teacherWang', '对，我也帮他们家的小孩儿学中文。'),
     ('h2l14-apartment-neighbors-05', 'yang', '我记得你跟我说过，是个女孩儿，学得也很好。'),
-    ('h2l14-apartment-neighbors-06', 'yifei', '没错，她经常跑上来找我玩。'),
+    ('h2l14-apartment-neighbors-06', 'teacherWang', '没错，她经常跑上来找我玩。'),
     ('h2l14-apartment-neighbors-07', 'yang', '你问问他们什么时候有时间，我请他们吃个饭。'),
-    ('h2l15-exam-plans-01', 'yifei', '考试就要开始了，请大家写上姓名，写好后就可以做题了。'),
+    ('h2l15-exam-plans-01', 'teacherWang', '考试就要开始了，请大家写上姓名，写好后就可以做题了。'),
     ('h2l15-exam-plans-02', 'bai', '老师，我做完了。'),
     ('h2l15-exam-plans-03', 'chen', '老师，我也做完了。'),
-    ('h2l15-exam-plans-04', 'yifei', '……对了，你们考完试想做什么？'),
+    ('h2l15-exam-plans-04', 'teacherWang', '……对了，你们考完试想做什么？'),
     ('h2l15-exam-plans-05', 'bai', '我很想去中国，虽然去过一次，但是很想再去一次。'),
-    ('h2l15-exam-plans-06', 'yifei', '不错，到中国后你就可以经常说中文了。'),
+    ('h2l15-exam-plans-06', 'teacherWang', '不错，到中国后你就可以经常说中文了。'),
     ('h2l15-beijing-trip-01', 'bai', '考完试了，我现在可以出国旅游了。'),
     ('h2l15-beijing-trip-02', 'liWen', '你要去哪儿？'),
     ('h2l15-beijing-trip-03', 'bai', '我要再去一次北京。'),
@@ -599,18 +608,18 @@ LINES = [
     ('h3l3-bank-06', 'liu', '我下午要去医院，很晚才能回来。'),
     ('h3l3-bank-07', 'wang', '那我下午自己去吧。'),
     ('h3l4-grassland-01', 'yang', '这个假期咱们去哪儿玩玩吧。'),
-    ('h3l4-grassland-02', 'yifei', '好啊，你想去哪儿，咱们就去哪儿。'),
+    ('h3l4-grassland-02', 'teacherWang', '好啊，你想去哪儿，咱们就去哪儿。'),
     ('h3l4-grassland-03', 'yang', '你喜欢海，找个海边住几天，怎么样？'),
-    ('h3l4-grassland-04', 'yifei', '现在去海边有点儿冷。'),
+    ('h3l4-grassland-04', 'teacherWang', '现在去海边有点儿冷。'),
     ('h3l4-grassland-05', 'yang', '那去草原吧？草原一点儿也不冷。'),
-    ('h3l4-grassland-06', 'yifei', '这个主意好！我好久没骑马了。'),
+    ('h3l4-grassland-06', 'teacherWang', '这个主意好！我好久没骑马了。'),
     ('h3l4-grassland-07', 'yang', '对，在草原上骑马、吃羊肉、看月亮，一定很有意思。'),
     ('h3l4-hotel-plan-01', 'yang', '出去玩的机票买好了吗？'),
-    ('h3l4-hotel-plan-02', 'yifei', '买好了。星期六上午十点一刻起飞。'),
+    ('h3l4-hotel-plan-02', 'teacherWang', '买好了。星期六上午十点一刻起飞。'),
     ('h3l4-hotel-plan-03', 'yang', '宾馆也选好了吗？'),
-    ('h3l4-hotel-plan-04', 'yifei', '是的，这家宾馆很特别，跟别的都不一样，一出门就能看见牛和羊！'),
+    ('h3l4-hotel-plan-04', 'teacherWang', '是的，这家宾馆很特别，跟别的都不一样，一出门就能看见牛和羊！'),
     ('h3l4-hotel-plan-05', 'yang', '太好了！你看看要带什么东西？'),
-    ('h3l4-hotel-plan-06', 'yifei', '我们不用带太多东西，别忘了拿上新买的相机。'),
+    ('h3l4-hotel-plan-06', 'teacherWang', '我们不用带太多东西，别忘了拿上新买的相机。'),
     ('h3l4-hotel-plan-07', 'yang', '一定不会忘带的。我现在就去准备行李。'),
     ('h3l4-airport-driver-01', 'driverLi', '欢迎你们！我是你们的司机，我姓李，叫我小李就可以。'),
     ('h3l4-airport-driver-02', 'yang', '您好！不好意思，飞机晚点了，让您久等了。'),
@@ -748,26 +757,26 @@ LINES = [
     ('h3l11-workload-06', 'yang', '您没看到邮件吗？经理还没回来呢，下周才能开会。'),
     ('h3l11-workload-07', 'wang', '那不着急了。走，吃饭去。'),
     ('h3l12-park-01', 'bai', '王老师，您看，这条街上的树都开花了。'),
-    ('h3l12-park-02', 'yifei', '上周我去公园坐船了，公园里的花也开了。'),
+    ('h3l12-park-02', 'teacherWang', '上周我去公园坐船了，公园里的花也开了。'),
     ('h3l12-park-03', 'bai', '天气这么好，下午我也想去公园坐船。'),
-    ('h3l12-park-04', 'yifei', '去吧！今天是工作日，人应该不多。'),
+    ('h3l12-park-04', 'teacherWang', '去吧！今天是工作日，人应该不多。'),
     ('h3l12-park-05', 'bai', '您有时间吗？我想跟您一起去。'),
-    ('h3l12-park-06', 'yifei', '我今天下午有课，不能去太远的地方。'),
+    ('h3l12-park-06', 'teacherWang', '我今天下午有课，不能去太远的地方。'),
     ('h3l12-park-07', 'bai', '那咱们换一天去？'),
-    ('h3l12-park-08', 'yifei', '行。或者明天去，或者后天去，我给你打电话。'),
+    ('h3l12-park-08', 'teacherWang', '行。或者明天去，或者后天去，我给你打电话。'),
     ('h3l12-rain-01', 'bai', '刚才还是大晴天呢，怎么突然就刮起风来了？'),
-    ('h3l12-rain-02', 'yifei', '好像新闻里说今天有雨。'),
+    ('h3l12-rain-02', 'teacherWang', '好像新闻里说今天有雨。'),
     ('h3l12-rain-03', 'bai', '啊？我每天书包里都放着雨伞，就今天没带。'),
-    ('h3l12-rain-04', 'yifei', '我可以借给你，我车里有一把伞和一件雨衣。'),
+    ('h3l12-rain-04', 'teacherWang', '我可以借给你，我车里有一把伞和一件雨衣。'),
     ('h3l12-rain-05', 'bai', '谢谢，希望下午天气能变好。'),
-    ('h3l12-rain-06', 'yifei', '这个季节天气变化很快。'),
+    ('h3l12-rain-06', 'teacherWang', '这个季节天气变化很快。'),
     ('h3l12-rain-07', 'bai', '雨已经下起来了，咱们快点儿走吧。'),
     ('h3l12-winter-01', 'bai', '您来这里已经一年多了，习惯了吧？'),
-    ('h3l12-winter-02', 'yifei', '别的早就习惯了，就是天气我还不太习惯。'),
+    ('h3l12-winter-02', 'teacherWang', '别的早就习惯了，就是天气我还不太习惯。'),
     ('h3l12-winter-03', 'bai', '为什么？您不喜欢这里的天气吗？'),
-    ('h3l12-winter-04', 'yifei', '我觉得冬天太冷了。'),
+    ('h3l12-winter-04', 'teacherWang', '我觉得冬天太冷了。'),
     ('h3l12-winter-05', 'bai', '冬天虽然冷，但是下雪的时候特别漂亮。'),
-    ('h3l12-winter-06', 'yifei', '我也喜欢雪。北京常常下雪，但听说今年就下了一次。'),
+    ('h3l12-winter-06', 'teacherWang', '我也喜欢雪。北京常常下雪，但听说今年就下了一次。'),
     ('h3l12-winter-07', 'bai', '我没关注过北京的天气，但是新闻里说过，今年冬天很多地方雪下得都少了。'),
     ('h3l13-restaurant-01', 'yang', '今天我请客，你们想吃什么就点什么！'),
     ('h3l13-restaurant-02', 'wang', '那我就不客气了。听说这家饭馆的鱼做得很特别？'),
@@ -905,20 +914,74 @@ def manifest_entry(entry: dict) -> dict:
     """Keep only stable manifest fields (never persist runtime skip flags)."""
     stable_fields = (
         "file", "canonicalFile", "level", "lesson", "scene", "line",
-        "profile", "voice", "text", "bytes",
+        "profile", "identityId", "voice", "text", "bytes", "sha256",
+        "personaPitch", "personaTempo", "loudnessTargetLufs",
+        "participants", "participantVoices",
     )
     return {key: entry[key] for key in stable_fields if key in entry}
 
 
-def canonical_destination(entry: dict) -> Path:
+def canonical_destination(entry: dict, root: Path = ASSET_ROOT) -> Path:
     """Resolve an audio row to its lesson-first location inside Group 3 assets."""
     canonical_file = entry.get("canonicalFile")
     if not canonical_file:
         raise RuntimeError(f"Manifest entry has no canonicalFile: {entry.get('file', '<unknown>')}")
-    destination = (ASSET_ROOT / canonical_file).resolve()
-    if ASSET_ROOT.resolve() not in destination.parents:
+    destination = (root / canonical_file).resolve()
+    if root.resolve() not in destination.parents:
         raise RuntimeError(f"Unsafe canonicalFile outside Group 3 assets: {canonical_file}")
     return destination
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+async def run_checked(command: list[str]) -> None:
+    def execute() -> None:
+        subprocess.run(command, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+    await asyncio.to_thread(execute)
+
+
+def persona_filter(profile: dict) -> str:
+    return (
+        f"rubberband=pitch={profile['personaPitch']}:tempo={profile['personaTempo']}:"
+        "formant=shifted:pitchq=quality,"
+        f"loudnorm=I={LOUDNESS_TARGET_LUFS}:LRA=7:TP=-2"
+    )
+
+
+async def render_persona(raw_files: list[Path], profiles: list[dict], output: Path) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if len(raw_files) == 1:
+        command = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(raw_files[0]), "-af", persona_filter(profiles[0]),
+            "-ar", "24000", "-ac", "1", "-b:a", "48k", str(output),
+        ]
+    else:
+        filters = [
+            f"[{index}:a]{persona_filter(profile)}[persona{index}]"
+            for index, profile in enumerate(profiles)
+        ]
+        filters.append(
+            "[persona0][persona1]amix=inputs=2:duration=longest:normalize=0,"
+            f"volume=0.72,loudnorm=I={LOUDNESS_TARGET_LUFS}:LRA=7:TP=-2[mixed]"
+        )
+        command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+        for raw_file in raw_files:
+            command.extend(["-i", str(raw_file)])
+        command.extend([
+            "-filter_complex", ";".join(filters), "-map", "[mixed]",
+            "-ar", "24000", "-ac", "1", "-b:a", "48k", str(output),
+        ])
+    await run_checked(command)
+    if not output.exists() or output.stat().st_size < MIN_AUDIO_BYTES:
+        raise RuntimeError(f"Persona output was unexpectedly small: {output}")
 
 
 def merge_manifest_files(existing: list[dict], current: list[dict]) -> list[dict]:
@@ -947,8 +1010,12 @@ def metadata_mismatches(
         reasons = []
         expected_fields = {
             "profile": profile_id,
+            "identityId": profile_id,
             "voice": expected_profile["voice"],
             "text": text,
+            "personaPitch": expected_profile["personaPitch"],
+            "personaTempo": expected_profile["personaTempo"],
+            "loudnessTargetLufs": LOUDNESS_TARGET_LUFS,
         }
         for field, expected in expected_fields.items():
             if stored.get(field) != expected:
@@ -968,58 +1035,71 @@ async def synthesize(
     force_files: set[str],
     existing_entry: dict,
 ) -> dict:
-    profile = VOICE_PROFILES[profile_id]
-    destination = canonical_destination(existing_entry)
+    participant_ids = list(MIXED_LINE_PROFILES.get(stem, (profile_id,)))
+    profiles = [VOICE_PROFILES[participant_id] for participant_id in participant_ids]
+    destination = canonical_destination(existing_entry, STAGING_ROOT)
+    current_destination = canonical_destination(existing_entry)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    reusable = destination.exists() and destination.stat().st_size >= MIN_AUDIO_BYTES
+    reusable = current_destination.exists() and current_destination.stat().st_size >= MIN_AUDIO_BYTES
     file_name = f"{stem}.mp3"
     if file_name not in force_files and reusable:
         return {
             **manifest_entry(existing_entry),
             "file": file_name,
             "profile": profile_id,
-            "voice": profile["voice"],
+            "identityId": profile_id,
+            "voice": profiles[0]["voice"],
             "text": text,
-            "bytes": destination.stat().st_size,
+            "bytes": current_destination.stat().st_size,
             "skipped": True,
         }
-    if not reusable:
-        destination.unlink(missing_ok=True)
-    temporary = destination.with_suffix(".mp3.part")
-    temporary.unlink(missing_ok=True)
+    raw_files = [destination.with_name(f"{destination.stem}.raw-{index}.mp3") for index in range(len(profiles))]
+    destination.unlink(missing_ok=True)
     try:
         async with semaphore:
-            for attempt in range(1, MAX_ATTEMPTS + 1):
-                try:
-                    communicate = edge_tts.Communicate(
-                        text,
-                        profile["voice"],
-                        rate=profile["rate"],
-                        pitch=profile["pitch"],
-                    )
-                    await asyncio.wait_for(
-                        communicate.save(temporary),
-                        timeout=SYNTHESIS_TIMEOUT_SECONDS,
-                    )
-                    if temporary.stat().st_size < MIN_AUDIO_BYTES:
-                        raise RuntimeError("generated audio was unexpectedly small")
-                    temporary.replace(destination)
-                    break
-                except Exception:
-                    temporary.unlink(missing_ok=True)
-                    if attempt == MAX_ATTEMPTS:
-                        raise
-                    await asyncio.sleep(attempt * 1.5)
+            for raw_file, profile in zip(raw_files, profiles, strict=True):
+                for attempt in range(1, MAX_ATTEMPTS + 1):
+                    try:
+                        raw_file.unlink(missing_ok=True)
+                        communicate = edge_tts.Communicate(
+                            text,
+                            profile["voice"],
+                            rate="+0%",
+                            pitch="+0Hz",
+                        )
+                        await asyncio.wait_for(
+                            communicate.save(raw_file),
+                            timeout=SYNTHESIS_TIMEOUT_SECONDS,
+                        )
+                        if raw_file.stat().st_size < MIN_AUDIO_BYTES:
+                            raise RuntimeError("generated audio was unexpectedly small")
+                        break
+                    except Exception:
+                        raw_file.unlink(missing_ok=True)
+                        if attempt == MAX_ATTEMPTS:
+                            raise
+                        await asyncio.sleep(attempt * 1.5)
+            await render_persona(raw_files, profiles, destination)
     finally:
-        temporary.unlink(missing_ok=True)
-    return {
+        for raw_file in raw_files:
+            raw_file.unlink(missing_ok=True)
+    entry = {
         **manifest_entry(existing_entry),
         "file": file_name,
         "profile": profile_id,
-        "voice": profile["voice"],
+        "identityId": profile_id,
+        "voice": profiles[0]["voice"],
         "text": text,
         "bytes": destination.stat().st_size,
+        "sha256": file_sha256(destination),
+        "personaPitch": profiles[0]["personaPitch"],
+        "personaTempo": profiles[0]["personaTempo"],
+        "loudnessTargetLufs": LOUDNESS_TARGET_LUFS,
     }
+    if len(participant_ids) > 1:
+        entry["participants"] = participant_ids
+        entry["participantVoices"] = [profile["voice"] for profile in profiles]
+    return entry
 
 
 def parse_args() -> argparse.Namespace:
@@ -1035,6 +1115,9 @@ def parse_args() -> argparse.Namespace:
 async def main() -> None:
     args = parse_args()
     ASSET_ROOT.mkdir(parents=True, exist_ok=True)
+    for work_root in (STAGING_ROOT, BACKUP_ROOT):
+        if work_root.exists():
+            shutil.rmtree(work_root)
     existing = []
     old_profiles = {}
     if MANIFEST.exists():
@@ -1042,6 +1125,14 @@ async def main() -> None:
         existing = manifest_data.get("files", [])
         old_profiles = manifest_data.get("profiles", {})
     existing_by_file = {entry["file"]: entry for entry in existing}
+    line_profiles = {profile_id for _, profile_id, _ in LINES}
+    unknown_profiles = sorted(line_profiles - set(VOICE_PROFILES))
+    unused_profiles = sorted(set(VOICE_PROFILES) - line_profiles)
+    if unknown_profiles or unused_profiles or len(VOICE_PROFILES) != VOICE_CAST_DATA["personaCount"]:
+        raise RuntimeError(
+            f"Voice cast coverage mismatch: unknown={unknown_profiles}, unused={unused_profiles}, "
+            f"profiles={len(VOICE_PROFILES)}, expected={VOICE_CAST_DATA['personaCount']}"
+        )
     missing_entries = [f"{stem}.mp3" for stem, _, _ in LINES if f"{stem}.mp3" not in existing_by_file]
     if missing_entries:
         raise RuntimeError(
@@ -1061,8 +1152,8 @@ async def main() -> None:
         )
     force_files = set(mismatches) if args.force else set()
     semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
-    generated = await asyncio.gather(
-        *(
+    tasks = [
+        asyncio.create_task(
             synthesize(
                 stem,
                 profile_id,
@@ -1071,27 +1162,59 @@ async def main() -> None:
                 force_files,
                 existing_by_file[f"{stem}.mp3"],
             )
-            for stem, profile_id, text in LINES
         )
-    )
+        for stem, profile_id, text in LINES
+    ]
+    generated = []
+    for completed, task in enumerate(asyncio.as_completed(tasks), start=1):
+        generated.append(await task)
+        if completed % 25 == 0 or completed == len(tasks):
+            print(f"Prepared {completed}/{len(tasks)} persona voice lines", flush=True)
     merged = merge_manifest_files(existing, generated)
     manifest = {
         "lesson": "Group 3 lessons (HSK1 L1-L15, HSK2 L1-L15, HSK3 L1-L18)",
-        "generator": f"edge-tts {edge_tts.__version__}",
-        "profiles": {**old_profiles, **VOICE_PROFILES},
+        "generator": f"edge-tts {edge_tts.__version__} + ffmpeg rubberband personas",
+        "voiceCastVersion": VOICE_CAST_DATA["version"],
+        "personaCount": VOICE_CAST_DATA["personaCount"],
+        "loudnessTargetLufs": LOUDNESS_TARGET_LUFS,
+        "profiles": VOICE_PROFILES,
         "files": merged,
     }
-    manifest_temporary = MANIFEST.with_suffix(".json.part")
+    staged_manifest = STAGING_ROOT / "audio/manifest.json"
+    staged_manifest.parent.mkdir(parents=True, exist_ok=True)
+    staged_manifest.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    promoted: list[tuple[Path, Path]] = []
     try:
-        manifest_temporary.write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        manifest_temporary.replace(MANIFEST)
-    finally:
-        manifest_temporary.unlink(missing_ok=True)
+        promotion_entries = [entry for entry in generated if not entry.get("skipped")]
+        for entry in promotion_entries:
+            current = canonical_destination(entry)
+            staged = canonical_destination(entry, STAGING_ROOT)
+            backup = canonical_destination(entry, BACKUP_ROOT)
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(current, backup)
+            staged.replace(current)
+            promoted.append((current, backup))
+        manifest_backup = BACKUP_ROOT / "audio/manifest.json"
+        manifest_backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(MANIFEST, manifest_backup)
+        staged_manifest.replace(MANIFEST)
+        promoted.append((MANIFEST, manifest_backup))
+    except Exception:
+        for current, backup in reversed(promoted):
+            if backup.exists():
+                shutil.copy2(backup, current)
+        raise
+    else:
+        shutil.rmtree(BACKUP_ROOT)
+        shutil.rmtree(STAGING_ROOT)
     fresh = [entry for entry in generated if not entry.get("skipped")]
-    print(f"Synthesized {len(fresh)} new voice lines; manifest now has {len(merged)} files")
+    print(
+        f"Synthesized and atomically promoted {len(fresh)} persona voice lines; "
+        f"manifest now has {len(merged)} files"
+    )
 
 
 if __name__ == "__main__":

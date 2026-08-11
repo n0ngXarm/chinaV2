@@ -41,7 +41,7 @@ const scenes = [
     id: "h2l12-snow-call", number: "02", glyph: "雪", title: "昨天比今天下得大", titleTh: "เมื่อวานหิมะตกหนักกว่าวันนี้", titleEn: "It snowed harder yesterday", place: "电话中", placeTh: "ทางโทรศัพท์", ...art("snow-call"),
     imageAlt: { th: "หวังอี้เสวี่ยโทรถามหวังอี้เฟยเรื่องหิมะ", zh: "姐妹谈下雪场景", en: "Sisters discussing snowfall by phone" }, source: "Text 2 · หน้าเล่ม 105 · PDF หน้า 119", sourcePage: "105", sourceRef: snowRef,
     context: "王一雪打电话问王一飞下雪的情况，并提醒她少出去。", contextTh: "หวังอี้เสวี่ยโทรถามหวังอี้เฟยเรื่องหิมะและเตือนให้ออกไปข้างนอกให้น้อยลง", contextEn: "Wang Yixue calls Wang Yifei about the snow and reminds her to go out less.",
-    characters: [{ role: "A", profile: "wang", noteTh: "พี่สาวที่เป็นห่วงอากาศ", noteZh: "关心天气的姐姐", noteEn: "The older sister concerned about the weather" }, { role: "B", profile: "yifei", noteTh: "น้องสาวที่สอนออนไลน์", noteZh: "在网上上课的妹妹", noteEn: "The younger sister teaching online" }],
+    characters: [{ role: "A", profile: "wang", noteTh: "พี่สาวที่เป็นห่วงอากาศ", noteZh: "关心天气的姐姐", noteEn: "The older sister concerned about the weather" }, { role: "B", profile: "teacherWang", noteTh: "น้องสาวที่สอนออนไลน์", noteZh: "在网上上课的妹妹", noteEn: "The younger sister teaching online" }],
     lines: [
       line(snowRef, "A", "王一雪", "Wéi, Yīfēi, tīng Jiāyuè shuō nǐ nàbian xiàxuě le, xià de dà bu dà?", "喂，一飞，听家月说你那边下雪了，下得大不大？", "Hello, Yifei. Jiayue said it snowed there. Was it heavy?", "ฮัลโหล อี้เฟย ได้ยินเจียเยว่บอกว่าที่นั่นหิมะตก ตกหนักไหม?", "30% center"),
       line(snowRef, "B", "王一飞", "Jīntiān bú dà, zuótiān bǐ jīntiān xià de dà.", "今天不大，昨天比今天下得大。", "Not heavy today; it snowed harder yesterday.", "วันนี้ไม่หนัก เมื่อวานตกหนักกว่าวันนี้", "68% center"),

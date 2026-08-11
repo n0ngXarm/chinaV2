@@ -119,7 +119,7 @@ const scenes = [
     contextTh: "บนถนน หลี่เหวินกำลังหาร้านอาหาร หวังอี้เฟยโทรหาเขา",
     contextEn: "On the road, while Li Wen was looking for the restaurant, Wang Yifei called him.",
     characters: [
-      { role: "A", profile: "yifei", noteTh: "เพื่อนที่โทรถามว่าไปถึงเมื่อไร", noteZh: "打电话问什么时候能到的朋友", noteEn: "The friend calling to ask when he'll arrive" },
+      { role: "A", profile: "teacherWang", noteTh: "เพื่อนที่โทรถามว่าไปถึงเมื่อไร", noteZh: "打电话问什么时候能到的朋友", noteEn: "The friend calling to ask when he'll arrive" },
       { role: "B", profile: "liWen", noteTh: "เพื่อนที่กำลังหาร้านอาหาร", noteZh: "正在找饭店的朋友", noteEn: "The friend looking for the restaurant" },
     ],
     lines: [
@@ -175,7 +175,7 @@ const scenes = [
     contextTh: "ในร้านอาหาร หวังอี้เฟยและหลี่เหวินเจอกันแล้วคุยกัน",
     contextEn: "After meeting at the restaurant, Wang Yifei and Li Wen were chatting.",
     characters: [
-      { role: "A", profile: "yifei", noteTh: "เพื่อนที่ถามเรื่องการเรียน", noteZh: "询问学习情况的朋友", noteEn: "The friend asking about studies" },
+      { role: "A", profile: "teacherWang", noteTh: "เพื่อนที่ถามเรื่องการเรียน", noteZh: "询问学习情况的朋友", noteEn: "The friend asking about studies" },
       { role: "B", profile: "liWen", noteTh: "นักศึกษาแพทย์ที่ตอบคำถาม", noteZh: "学医的大学生", noteEn: "The medical student answering" },
     ],
     lines: [
