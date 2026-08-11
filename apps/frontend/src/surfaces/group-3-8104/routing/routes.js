@@ -1,4 +1,4 @@
-import { findLesson } from "../data/lessons.js";
+import { findLesson } from "../content/registry.js";
 
 export const GROUP3_LEVELS = Object.freeze(["hsk1", "hsk2", "hsk3"]);
 export const GROUP3_GAME_SLUGS = Object.freeze([

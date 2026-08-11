@@ -11,14 +11,14 @@ import {
   chineseOnly,
   localizedLesson,
 } from "../../src/shared/features/group-portal/group.utils.js";
-import { COPY as GROUP3_COPY } from "../../src/surfaces/group-3-8104/data/copy.js";
+import { COPY as GROUP3_COPY } from "../../src/surfaces/group-3-8104/content/copy.js";
 import {
   LESSON_CONTENTS,
   LESSON_OBJECTIVES,
   LESSON_VOCABULARY,
   SOURCE,
   STORY_SCENES,
-} from "../../src/surfaces/group-3-8104/data/story.js";
+} from "../../src/surfaces/group-3-8104/content/lessons/hsk1/lesson-10/content.js";
 
 /*
 Test cases:
@@ -141,8 +141,8 @@ test("central and generic controls cycle languages while Group 3 exposes direct 
   const [centralSource, genericGroupSource, group3AppSource, group3LayoutSource] = await Promise.all([
     readFile(new URL("../../src/surfaces/central-8101/CentralApp.jsx", import.meta.url), "utf8"),
     readFile(new URL("../../src/shared/features/group-portal/GroupPortalApp.jsx", import.meta.url), "utf8"),
-    readFile(new URL("../../src/surfaces/group-3-8104/Group3App.jsx", import.meta.url), "utf8"),
-    readFile(new URL("../../src/surfaces/group-3-8104/components/layout.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../../src/surfaces/group-3-8104/app/Group3App.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../../src/surfaces/group-3-8104/shared/components/StoryLayout.jsx", import.meta.url), "utf8"),
   ]);
 
   for (const source of [centralSource, genericGroupSource]) {

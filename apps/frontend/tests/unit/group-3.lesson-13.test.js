@@ -4,17 +4,17 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { LESSON_13 } from "../../src/surfaces/group-3-8104/data/lesson-13.js";
+import { LESSON_13 } from "../../src/surfaces/group-3-8104/content/lessons/hsk1/lesson-13/content.js";
 import {
   FEATURED_LESSON,
   GROUP3_LESSONS as GROUP3_LESSONS_META,
   findLesson,
-} from "../../src/surfaces/group-3-8104/data/lessons.js";
-import { dialogueVoicePath } from "../../src/surfaces/group-3-8104/data/voices.js";
+} from "../../src/surfaces/group-3-8104/content/registry.js";
+import { dialogueVoicePath } from "../../src/surfaces/group-3-8104/services/audio/voices.js";
 import {
   GROUP3_WEBP_REVISION,
   group3AssetPath,
-} from "../../src/surfaces/group-3-8104/config.js";
+} from "../../src/surfaces/group-3-8104/app/config.js";
 
 const GROUP3_LESSONS = await Promise.all(
   GROUP3_LESSONS_META.map((lesson) => (lesson.load ? lesson.load() : lesson)),
@@ -192,7 +192,7 @@ test("every dialogueVoicePath resolves to an MP3 and a consistent manifest entry
 });
 
 test("Group3App guards lazy lesson requests and keeps reader/title state keyed to the current lesson", async () => {
-  const app = await group3Source("Group3App.jsx");
+  const app = await group3Source("app/Group3App.jsx");
 
   assert.match(app, /const requestedLessonKey = `\$\{requestedLesson\.level\}:\$\{requestedLesson\.slug\}`/);
   assert.match(app, /setLessonRequest\(\{ data: requestedLesson, error: null, key: requestedLessonKey, status: "loading" \}\)/);
@@ -207,7 +207,7 @@ test("Group3App guards lazy lesson requests and keeps reader/title state keyed t
 });
 
 test("Group 3 lazy routes always render a non-null StoryCatalog fallback", async () => {
-  const app = await group3Source("Group3App.jsx");
+  const app = await group3Source("app/Group3App.jsx");
   const catchFallbacks = app.match(/\.catch\(\(\) => \(\{\s*default: StoryCatalog,\s*\}\)\)/g) || [];
 
   assert.equal(catchFallbacks.length, 2, "reader and game lazy imports catch chunk failures");
@@ -219,7 +219,7 @@ test("Group 3 lazy routes always render a non-null StoryCatalog fallback", async
 });
 
 test("StoryCatalog catches stale loads and exposes retry plus loading semantics", async () => {
-  const story = await group3Source("components/story.jsx");
+  const story = await group3Source("features/catalog/StoryExperience.jsx");
 
   assert.match(story, /\.catch\(\(error\) => \{\s*if \(active\) setActiveLessonRequest\(\{ data: meta, error, key: meta\.id, status: "error" \}\)/);
   assert.match(story, /const activeRequestMatches = activeLessonRequest\.key === activeLessonMeta\.id/);

@@ -7,7 +7,7 @@ import {
   speakWithDeviceVoice,
   stopChineseVoice,
   unlockChineseAudio,
-} from "../../src/surfaces/group-3-8104/group-3.audio.js";
+} from "../../src/surfaces/group-3-8104/services/audio/group3Audio.js";
 
 /*
 Test cases:

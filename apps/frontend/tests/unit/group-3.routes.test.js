@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { GROUP3_LESSONS, findLesson } from "../../src/surfaces/group-3-8104/data/lessons.js";
+import { GROUP3_LESSONS, findLesson } from "../../src/surfaces/group-3-8104/content/registry.js";
 import {
   GROUP3_GAME_SLUGS,
   canonicalPathForRoute,

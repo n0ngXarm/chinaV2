@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 import { surfaceAssetPath } from "../../src/shared/lib/surface-url.js";
-import { GROUP3_LESSONS } from "../../src/surfaces/group-3-8104/data/lessons.js";
+import { GROUP3_LESSONS } from "../../src/surfaces/group-3-8104/content/registry.js";
 import { routeFromLocation } from "../../src/surfaces/group-3-8104/routing/routes.js";
 import {
   buildBlitzQuestions,
@@ -20,7 +20,7 @@ import {
   rankHighScores,
   saveHighScore,
   shuffle,
-} from "../../src/surfaces/group-3-8104/games/group3GameData.js";
+} from "../../src/surfaces/group-3-8104/features/games/shared/gameData.js";
 
 /*
 P0/P1 contract list written before the assertions:
@@ -36,14 +36,21 @@ P0/P1 contract list written before the assertions:
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND_ROOT = path.resolve(HERE, "../..");
-const GAME_SOURCE_ROOT = path.join(FRONTEND_ROOT, "src/surfaces/group-3-8104/games");
+const GROUP3_SOURCE_ROOT = path.join(FRONTEND_ROOT, "src/surfaces/group-3-8104");
+const GAME_SOURCE_ROOT = path.join(GROUP3_SOURCE_ROOT, "features/games");
 const ASSET_ROOT = path.join(FRONTEND_ROOT, "public/assets/group3/games");
 
 const GAME_COMPONENTS = [
-  "VocabBlitzGame.jsx",
-  "CardFrenzyGame.jsx",
-  "SoundSprintGame.jsx",
-  "PinyinDashGame.jsx",
+  "vocab-blitz/VocabBlitzGame.jsx",
+  "card-frenzy/CardFrenzyGame.jsx",
+  "sound-sprint/SoundSprintGame.jsx",
+  "pinyin-dash/PinyinDashGame.jsx",
+];
+
+const TIMED_GAME_COMPONENTS = [
+  "vocab-blitz/VocabBlitzGame.jsx",
+  "sound-sprint/SoundSprintGame.jsx",
+  "pinyin-dash/PinyinDashGame.jsx",
 ];
 
 const EXPECTED_ASSETS = ["vocab-blitz", "card-frenzy", "sound-sprint", "pinyin-dash"]
@@ -243,7 +250,7 @@ test("[P1] lesson title/back contract and runtime game sources avoid undefined/n
   assert.equal(lessonTitle({ title: { thAid: "บทไทย", zh: "中文", en: "English" } }, "en"), "English");
   assert.equal(lessonTitle({}, "en"), "—");
 
-  const app = await readFile(path.join(FRONTEND_ROOT, "src/surfaces/group-3-8104/Group3App.jsx"), "utf8");
+  const app = await readFile(path.join(GROUP3_SOURCE_ROOT, "app/Group3App.jsx"), "utf8");
   assert.match(app, /route\.name === "games" \|\| route\.name === "game"/);
   assert.match(app, /activeGame=\{route\.name === "game" \? route\.gameSlug : null\}/);
   assert.match(app, /onSelectGame=\{\(gameSlug\) => navigate\(gamePath\(lesson, gameSlug\)\)\}/);
@@ -252,14 +259,14 @@ test("[P1] lesson title/back contract and runtime game sources avoid undefined/n
     const source = await readFile(path.join(GAME_SOURCE_ROOT, component), "utf8");
     assert.doesNotMatch(source, /return\s+null\s*;/, `${component}: must not render a blank null pool`);
   }
-  for (const component of ["VocabBlitzGame.jsx", "SoundSprintGame.jsx", "PinyinDashGame.jsx"]) {
+  for (const component of TIMED_GAME_COMPONENTS) {
     const source = await readFile(path.join(GAME_SOURCE_ROOT, component), "utf8");
     assert.match(source, /if \(!(?:currentQuestion|question)\) return <GameResults/, `${component}: exhausted pool renders results`);
   }
 });
 
 test("[P1] game hub uses native buttons and surface-aware responsive image references", async () => {
-  const hub = await readFile(path.join(GAME_SOURCE_ROOT, "Group3GameHub.jsx"), "utf8");
+  const hub = await readFile(path.join(GAME_SOURCE_ROOT, "hub/Group3GameHub.jsx"), "utf8");
   assert.match(hub, /<button[\s\S]*?className="g3-arcade-card"/);
   assert.doesNotMatch(hub, /<div[^>]*onClick=/);
   assert.match(hub, /group3AssetPath\(`\$\{assetBase\}-960w\.webp`\)/);
@@ -286,15 +293,15 @@ test("[P1] production WebP assets have expected dimensions and stay within 160 K
 
   const runtimeSources = await Promise.all([
     ...GAME_COMPONENTS,
-    "GameIntro.jsx",
-    "GameResults.jsx",
-    "Group3GameHub.jsx",
+    "shared/GameIntro.jsx",
+    "shared/GameResults.jsx",
+    "hub/Group3GameHub.jsx",
   ].map((file) => readFile(path.join(GAME_SOURCE_ROOT, file), "utf8")));
   assert.doesNotMatch(runtimeSources.join("\n"), /(?:card_frenzy|pinyin_dash|sound_sprint|vocab_blitz)\.jpg/i);
 });
 
 test("[P1] intro/HUD expose semantic timer, live status, native exit, and no inline four-column mobile lock", async () => {
-  const intro = await readFile(path.join(GAME_SOURCE_ROOT, "GameIntro.jsx"), "utf8");
+  const intro = await readFile(path.join(GAME_SOURCE_ROOT, "shared/GameIntro.jsx"), "utf8");
   assert.match(intro, /<button[^>]*type="button"[^>]*onClick=\{start\}/);
   assert.match(intro, /<button[^>]*g3-game-exit[^>]*type="button"/);
   assert.match(intro, /role="progressbar"/);
@@ -306,18 +313,18 @@ test("[P1] intro/HUD expose semantic timer, live status, native exit, and no inl
   assert.match(hudLiveRegion, /\baria-live="polite"/);
   assert.match(hudLiveRegion, /\baria-atomic="true"/);
 
-  const dash = await readFile(path.join(GAME_SOURCE_ROOT, "PinyinDashGame.jsx"), "utf8");
+  const dash = await readFile(path.join(GAME_SOURCE_ROOT, "pinyin-dash/PinyinDashGame.jsx"), "utf8");
   assert.doesNotMatch(dash, /gridTemplateColumns|style=\{\{[^}]*grid/i);
   assert.match(dash, /copy\.turbo/);
 
-  const css = await readFile(path.join(GAME_SOURCE_ROOT, "group3-games.css"), "utf8");
+  const css = await readFile(path.join(GROUP3_SOURCE_ROOT, "styles/games.css"), "utf8");
   assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.g3-pinyin-options\s*\{\s*grid-template-columns:\s*1fr;/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /\.g3-match-card\s*\{\s*transition:\s*none;/);
 });
 
 test("[P0] shared lifecycle invalidates frames, timers, and voice before result, replay, or exit", async () => {
-  const lifecycle = await readFile(path.join(GAME_SOURCE_ROOT, "GameIntro.jsx"), "utf8");
+  const lifecycle = await readFile(path.join(GAME_SOURCE_ROOT, "shared/GameIntro.jsx"), "utf8");
   assert.match(lifecycle, /frameIdsRef\.current\.forEach\(\(id\) => cancelAnimationFrame\(id\)\)/);
   assert.match(lifecycle, /timeoutIdsRef\.current\.forEach\(\(id\) => window\.clearTimeout\(id\)\)/);
   assert.match(lifecycle, /frameIdsRef\.current\.clear\(\)/);
