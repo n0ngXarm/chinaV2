@@ -117,6 +117,8 @@ export function Group1App() {
         window.history.pushState({ tab: newTab }, "", url.pathname + url.search + url.hash);
       }
     } catch (_) {}
+
+    window.dispatchEvent(new Event("popstate"));
   };
 
   const handleSelectLesson = (lesson) => {
@@ -134,7 +136,7 @@ export function Group1App() {
   const hsk3Lessons = lessons.filter((l) => l.book_id === "HSK3");
 
   return (
-    <div className="group-shell min-h-screen bg-[var(--page-bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-200">
+    <div className="group-shell min-h-screen bg-[var(--page-bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-200 w-full overflow-x-hidden">
       
       {/* Top Header Navigation (Desktop) */}
       <NavNormal
@@ -157,7 +159,7 @@ export function Group1App() {
       />
 
       {/* Main Container */}
-      <div className="w-full flex max-w-full gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8 xl:px-10 py-6 pb-24 lg:pb-12">
+      <div className="w-full flex flex-col max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 pb-24 lg:pb-12">
 
         {/* Primary Content View */}
         <main className="flex-1 min-w-0 space-y-6">
@@ -167,7 +169,10 @@ export function Group1App() {
             <div className="space-y-4">
               <button
                 type="button"
-                onClick={() => setSelectedLesson(null)}
+                onClick={() => {
+                  setSelectedLesson(null);
+                  window.dispatchEvent(new Event("popstate"));
+                }}
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--control-bg)] px-4 py-2 text-xs font-bold text-[var(--gold)] hover:bg-[var(--control-hover)] transition-all"
               >
                 ← ย้อนกลับไปหน้ารวมบทเรียน
@@ -175,7 +180,10 @@ export function Group1App() {
               <LessonDetail
                 summary={selectedLesson}
                 groupId={1}
-                onBack={() => setSelectedLesson(null)}
+                onBack={() => {
+                  setSelectedLesson(null);
+                  window.dispatchEvent(new Event("popstate"));
+                }}
                 language={language}
               />
             </div>
@@ -317,7 +325,7 @@ export function Group1App() {
                         onClick={() => setActiveTab("hsk2")}
                         className="group cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] transition-all duration-300 hover:border-amber-500 hover:shadow-2xl hover:-translate-y-1"
                       >
-                        <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-amber-600/20 to-emerald-600/20">
+                        <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-red-600/20 to-amber-600/20">
                           <img
                             src={hsk2Image}
                             alt="HSK 2 Illustration"
@@ -349,15 +357,15 @@ export function Group1App() {
                       {/* HSK 3 Card */}
                       <div
                         onClick={() => setActiveTab("hsk3")}
-                        className="group cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] transition-all duration-300 hover:border-emerald-500 hover:shadow-2xl hover:-translate-y-1"
+                        className="group cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] transition-all duration-300 hover:border-amber-500 hover:shadow-2xl hover:-translate-y-1"
                       >
-                        <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-emerald-600/20 to-cyan-600/20">
+                        <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-red-600/20 to-amber-600/20">
                           <img
                             src={hsk3Image}
                             alt="HSK 3 Illustration"
                             className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
-                          <span className="absolute top-3 left-3 rounded-full bg-emerald-600/90 backdrop-blur-md px-3 py-1 text-xs font-black text-white shadow-md border border-white/20">
+                          <span className="absolute top-3 left-3 rounded-full bg-red-600/90 backdrop-blur-md px-3 py-1 text-xs font-black text-white shadow-md border border-white/20">
                             HSK 3
                           </span>
                           <span className="absolute top-3 right-3 rounded-full bg-black/60 backdrop-blur-md px-2.5 py-0.5 text-xs font-bold text-white border border-white/10">
@@ -366,14 +374,14 @@ export function Group1App() {
                         </div>
                         <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                           <div>
-                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            <h3 className="text-xl font-black text-[var(--fg)] group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                               การแนะนำตัวระดับทางการ
                             </h3>
                             <p className="mt-2 text-xs font-medium text-[var(--muted)] leading-relaxed">
                               我是半个南京人 (ฉันเป็นคนหนานจิงครึ่งหนึ่ง) และประโยคแสดงภูมิหลัง
                             </p>
                           </div>
-                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+                          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-extrabold text-amber-700 dark:text-amber-400">
                             <span>เข้าเรียน HSK 3</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </div>

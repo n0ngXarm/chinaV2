@@ -64,6 +64,9 @@ export default function ThreeBackdrop() {
 
   useEffect(() => {
     if (!containerRef.current) return undefined;
+    if (document.documentElement.dataset.surface === "group-1" || import.meta.env.VITE_GROUP_ID === "1") {
+      return undefined;
+    }
 
     const policy = getBrowserAdaptiveThreePolicy();
     if (!policy.allowDecorativeWebGL) return undefined;

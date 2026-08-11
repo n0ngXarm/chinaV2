@@ -7,6 +7,7 @@ import {
   Sparkles,
   CheckCircle2,
   Volume2,
+  ChevronRight,
 } from "../../ui/icon/index.jsx";
 import { SubjectL13 } from "./sub/l13.jsx";
 import bgL13 from "../../ui/assets/hsk2_l13_bg.jpg";
@@ -179,7 +180,7 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
                         </span>
                         <div className="flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">
                           <span>ดูคำศัพท์</span>
-                          <span className="transition-transform group-open:rotate-180">▼</span>
+                          <ChevronRight className="h-3.5 w-3.5 transition-transform group-open:rotate-90" />
                         </div>
                       </summary>
 
@@ -237,7 +238,7 @@ export function Hsk2Page({ lessons, searchQuery, onSelectLesson, language }) {
                         <MessageSquare className="h-3.5 w-3.5" />
                         {isExpanded ? "ซ่อนบทสนทนา" : "ตัวอย่างบทสนทนา"}
                       </span>
-                      <span>{isExpanded ? "▲" : "▼"}</span>
+                      <ChevronRight className={`h-3.5 w-3.5 transition-transform ${isExpanded ? "-rotate-90" : "rotate-90"}`} />
                     </button>
 
                     {isExpanded && (

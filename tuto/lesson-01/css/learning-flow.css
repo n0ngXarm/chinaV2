@@ -1,0 +1,184 @@
+/* ==========================================================================
+   LEARNING FLOW COMPONENT - HORIZONTAL TIMELINE LEARNING JOURNEY
+   Style: Connected Path, Apple Education + Duolingo + Notion Inspired
+   ========================================================================== */
+
+.learning-flow-section {
+  max-width: 1200px;
+  margin: 56px auto 56px auto;
+  position: relative;
+}
+
+/* Header */
+.flow-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.flow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(217, 56, 30, 0.08);
+  color: #D9381E;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.flow-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.flow-subtitle {
+  font-size: 1.05rem;
+  color: #666666;
+}
+
+/* Connected Horizontal Timeline Container */
+.flow-timeline-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Connecting Line Behind Cards */
+.flow-connecting-line {
+  position: absolute;
+  top: 95px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  background: linear-gradient(90deg, #D9381E 0%, #F4A261 50%, #E5E5E5 100%);
+  z-index: 1;
+  border-radius: 9999px;
+}
+
+/* Timeline Arrow Markers */
+.flow-connecting-line::after {
+  content: '▶';
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  font-size: 0.85rem;
+  color: #B0B0B0;
+}
+
+/* Step Card Base */
+.flow-step-card {
+  position: relative;
+  z-index: 2;
+  background: #FFFFFF;
+  border: 1px solid #F0ECE6;
+  border-radius: 24px;
+  padding: 32px 24px 28px 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+/* Step 01 Highlighted Soft Cream */
+.flow-step-card.step-1 {
+  background: #FFFDF5;
+  border-color: rgba(217, 56, 30, 0.2);
+}
+
+.flow-step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(217, 56, 30, 0.08);
+  border-color: rgba(217, 56, 30, 0.25);
+}
+
+/* Background Large Watermark Number */
+.step-watermark-number {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  font-size: 5rem;
+  font-weight: 900;
+  color: #1A1A1A;
+  opacity: 0.06;
+  pointer-events: none;
+  font-family: var(--font-family-base);
+  line-height: 1;
+}
+
+/* Icon Container */
+.step-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgba(217, 56, 30, 0.08);
+  color: #D9381E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(217, 56, 30, 0.1);
+}
+
+.step-icon-wrapper i,
+.step-icon-wrapper svg {
+  width: 26px;
+  height: 26px;
+  color: #D9381E;
+}
+
+/* Step Title & Description */
+.step-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 3;
+}
+
+.step-description {
+  font-size: 0.88rem;
+  color: #666666;
+  line-height: 1.5;
+  position: relative;
+  z-index: 3;
+}
+
+/* Subtle Cloud Background Decor */
+.flow-cloud-decor {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 200px;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .flow-timeline-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .flow-connecting-line {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .flow-timeline-container {
+    grid-template-columns: 1fr;
+  }
+}

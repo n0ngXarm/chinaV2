@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 01 - HSK 1 Chinese Learning Platform</title>
+  
+  <!-- Font Awesome & Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 6. Page Background Pattern (2% opacity) -->
+  <div class="page-bg-pattern"></div>
+
+  <!-- Environmental Decor Assets -->
+  <!-- 3. Hero Background Image Overlay (16% opacity) -->
+  <div class="hero-bg-overlay-img"></div>
+  
+  <!-- 2. Proportional Radial Glow (600px) -->
+  <div class="hero-radial-glow"></div>
+
+  <!-- 7. Enhanced Sakura Branch (Top Left) -->
+  <img src="assets/sakura-branch.png" alt="Sakura Branch" class="bg-decor-sakura">
+
+  <!-- 9. Enhanced Lantern Glow & Swing (Top Right) -->
+  <img src="assets/lantern.png" alt="Lantern" class="bg-decor-lantern">
+
+  <!-- 4. Restored Bamboo (Bottom Right Corner, 180px, 45% opacity) -->
+  <img src="assets/bamboo.png" alt="Bamboo" class="bg-decor-bamboo">
+
+  <!-- 5. Restored Cloud Decor (Two clouds at 15% opacity) -->
+  <img src="assets/cloud.png" alt="Cloud Bottom Left" class="bg-decor-cloud-bottomleft">
+  <img src="assets/cloud.png" alt="Cloud Top Right" class="bg-decor-cloud-topright">
+
+  <!-- 8. Pure CSS Floating Sakura Petals (15 Petals, No JS) -->
+  <div class="sakura-petal" style="left: 5%; width: 12px; height: 10px; animation-duration: 9s; animation-delay: 0s;"></div>
+  <div class="sakura-petal" style="left: 12%; width: 8px; height: 7px; animation-duration: 12s; animation-delay: 2s;"></div>
+  <div class="sakura-petal" style="left: 22%; width: 14px; height: 11px; animation-duration: 10s; animation-delay: 1s;"></div>
+  <div class="sakura-petal" style="left: 35%; width: 10px; height: 8px; animation-duration: 11s; animation-delay: 3s;"></div>
+  <div class="sakura-petal" style="left: 45%; width: 13px; height: 10px; animation-duration: 8s; animation-delay: 0.5s;"></div>
+  <div class="sakura-petal" style="left: 58%; width: 9px; height: 7px; animation-duration: 13s; animation-delay: 4s;"></div>
+  <div class="sakura-petal" style="left: 68%; width: 15px; height: 12px; animation-duration: 9.5s; animation-delay: 1.5s;"></div>
+  <div class="sakura-petal" style="left: 78%; width: 11px; height: 9px; animation-duration: 10.5s; animation-delay: 2.5s;"></div>
+  <div class="sakura-petal" style="left: 88%; width: 14px; height: 10px; animation-duration: 11.5s; animation-delay: 3.5s;"></div>
+  <div class="sakura-petal" style="left: 18%; width: 10px; height: 8px; animation-duration: 14s; animation-delay: 5s;"></div>
+  <div class="sakura-petal" style="left: 30%; width: 12px; height: 9px; animation-duration: 8.5s; animation-delay: 4.5s;"></div>
+  <div class="sakura-petal" style="left: 52%; width: 15px; height: 11px; animation-duration: 10s; animation-delay: 3s;"></div>
+  <div class="sakura-petal" style="left: 62%; width: 8px; height: 6px; animation-duration: 12.5s; animation-delay: 1.8s;"></div>
+  <div class="sakura-petal" style="left: 74%; width: 13px; height: 10px; animation-duration: 9.2s; animation-delay: 0.8s;"></div>
+  <div class="sakura-petal" style="left: 84%; width: 11px; height: 9px; animation-duration: 11s; animation-delay: 2.2s;"></div>
+
+  <!-- Tablet Hamburger Menu Button -->
+  <button class="hamburger-menu-btn" id="hamburger-btn" aria-label="Toggle Navigation">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <!-- Off-Canvas Sidebar Drawer -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="offcanvas-sidebar" id="offcanvas-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="badge-red"><i data-lucide="book-open" style="width:18px; height:18px;"></i> HSK 1</span>
+      </div>
+      <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Navigation">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-nav-item active"><i data-lucide="home"></i> โฮมหลัก</a>
+      <a href="#learning-path" class="sidebar-nav-item"><i data-lucide="book-open"></i> บทเรียน</a>
+      <a href="#" class="sidebar-nav-item"><i data-lucide="bookmark"></i> บทเรียนของฉัน</a>
+      <a href="#" class="sidebar-nav-item"><i data-lucide="help-circle"></i> ช่วยเหลือ</a>
+      <a href="#" class="sidebar-nav-item"><i data-lucide="user"></i> โปรไฟล์</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="app-container">
+
+    <!-- ==========================================================================
+         1. HERO TOP SECTION
+         ========================================================================== -->
+    <div class="hero-wrapper">
+      
+      <!-- Left Column: Lesson Meta & Hero Action -->
+      <div class="hero-left">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-pill">
+          <span class="badge-red"><i data-lucide="book-open" style="width:16px; height:16px;"></i> HSK 1</span>
+          <span>&gt;</span>
+          <span>บทเรียนที่ 1</span>
+        </div>
+
+        <!-- Tag & Titles -->
+        <span class="lesson-tag">LESSON 01</span>
+        <h1 class="hero-main-title">你好！</h1>
+        <h2 class="hero-subtitle">การทักทายและแนะนำตัว</h2>
+        <p class="hero-description">
+          เรียนรู้การทักทายเบื้องต้นและพินอิน 4 เสียง<br>
+          เพื่อเริ่มต้นการเรียนภาษาจีนอย่างมั่นใจ
+        </p>
+
+        <!-- CTA Button -->
+        <a href="#learning-path" class="btn-start-lesson">
+          <i data-lucide="book-open" style="width:20px; height:20px;"></i>
+          <span>เริ่มเรียนเลย</span>
+          <i data-lucide="arrow-right" style="width:20px; height:20px;"></i>
+        </a>
+      </div>
+
+      <!-- Center Column: AI Mascot & Speech Bubble -->
+      <div class="hero-center-mascot">
+        <div class="mascot-speech-bubble">
+          <div class="bubble-text-cn">一起加油吧！</div>
+          <div class="bubble-text-pinyin">yìqǐ jiāyóu ba!</div>
+          <div class="bubble-text-th">มาเรียนด้วยกันนะ!</div>
+        </div>
+        <img src="assets/mascot.png" alt="AI Mascot Girl" class="hero-mascot-image">
+      </div>
+
+      <!-- Right Column: Lesson Progress Card -->
+      <div class="hero-right-progress">
+        <div class="progress-header-title">
+          <i data-lucide="bar-chart-2" style="color:var(--color-red); width:20px; height:20px;"></i>
+          <span>ความคืบหน้าบทเรียน</span>
+        </div>
+
+        <!-- Circular Donut Chart -->
+        <div class="progress-circle-wrapper">
+          <svg class="progress-circle-svg" viewBox="0 0 130 130">
+            <circle class="progress-circle-bg" cx="65" cy="65" r="55"></circle>
+            <circle class="progress-circle-val" cx="65" cy="65" r="55"></circle>
+          </svg>
+          <span class="circle-text-num">40%</span>
+          <span class="circle-text-sub">เรียนแล้ว</span>
+        </div>
+
+        <div class="progress-score-text">12 / 30 คะแนน</div>
+
+        <!-- Inner Soft Card -->
+        <div class="current-lesson-mini-card">
+          <span class="mini-card-label">บทที่กำลังเรียน</span>
+          <div class="mini-card-title-row">
+            <span>HSK 1 - Lesson 01</span>
+            <i data-lucide="chevron-right" style="width:16px; height:16px;"></i>
+          </div>
+          <span class="mini-card-hanzi">你好！</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==========================================================================
+         2. MIDDLE SECTION: LEARNING PATH (เส้นทางการเรียนในบทนี้)
+         ========================================================================== -->
+    <section class="path-section-wrapper" id="learning-path">
+      <div class="path-section-header">
+        <span style="font-size: 1.3rem;">🌸</span>
+        <span>เส้นทางการเรียนในบทนี้</span>
+      </div>
+
+      <div class="path-grid">
+        <!-- Connecting Arrows -->
+        <span class="path-arrow-connector arrow-1">---></span>
+        <span class="path-arrow-connector arrow-2">---></span>
+        <span class="path-arrow-connector arrow-3">---></span>
+
+        <!-- Step 01 -->
+        <div class="path-card step-active">
+          <span class="path-step-badge badge-step-1">01</span>
+          <div class="path-icon-img">📖</div>
+          <h3 class="path-card-title">บทเรียน</h3>
+          <p class="path-card-desc">เรียนเนื้อหาและคำศัพท์</p>
+          <a href="#" class="btn-path-action btn-step-1">
+            <span>เข้าเรียน</span>
+            <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+          </a>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="path-card">
+          <span class="path-step-badge badge-step-2">02</span>
+          <div class="path-icon-img">🎮</div>
+          <h3 class="path-card-title">เกม & ฝึกฝน</h3>
+          <p class="path-card-desc">ฝึกฝนด้วยเกมสนุกๆ</p>
+          <a href="#" class="btn-path-action btn-step-2">
+            <span>เล่นเกม</span>
+            <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+          </a>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="path-card">
+          <span class="path-step-badge badge-step-3">03</span>
+          <div class="path-icon-img">📋</div>
+          <h3 class="path-card-title">แบบฝึกหัด</h3>
+          <p class="path-card-desc">ทดสอบความเข้าใจของคุณ</p>
+          <a href="#" class="btn-path-action btn-step-3">
+            <span>ทำแบบฝึกหัด</span>
+            <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+          </a>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="path-card">
+          <span class="path-step-badge badge-step-4">04</span>
+          <div class="path-icon-img">🏆</div>
+          <h3 class="path-card-title">สรุป & AI ผู้ช่วย</h3>
+          <p class="path-card-desc">สรุปเนื้อหาและถาม AI เสี่ยวอวี๋</p>
+          <a href="#" class="btn-path-action btn-step-4">
+            <span>ดูสรุป</span>
+            <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. BOTTOM CURRICULUM CARDS (4 GRID CARDS)
+         ========================================================================== -->
+    <div class="curriculum-grid">
+      <!-- Card 1 -->
+      <div class="curr-card">
+        <div>
+          <div class="curr-header">
+            <div class="curr-icon-circle icon-red">🔊</div>
+            <div>
+              <h4 class="curr-title">พินอิน 4 เสียง</h4>
+              <p class="curr-subtitle">เรียนรู้การออกเสียงพื้นฐาน</p>
+            </div>
+          </div>
+        </div>
+        <div class="curr-tags-row">
+          <span class="tone-chip">ā</span>
+          <span class="tone-chip">á</span>
+          <span class="tone-chip">ǎ</span>
+          <span class="tone-chip">à</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="curr-card">
+        <div>
+          <div class="curr-header">
+            <div class="curr-icon-circle icon-green">📄</div>
+            <div>
+              <h4 class="curr-title">คำศัพท์ 20 คำ</h4>
+              <p class="curr-subtitle">คำศัพท์ที่ใช้ในชีวิตประจำวัน</p>
+            </div>
+          </div>
+        </div>
+        <div class="curr-tags-row">
+          <span class="badge-pill-green">20 คำ</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="curr-card">
+        <div>
+          <div class="curr-header">
+            <div class="curr-icon-circle icon-blue">💬</div>
+            <div>
+              <h4 class="curr-title">บทสนทนา</h4>
+              <p class="curr-subtitle">ฝึกประโยคง่ายๆ ใช้ได้จริง</p>
+            </div>
+          </div>
+        </div>
+        <div class="curr-tags-row">
+          <span class="badge-pill-blue">บทสนทนา 5 บท</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="curr-card">
+        <div>
+          <div class="curr-header">
+            <div class="curr-icon-circle icon-purple">✏️</div>
+            <div>
+              <h4 class="curr-title">แบบฝึกหัด</h4>
+              <p class="curr-subtitle">ฝึกทบทวนความเข้าใจ</p>
+            </div>
+          </div>
+        </div>
+        <div class="curr-tags-row">
+          <span class="badge-pill-purple">แบบฝึกหัด 15 ข้อ</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       4. BOTTOM FLOATING NAVIGATION BAR
+       ========================================================================== -->
+  <nav class="bottom-nav-bar">
+    <a href="#" class="bottom-nav-item">
+      <i data-lucide="home"></i>
+      <span>โฮมหลัก</span>
+    </a>
+    <a href="#" class="bottom-nav-item active">
+      <i data-lucide="book-open"></i>
+      <span>บทเรียน</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i data-lucide="bookmark"></i>
+      <span>บทเรียนของฉัน</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i data-lucide="help-circle"></i>
+      <span>ช่วยเหลือ</span>
+    </a>
+    <a href="#" class="bottom-nav-item">
+      <i data-lucide="user"></i>
+      <span>โปรไฟล์</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

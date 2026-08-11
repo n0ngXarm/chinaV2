@@ -1,0 +1,101 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN MEDIA QUERIES - LESSON 01 CHINESE LEARNING PLATFORM
+   ========================================================================== */
+
+/* Tablets & Laptops (Under 1024px) */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 2.6rem;
+  }
+  
+  .hero-title-cn {
+    font-size: 1.8rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .sakura-branch-decor {
+    max-width: 220px;
+  }
+  
+  .lantern-decor {
+    width: 90px;
+  }
+}
+
+/* Mobile Devices (Under 768px) */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 70px;
+  }
+
+  .nav-links {
+    display: none; /* Can be expanded via JS mobile menu */
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .hero-content {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-mascot-wrapper {
+    order: 2;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .speech-bubble {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quiz-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-container {
+    padding: 20px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+/* Small Mobile Screens (Under 480px) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}

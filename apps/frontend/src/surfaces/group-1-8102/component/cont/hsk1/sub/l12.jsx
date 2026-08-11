@@ -19,7 +19,6 @@ import {
 } from "../../../ui/icon/index.jsx";
 
 // Import all tuto assets directly
-import mascotImg from "../../../ui/assets/mascot.png";
 import sakuraBranchImg from "../../../ui/assets/sakura-branch.png";
 import lanternImg from "../../../ui/assets/lantern.png";
 import bambooImg from "../../../ui/assets/bamboo.png";
@@ -247,19 +246,19 @@ const PRACTICE_CHARS = [
 
 // Mini-Games Data
 const GAME_1_QUESTIONS = [
-  { id: 1, audioText: "下雪", target: "xià xuě", opts: ["xià xuě", "xià yǔ", "tiānqì", "zuótiān"], image: snowImg },
-  { id: 2, audioText: "医生", target: "yīshēng", opts: ["yīshēng", "kànbìng", "shēngbìng", "yào"], image: doctorImg },
-  { id: 3, audioText: "冷", target: "lěng", opts: ["lěng", "rè", "hē", "shuǐ"], image: coldImg },
-  { id: 4, audioText: "生病", target: "shēngbìng", opts: ["shēngbìng", "kànbìng", "yīshēng", "yào"], image: sickImg },
+  { id: 1, audioText: "下雪", target: "xià xuě", opts: ["xià yǔ", "xià xuě", "tiānqì", "zuótiān"], image: snowImg },
+  { id: 2, audioText: "医生", target: "yīshēng", opts: ["kànbìng", "shēngbìng", "yīshēng", "yào"], image: doctorImg },
+  { id: 3, audioText: "冷", target: "lěng", opts: ["rè", "hē", "lěng", "shuǐ"], image: coldImg },
+  { id: 4, audioText: "生病", target: "shēngbìng", opts: ["kànbìng", "yīshēng", "yào", "shēngbìng"], image: sickImg },
   { id: 5, audioText: "热水", target: "rè shuǐ", opts: ["rè shuǐ", "lěng shuǐ", "hē shuǐ", "tiānqì"], image: waterImg }
 ];
 
 const GAME_2_QUESTIONS = [
-  { id: 1, sentence: "今天 _____ 不太好，下雪了。", pinyin: "Jīntiān _____ bú tài hǎo, xià xuě le.", target: "天气", opts: ["天气", "医生", "药", "喝"], hint: "วันนี้ [สภาพอากาศ] ไม่ค่อยดี หิมะตกแล้ว", image: snowImg },
-  { id: 2, sentence: "我女儿 _____ 了，要去医院。", pinyin: "Wǒ nǚ'ér _____ le, yào qù yīyuàn.", target: "生病", opts: ["生病", "下雪", "昨天", "水"], hint: "ลูกสาวของฉัน [ป่วย] แล้ว ต้องไปโรงพยาบาล", image: sickImg },
-  { id: 3, sentence: "外边雨很大，我觉得有点儿 _____。", pinyin: "Wàibian yǔ dà, wǒ juéde yǒudiǎnr _____.", target: "冷", opts: ["冷", "热", "喝", "看病"], hint: "ข้างนอกฝนตกหนักมาก ฉันรู้สึก [หนาว] นิดหน่อย", image: coldImg },
-  { id: 4, sentence: "老张去看病，医生说他要吃三天 _____。", pinyin: "Lǎo Zhāng qù kànbìng, yīshēng shuō tā yào chī sān tiān _____.", target: "药", opts: ["药", "水", "天气", "昨天"], hint: "เหล่าจางไปหาหมอ หมอบอกว่าเขาต้องกิน [ยา] 3 วัน", image: medicineImg },
-  { id: 5, sentence: "你想 _____ 点儿什么？热水。", pinyin: "Nǐ xiǎng _____ diǎnr shénme? Rè shuǐ.", target: "喝", opts: ["喝", "冷", "生病", "医生"], hint: "คุณอยาก [ดื่ม] อะไรหน่อยไหม? น้ำร้อน", image: drinkImg }
+  { id: 1, sentence: "今天 _____ 不太好，下雪了。", pinyin: "Jīntiān _____ bú tài hǎo, xià xuě le.", target: "天气", opts: ["医生", "天气", "药", "喝"], hint: "วันนี้ [สภาพอากาศ] ไม่ค่อยดี หิมะตกแล้ว", image: snowImg },
+  { id: 2, sentence: "我女儿 _____ 了，要去医院。", pinyin: "Wǒ nǚ'ér _____ le, yào qù yīyuàn.", target: "生病", opts: ["下雪", "生病", "昨天", "水"], hint: "ลูกสาวของฉัน [ป่วย] แล้ว ต้องไปโรงพยาบาล", image: sickImg },
+  { id: 3, sentence: "外边雨很大，我觉得有点儿 _____。", pinyin: "Wàibian yǔ dà, wǒ juéde yǒudiǎnr _____.", target: "冷", opts: ["热", "喝", "冷", "看病"], hint: "ข้างนอกฝนตกหนักมาก ฉันรู้สึก [หนาว] นิดหน่อย", image: coldImg },
+  { id: 4, sentence: "老张去看病，医生说他要吃三天 _____。", pinyin: "Lǎo Zhāng qù kànbìng, yīshēng shuō tā yào chī sān tiān _____.", target: "药", opts: ["水", "药", "天气", "昨天"], hint: "เหล่าจางไปหาหมอ หมอบอกว่าเขาต้องกิน [ยา] 3 วัน", image: medicineImg },
+  { id: 5, sentence: "你想 _____ 点儿什么？热水。", pinyin: "Nǐ xiǎng _____ diǎnr shénme? Rè shuǐ.", target: "喝", opts: ["冷", "生病", "喝", "医生"], hint: "คุณอยาก [ดื่ม] อะไรหน่อยไหม? น้ำร้อน", image: drinkImg }
 ];
 
 const GAME_3_ITEMS = [
@@ -412,24 +411,24 @@ export function SubjectL12({ onBack }) {
               </div>
             </div>
 
-            {/* Hero Center Mascot Column */}
+            {/* Hero Voice Tip Column */}
             <div className="lg:col-span-3 flex flex-col items-center justify-center relative">
               <div
-                className="mascot-speech-bubble cursor-pointer bg-white/95 dark:bg-slate-900/95 text-stone-900 dark:text-slate-100 p-3 rounded-2xl border border-sky-300 dark:border-sky-700 shadow-xl mb-2 text-center"
+                className="cursor-pointer bg-gradient-to-r from-red-600/20 via-amber-600/20 to-red-600/20 text-stone-900 dark:text-slate-100 p-4 rounded-2xl border border-amber-500/40 shadow-xl mb-2 text-center hover:border-amber-400/70 transition-all group"
                 onClick={() => speakText("你好！我是AI小语，今天我们来学习第12课昨天下雪了！")}
                 title="คลิกฟังเสียง AI เสี่ยวอวี่"
               >
-                <div className="text-xs font-black text-blue-600 dark:text-blue-400">你好！我是AI小语</div>
+                <div className="flex items-center justify-center gap-2 mb-1">
+                  <Sparkles className="h-4 w-4 text-amber-500 animate-pulse" />
+                  <span className="text-xs font-black text-amber-600 dark:text-amber-400">AI เสี่ยวอวี่ (AI 小语)</span>
+                </div>
+                <div className="text-xs font-black text-red-600 dark:text-red-400">你好！我是AI小语</div>
                 <div className="text-[11px] font-bold text-amber-600 dark:text-amber-400">Nǐ hǎo! Wǒ shì AI Xiǎoyǔ</div>
-                <div className="text-[10px] font-semibold text-stone-500 dark:text-slate-400">มาเรียนบทที่ 12 ด้วยกันนะคะ!</div>
+                <div className="text-[10px] font-semibold text-stone-500 dark:text-slate-400 mt-1 flex items-center justify-center gap-1">
+                  <Volume2 className="h-3 w-3 text-amber-500 group-hover:scale-110 transition-transform" />
+                  มาเรียนบทที่ 12 ด้วยกันนะคะ!
+                </div>
               </div>
-
-              <img
-                src={mascotImg}
-                alt="AI Mascot Girl"
-                className="w-40 sm:w-48 h-auto object-contain cursor-pointer drop-shadow-2xl hover:scale-105 transition-transform"
-                onClick={() => speakText("昨天下雪了，非常冷！你应该多喝热水，注意身体。")}
-              />
             </div>
 
             {/* Hero Right Progress summary */}
@@ -610,60 +609,88 @@ export function SubjectL12({ onBack }) {
                 {DIALOGUE_SCENES.map((scene) => (
                   <div
                     key={scene.id}
-                    className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-6 rounded-3xl border border-stone-200 dark:border-slate-800 space-y-4 shadow-md"
+                    className="bg-slate-900/90 backdrop-blur-xl p-5 rounded-3xl border border-amber-500/30 space-y-4 shadow-xl overflow-hidden"
                   >
-                    <div className="flex items-center justify-between border-b border-stone-100 dark:border-slate-800 pb-3">
-                      <div>
-                        <h3 className="text-lg font-black text-stone-900 dark:text-white font-serif">
-                          {scene.title}
-                        </h3>
-                        <span className="text-xs font-bold text-stone-500 dark:text-slate-400">
-                          สถานที่: {scene.location}
-                        </span>
+                    {/* Chat Header Bar */}
+                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-amber-600 text-white font-black text-xs shadow-md">
+                          <MessageSquare className="h-4 w-4" />
+                          <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-slate-900" />
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-black text-slate-100">
+                            {scene.title}
+                          </h3>
+                          <span className="text-[11px] font-bold text-amber-400">
+                            สถานที่: {scene.location}
+                          </span>
+                        </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => speakText(scene.lines.map((l) => l.hanzi).join(" "))}
-                        className="px-3 py-1.5 rounded-2xl bg-blue-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow hover:bg-blue-700 active:scale-95 transition-all"
+                        className="px-3 py-1.5 rounded-2xl bg-gradient-to-r from-red-600 to-amber-600 text-white text-xs font-black flex items-center gap-1.5 shadow hover:scale-105 active:scale-95 transition-all"
                       >
-                        <Volume2 className="h-4 w-4" />
+                        <Volume2 className="h-3.5 w-3.5" />
                         <span>ฟังทั้งฉาก</span>
                       </button>
                     </div>
 
-                    <div className="space-y-3">
-                      {scene.lines.map((line, idx) => (
-                        <div
-                          key={idx}
-                          className="p-4 rounded-2xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 space-y-1.5 flex items-start justify-between gap-3"
-                        >
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-2">
-                              <span className="px-2 py-0.5 text-xs font-black rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                                ผู้พูด {line.speaker}
-                              </span>
-                              <span className="text-base font-black text-stone-900 dark:text-white font-serif">
-                                {line.hanzi}
-                              </span>
-                            </div>
-                            <div className="text-xs font-extrabold text-amber-700 dark:text-amber-400 pl-1">
-                              {line.pinyin}
-                            </div>
-                            <div className="text-xs font-bold text-stone-700 dark:text-slate-300 pl-1">
-                              {line.thai}
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => speakText(line.hanzi)}
-                            className="p-2 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 hover:bg-blue-200 shrink-0"
-                            title="ฟังเสียงประโยคนี้"
+                    {/* Chat Messages Stream */}
+                    <div className="space-y-3 p-3 bg-slate-950/80 rounded-2xl border border-slate-800/80 max-h-[420px] overflow-y-auto">
+                      {scene.lines.map((line, idx) => {
+                        const isSpeakerA = line.speaker === "A";
+                        return (
+                          <div
+                            key={idx}
+                            className={`flex items-start gap-2.5 ${isSpeakerA ? "justify-start" : "justify-end"}`}
                           >
-                            <Volume2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      ))}
+                            {isSpeakerA && (
+                              <div className="w-8 h-8 rounded-full bg-red-600/30 border border-red-500/50 flex items-center justify-center text-red-300 font-bold text-xs shrink-0 mt-1">
+                                A
+                              </div>
+                            )}
+
+                            <div
+                              className={`max-w-[82%] p-3.5 rounded-2xl shadow-md space-y-1 relative transition-all ${
+                                isSpeakerA
+                                  ? "bg-slate-900 border border-slate-800 text-slate-100 rounded-tl-none"
+                                  : "bg-gradient-to-r from-amber-600/20 to-red-600/20 border border-amber-500/40 text-slate-100 rounded-tr-none"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-3">
+                                <span className={`text-[10px] font-black uppercase tracking-wider ${isSpeakerA ? "text-red-400" : "text-amber-400"}`}>
+                                  {isSpeakerA ? "ผู้พูด A" : "ผู้พูด B"}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => speakText(line.hanzi)}
+                                  className="text-amber-400 hover:text-amber-300 p-1 rounded-lg hover:bg-slate-800 transition-colors"
+                                  title="ฟังเสียงประโยคนี้"
+                                >
+                                  <Volume2 className="h-3.5 w-3.5" />
+                                </button>
+                              </div>
+                              <div className="text-base font-black text-white tracking-wide">
+                                {line.hanzi}
+                              </div>
+                              <div className="text-xs font-bold text-amber-300">
+                                {line.pinyin}
+                              </div>
+                              <div className="text-xs text-slate-300 font-medium pt-0.5">
+                                {line.thai}
+                              </div>
+                            </div>
+
+                            {!isSpeakerA && (
+                              <div className="w-8 h-8 rounded-full bg-amber-600/30 border border-amber-500/50 flex items-center justify-center text-amber-300 font-bold text-xs shrink-0 mt-1">
+                                B
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 ))}

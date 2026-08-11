@@ -33,7 +33,7 @@
 
 /* ── High-Contrast System Tokens (WCAG AAA Compliant) ───── */
 .group-shell {
-  --page-bg: #f8fafc;
+  --page-bg: #faf8f5;
   --fg: #0f172a;
   --muted: #334155; /* AAA contrast text (>7.0:1 on light background) */
   --border: #cbd5e1;
@@ -42,6 +42,11 @@
   --control-hover: #e2e8f0;
   --gold: #b45309; /* High-contrast AAA gold/amber on light background */
   --group-accent: #dc2626;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 [data-theme="dark"] .group-shell,

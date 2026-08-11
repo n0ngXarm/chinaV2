@@ -1,0 +1,1988 @@
+/* ==========================================================================
+   LESSON 01 - FINAL UI POLISH & APPLE-QUALITY MICRO-INTERACTIONS
+   Source of Truth: mockup/lesson01-desktop.png
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Prompt:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-thai: 'Prompt', sans-serif;
+  --font-chinese: 'Noto Sans SC', sans-serif;
+  
+  --bg-page: #FFF8F5;
+  --color-red: #E53935;
+  --color-red-light: #FFE8E8;
+  --color-orange: #FF9800;
+  --color-orange-light: #FFF3E0;
+  --color-teal: #00BCD4;
+  --color-teal-light: #E0F7FA;
+  --color-purple: #9C27B0;
+  --color-purple-light: #F3E5F5;
+  --color-green: #4CAF50;
+  --color-green-light: #E8F5E9;
+  --color-blue: #2196F3;
+  --color-blue-light: #E3F2FD;
+
+  --text-dark: #2C2C2C;
+  --text-muted: #666666;
+  --card-bg: #FFFFFF;
+  --card-radius: 20px;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.07);
+  
+  /* Apple Ease Easing */
+  --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+body {
+  font-family: var(--font-thai);
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  min-height: 100vh;
+  padding: 32px 48px 120px 48px;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page Background Pattern (2% opacity) */
+.page-bg-pattern {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/pattern.png');
+  background-repeat: repeat;
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hero Background Image Overlay (16% opacity) */
+.hero-bg-overlay-img {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1380px;
+  height: 620px;
+  background: url('../assets/hero-bg.png') center/cover no-repeat;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 32px;
+}
+
+/* Proportional Radial Glow (Behind Head & Shoulders 1080px) */
+.hero-radial-glow {
+  position: absolute;
+  top: 32%;
+  left: 56%;
+  transform: translate(-50%, -50%);
+  width: 1080px;
+  height: 1080px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.44) 0%, rgba(229, 57, 53, 0.16) 45%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+  z-index: 1;
+}
+
+/* Enhanced Sakura Branch */
+.bg-decor-sakura {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 290px;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: top left;
+  animation: sakuraSwayGentle 8s ease-in-out infinite;
+}
+
+/* Enhanced Lantern Glow & Swing */
+.bg-decor-lantern {
+  position: absolute;
+  top: 0;
+  right: 270px;
+  width: 115px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 24px rgba(229, 57, 53, 0.55));
+  transform-origin: top center;
+  animation: lanternSwingGentle 6s ease-in-out infinite;
+}
+
+/* Restored Bamboo */
+.bg-decor-bamboo {
+  position: absolute;
+  bottom: 0;
+  right: 40px;
+  width: 180px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Restored Cloud Decor */
+.bg-decor-cloud-bottomleft {
+  position: absolute;
+  bottom: 40px;
+  left: -20px;
+  width: 200px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bg-decor-cloud-topright {
+  position: absolute;
+  top: 20px;
+  right: 60px;
+  width: 160px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Pure CSS Floating Sakura Petals */
+.sakura-petal {
+  position: absolute;
+  top: -20px;
+  background: linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%);
+  border-radius: 12px 0 12px 0;
+  pointer-events: none;
+  z-index: 3;
+  animation-name: petalFallSlow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes petalFallSlow {
+  0% {
+    transform: translateY(-20px) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(640px) rotate(360deg) translateX(110px);
+    opacity: 0;
+  }
+}
+
+@keyframes sakuraSwayGentle {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(2.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes lanternSwingGentle {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Layout Container */
+.app-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ==========================================================================
+   1. HERO CONTAINER (TOP SECTION)
+   ========================================================================== */
+.hero-wrapper {
+  display: grid;
+  grid-template-columns: 32% 1fr 190px;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  padding-top: 10px;
+}
+
+/* Left Hero Content */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 3;
+}
+
+.breadcrumb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #F0ECE6;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #555555;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+}
+
+.breadcrumb-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.breadcrumb-pill .badge-red {
+  color: var(--color-red);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lesson-tag {
+  display: inline-block;
+  background: var(--color-red-light);
+  color: var(--color-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.hero-main-title {
+  font-family: var(--font-chinese);
+  font-size: 5rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2C2C2C;
+  margin-bottom: 14px;
+}
+
+.hero-description {
+  font-size: 1rem;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 380px;
+}
+
+/* Polished Button Micro-Interactions */
+.btn-start-lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-red);
+  color: #FFFFFF;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(229, 57, 53, 0.28);
+  transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), background-color 0.3s var(--ease-apple);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-start-lesson:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(229, 57, 53, 0.4);
+  background-color: #D32F2F;
+}
+
+.btn-start-lesson:active {
+  transform: translateY(0) scale(0.98);
+}/* Proportional Radial Glow (Behind Head & Shoulders 980px) */
+.hero-radial-glow {
+  position: absolute;
+  top: 32%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  width: 980px;
+  height: 980px;
+  width: 1080px;
+  height: 1080px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.44) 0%, rgba(229, 57, 53, 0.16) 45%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+  z-index: 1;
+}
+
+/* Center Mascot & Speech Bubble (+10% Size 1100px & 3em Left Shift) */
+.hero-center-mascot {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  height: 100%;
+  z-index: 4;
+  overflow: visible;
+  padding-right: 0;
+  margin-left: -55px; /* Moved 3em to the left */
+  margin-right: -20px;
+}
+
+.mascot-speech-bubble {
+  position: absolute;
+  top: 105px;
+  left: 60px; /* Moved together with mascot attached near face */
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 12px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  z-index: 10;
+  border: 1px solid #F5EBE6;
+  min-width: 145px;
+  transition: transform 0.3s var(--ease-apple);
+}
+
+.mascot-speech-bubble:hover {
+  transform: translateY(-2px);
+}
+
+.mascot-speech-bubble::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 45%;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 10px solid #FFFFFF;
+}
+
+.bubble-text-cn {
+  font-family: var(--font-chinese);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.bubble-text-pinyin {
+  font-size: 0.8rem;
+  color: #777;
+  margin: 1px 0;
+}
+
+.bubble-text-th {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.hero-mascot-image {
+  width: 100%;
+  max-width: 1100px; /* 1100px max-width (+10% size increase, no scale transform) */
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.16));
+  transform: translateY(28px); /* Vertical position 100% preserved */
+  position: relative;
+  z-index: 4;
+}
+
+/* Right Progress Card (Visual secondary status - Content 100% untouched) */
+.hero-right-progress {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  padding: 10px 6px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid #F5EBE6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 3;
+  transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+}
+
+.hero-right-progress:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.progress-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2C2C2C;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.progress-circle-wrapper {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.progress-circle-svg {
+  transform: rotate(-90deg);
+  width: 130px;
+  height: 130px;
+}
+
+.progress-circle-bg {
+  fill: none;
+  stroke: #FFE8E8;
+  stroke-width: 10;
+}
+
+/* Animated Progress Ring */
+.progress-circle-val {
+  fill: none;
+  stroke: var(--color-red);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 345;
+  stroke-dashoffset: 207; /* 40% progress */
+  transition: stroke-dashoffset 1.2s var(--ease-apple);
+}
+
+.circle-text-num {
+  position: absolute;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #2C2C2C;
+  top: 38px;
+}
+
+.circle-text-sub {
+  position: absolute;
+  font-size: 0.75rem;
+  color: #888888;
+  top: 68px;
+}
+
+.progress-score-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555555;
+  margin-bottom: 20px;
+}
+
+.current-lesson-mini-card {
+  width: 100%;
+  background: #FFF8F6;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid #FFEBE5;
+  transition: background-color 0.25s ease;
+}
+
+.current-lesson-mini-card:hover {
+  background-color: #FFF2EE;
+}
+
+.mini-card-label {
+  font-size: 0.78rem;
+  color: #888888;
+  font-weight: 500;
+}
+
+.mini-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mini-card-hanzi {
+  font-family: var(--font-chinese);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2C2C2C;
+}
+
+/* ==========================================================================
+   2. MIDDLE SECTION: LEARNING PATH
+   ========================================================================== */
+.path-section-wrapper {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid #F5EBE6;
+  transition: box-shadow 0.3s var(--ease-apple);
+}
+
+.path-section-wrapper:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.path-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-red);
+  margin-bottom: 24px;
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+  align-items: center;
+}
+
+.path-card {
+  background: #FFFFFF;
+  border: 1px solid #F0ECE6;
+  border-radius: 20px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
+}
+
+.path-card.step-active {
+  background: #FFF8F8;
+  border-color: #FFD6D6;
+}
+
+.path-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+.path-card.step-active:hover {
+  border-color: #FFB3B3;
+  box-shadow: 0 12px 28px rgba(229, 57, 53, 0.12);
+}
+
+.path-step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.badge-step-1 { background: #FFE8E8; color: var(--color-red); }
+.badge-step-2 { background: #FFF3E0; color: var(--color-orange); }
+.badge-step-3 { background: #E0F7FA; color: var(--color-teal); }
+.badge-step-4 { background: #F3E5F5; color: var(--color-purple); }
+
+.path-icon-img {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.path-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2C2C2C;
+  margin-bottom: 4px;
+}
+
+.path-card-desc {
+  font-size: 0.82rem;
+  color: #777777;
+  margin-bottom: 16px;
+}
+
+.btn-path-action {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.25s var(--ease-apple), background-color 0.25s var(--ease-apple), border-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple);
+}
+
+.btn-step-1 { border: 1px solid var(--color-red); color: var(--color-red); background: #FFFFFF; }
+.btn-step-2 { border: 1px solid var(--color-orange); color: var(--color-orange); background: #FFFFFF; }
+.btn-step-3 { border: 1px solid var(--color-teal); color: var(--color-teal); background: #FFFFFF; }
+.btn-step-4 { border: 1px solid var(--color-purple); color: var(--color-purple); background: #FFFFFF; }
+
+.btn-step-1:hover { background: var(--color-red); color: #FFFFFF; transform: translateY(-1px); }
+.btn-step-2:hover { background: var(--color-orange); color: #FFFFFF; transform: translateY(-1px); }
+.btn-step-3:hover { background: var(--color-teal); color: #FFFFFF; transform: translateY(-1px); }
+.btn-step-4:hover { background: var(--color-purple); color: #FFFFFF; transform: translateY(-1px); }
+
+.path-arrow-connector {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-red);
+  font-size: 1rem;
+  font-weight: 700;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.arrow-1 { left: 24.2%; }
+.arrow-2 { left: 49.2%; }
+.arrow-3 { left: 74.2%; }
+
+/* ==========================================================================
+   3. BOTTOM CURRICULUM CARDS
+   ========================================================================== */
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.curr-card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid #F5EBE6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
+}
+
+.curr-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+  border-color: rgba(229, 57, 53, 0.15);
+}
+
+.curr-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.curr-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-apple);
+}
+
+.curr-card:hover .curr-icon-circle {
+  transform: scale(1.08);
+}
+
+.icon-red { background: #FFE8E8; color: var(--color-red); }
+.icon-green { background: #E8F5E9; color: var(--color-green); }
+.icon-blue { background: #E3F2FD; color: var(--color-blue); }
+.icon-purple { background: #F3E5F5; color: var(--color-purple); }
+
+.curr-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2C2C2C;
+  line-height: 1.2;
+}
+
+.curr-subtitle {
+  font-size: 0.8rem;
+  color: #777777;
+}
+
+.curr-tags-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.tone-chip {
+  background: #FFE8E8;
+  color: var(--color-red);
+  font-family: var(--font-chinese);
+  font-size: 0.85rem;
+  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s var(--ease-apple);
+}
+
+.tone-chip:hover {
+  transform: scale(1.1);
+}
+
+.badge-pill-green {
+  background: #E8F5E9;
+  color: #2E7D32;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  width: 100%;
+  text-align: center;
+}
+
+.badge-pill-blue {
+  background: #E3F2FD;
+  color: #1565C0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  width: 100%;
+  text-align: center;
+}
+
+.badge-pill-purple {
+  background: #F3E5F5;
+  color: #7B1FA2;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ==========================================================================
+   4. BOTTOM FLOATING NAVIGATION BAR
+   ========================================================================== */
+.bottom-nav-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFFFFF;
+  border-radius: 9999px;
+  padding: 10px 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #F0ECE6;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  z-index: 100;
+  transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+}
+
+.bottom-nav-bar:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+}
+
+.bottom-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666666;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
+}
+
+.bottom-nav-item i, .bottom-nav-item svg {
+  font-size: 1.1rem;
+}
+
+.bottom-nav-item.active {
+  color: var(--color-red);
+}
+
+.bottom-nav-item:hover {
+  color: var(--color-red);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   5. LAPTOP RESPONSIVE LAYOUT (PHASE 1: 1440px, 1366px, 1280px)
+   Do NOT modify Desktop (>1600px) layout.
+   ========================================================================== */
+
+/* Dedicated Laptop Breakpoint: 1440px */
+@media screen and (max-width: 1440px) {
+  body {
+    padding: 24px 32px 100px 32px;
+  }
+  
+  .app-container {
+    max-width: 100%;
+    gap: 24px;
+  }
+
+  /* Background Assets Scaling */
+  .bg-decor-sakura {
+    width: 240px;
+  }
+
+  .bg-decor-lantern {
+    width: 95px;
+    right: 200px;
+  }
+
+  .bg-decor-bamboo {
+    width: 150px;
+  }
+
+  .bg-decor-cloud-bottomleft {
+    width: 170px;
+  }
+
+  .bg-decor-cloud-topright {
+    width: 140px;
+  }
+
+  /* Hero 3-Column Layout */
+  .hero-wrapper {
+    grid-template-columns: 35% 1fr 215px;
+    gap: 12px;
+  }
+
+  .hero-description {
+    max-width: 340px;
+    margin-bottom: 22px;
+  }
+
+  /* Mascot & Speech Bubble Composition */
+  .hero-center-mascot {
+    margin-left: -35px;
+    margin-right: -15px;
+  }
+
+  .hero-mascot-image {
+    max-width: 900px;
+  }
+
+  .mascot-speech-bubble {
+    top: 85px;
+    left: 45px;
+    padding: 10px 16px;
+  }
+
+  /* Progress Card (Target: 210px-220px) */
+  .hero-right-progress {
+    max-width: 215px;
+    padding: 12px 10px;
+  }
+
+  /* Learning Journey (4 Columns preserved) */
+  .path-section-wrapper {
+    padding: 24px 24px;
+  }
+
+  .path-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .path-card {
+    padding: 20px 10px;
+  }
+
+  .arrow-1 { left: 24.5%; }
+  .arrow-2 { left: 49.5%; }
+  .arrow-3 { left: 74.5%; }
+
+  /* Lesson Cards (2x2 Grid preserved) */
+  .curriculum-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Bottom Floating Navigation */
+  .bottom-nav-bar {
+    padding: 8px 28px;
+    gap: 28px;
+    bottom: 20px;
+  }
+}
+
+/* Progressive Refinement: 1366px */
+@media screen and (max-width: 1366px) {
+  body {
+    padding: 22px 28px 95px 28px;
+  }
+
+  .hero-wrapper {
+    grid-template-columns: 35% 1fr 200px;
+    gap: 10px;
+  }
+
+  .hero-main-title {
+    font-size: 4.4rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.38rem;
+  }
+
+  .hero-center-mascot {
+    margin-left: -25px;
+    margin-right: -10px;
+  }
+
+  .hero-mascot-image {
+    max-width: 870px;
+  }
+
+  .mascot-speech-bubble {
+    top: 80px;
+    left: 30px;
+  }
+
+  .hero-right-progress {
+    max-width: 200px;
+    padding: 10px 8px;
+  }
+
+  .bg-decor-lantern {
+    right: 170px;
+  }
+}
+
+/* Progressive Refinement: 1280px */
+@media screen and (max-width: 1280px) {
+  body {
+    padding: 20px 24px 90px 24px;
+  }
+
+  .app-container {
+    gap: 20px;
+  }
+
+  .hero-wrapper {
+    grid-template-columns: 36% 1fr 190px;
+    gap: 8px;
+  }
+
+  .hero-main-title {
+    font-size: 4rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+  }
+
+  .hero-description {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .btn-start-lesson {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+
+  .hero-center-mascot {
+    margin-left: -15px;
+    margin-right: -5px;
+  }
+
+  .hero-mascot-image {
+    max-width: 840px;
+  }
+
+  .mascot-speech-bubble {
+    top: 75px;
+    left: 15px;
+    padding: 9px 13px;
+    min-width: 130px;
+  }
+
+  .bubble-text-cn {
+    font-size: 0.88rem;
+  }
+
+  .bubble-text-pinyin {
+    font-size: 0.75rem;
+  }
+
+  .bubble-text-th {
+    font-size: 0.7rem;
+  }
+
+  .hero-right-progress {
+    max-width: 190px;
+    padding: 10px 6px;
+  }
+
+  .progress-circle-wrapper {
+    width: 115px;
+    height: 115px;
+  }
+
+  .progress-circle-svg {
+    width: 115px;
+    height: 115px;
+  }
+
+  .circle-text-num {
+    top: 32px;
+    font-size: 1.25rem;
+  }
+
+  .circle-text-sub {
+    top: 58px;
+  }
+
+  .path-section-wrapper {
+    padding: 20px 20px;
+  }
+
+  .path-grid {
+    gap: 8px;
+  }
+
+  .path-card {
+    padding: 16px 8px;
+  }
+
+  .path-card-title {
+    font-size: 0.95rem;
+  }
+
+  .path-card-desc {
+    font-size: 0.78rem;
+  }
+
+  .btn-path-action {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .curriculum-grid {
+    gap: 14px;
+  }
+
+  .bottom-nav-bar {
+    padding: 8px 24px;
+    gap: 22px;
+  }
+}
+
+/* ==========================================================================
+   6. TABLET RESPONSIVE LAYOUT (PHASE 2: 1024px, 960px, 900px)
+   ========================================================================== */
+
+/* Off-Canvas Sidebar & Hamburger Base Styles */
+.hamburger-menu-btn {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #F0ECE6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark);
+  cursor: pointer;
+  z-index: 1200;
+  transition: transform 0.25s var(--ease-apple), background-color 0.25s var(--ease-apple);
+}
+
+.hamburger-menu-btn:hover {
+  transform: scale(1.05);
+  background-color: #FFF8F6;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1300;
+}
+
+.sidebar-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.offcanvas-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: #FFFFFF;
+  transform: translateX(-100%);
+  transition: transform 0.3s var(--ease-apple);
+  z-index: 1350;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.12);
+}
+
+.offcanvas-sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F0ECE6;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.sidebar-close-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.sidebar-close-btn:hover {
+  color: var(--color-red);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #555555;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.sidebar-nav-item:hover, .sidebar-nav-item.active {
+  background: #FFF0F0;
+  color: var(--color-red);
+}
+
+/* Dedicated Tablet Breakpoint: max-width 1024px down to 900px */
+@media screen and (max-width: 1024px) {
+  body {
+    padding: 24px 20px 100px 20px;
+  }
+
+  .hamburger-menu-btn {
+    display: flex;
+  }
+
+  .app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 32px;
+  }
+
+  /* Decorative Assets Scaling */
+  .bg-decor-sakura {
+    width: 200px;
+  }
+
+  .bg-decor-lantern {
+    width: 85px;
+    right: 24px;
+    top: 10px;
+  }
+
+  .bg-decor-bamboo {
+    width: 130px;
+    right: 20px;
+  }
+
+  .bg-decor-cloud-bottomleft {
+    width: 150px;
+  }
+
+  .bg-decor-cloud-topright {
+    width: 120px;
+  }
+
+  /* Hero Section: Vertical Layout Conversion */
+  .hero-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    padding-top: 16px;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .hero-main-title {
+    font-size: 4.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.4rem;
+  }
+
+  .hero-description {
+    max-width: 520px;
+    margin: 0 auto 24px auto;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .btn-start-lesson {
+    margin: 0 auto;
+  }
+
+  /* Mascot Centered Vertical Section */
+  .hero-center-mascot {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+    margin-right: 0;
+    position: relative;
+  }
+
+  .hero-mascot-image {
+    max-width: 640px;
+    transform: translateY(12px);
+  }
+
+  .mascot-speech-bubble {
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 160px;
+  }
+
+  .mascot-speech-bubble:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  /* Progress Card: Full Width Centered Below Mascot */
+  .hero-right-progress {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px 20px;
+  }
+
+  .progress-header-title {
+    justify-content: center;
+  }
+
+  /* Learning Journey: 2x2 Grid Conversion */
+  .path-section-wrapper {
+    padding: 24px 20px;
+  }
+
+  .path-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .path-card {
+    padding: 22px 14px;
+  }
+
+  .path-arrow-connector {
+    display: none;
+  }
+
+  /* Curriculum Cards: 2 Columns */
+  .curriculum-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Bottom Fixed Navigation Bar */
+  .bottom-nav-bar {
+    width: 92%;
+    max-width: 720px;
+    padding: 10px 20px;
+    justify-content: space-around;
+    gap: 0;
+    bottom: 16px;
+  }
+}
+
+/* Progressive Refinement: 960px to 900px */
+@media screen and (max-width: 960px) {
+  .hero-main-title {
+    font-size: 4rem;
+  }
+
+  .hero-mascot-image {
+    max-width: 600px;
+  }
+
+  .hero-right-progress {
+    max-width: 380px;
+  }
+
+  .bottom-nav-bar {
+    width: 95%;
+  }
+}
+
+/* ==========================================================================
+   7. TABLET PORTRAIT RESPONSIVE LAYOUT (PHASE 3: 820px, 800px, 768px)
+   ========================================================================== */
+@media screen and (max-width: 820px) {
+  body {
+    padding: 20px 16px 90px 16px;
+  }
+
+  .app-container {
+    max-width: 100%;
+    gap: 24px;
+  }
+
+  /* Scaled Decorative Assets with slight opacity reduction */
+  .bg-decor-sakura {
+    width: 170px;
+    opacity: 0.8;
+  }
+
+  .bg-decor-lantern {
+    width: 75px;
+    right: 16px;
+    top: 10px;
+  }
+
+  .bg-decor-bamboo {
+    width: 110px;
+    opacity: 0.35;
+    right: 12px;
+  }
+
+  .bg-decor-cloud-bottomleft {
+    width: 120px;
+    opacity: 0.12;
+  }
+
+  .bg-decor-cloud-topright {
+    width: 100px;
+    opacity: 0.12;
+  }
+
+  /* Hero Vertical Composition */
+  .hero-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    padding-top: 8px;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .hero-main-title {
+    font-size: 3.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+  }
+
+  .hero-description {
+    max-width: 480px;
+    font-size: 0.95rem;
+    margin: 0 auto 20px auto;
+  }
+
+  /* CTA Buttons Stacked Vertically */
+  .btn-start-lesson {
+    width: 100%;
+    max-width: 360px;
+    justify-content: center;
+    padding: 14px 24px;
+    margin: 0 auto;
+  }
+
+  /* Mascot (Target: 520–600px) */
+  .hero-center-mascot {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .hero-mascot-image {
+    max-width: 560px;
+  }
+
+  .mascot-speech-bubble {
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 150px;
+  }
+
+  .mascot-speech-bubble:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  /* Progress Card (Below Mascot) */
+  .hero-right-progress {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px 20px;
+  }
+
+  /* Learning Journey: Single Column List */
+  .path-section-wrapper {
+    padding: 20px 16px;
+  }
+
+  .path-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .path-card {
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  /* Curriculum Cards: Single Column List */
+  .curriculum-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .curr-card {
+    width: 100%;
+  }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav-bar {
+    width: calc(100% - 32px);
+    max-width: 680px;
+    padding: 10px 16px;
+    bottom: 12px;
+  }
+
+  .bottom-nav-item span {
+    font-size: 0.85rem;
+  }
+}
+
+/* ==========================================================================
+   8. MOBILE LARGE RESPONSIVE LAYOUT (PHASE 4: 576px, 540px, 480px)
+   ========================================================================== */
+@media screen and (max-width: 576px) {
+  body {
+    padding: 16px 12px 85px 12px;
+  }
+
+  .app-container {
+    max-width: 100%;
+    gap: 20px;
+  }
+
+  /* Hamburger & Touch Targets (Min 44px x 44px) */
+  .hamburger-menu-btn {
+    top: 14px;
+    left: 14px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Scaled Decorative Assets */
+  .bg-decor-sakura {
+    width: 140px;
+    opacity: 0.75;
+  }
+
+  .bg-decor-lantern {
+    width: 65px;
+    right: 12px;
+    top: 8px;
+  }
+
+  .bg-decor-bamboo {
+    width: 90px;
+    opacity: 0.3;
+    right: 8px;
+  }
+
+  .bg-decor-cloud-bottomleft {
+    width: 90px;
+    opacity: 0.1;
+  }
+
+  .bg-decor-cloud-topright {
+    width: 80px;
+    opacity: 0.1;
+  }
+
+  /* Hero Section Vertical Stack (24px internal padding) */
+  .hero-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 24px 12px 12px 12px;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .hero-main-title {
+    font-size: 3.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 auto 16px auto;
+  }
+
+  /* CTA Buttons (Stacked, Max-width 320px, Min Touch Target 44px) */
+  .btn-start-lesson {
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    margin: 0 auto;
+  }
+
+  /* Mascot (Target: 420–500px) */
+  .hero-center-mascot {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .hero-mascot-image {
+    max-width: 460px;
+  }
+
+  .mascot-speech-bubble {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 140px;
+    padding: 8px 12px;
+  }
+
+  .bubble-text-cn {
+    font-size: 0.85rem;
+  }
+
+  .bubble-text-pinyin {
+    font-size: 0.72rem;
+  }
+
+  .bubble-text-th {
+    font-size: 0.68rem;
+  }
+
+  /* Progress Card (Below Mascot, Max-width 360px) */
+  .hero-right-progress {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 14px 16px;
+  }
+
+  .progress-circle-wrapper {
+    width: 105px;
+    height: 105px;
+  }
+
+  .progress-circle-svg {
+    width: 105px;
+    height: 105px;
+  }
+
+  .circle-text-num {
+    top: 28px;
+    font-size: 1.15rem;
+  }
+
+  .circle-text-sub {
+    top: 52px;
+    font-size: 0.7rem;
+  }
+
+  /* Learning Journey: Single Column */
+  .path-section-wrapper {
+    padding: 18px 14px;
+  }
+
+  .path-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .path-card {
+    width: 100%;
+    padding: 18px 14px;
+  }
+
+  /* Curriculum Cards: Single Column */
+  .curriculum-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .curr-card {
+    width: 100%;
+    padding: 16px 14px;
+  }
+
+  /* Bottom Navigation Bar (Width calc(100% - 24px), Touch Targets 44px+) */
+  .bottom-nav-bar {
+    width: calc(100% - 24px);
+    max-width: 100%;
+    padding: 8px 12px;
+    bottom: 10px;
+  }
+
+  .bottom-nav-item {
+    min-height: 44px;
+    min-width: 44px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .bottom-nav-item span {
+    font-size: 0.75rem;
+  }
+
+  .bottom-nav-item i, .bottom-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ==========================================================================
+   9. MOBILE SMALL RESPONSIVE LAYOUT (PHASE 5: 430px, 414px, 393px, 390px, 375px)
+   ========================================================================== */
+@media screen and (max-width: 430px) {
+  body {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(85px, calc(80px + env(safe-area-inset-bottom)));
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .app-container {
+    max-width: 100%;
+    gap: 16px;
+  }
+
+  /* Hamburger & Touch Targets (Min 48px x 48px) */
+  .hamburger-menu-btn {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Scaled Decorative Assets */
+  .bg-decor-sakura {
+    width: 120px;
+    opacity: 0.7;
+  }
+
+  .bg-decor-lantern {
+    width: 55px;
+    right: 8px;
+    top: max(6px, env(safe-area-inset-top));
+  }
+
+  .bg-decor-bamboo {
+    width: 75px;
+    opacity: 0.25;
+    right: 4px;
+  }
+
+  .bg-decor-cloud-bottomleft {
+    width: 75px;
+    opacity: 0.08;
+  }
+
+  .bg-decor-cloud-topright {
+    width: 65px;
+    opacity: 0.08;
+  }
+
+  /* Hero Section Vertical Stack (20px internal padding) */
+  .hero-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 20px 8px 10px 8px;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .hero-main-title {
+    font-size: 2.5rem; /* Target 36-42px */
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem; /* Target 22-24px */
+    margin-bottom: 10px;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    font-size: 0.95rem; /* Target 15-16px */
+    line-height: 1.5;
+    margin: 0 auto 14px auto;
+  }
+
+  /* CTA Buttons (Stacked, Max-width 300px, Min Height 48px) */
+  .btn-start-lesson {
+    width: 100%;
+    max-width: 300px;
+    min-height: 48px;
+    justify-content: center;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    margin: 0 auto;
+  }
+
+  /* Mascot (Target: 340–420px) */
+  .hero-center-mascot {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .hero-mascot-image {
+    max-width: 380px;
+  }
+
+  .mascot-speech-bubble {
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 130px;
+    padding: 7px 10px;
+  }
+
+  .bubble-text-cn {
+    font-size: 0.8rem;
+  }
+
+  .bubble-text-pinyin {
+    font-size: 0.7rem;
+  }
+
+  .bubble-text-th {
+    font-size: 0.65rem;
+  }
+
+  /* Progress Card (Below Mascot, Max-width 320px) */
+  .hero-right-progress {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 12px 14px;
+  }
+
+  .progress-circle-wrapper {
+    width: 95px;
+    height: 95px;
+  }
+
+  .progress-circle-svg {
+    width: 95px;
+    height: 95px;
+  }
+
+  .circle-text-num {
+    top: 25px;
+    font-size: 1.05rem;
+  }
+
+  .circle-text-sub {
+    top: 48px;
+    font-size: 0.65rem;
+  }
+
+  /* Learning Journey: Single Column */
+  .path-section-wrapper {
+    padding: 16px 12px;
+  }
+
+  .path-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .path-card {
+    width: 100%;
+    padding: 16px 12px;
+  }
+
+  .path-card-title {
+    font-size: 0.95rem;
+  }
+
+  .path-card-desc {
+    font-size: 0.78rem;
+  }
+
+  /* Curriculum Cards: Single Column */
+  .curriculum-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .curr-card {
+    width: 100%;
+    padding: 14px 12px;
+  }
+
+  .curr-title {
+    font-size: 0.95rem;
+  }
+
+  .curr-subtitle {
+    font-size: 0.78rem;
+  }
+
+  /* Bottom Navigation Bar (Width calc(100% - 16px), Touch Targets 48px+) */
+  .bottom-nav-bar {
+    width: calc(100% - 16px);
+    max-width: 100%;
+    padding: 6px 8px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav-item {
+    min-height: 48px;
+    min-width: 48px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .bottom-nav-item span {
+    font-size: 0.72rem;
+  }
+
+  .bottom-nav-item i, .bottom-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+
+
+
+
+

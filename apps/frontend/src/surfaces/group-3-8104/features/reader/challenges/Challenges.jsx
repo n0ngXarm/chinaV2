@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "../../../../../shared/components/ui/Icon.jsx";
 import { pauseIcon, playIcon, rotateLeftIcon } from "../../../../../shared/components/ui/iconPaths.js";
 import { COPY } from "../../../content/copy.js";
+import PINYIN_MAP from "../../../data/pinyin-map.json";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -253,20 +254,33 @@ export function SentenceChallenge({ challenge, language, onResolve, onRestart })
     setStatus(correct ? "correct" : "wrong");
   };
 
+  const getPinyin = (word) => PINYIN_MAP[word] || "";
+
   return (
     <div className="g3-challenge-backdrop">
       <section ref={dialogRef} className={`g3-challenge g3-builder is-${status}`} role="dialog" aria-modal="true" aria-labelledby="g3-builder-title">
         <header><div><span>{text.builder}</span><h2 ref={headingRef} id="g3-builder-title" tabIndex="-1">{prompt}</h2></div><i aria-hidden="true">句</i></header>
         <p className="g3-builder-hint">{text.builderHint}</p>
+
         <div className="g3-sentence-track" aria-live="polite">
           {sentence.length ? sentence.map((word, index) => (
-            <span key={`${word}-${index}`}><b>{word}</b>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}<small>{index + 1}</small></span>
+            <span key={`${word}-${index}`}><b>{word}</b><small className="g3-word-pinyin">{getPinyin(word)}</small>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}<small className="g3-word-index">{index + 1}</small></span>
           )) : <em>…</em>}
         </div>
+
+        {/* Hint track (faded answer) */}
+        {status !== "correct" && (
+          <div className="g3-sentence-track is-hint" style={{ opacity: 0.3, marginTop: '-1rem', pointerEvents: 'none' }} aria-hidden="true">
+            {challenge.answer.map((word, index) => (
+              <span key={`hint-${word}-${index}`}><b>{word}</b><small className="g3-word-pinyin">{getPinyin(word)}</small>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}<small className="g3-word-index">{index + 1}</small></span>
+            ))}
+          </div>
+        )}
+
         <div className="g3-word-bank">
           {challenge.tiles.map((word, index) => (
             <button type="button" key={`${word}-${index}`} onClick={() => add(index)} disabled={selected.includes(index) || status === "correct"}>
-              <strong>{word}</strong>{{ th: <small>{challenge.gloss[word]}</small>, zh: null, en: null }[language]}
+              <strong>{word}</strong><small className="g3-word-pinyin">{getPinyin(word)}</small>{{ th: <em>{challenge.gloss[word]}</em>, zh: null, en: null }[language]}
             </button>
           ))}
         </div>

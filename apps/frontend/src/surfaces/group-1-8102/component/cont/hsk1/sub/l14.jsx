@@ -20,7 +20,6 @@ import {
 
 // Import UI assets
 import bgL14 from "../../../ui/assets/hsk1_l14_bg.jpg";
-import mascotImg from "../../../ui/assets/mascot.png";
 import patternImg from "../../../ui/assets/pattern.png";
 
 // Custom SVG Icons for Vocab and UI (replacing all emojis)
@@ -591,18 +590,16 @@ export function SubjectL14({ onBack }) {
               </div>
             </div>
 
-            {/* Mascot Interactive Voice Bubble */}
+            {/* AI Assistant Voice Tip Card */}
             <div
               onClick={() => speak("一起加油吧！yìqǐ jiāyóu ba!")}
               className="w-full cursor-pointer group rounded-2xl bg-gradient-to-r from-red-500/20 to-amber-500/20 border border-amber-400/30 p-3.5 backdrop-blur-md flex items-center gap-3 hover:border-amber-400/60 transition-all shadow-md"
             >
-              <img
-                src={mascotImg}
-                alt="AI Mascot"
-                className="w-12 h-12 object-contain drop-shadow group-hover:scale-105 transition-transform"
-              />
+              <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0 group-hover:scale-105 transition-transform">
+                <Sparkles className="h-5 w-5" />
+              </div>
               <div className="space-y-0.5 text-left">
-                <div className="text-xs font-black text-amber-200">เสี่ยวอวี่ (AI Mascot)</div>
+                <div className="text-xs font-black text-amber-200">เสี่ยวอวี่ (AI Assistant)</div>
                 <div className="text-[11px] font-bold text-white">"一起加油吧！ มาเรียนด้วยกันนะ"</div>
                 <div className="text-[10px] text-amber-300 flex items-center gap-1">
                   <Volume2 className="h-3 w-3" /> คลิกเพื่อฟังเสียงให้กำลังใจ
@@ -801,52 +798,79 @@ export function SubjectL14({ onBack }) {
             </div>
           )}
 
-          {/* Dialogues Box */}
+          {/* Dialogues Chat Room Box */}
           {(activeTab === "all" || activeTab === "dialogues") && (
-            <div className="rounded-3xl border border-white/40 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl p-6 sm:p-8 space-y-6 shadow-xl">
-              <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-                <span className="text-xs font-black text-red-600 dark:text-red-400 uppercase tracking-wider">
-                  SENTENCES & DIALOGUES
-                </span>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2 mt-0.5">
-                  <MessageSquare className="h-5 w-5 text-red-500" />
-                  ประโยคตัวอย่างพร้อมเสียงอ่าน (7 ประโยค)
-                </h3>
+            <div className="rounded-3xl border border-amber-500/30 bg-slate-900/90 backdrop-blur-xl p-6 sm:p-8 space-y-6 shadow-xl overflow-hidden">
+              <div className="border-b border-slate-800 pb-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-amber-600 text-white font-black shadow-md">
+                    <MessageSquare className="h-5 w-5" />
+                    <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-slate-900" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-black text-amber-400 uppercase tracking-widest">
+                      VIRTUAL CHAT ROOM
+                    </span>
+                    <h3 className="text-xl font-black text-slate-100 flex items-center gap-2 mt-0.5">
+                      บทสนทนาประจำบท (7 ประโยค)
+                    </h3>
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-3 max-h-[360px] overflow-y-auto pr-1">
-                {lesson14Dialogues.map((d, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-red-500/40 transition-all shadow-sm"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
-                          {d.speaker}
-                        </span>
-                        <span className="font-black text-slate-900 dark:text-white text-sm sm:text-base">
-                          {d.zh}
-                        </span>
-                      </div>
-                      <div className="text-xs font-bold text-amber-600 dark:text-amber-400">
-                        {d.pinyin}
-                      </div>
-                      <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">
-                        {d.th}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => speak(d.zh)}
-                      className="p-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500 hover:text-white transition-all shrink-0 cursor-pointer"
-                      title="ฟังเสียงอ่าน"
+              <div className="space-y-3 max-h-[420px] overflow-y-auto p-4 bg-slate-950/80 rounded-2xl border border-slate-800/80">
+                {lesson14Dialogues.map((d, idx) => {
+                  const isA = d.speaker === "A" || idx % 2 === 0;
+                  return (
+                    <div
+                      key={idx}
+                      className={`flex items-start gap-2.5 ${isA ? "justify-start" : "justify-end"}`}
                     >
-                      <Volume2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                ))}
+                      {isA && (
+                        <div className="w-8 h-8 rounded-full bg-red-600/30 border border-red-500/50 flex items-center justify-center text-red-300 font-bold text-xs shrink-0 mt-1">
+                          {d.speaker || "A"}
+                        </div>
+                      )}
+
+                      <div
+                        className={`max-w-[82%] p-3.5 rounded-2xl shadow-md space-y-1 relative transition-all ${
+                          isA
+                            ? "bg-slate-900 border border-slate-800 text-slate-100 rounded-tl-none"
+                            : "bg-gradient-to-r from-amber-600/20 to-red-600/20 border border-amber-500/40 text-slate-100 rounded-tr-none"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <span className={`text-[10px] font-black uppercase tracking-wider ${isA ? "text-red-400" : "text-amber-400"}`}>
+                            {d.speaker || (isA ? "ผู้พูด A" : "ผู้พูด B")}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => speak(d.zh)}
+                            className="text-amber-400 hover:text-amber-300 p-1 rounded-lg hover:bg-slate-800 transition-colors"
+                            title="ฟังเสียงอ่าน"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        <div className="text-base font-black text-white tracking-wide">
+                          {d.zh}
+                        </div>
+                        <div className="text-xs font-bold text-amber-300">
+                          {d.pinyin}
+                        </div>
+                        <div className="text-xs text-slate-300 font-medium pt-0.5">
+                          {d.th}
+                        </div>
+                      </div>
+
+                      {!isA && (
+                        <div className="w-8 h-8 rounded-full bg-amber-600/30 border border-amber-500/50 flex items-center justify-center text-amber-300 font-bold text-xs shrink-0 mt-1">
+                          {d.speaker || "B"}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

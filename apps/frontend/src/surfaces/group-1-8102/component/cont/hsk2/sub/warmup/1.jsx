@@ -166,7 +166,7 @@ export function Warmup1Page({ onBack }) {
               {/* Image Container with high contrast border & label */}
               <div className="relative flex flex-col justify-center items-center rounded-2xl bg-[var(--control-bg)] p-3 sm:p-4 border border-amber-500/30 overflow-hidden shadow-inner">
                 <div className="absolute top-3 left-3 z-10 rounded-lg bg-stone-900/80 backdrop-blur-md px-2.5 py-1 text-[10px] font-black text-amber-300 border border-amber-500/30">
-                  รูปภาพโจทย์ (Online Image)
+                  รูปภาพโจทย์
                 </div>
                 <img
                   src={currentQuestion.target.img}

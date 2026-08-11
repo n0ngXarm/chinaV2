@@ -1,0 +1,1 @@
+import{n as e}from"./index-N-etkXgM.js";import{t}from"./GroupPortalApp-Cnncsc_t.js";var n=Object.freeze({key:`group-5-8106`,groupId:5,port:8106,color:`#63a979`,glyph:`路`,visual:`standard`,labelTh:`การเดินทางและสถานที่`,labelZh:`出行与地点`}),r=e();function i(){return(0,r.jsx)(t,{groupId:n.groupId,config:n})}export{i as Group5App,i as default,n as surfaceConfig};

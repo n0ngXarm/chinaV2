@@ -1,0 +1,206 @@
+/* ==========================================================================
+   L03 THEME — Pure Light Theme (no dark mode)
+   ========================================================================== */
+
+/* --- Base: light backgrounds, dark text --- */
+.l03-view {
+  background-color: #F8FAFC;
+  color: #1E293B;
+}
+
+/* --- All dark slate backgrounds → white / light blue --- */
+.l03-view .bg-slate-900\/60,
+.l03-view .bg-slate-900\/80,
+.l03-view .bg-slate-950\/60,
+.l03-view .bg-slate-950\/70,
+.l03-view .bg-slate-950\/80 {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+.l03-view .bg-slate-800\/40,
+.l03-view .bg-slate-800\/60 {
+  background-color: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+}
+
+.l03-view .bg-slate-800 {
+  background-color: #F1F5F9 !important;
+  color: #334155 !important;
+}
+
+.l03-view .bg-slate-900 {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* --- All dark gradient sections → light blue gradients --- */
+.l03-view .bg-gradient-to-r.from-blue-900\/30,
+.l03-view .bg-gradient-to-r.from-purple-900\/20,
+.l03-view .bg-gradient-to-r.from-amber-900\/20,
+.l03-view .bg-gradient-to-r.from-purple-900\/20 {
+  background: linear-gradient(to right, #EFF6FF, #DBEAFE) !important;
+  border-color: #BFDBFE !important;
+}
+
+.l03-view .bg-gradient-to-br.from-fuchsia-950\/40,
+.l03-view .bg-gradient-to-br.from-purple-900\/30,
+.l03-view .bg-gradient-to-br.from-indigo-900\/60,
+.l03-view .bg-gradient-to-br.from-slate-900 {
+  background: linear-gradient(to bottom right, #EFF6FF, #DBEAFE) !important;
+  border-color: #BFDBFE !important;
+}
+
+/* --- Dark hover states → light blue hover --- */
+.l03-view .hover\:bg-slate-800,
+.l03-view .hover\:bg-slate-700 {
+  background-color: #E2E8F0 !important;
+}
+
+.l03-view .hover\:bg-indigo-900\/30,
+.l03-view .hover\:bg-purple-900\/30,
+.l03-view .hover\:bg-fuchsia-900\/30,
+.l03-view .hover\:bg-rose-900\/30,
+.l03-view .hover\:bg-amber-900\/30,
+.l03-view .hover\:bg-teal-900\/30,
+.l03-view .hover\:bg-blue-900\/30 {
+  background-color: #EFF6FF !important;
+}
+
+/* --- Dark button defaults → light --- */
+.l03-view .bg-slate-800 {
+  background-color: #E2E8F0 !important;
+  color: #475569 !important;
+}
+
+.l03-view .bg-slate-900\/60 {
+  background-color: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* --- Tab active: blue on white --- */
+.l03-view .bg-indigo-600,
+.l03-view .bg-rose-600,
+.l03-view .bg-fuchsia-600 {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+/* --- All text colors → dark (no gray, no light text) --- */
+.l03-view .text-slate-400 { color: #334155 !important; }
+.l03-view .text-slate-300 { color: #1E293B !important; }
+.l03-view .text-slate-200 { color: #1E293B !important; }
+.l03-view .text-slate-500 { color: #1E293B !important; }
+.l03-view .text-white { color: #1E293B !important; }
+.l03-view .hover\:text-white { color: #1E293B !important; }
+.l03-view .hover\:text-slate-200 { color: #1E293B !important; }
+
+/* --- Text accents → blue (dark enough for light bg) --- */
+.l03-view .text-indigo-300 { color: #1D4ED8 !important; }
+.l03-view .text-indigo-400 { color: #2563EB !important; }
+.l03-view .text-purple-300 { color: #7C3AED !important; }
+.l03-view .text-purple-400 { color: #8B5CF6 !important; }
+.l03-view .text-rose-300 { color: #E11D48 !important; }
+.l03-view .text-rose-400 { color: #F43F5E !important; }
+.l03-view .text-fuchsia-300 { color: #C026D3 !important; }
+.l03-view .text-fuchsia-400 { color: #D946EF !important; }
+.l03-view .text-cyan-300 { color: #0891B2 !important; }
+.l03-view .text-cyan-400 { color: #06B6D4 !important; }
+.l03-view .text-amber-300 { color: #D97706 !important; }
+.l03-view .text-amber-400 { color: #F59E0B !important; }
+.l03-view .text-emerald-300 { color: #059669 !important; }
+.l03-view .text-emerald-400 { color: #10B981 !important; }
+.l03-view .text-teal-300 { color: #0D9488 !important; }
+.l03-view .text-teal-400 { color: #14B8A6 !important; }
+.l03-view .text-blue-300 { color: #1D4ED8 !important; }
+
+/* --- White text → dark on light bg --- */
+/* (covered above) */
+
+/* --- Dark borders → light borders --- */
+.l03-view .border-slate-800,
+.l03-view .border-slate-700,
+.l03-view .border-slate-700\/60,
+.l03-view .border-slate-800\/60 {
+  border-color: #E2E8F0 !important;
+}
+
+.l03-view .border-fuchsia-500\/30,
+.l03-view .border-fuchsia-500\/40,
+.l03-view .border-rose-500\/30,
+.l03-view .border-indigo-500\/30,
+.l03-view .border-purple-500\/20,
+.l03-view .border-purple-500\/40,
+.l03-view .border-amber-500\/20,
+.l03-view .border-blue-500\/30,
+.l03-view .border-teal-500\/30,
+.l03-view .border-cyan-500\/20,
+.l03-view .border-cyan-500\/30 {
+  border-color: #BFDBFE !important;
+}
+
+.l03-view .border-white\/10 {
+  border-color: #E2E8F0 !important;
+}
+
+/* --- Divide lines → light --- */
+.l03-view .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E2E8F0 !important;
+}
+
+.l03-view .divide-y.divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E2E8F0 !important;
+}
+
+/* --- Section intro header cards --- */
+.l03-view .bg-purple-900\/20,
+.l03-view .bg-amber-900\/20 {
+  background-color: #EFF6FF !important;
+  border-color: #BFDBFE !important;
+}
+
+/* --- Scenario voice call, apology, card exchange, classroom --- */
+.l03-view .bg-slate-900\/80 {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* --- Quiz checkpoint --- */
+.l03-view .bg-slate-950\/70 {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* --- Badge / pill backgrounds --- */
+.l03-view .bg-fuchsia-500\/20 {
+  background-color: #EFF6FF !important;
+  color: #2563EB !important;
+}
+
+.l03-view .bg-emerald-500\/20 {
+  background-color: #ECFDF5 !important;
+  color: #059669 !important;
+}
+
+/* --- Image border --- */
+.l03-view .border-2.border-cyan-500\/30 {
+  border-color: #BFDBFE !important;
+}
+
+/* --- Shadow: remove dark shadows, use subtle light shadows --- */
+.l03-view .shadow-2xl {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06) !important;
+}
+
+.l03-view .shadow-xl {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* --- Ring for active states --- */
+.l03-view .ring-4.ring-amber-400\/50 {
+  --tw-ring-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+.l03-view .border-2.border-slate-900 {
+  border-color: #E2E8F0 !important;
+}

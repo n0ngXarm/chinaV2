@@ -7,6 +7,7 @@ import {
   Sparkles,
   CheckCircle2,
   Volume2,
+  ChevronRight,
 } from "../../ui/icon/index.jsx";
 import { SubjectL01 } from "./sub/l01.jsx";
 import { SubjectL02 } from "./sub/l02.jsx";
@@ -221,7 +222,7 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
               HSK LEVEL 1 (5 บทเรียน)
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[var(--fg)] tracking-tight">
-              การทักทายแนะนำตัว และประโยชน์ต่างๆ ในชีวิตประจำวัน
+              การทักทายแนะนำตัว ประโยคพื้นฐานในชีวิตประจำวัน
             </h2>
             <p className="text-xs sm:text-sm text-[var(--muted)] font-medium leading-relaxed max-w-3xl lg:max-w-4xl">
               เรียนรู้รูปประโยคทักทาย การแนะนำตัว การสอบถามสภาพอากาศ และประโยคประจำวันง่ายๆ HSK 1
@@ -294,7 +295,7 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
                         </span>
                         <div className="flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">
                           <span>ดูคำศัพท์</span>
-                          <span className="transition-transform group-open:rotate-180">▼</span>
+                          <ChevronRight className="h-3.5 w-3.5 transition-transform group-open:rotate-90" />
                         </div>
                       </summary>
 
@@ -352,7 +353,7 @@ export function Hsk1Page({ lessons, searchQuery, onSelectLesson, language }) {
                         <MessageSquare className="h-3.5 w-3.5" />
                         {isExpanded ? "ซ่อนบทสนทนา" : "ตัวอย่างบทสนทนา"}
                       </span>
-                      <span>{isExpanded ? "▲" : "▼"}</span>
+                      <ChevronRight className={`h-3.5 w-3.5 transition-transform ${isExpanded ? "-rotate-90" : "rotate-90"}`} />
                     </button>
 
                     {isExpanded && (

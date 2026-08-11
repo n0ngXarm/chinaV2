@@ -1,0 +1,155 @@
+/* ==========================================================================
+   LESSON CONTENT SECTION COMPONENT - 2x2 CURRICULUM GRID
+   Style: Apple Education + Premium Online Course Curriculum Overview
+   ========================================================================== */
+
+.lesson-content-section {
+  max-width: 1200px;
+  margin: 64px auto 72px auto;
+  position: relative;
+}
+
+/* Background Pattern Decor */
+.lesson-content-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/pattern.png');
+  background-repeat: repeat;
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+/* Header */
+.lesson-content-header {
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.lesson-content-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(217, 56, 30, 0.08);
+  color: #D9381E;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.lesson-content-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.lesson-content-subtitle {
+  font-size: 1.05rem;
+  color: #666666;
+}
+
+/* 2x2 Content Grid */
+.lesson-content-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+/* Module Card Style */
+.curriculum-module-card {
+  background: #FFFFFF;
+  border: 1px solid #F2ECE6;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.curriculum-module-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(217, 56, 30, 0.08);
+  border-color: rgba(217, 56, 30, 0.25);
+}
+
+.module-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Top-Left Soft Cream Icon Circle */
+.module-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #FFFDF0;
+  border: 1px solid rgba(217, 56, 30, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D9381E;
+}
+
+.module-icon-circle i,
+.module-icon-circle svg {
+  width: 24px;
+  height: 24px;
+  color: #D9381E;
+}
+
+.module-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.module-description {
+  font-size: 0.95rem;
+  color: #555555;
+  line-height: 1.6;
+}
+
+/* Bottom Right Label */
+.module-card-bottom {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.module-ready-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #D9381E;
+  opacity: 0.6;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.curriculum-module-card:hover .module-ready-label {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+  .lesson-content-grid {
+    grid-template-columns: 1fr;
+  }
+}

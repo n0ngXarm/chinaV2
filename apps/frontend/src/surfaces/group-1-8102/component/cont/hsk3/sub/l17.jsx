@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { BookOpen, ArrowLeft, Volume2, CheckCircle2, Sparkles, MessageSquare, Play, Square, Award, Shield, Users, ArrowRight, ChevronRight, User } from "../../../ui/icon/index.jsx";
 import { LessonGameSuite } from "../../../../../../shared/features/games/LessonGameSuite.jsx";
-import mascotImg from "../../../ui/assets/mascot.png";
 import {
   diligentWorkplaceImg,
   studyAbroadImg,
@@ -14,6 +13,8 @@ import {
   bannerCampusImg,
 } from "../../../ui/assets/photos/index.js";
 
+
+import patternImg from "../../../ui/assets/pattern.png";
 
 // Custom SVG Icons to strictly avoid emojis
 function Zap({ className = "h-4 w-4" }) {
@@ -229,13 +230,13 @@ export function ScenarioQuizL17() {
 
   return (
     <div className="space-y-6 pt-4">
-      <div className="flex items-center gap-3 border-b border-cyan-500/30 pb-3">
-        <div className="p-2.5 rounded-2xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+      <div className="flex items-center gap-3 border-b border-amber-500/30 pb-3">
+        <div className="p-2.5 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">
           <HelpCircle className="h-6 w-6" />
         </div>
         <div>
-          <h3 className="text-xl font-black text-slate-100">แบบทดสอบวัดความเข้าใจสถานการณ์ (Scenario Comprehension Quiz)</h3>
-          <p className="text-xs text-slate-200 font-medium">ทดสอบความเข้าใจจากสถานการณ์และรูปภาพประกอบประจำบทเรียน Lesson 17</p>
+          <h3 className="text-xl font-black text-[var(--fg)]">แบบทดสอบวัดความเข้าใจสถานการณ์ (Scenario Comprehension Quiz)</h3>
+          <p className="text-xs text-[var(--muted)] font-medium">ทดสอบความเข้าใจจากสถานการณ์และรูปภาพประกอบประจำบทเรียน Lesson 17</p>
         </div>
       </div>
 
@@ -247,24 +248,24 @@ export function ScenarioQuizL17() {
           return (
             <div
               key={q.id}
-              className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-5 sm:p-7 space-y-4 shadow-xl relative overflow-hidden"
+              className="rounded-3xl border border-amber-500/30 bg-[var(--card)]/80 p-5 sm:p-7 space-y-4 shadow-xl relative overflow-hidden"
             >
               <div className="flex flex-col md:flex-row items-start gap-5">
                 {q.image && (
-                  <div className="w-full md:w-56 h-36 rounded-2xl overflow-hidden shrink-0 border border-cyan-500/30 relative">
+                  <div className="w-full md:w-56 h-36 rounded-2xl overflow-hidden shrink-0 border border-amber-500/30 relative">
                     <img src={q.image} alt="Scenario landmark" className="w-full h-full object-cover" />
-                    <span className="absolute bottom-2 left-2 rounded-md bg-slate-950/80 px-2 py-0.5 text-[10px] font-black text-cyan-300 border border-cyan-500/40">
+                    <span className="absolute bottom-2 left-2 rounded-md bg-[var(--card)]/80 px-2 py-0.5 text-[10px] font-black text-amber-700 dark:text-amber-300 border border-amber-500/30">
                       Scenario #{idx + 1}
                     </span>
                   </div>
                 )}
 
                 <div className="space-y-2 flex-1">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-black text-cyan-300 border border-cyan-400/40">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-black text-amber-700 dark:text-amber-300 border border-amber-500/20">
                     ข้อที่ {idx + 1} จาก {lesson17Quiz.length}
                   </div>
-                  <h4 className="text-lg font-black text-slate-100">{q.question_zh}</h4>
-                  <p className="text-xs font-semibold text-slate-200">{q.question_th}</p>
+                  <h4 className="text-lg font-black text-[var(--fg)]">{q.question_zh}</h4>
+                  <p className="text-xs font-semibold text-[var(--muted)]">{q.question_th}</p>
                 </div>
               </div>
 
@@ -272,12 +273,12 @@ export function ScenarioQuizL17() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 {q.options.map((opt, oIdx) => {
                   const isSelected = selectedOpt === oIdx;
-                  let borderClass = "border-slate-800 hover:border-cyan-500/50 bg-slate-950/70";
+                  let borderClass = "border-[var(--border)] hover:border-amber-500/50 bg-[var(--control-bg)]";
                   if (isAnswered) {
                     if (opt.correct) {
-                      borderClass = "border-cyan-400 bg-cyan-950/80 text-cyan-200 ring-2 ring-cyan-400/50";
+                      borderClass = "border-emerald-400 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 ring-2 ring-emerald-400/50";
                     } else if (isSelected && !opt.correct) {
-                      borderClass = "border-rose-500 bg-rose-950/80 text-rose-200 ring-2 ring-rose-500/50";
+                      borderClass = "border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300 ring-2 ring-rose-500/50";
                     }
                   }
 
@@ -290,15 +291,15 @@ export function ScenarioQuizL17() {
                     >
                       <div className="space-y-2">
                         {opt.image && (
-                          <div className="w-full h-24 rounded-xl overflow-hidden border border-slate-700/50 mb-2">
+                          <div className="w-full h-24 rounded-xl overflow-hidden border border-[var(--border)] mb-2">
                             <img src={opt.image} alt="Option hint" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                           </div>
                         )}
-                        <div className="text-sm font-black text-slate-100">{opt.text_zh}</div>
-                        <div className="text-xs font-medium text-slate-200">{opt.text_th}</div>
+                        <div className="text-sm font-black text-[var(--fg)]">{opt.text_zh}</div>
+                        <div className="text-xs font-medium text-[var(--muted)]">{opt.text_th}</div>
                       </div>
                       {isAnswered && opt.correct && (
-                        <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-black text-cyan-300 bg-cyan-500/20 px-2 py-0.5 rounded-full border border-cyan-400/40">
+                        <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-black text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/20">
                           <CheckCircle2 className="h-3 w-3" /> คำตอบที่ถูกต้อง
                         </span>
                       )}
@@ -309,11 +310,11 @@ export function ScenarioQuizL17() {
 
               {/* Explanation Box */}
               {isAnswered && (
-                <div className="mt-3 p-4 rounded-2xl bg-cyan-950/60 border border-cyan-500/40 text-xs space-y-1 animate-fade-in">
-                  <div className="font-black text-cyan-300 flex items-center gap-1.5">
+                <div className="mt-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs space-y-1 animate-fade-in">
+                  <div className="font-black text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                     <Sparkles className="h-4 w-4" /> คำอธิบายเฉลยคำตอบ:
                   </div>
-                  <div className="text-slate-200 font-medium">{q.explanation}</div>
+                  <div className="text-[var(--muted)] font-medium">{q.explanation}</div>
                 </div>
               )}
             </div>
@@ -374,152 +375,165 @@ export function SubjectL17({ onBack }) {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in w-full max-w-[1800px] 2xl:max-w-full mx-auto pb-16 px-4 sm:px-6 lg:px-8">
-      
+    <div className="relative space-y-8 animate-fade-in w-full max-w-[1800px] 2xl:max-w-full mx-auto pb-16 px-4 sm:px-8">
+      {/* Background Decorative Pattern */}
+      <div
+        className="pointer-events-none fixed inset-0 opacity-[0.03] z-0 bg-repeat bg-center"
+        style={{ backgroundImage: `url(${patternImg})` }}
+      />
+
       {/* Top Back Navigation */}
       {onBack && (
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-2xl border border-cyan-500/30 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-slate-800 hover:border-cyan-400/50 transition-all shadow-md backdrop-blur-md"
-        >
-          <ArrowLeft className="h-4 w-4 text-amber-300" />
-          <span>ย้อนกลับสู่รายการบทเรียน HSK 3</span>
-        </button>
+        <div className="relative z-10 pt-2">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)]/80 backdrop-blur-md px-4 py-2.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:bg-[var(--control-hover)] transition-all shadow-sm cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            ย้อนกลับสู่รายการบทเรียน HSK 3
+          </button>
+        </div>
       )}
 
-      {/* Glassmorphic Hero Banner with High Contrast Text */}
-      <header className="relative overflow-hidden rounded-3xl border border-cyan-500/40 p-6 sm:p-10 shadow-2xl bg-gradient-to-r from-slate-950 via-cyan-950/70 to-slate-950 backdrop-blur-xl">
-        {/* Unsplash Library Backdrop Image */}
+      {/* Hero Banner Header */}
+      <header className="relative z-10 overflow-hidden rounded-3xl border border-amber-500/40 p-8 sm:p-12 shadow-2xl backdrop-blur-md">
         <div
-          className="absolute inset-0 z-0 bg-cover bg-center opacity-25 pointer-events-none"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 filter blur-[2px] transition-transform duration-700"
           style={{ backgroundImage: `url(${bannerLibrary2Img})` }}
         />
-        <div className="absolute inset-0 z-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/70 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-amber-950/80" />
+        <div className="absolute -right-12 -bottom-12 w-80 h-80 rounded-full bg-amber-500/20 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 space-y-4">
+        <div className="relative z-10 space-y-5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-4 py-1.5 text-xs font-black text-cyan-300 border border-cyan-400/40 shadow-sm backdrop-blur-md">
-              <BookOpen className="h-4 w-4 text-cyan-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/25 px-4 py-1.5 text-xs font-black text-amber-400 border border-amber-500/40 shadow-sm backdrop-blur-md">
+              <BookOpen className="h-4 w-4" />
               HSK 3 • Lesson 17
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-300 border border-emerald-400/40 backdrop-blur-md">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-              พร้อมเรียนรู้
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-black text-emerald-400 border border-emerald-500/30 backdrop-blur-md">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              บทเรียนฉบับเต็ม (Full Content)
             </span>
           </div>
 
-          <div className="space-y-1.5">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-100 tracking-tight drop-shadow-md">
-              17 我要多向认真的人学习
-            </h1>
-            <p className="text-base sm:text-2xl font-black text-cyan-300">
+          <div className="space-y-2">
+            <div className="flex items-center gap-4 flex-wrap">
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white drop-shadow-md">
+                17 我要多向认真的人学习
+              </h1>
+              <button
+                type="button"
+                onClick={() => speak("我要多向认真的人学习")}
+                className="p-3 rounded-2xl bg-amber-500/20 text-amber-400 hover:bg-amber-500/30 active:scale-95 transition-all border border-amber-500/40 shadow-md backdrop-blur-md"
+                title="ฟังเสียงหัวข้อบทเรียน"
+              >
+                <Volume2 className="h-6 w-6" />
+              </button>
+            </div>
+            <p className="text-xl sm:text-2xl font-bold text-amber-300">
               ฉันจะเรียนรู้จากคนที่ตั้งใจและรายละเอียดรอบคอบให้มากขึ้น (I will learn from careful people)
             </p>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl font-medium pt-3 border-t border-cyan-500/30">
-            ในบทเรียนนี้ เราจะเรียนรู้การใช้บุพบท <span className="text-cyan-300 font-bold">"向"</span> (ไปยัง/กับ/จาก), ประโยคย้อนถาม <span className="text-cyan-300 font-bold">"不是……吗？"</span>, การเปรียบเทียบขั้นเพิ่ม <span className="text-cyan-300 font-bold">"……，更……"</span> และเงื่อนไขจำเป็น <span className="text-cyan-300 font-bold">"只有……，才……"</span>
+          <p className="text-xs sm:text-sm text-amber-100/80 leading-relaxed max-w-2xl font-medium pt-3 border-t border-amber-500/20">
+            ในบทเรียนนี้ เราจะเรียนรู้การใช้บุพบท <span className="text-amber-300 font-bold">"向"</span> (ไปยัง/กับ/จาก), ประโยคย้อนถาม <span className="text-amber-300 font-bold">"不是……吗？"</span>, การเปรียบเทียบขั้นเพิ่ม <span className="text-amber-300 font-bold">"……，更……"</span> และเงื่อนไขจำเป็น <span className="text-amber-300 font-bold">"只有……，才……"</span>
           </p>
-
-          {/* Balanced Mascot Helper Banner */}
-          <div className="flex items-center gap-3 rounded-2xl bg-cyan-950/80 p-3.5 border border-cyan-400/40 shadow-md">
-            <img src={mascotImg} alt="Mascot" className="w-11 h-11 object-contain shrink-0 filter drop-shadow-md" />
-            <div className="text-xs text-slate-200">
-              <span className="font-black text-cyan-300">มาสคอตนำทาง:</span> โครงสร้าง <b className="text-amber-300 font-bold">多向认真的人学习</b> ใช้คำว่า <b className="text-cyan-300">向</b> นำหน้าบุคคลเพื่อแสดงถึงเป้าหมายหรือแบบอย่างในการฝึกฝนทักษะ!
-            </div>
-          </div>
         </div>
       </header>
 
-      {/* Progress Summary Cards */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
-            <BookOpen className="h-5.5 w-5.5" />
-          </div>
+      {/* Overview Progress & Stats Cards */}
+      <section className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="rounded-2xl border border-amber-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
-            <div className="text-xs font-semibold text-slate-300">คำศัพท์ใหม่</div>
-            <div className="text-lg font-black text-slate-100">{lesson17Vocab.length} คำ</div>
+            <span className="text-xs font-bold text-[var(--muted)]">คำศัพท์ประจำบท</span>
+            <div className="text-2xl font-black text-amber-700 dark:text-amber-400">{lesson17Vocab.length} คำ</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Vocabulary & Pinyin</p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <BookOpen className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-300 border border-amber-400/40">
-            <MessageSquare className="h-5.5 w-5.5" />
-          </div>
+        <div className="rounded-2xl border border-emerald-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
-            <div className="text-xs font-semibold text-slate-300">บทสนทนา</div>
-            <div className="text-lg font-black text-slate-100">{lesson17Dialogues.length} สถานการณ์</div>
+            <span className="text-xs font-bold text-[var(--muted)]">บทสนทนาโต้ตอบ</span>
+            <div className="text-2xl font-black text-emerald-700 dark:text-emerald-400">{lesson17Dialogues.length} ฉาก</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Interactive Dialogues</p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <MessageSquare className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-            <Zap className="h-5.5 w-5.5" />
-          </div>
+        <div className="rounded-2xl border border-sky-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
-            <div className="text-xs font-semibold text-slate-300">ไวยากรณ์หลัก</div>
-            <div className="text-lg font-black text-slate-100">4 หัวข้อสำคัญ</div>
+            <span className="text-xs font-bold text-[var(--muted)]">ไวยากรณ์หลัก</span>
+            <div className="text-2xl font-black text-sky-700 dark:text-sky-400">4 หัวข้อ</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Grammar Points</p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+            <Zap className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-4 sm:p-5 flex items-center gap-3.5 shadow-md hover:border-cyan-400/50 transition-all backdrop-blur-md">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-purple-500/20 text-purple-300 border border-purple-400/40">
-            <Award className="h-5.5 w-5.5" />
-          </div>
+        <div className="rounded-2xl border border-purple-500/30 bg-[var(--card)]/80 backdrop-blur-md p-5 shadow-sm space-y-2 flex items-center justify-between">
           <div>
-            <div className="text-xs font-semibold text-slate-300">แบบฝึกหัด & เกม</div>
-            <div className="text-lg font-black text-slate-100">Interactive Suite</div>
+            <span className="text-xs font-bold text-[var(--muted)]">Minigames</span>
+            <div className="text-2xl font-black text-purple-700 dark:text-purple-400">Embedded</div>
+            <p className="text-[11px] text-[var(--muted)] font-medium">Lesson Game Suite</p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+            <Award className="h-6 w-6" />
           </div>
         </div>
       </section>
 
       {/* Lesson Games Section */}
-      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 shadow-xl overflow-hidden">
+      <section className="relative z-10 rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[var(--card)]/90 via-[var(--card)]/80 to-amber-950/20 backdrop-blur-md shadow-xl overflow-hidden">
         <LessonGameSuite embedded defaultLesson="lesson-17" />
       </section>
 
-      {/* Vocabulary Section with High Contrast */}
-      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl backdrop-blur-md">
+      {/* Vocabulary Section */}
+      <section className="relative z-10 rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[var(--card)]/90 via-[var(--card)]/80 to-amber-950/20 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
         <details className="group" open>
           <summary className="flex items-center justify-between cursor-pointer list-none select-none">
             <div className="space-y-1">
-              <span className="text-xs font-black uppercase tracking-wider text-cyan-300">คำศัพท์ประจำบท (Vocabulary)</span>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2.5">
-                <BookOpen className="h-6 w-6 text-cyan-400" />
+              <span className="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">คำศัพท์ประจำบท (Vocabulary)</span>
+              <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5">
+                <BookOpen className="h-6 w-6 text-amber-600 dark:text-amber-400" />
                 คำศัพท์สำคัญประจำบท (Vocabulary - 生词 {lesson17Vocab.length} คำ)
               </h2>
-              <p className="text-xs text-slate-200 font-medium">
+              <p className="text-xs text-[var(--muted)] font-medium">
                 คำศัพท์ พินอิน และคำแปลภาษาไทย-อังกฤษประจำบทเรียน HSK 3 Lesson 17
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-300 shrink-0 ml-2 rounded-xl bg-slate-950 px-3 py-1.5 border border-cyan-500/30">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300 shrink-0 ml-2 rounded-xl bg-[var(--control-bg)] px-3 py-1.5 border border-[var(--border)]">
               <span>ย่อ/ขยาย</span>
               <span className="transition-transform group-open:rotate-180">▼</span>
             </div>
           </summary>
 
-          <div className="mt-6 pt-6 border-t border-slate-800 space-y-4 animate-fade-in">
+          <div className="mt-6 pt-6 border-t border-[var(--border)] space-y-4 animate-fade-in">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {lesson17Vocab.map((v) => (
                 <div
                   key={v.id}
-                  className="flex items-center justify-between rounded-2xl bg-slate-950 p-3.5 border border-cyan-500/20 hover:border-cyan-400/60 hover:bg-cyan-950/30 transition-all shadow-md group/item"
+                  className="flex items-center justify-between rounded-2xl bg-[var(--control-bg)] p-3.5 border border-[var(--border)] hover:border-amber-500/50 hover:bg-amber-500/5 transition-all shadow-md group/item"
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-xs font-bold text-slate-300">{v.id}.</span>
-                      <span className="text-xl font-black text-cyan-300 group-hover/item:scale-105 transition-transform">{v.word}</span>
-                      <span className="text-xs font-bold text-amber-300">({v.pinyin})</span>
+                      <span className="text-xs font-bold text-[var(--muted)]">{v.id}.</span>
+                      <span className="text-xl font-black text-amber-700 dark:text-amber-300 group-hover/item:scale-105 transition-transform">{v.word}</span>
+                      <span className="text-xs font-bold text-amber-700 dark:text-amber-300">({v.pinyin})</span>
                     </div>
-                    <div className="text-xs text-slate-100 font-semibold pl-5">{v.th}</div>
-                    <div className="text-[10px] text-slate-300 pl-5">{v.en} • {v.type}</div>
+                    <div className="text-xs text-[var(--fg)] font-semibold pl-5">{v.th}</div>
+                    <div className="text-[10px] text-[var(--muted)] pl-5">{v.en} • {v.type}</div>
                   </div>
                   <button
                     type="button"
                     onClick={() => speak(v.word)}
-                    className="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/40 active:scale-95 transition-colors shrink-0 border border-cyan-400/30 shadow-sm"
+                    className="p-2.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 active:scale-95 transition-colors shrink-0 border border-amber-500/20 shadow-sm"
                     title={`ฟังเสียง ${v.word}`}
                   >
                     <Volume2 className="h-4 w-4" />
@@ -531,51 +545,51 @@ export function SubjectL17({ onBack }) {
         </details>
       </section>
 
-      {/* Scenario Quiz Section with Online Images */}
-      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-6 sm:p-8 shadow-xl backdrop-blur-md">
+      {/* Scenario Quiz Section */}
+      <section className="relative z-10 rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[var(--card)]/90 via-[var(--card)]/80 to-amber-950/20 backdrop-blur-md p-6 sm:p-8 shadow-xl">
         <ScenarioQuizL17 />
       </section>
 
       {/* Dialogue Virtual Chat Section */}
-      <section className="rounded-3xl border border-cyan-500/30 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl backdrop-blur-md">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <section className="relative z-10 rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[var(--card)]/90 via-[var(--card)]/80 to-amber-950/20 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2.5">
-              <MessageSquare className="h-6 w-6 text-cyan-400" />
+            <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] flex items-center gap-2.5">
+              <MessageSquare className="h-6 w-6 text-amber-600 dark:text-amber-400" />
               ห้องสนทนาโต้ตอบ Virtual Chat Room (บทสนทนาประจำบท 4 บทเรียน)
             </h2>
-            <p className="text-xs text-slate-200 mt-1 font-medium">
+            <p className="text-xs text-[var(--muted)] mt-1 font-medium">
               ฝึกฟัง อ่าน และโต้ตอบบทสนทนาภาษาจีนพร้อมซับไตเติลพินอินและแปลไทย
             </p>
           </div>
-          <span className="text-xs font-bold text-cyan-300 bg-cyan-500/20 px-3.5 py-1.5 rounded-full border border-cyan-400/40 backdrop-blur-md">
+          <span className="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 px-3.5 py-1.5 rounded-full border border-amber-500/20 backdrop-blur-md">
             HSK 3 Interactive Chat
           </span>
         </div>
 
         <div className="space-y-8 pt-2">
           {lesson17Dialogues.map((d, dIdx) => (
-            <div key={dIdx} className="rounded-3xl border border-cyan-500/30 bg-slate-950/90 p-5 sm:p-7 space-y-5 shadow-2xl backdrop-blur-md overflow-hidden relative">
-              {/* Scenario Header Banner with Unsplash Image */}
+            <div key={dIdx} className="rounded-3xl border border-amber-500/30 bg-[var(--card)]/90 p-5 sm:p-7 space-y-5 shadow-2xl backdrop-blur-md overflow-hidden relative">
+              {/* Scenario Header Banner */}
               {d.bannerImage && (
-                <div className="relative h-44 -mx-5 -mt-5 sm:-mx-7 sm:-mt-7 mb-4 overflow-hidden border-b border-cyan-500/30">
+                <div className="relative h-44 -mx-5 -mt-5 sm:-mx-7 sm:-mt-7 mb-4 overflow-hidden border-b border-amber-500/30">
                   <img src={d.bannerImage} alt={d.scenarioTag} className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--card)] via-[var(--card)]/70 to-transparent" />
                   <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between">
-                    <span className="rounded-lg bg-cyan-950/90 px-3 py-1 text-xs font-black text-cyan-300 border border-cyan-400/40 shadow-md">
+                    <span className="rounded-lg bg-amber-500/90 px-3 py-1 text-xs font-black text-white border border-amber-500/40 shadow-md">
                       {d.scenarioTag}
                     </span>
                   </div>
                 </div>
               )}
 
-              <div className="border-b border-slate-800 pb-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="border-b border-[var(--border)] pb-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-cyan-400 animate-pulse" />
-                    <h3 className="text-base sm:text-lg font-black text-cyan-300">{d.title}</h3>
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500 animate-pulse" />
+                    <h3 className="text-base sm:text-lg font-black text-amber-700 dark:text-amber-300">{d.title}</h3>
                   </div>
-                  <p className="text-xs text-slate-200 font-semibold">{d.sub}</p>
+                  <p className="text-xs text-[var(--muted)] font-semibold">{d.sub}</p>
                 </div>
 
                 <button
@@ -583,8 +597,8 @@ export function SubjectL17({ onBack }) {
                   onClick={() => handlePlayFullDialogue(dIdx)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all border shadow-md ${
                     playingDialogueIndex === dIdx
-                      ? "bg-rose-500/20 text-rose-300 border-rose-400/50 animate-pulse"
-                      : "bg-cyan-500/20 text-cyan-300 border-cyan-400/40 hover:bg-cyan-500/30"
+                      ? "bg-rose-500/20 text-rose-500 border-rose-400/50 animate-pulse"
+                      : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30 hover:bg-amber-500/25"
                   }`}
                 >
                   {playingDialogueIndex === dIdx ? (
@@ -609,24 +623,24 @@ export function SubjectL17({ onBack }) {
                   if (isCenter) {
                     return (
                       <div key={lIdx} className="my-4 flex flex-col items-center justify-center space-y-2">
-                        <div className="w-full max-w-3xl rounded-2xl bg-gradient-to-r from-cyan-950/80 via-purple-950/70 to-cyan-950/80 p-5 sm:p-6 border border-cyan-500/40 shadow-xl space-y-3">
-                          <div className="flex items-center justify-between border-b border-cyan-500/30 pb-2.5">
-                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300 border border-cyan-400/30">
-                              <FileText className="h-3.5 w-3.5 text-cyan-300" />
+                        <div className="w-full max-w-3xl rounded-2xl bg-gradient-to-r from-amber-500/10 via-[var(--card)] to-amber-500/10 p-5 sm:p-6 border border-amber-500/30 shadow-xl space-y-3">
+                          <div className="flex items-center justify-between border-b border-amber-500/20 pb-2.5">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                              <FileText className="h-3.5 w-3.5" />
                               <span>{line.speaker}</span>
                             </span>
                             <button
                               type="button"
                               onClick={() => speak(line.zh)}
-                              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:underline bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-400/30"
+                              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline bg-amber-500/15 px-2.5 py-1 rounded-lg border border-amber-500/20"
                             >
                               <Volume2 className="h-3.5 w-3.5" />
                               <span>ฟังเสียงบันทึก</span>
                             </button>
                           </div>
-                          <div className="text-base sm:text-lg font-black text-slate-100 leading-relaxed">{line.zh}</div>
-                          <div className="text-xs font-bold text-amber-300">{line.pinyin}</div>
-                          <div className="text-xs text-slate-200 leading-relaxed font-medium">{line.th}</div>
+                          <div className="text-base sm:text-lg font-black text-[var(--fg)] leading-relaxed">{line.zh}</div>
+                          <div className="text-xs font-bold text-amber-700 dark:text-amber-300">{line.pinyin}</div>
+                          <div className="text-xs text-[var(--muted)] leading-relaxed font-medium">{line.th}</div>
                         </div>
                       </div>
                     );
@@ -638,35 +652,35 @@ export function SubjectL17({ onBack }) {
                       className={`flex items-start gap-3 ${isLeft ? "justify-start" : "justify-end"}`}
                     >
                       {isLeft && (
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 font-black text-amber-300 border border-amber-400/40 shadow-md text-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 font-black text-amber-700 dark:text-amber-300 border border-amber-500/20 shadow-md text-sm">
                           {line.avatar}
                         </div>
                       )}
                       <div
                         className={`max-w-[85%] sm:max-w-[75%] space-y-1.5 rounded-3xl p-4 border shadow-md transition-all ${
                           isLeft
-                            ? "rounded-tl-none bg-amber-950/60 border-amber-500/40 text-slate-100"
-                            : "rounded-tr-none bg-cyan-950/60 border-cyan-500/40 text-slate-100"
+                            ? "rounded-tl-none bg-amber-500/10 border-amber-500/30 text-[var(--fg)]"
+                            : "rounded-tr-none bg-emerald-500/10 border-emerald-500/30 text-[var(--fg)]"
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5">
-                          <span className={`text-xs font-black ${isLeft ? "text-amber-300" : "text-cyan-300"}`}>
+                        <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-1.5">
+                          <span className={`text-xs font-black ${isLeft ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300"}`}>
                             {line.speaker}
                           </span>
                           <button
                             type="button"
                             onClick={() => speak(line.zh)}
-                            className="flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 transition-colors"
+                            className="flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:text-amber-600 transition-colors"
                           >
                             <Volume2 className="h-3.5 w-3.5" /> ฟังเสียง
                           </button>
                         </div>
-                        <div className="text-base font-black text-slate-100 leading-relaxed">{line.zh}</div>
-                        <div className="text-xs font-bold text-amber-300">{line.pinyin}</div>
-                        <div className="text-xs text-slate-200 font-medium pt-0.5">{line.th}</div>
+                        <div className="text-base font-black text-[var(--fg)] leading-relaxed">{line.zh}</div>
+                        <div className="text-xs font-bold text-amber-700 dark:text-amber-300">{line.pinyin}</div>
+                        <div className="text-xs text-[var(--muted)] font-medium pt-0.5">{line.th}</div>
                       </div>
                       {!isLeft && (
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/20 font-black text-cyan-300 border border-cyan-400/40 shadow-md text-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 font-black text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shadow-md text-sm">
                           {line.avatar}
                         </div>
                       )}

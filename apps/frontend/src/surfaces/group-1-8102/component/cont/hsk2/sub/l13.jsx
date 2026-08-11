@@ -16,7 +16,8 @@ import {
   Play,
   Square,
   X,
-  ChevronRight
+  ChevronRight,
+  MessageSquare
 } from "../../../ui/icon/index.jsx";
 
 import hsk2BgImage from "../../../ui/assets/hsk2_l13_bg.jpg";
@@ -118,7 +119,7 @@ export function SubjectL13({ onBack }) {
   }
 
   if (activeSubView === "chat1") {
-    return <Dialogue1Page onBack={handleCloseSubView} speak={speak} />;
+    return <L13VirtualChatRoom onBack={handleCloseSubView} speak={speak} />;
   }
 
   if (activeSubView === "grammarQuiz") {
@@ -441,6 +442,297 @@ export function SubjectL13({ onBack }) {
         </div>
       </section>
 
+    </div>
+  );
+}
+
+function L13VirtualChatRoom({ onBack, speak }) {
+  const [selectedScenario, setSelectedScenario] = useState(null);
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [score, setScore] = useState(0);
+
+  const scenarios = [
+    {
+      id: 1,
+      title: "1. การสั่งอาหารในร้านจีน (Ordering Food)",
+      desc: "ฝึกสั่งอาหาร ทักทายบริกร และสอบถามเมนูกับเพื่อนในร้านอาหารจีน",
+      badge: "HSK 2 • 4 ประโยค + 1 ควิซ",
+      bgColor: "from-red-500/10 via-[var(--card)] to-amber-500/10",
+      borderColor: "border-red-500/30",
+      messages: [
+        {
+          id: 1,
+          speaker: "服务员 (บริกร)",
+          avatarBg: "from-red-600 to-amber-600",
+          side: "left",
+          zh: "服务员，请给我们菜单！你想吃什么？",
+          pinyin: "Fúwùyuán, qǐng gěi wǒmen càidān! Nǐ xiǎng chī shénme?",
+          th: "บริกรขอเมนูหน่อยครับ! คุณอยากทานอะไรครับ?",
+        },
+        {
+          id: 2,
+          type: "quiz",
+          question: "ตอบบทสนทนา: เพื่อนถามว่า '你想吃什么？' คุณควรตอบว่าอย่างไร?",
+          options: [
+            { text: "我想吃炒饭和喝茶。", py: "Wǒ xiǎng chī chǎofàn hé hē chá.", th: "ฉันอยากกินข้าวผัดและดื่มชา", isCorrect: true, hint: "ถูกต้อง! 我想吃 = ฉันอยากกิน" },
+            { text: "我是学生。", py: "Wǒ shì xuéshēng.", th: "ฉันเป็นนักเรียน", isCorrect: false, hint: "ยังไม่ถูกต้อง (ตอบเรื่องอาชีพ ไม่ตรงบริบทสั่งอาหาร)" },
+          ],
+        },
+        {
+          id: 3,
+          speaker: "顾客 (ลูกค้า)",
+          avatarBg: "from-amber-500 to-emerald-600",
+          side: "right",
+          zh: "我想吃炒饭，再来一杯热茶。",
+          pinyin: "Wǒ xiǎng chī chǎofàn, zài lái yì bēi rè chá.",
+          th: "ฉันอยากกินข้าวผัด แล้วก็ขอชาร้อนอีกหนึ่งแก้วค่ะ",
+        },
+        {
+          id: 4,
+          speaker: "服务员 (บริกร)",
+          avatarBg: "from-red-600 to-amber-600",
+          side: "left",
+          zh: "好的，请稍等，马上为您准备。",
+          pinyin: "Hǎo de, qǐng shāoděng, mǎshàng wèi nín zhǔnbèi.",
+          th: "ได้ครับ กรุณารอสักครู่ จะรีบเตรียมให้ทันทีครับ",
+        },
+      ],
+    },
+    {
+      id: 2,
+      title: "2. การถามทางและสถานที่ (Asking Directions)",
+      desc: "ฝึกถามทางไปสถานีรถไฟใต้ดินและซูเปอร์มาร์เก็ตภาษาจีน",
+      badge: "HSK 2 • 4 ประโยค + 1 ควิซ",
+      bgColor: "from-emerald-500/10 via-[var(--card)] to-cyan-500/10",
+      borderColor: "border-emerald-500/30",
+      messages: [
+        {
+          id: 1,
+          speaker: "路人 (คนเดินถนน)",
+          avatarBg: "from-emerald-600 to-teal-600",
+          side: "left",
+          zh: "请问，去地铁站怎么走？",
+          pinyin: "Qǐngwèn, qù dìtiězhàn zěnme zǒu?",
+          th: "ขอถามหน่อยครับ ไปสถานีรถไฟใต้ดินไปยังไงครับ?",
+        },
+        {
+          id: 2,
+          type: "quiz",
+          question: "ตอบบทสนทนา: เมื่อมีคนถามทางไปสถานีรถไฟใต้ดิน คุณควรตอบว่าอย่างไร?",
+          options: [
+            { text: "一直往前走，ใน路口向右转。", py: "Yìzhí wǎng qián zǒu, zài lùkǒu xiàng yòu zhuǎn.", th: "ตรงไปข้างหน้าเรื่อยๆ แล้วเลี้ยวขวาที่สี่แยก", isCorrect: true, hint: "ถูกต้อง! 一直往前走 = ตรงไปข้างหน้า" },
+            { text: "今天天气很好。", py: "Jīntiān tiānqì hěn hǎo.", th: "วันนี้อากาศดีมาก", isCorrect: false, hint: "ยังไม่ถูกต้อง" },
+          ],
+        },
+        {
+          id: 3,
+          speaker: "行人 (ผู้ตอบ)",
+          avatarBg: "from-cyan-600 to-blue-600",
+          side: "right",
+          zh: "一直往前走，在前方路口向右转就到了。",
+          pinyin: "Yìzhí wǎng qián zǒu, zài qiánfāng lùkǒu xiàng yòu zhuǎn jiù dào le.",
+          th: "เดินตรงไปข้างหน้าเรื่อยๆ พอถึงสี่แยกข้างหน้าเลี้ยวขวาก็ถึงแล้วครับ",
+        },
+      ],
+    },
+  ];
+
+  const handleAnswerQuiz = (msgId, opt) => {
+    if (quizAnswers[msgId]) return;
+    setQuizAnswers((prev) => ({ ...prev, [msgId]: opt }));
+    if (opt.isCorrect) setScore((prev) => prev + 20);
+  };
+
+  return (
+    <div className="space-y-6 animate-fade-in w-full max-w-5xl mx-auto pb-16">
+      {/* Header Bar */}
+      <div className="flex items-center justify-between gap-4 border-b border-amber-500/30 pb-4">
+        <button
+          type="button"
+          onClick={() => {
+            if (selectedScenario) setSelectedScenario(null);
+            else onBack();
+          }}
+          className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 text-xs font-black transition-all cursor-pointer"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>{selectedScenario ? "ย้อนกลับไปเลือกสถานการณ์" : "ย้อนกลับหน้าหลัก"}</span>
+        </button>
+
+        <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-900 border border-amber-500/30 text-amber-400 font-black text-xs">
+          <Sparkles className="h-4 w-4" />
+          <span>คะแนนควิซ: {score}</span>
+        </div>
+      </div>
+
+      {!selectedScenario ? (
+        <div className="space-y-6">
+          <div className="rounded-3xl border border-amber-500/30 bg-slate-900/90 backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-xl">
+            <div className="border-b border-slate-800 pb-4">
+              <span className="text-xs font-black uppercase text-amber-400 tracking-wider">
+                VIRTUAL CHAT ROOM (HSK 2 LESSON 13)
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-100 flex items-center gap-3 mt-1">
+                <MessageSquare className="h-7 w-7 text-amber-400" />
+                ห้องสนทนาโต้ตอบแบบเรียลไทม์
+              </h1>
+              <p className="text-xs text-slate-400 mt-1">
+                เลือกสถานการณ์ ➔ ฝึกทักษะการสนทนาภาษาจีน ➔ ตอบคำถามควิซโต้ตอบ
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              {scenarios.map((sc) => (
+                <div
+                  key={sc.id}
+                  onClick={() => setSelectedScenario(sc)}
+                  className={`group cursor-pointer rounded-3xl border ${sc.borderColor} bg-slate-950 p-6 space-y-4 hover:border-amber-500/60 hover:scale-[1.02] transition-all shadow-md flex flex-col justify-between`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 flex items-center justify-center text-white font-black shadow-md">
+                        <MessageSquare className="h-5 w-5" />
+                      </div>
+                      <span className="text-[10px] font-black uppercase text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
+                        {sc.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-base font-black text-slate-100 group-hover:text-amber-400 transition-colors">
+                        {sc.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                        {sc.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow group-hover:brightness-110 transition-all"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>เริ่มบทสนทนา →</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-6 animate-fade-in">
+          {/* Active Chat Header */}
+          <div className="rounded-3xl border border-amber-500/30 bg-slate-900/90 backdrop-blur-xl p-6 shadow-lg flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 flex items-center justify-center text-white font-black shadow">
+                <MessageSquare className="h-5 w-5" />
+              </div>
+              <div>
+                <span className="text-[10px] font-black uppercase text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                  {selectedScenario.badge}
+                </span>
+                <h2 className="text-xl font-black text-slate-100 mt-0.5">
+                  {selectedScenario.title}
+                </h2>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                selectedScenario.messages.forEach((m) => {
+                  if (m.zh) speak(m.zh);
+                });
+              }}
+              className="px-3.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30 flex items-center gap-1.5 hover:bg-amber-500/30 transition-all"
+            >
+              <Volume2 className="h-4 w-4" />
+              <span>ฟังทั้งหมด</span>
+            </button>
+          </div>
+
+          {/* Messages Stream */}
+          <div className="rounded-3xl border border-slate-800 bg-slate-950 p-6 space-y-4 shadow-xl max-h-[600px] overflow-y-auto">
+            {selectedScenario.messages.map((msg, idx) => {
+              if (msg.type === "quiz") {
+                const answeredOption = quizAnswers[msg.id];
+                return (
+                  <div key={idx} className="my-4 rounded-2xl border border-amber-500/40 bg-slate-900/90 p-5 space-y-3 shadow-md">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-amber-400 flex items-center gap-1.5">
+                        <Sparkles className="h-4 w-4" />
+                        ควิซระหว่างบทสนทนา (Classroom Quiz)
+                      </span>
+                      {answeredOption && (
+                        <span className={`text-xs font-bold px-3 py-0.5 rounded-full border ${answeredOption.isCorrect ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" : "bg-rose-500/20 text-rose-400 border-rose-500/30"}`}>
+                          {answeredOption.isCorrect ? "✓ ถูกต้อง +20 คะแนน!" : "✕ ตอบไม่ถูกต้อง"}
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="text-sm font-black text-slate-100">{msg.question}</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {msg.options.map((opt, oIdx) => {
+                        const isSelected = answeredOption === opt;
+                        return (
+                          <button
+                            key={oIdx}
+                            type="button"
+                            onClick={() => handleAnswerQuiz(msg.id, opt)}
+                            disabled={!!answeredOption}
+                            className={`p-3 rounded-xl text-xs font-bold border text-left space-y-1 transition-all ${
+                              isSelected
+                                ? opt.isCorrect
+                                  ? "bg-emerald-500/20 border-emerald-500 text-emerald-300"
+                                  : "bg-rose-500/20 border-rose-500 text-rose-300"
+                                : "bg-slate-900 border-slate-800 text-slate-200 hover:border-amber-500"
+                            }`}
+                          >
+                            <div className="font-black text-white">{opt.text}</div>
+                            {opt.py && <div className="text-[10px] text-amber-400">{opt.py}</div>}
+                            {opt.th && <div className="text-[10px] text-slate-400">{opt.th}</div>}
+                            {isSelected && <div className="text-[10px] text-emerald-300 pt-1">{opt.hint}</div>}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              }
+
+              const isLeft = msg.side === "left";
+              return (
+                <div key={idx} className={`flex items-start gap-3 ${isLeft ? "justify-start" : "justify-end"}`}>
+                  {isLeft && (
+                    <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 text-white flex items-center justify-center text-xs font-black shrink-0 mt-1 shadow border border-amber-500/30">
+                      AI
+                    </div>
+                  )}
+
+                  <div className={`max-w-[82%] p-4 rounded-2xl shadow-md space-y-1 relative ${isLeft ? "bg-slate-900 border border-slate-800 text-slate-100 rounded-tl-none" : "bg-gradient-to-r from-amber-600/20 to-red-600/20 border border-amber-500/40 text-slate-100 rounded-tr-none"}`}>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className={`text-[10px] font-black uppercase tracking-wider ${isLeft ? "text-red-400" : "text-amber-400"}`}>
+                        {msg.speaker}
+                      </span>
+                      <button type="button" onClick={() => speak(msg.zh)} className="text-amber-400 hover:text-amber-300 p-1 rounded-lg hover:bg-slate-800 transition-colors">
+                        <Volume2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <div className="text-base font-black text-white tracking-wide">{msg.zh}</div>
+                    <div className="text-xs font-bold text-amber-300">{msg.pinyin}</div>
+                    <div className="text-xs text-slate-300 font-medium pt-0.5">{msg.th}</div>
+                  </div>
+
+                  {!isLeft && (
+                    <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-600 to-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0 mt-1 shadow border border-amber-500/30">
+                      ME
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

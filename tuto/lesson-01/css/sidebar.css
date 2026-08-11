@@ -1,0 +1,298 @@
+/* ==========================================================================
+   SIDEBAR COMPONENT - REFINED HSK LEARNING PLATFORM
+   Style: Apple + Notion + Duolingo Soft Chinese Aesthetic
+   ========================================================================== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background-color: #FFFDF8; /* Soft Cream */
+  border-top-right-radius: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.04);
+  z-index: var(--z-fixed);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 20px;
+  overflow: hidden;
+  border-right: 1px solid rgba(217, 56, 30, 0.06);
+  user-select: none;
+}
+
+/* Decorative Assets */
+.sidebar-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/pattern.png');
+  background-repeat: repeat;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sidebar-cloud-topright {
+  position: absolute;
+  top: -10px;
+  right: -25px;
+  width: 130px;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sidebar-bamboo-bottomleft {
+  position: absolute;
+  bottom: -10px;
+  left: -15px;
+  width: 120px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Sidebar Wrapper */
+.sidebar-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.sidebar-brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-brand-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #D9381E 0%, #B3240E 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: var(--font-family-chinese);
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(217, 56, 30, 0.22);
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand-title {
+  font-family: var(--font-family-chinese);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1F1F1F;
+  line-height: 1.15;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.78rem;
+  color: #8C8C8C;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.sidebar-subtitle-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #D9381E;
+  background: rgba(217, 56, 30, 0.06);
+  border-radius: 6px;
+  padding: 3px 8px;
+  display: inline-block;
+  margin-top: 8px;
+  width: fit-content;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   DIVIDER
+   ========================================================================== */
+.sidebar-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(217, 56, 30, 0.15) 0%, rgba(0,0,0,0.05) 50%, transparent 100%);
+  border: none;
+  margin: 20px 0 24px 0;
+}
+
+/* ==========================================================================
+   LEVEL NAVIGATION
+   ========================================================================== */
+.sidebar-level-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-level-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #A5A5A5;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding-left: 8px;
+  margin-bottom: 4px;
+}
+
+.level-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+/* Active HSK 1 Styling */
+.level-nav-item.active {
+  background: linear-gradient(135deg, #D9381E 0%, #C42B13 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(217, 56, 30, 0.28);
+}
+
+.level-nav-item.active i,
+.level-nav-item.active svg {
+  color: #FFFFFF;
+}
+
+/* Inactive HSK2 / HSK3 Styling */
+.level-nav-item:not(.active) {
+  background: #FFFFFF;
+  color: #4A4A4A;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.level-nav-item:not(.active) i,
+.level-nav-item:not(.active) svg {
+  color: #8C8C8C;
+}
+
+/* Hover Animation */
+.level-nav-item:hover {
+  transform: translateY(-3px);
+}
+
+.level-nav-item:not(.active):hover {
+  background: #FFFDF0;
+  color: #D9381E;
+  border-color: rgba(217, 56, 30, 0.15);
+}
+
+.level-nav-item:not(.active):hover i,
+.level-nav-item:not(.active):hover svg {
+  color: #D9381E;
+}
+
+/* ==========================================================================
+   PROGRESS CARD
+   ========================================================================== */
+.sidebar-progress-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 56, 30, 0.08);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-card-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2D2D2D;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress-card-percentage {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #D9381E;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: #F0ECE1;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #D9381E 0%, #F4A261 100%);
+  border-radius: 9999px;
+}
+
+.progress-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.06);
+}
+
+.progress-status-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.progress-status-badge {
+  color: #D9381E;
+  font-weight: 600;
+  background: rgba(217, 56, 30, 0.08);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.progress-lesson-number {
+  color: #666;
+  font-weight: 600;
+}
+
+.progress-current-vocab {
+  font-family: var(--font-family-chinese);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #222;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

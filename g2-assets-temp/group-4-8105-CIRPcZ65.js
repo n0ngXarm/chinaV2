@@ -1,0 +1,1 @@
+import{n as e}from"./index-N-etkXgM.js";import{t}from"./GroupPortalApp-Cnncsc_t.js";var n=Object.freeze({key:`group-4-8105`,groupId:4,port:8105,color:`#7889bd`,glyph:`时`,visual:`standard`,labelTh:`เวลา วันที่ และการนัดหมาย`,labelZh:`时间、日期与约会`}),r=e();function i(){return(0,r.jsx)(t,{groupId:n.groupId,config:n})}export{i as Group4App,i as default,n as surfaceConfig};

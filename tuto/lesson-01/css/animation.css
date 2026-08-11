@@ -1,0 +1,157 @@
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES - LESSON 01 CHINESE LEARNING PLATFORM
+   ========================================================================== */
+
+/* Font Definitions */
+@font-face {
+  font-family: 'Prompt';
+  src: url('../fonts/Prompt-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Prompt';
+  src: url('../fonts/Prompt-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('../fonts/NotoSansSC-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Floating Lantern Animation */
+@keyframes floatLantern {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+/* Floating Chinese Cloud Animation */
+@keyframes floatCloud {
+  0% {
+    transform: translateX(-5%) translateY(0);
+  }
+  50% {
+    transform: translateX(5%) translateY(-10px);
+  }
+  100% {
+    transform: translateX(-5%) translateY(0);
+  }
+}
+
+/* Swaying Sakura Branch */
+@keyframes swaySakura {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg) translateY(3px);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* AI Mascot Floating & Breathing */
+@keyframes mascotFloat {
+  0% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 15px 25px rgba(217, 56, 30, 0.3));
+  }
+  50% {
+    transform: translateY(-14px) scale(1.01);
+    filter: drop-shadow(0 25px 35px rgba(255, 215, 0, 0.4));
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 15px 25px rgba(217, 56, 30, 0.3));
+  }
+}
+
+/* Pulse Glow for CTA Buttons */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 56, 30, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(217, 56, 30, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 56, 30, 0);
+  }
+}
+
+/* Speech Bubble Bounce */
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  80% {
+    transform: scale(1.05) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Falling Sakura Petals */
+@keyframes fallingPetal {
+  0% {
+    top: -10%;
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    transform: translateX(120px) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+/* Shimmer Loading Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Utility Animation Classes */
+.animate-float-lantern {
+  animation: floatLantern 6s ease-in-out infinite;
+}
+
+.animate-sway-sakura {
+  transform-origin: top left;
+  animation: swaySakura 8s ease-in-out infinite;
+}
+
+.animate-float-cloud {
+  animation: floatCloud 12s ease-in-out infinite;
+}
+
+.animate-mascot {
+  animation: mascotFloat 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}

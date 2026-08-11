@@ -11,3 +11,11 @@
 @import "./styles/role-picker-responsive.css";
 
 /* Compatibility entrypoint: keep this file because the surface registry loads it. */
+
+/* Uncommitted pinyin draft retained outside the architecture commit. */
+.g3-word-pinyin {
+  font-size: 0.75rem;
+  color: var(--g3-jade);
+  font-family: monospace;
+  margin-bottom: 2px;
+}

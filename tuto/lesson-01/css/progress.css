@@ -1,0 +1,135 @@
+/* ==========================================================================
+   PROGRESS SECTION COMPONENT
+   Style: Apple-Inspired Minimal Chinese Theme Progress Card
+   ========================================================================== */
+
+.progress-section {
+  max-width: 1200px;
+  margin: 48px auto 0 auto;
+  position: relative;
+}
+
+.progress-card {
+  position: relative;
+  background-color: #FFFFFF;
+  border-radius: 28px;
+  border: 1px solid #F2E9E4;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+/* Subtle Top-Right Pattern Decor */
+.progress-card-pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 220px;
+  height: 220px;
+  background-image: url('../assets/pattern.png');
+  background-repeat: repeat;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Header: Title Left & Percentage Right */
+.progress-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.progress-card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-card-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #D9381E;
+  background: rgba(217, 56, 30, 0.08);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.progress-card-desc {
+  font-size: 0.95rem;
+  color: #777777;
+}
+
+.progress-card-percentage {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #D9381E;
+  line-height: 1;
+}
+
+/* Body: Bar & Details */
+.progress-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  background-color: #F6F3EF;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill-gradient {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #D9381E 0%, #F4A261 100%);
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+.progress-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.progress-lesson-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-current-hanzi {
+  font-family: var(--font-family-chinese);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.progress-lesson-subtext {
+  font-size: 0.9rem;
+  color: #666666;
+}
+
+.progress-stat-count {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333333;
+}
