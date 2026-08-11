@@ -15,6 +15,11 @@ export const GROUP3_PLAYBACK_CONFIG = Object.freeze({
   speedOptions: Object.freeze([0.85, 1, 1.15]),
 });
 
+export const GROUP3_WEBP_REVISION = "scene-art-20260811";
+
 export function group3AssetPath(path) {
-  return surfaceAssetPath(surfaceConfig.groupId, path);
+  const assetPath = surfaceAssetPath(surfaceConfig.groupId, path);
+  return path.startsWith("/assets/group3/") && path.endsWith(".webp")
+    ? `${assetPath}?v=${GROUP3_WEBP_REVISION}`
+    : assetPath;
 }

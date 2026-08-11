@@ -11,6 +11,10 @@ import {
   findLesson,
 } from "../../src/surfaces/group-3-8104/data/lessons.js";
 import { dialogueVoicePath } from "../../src/surfaces/group-3-8104/data/voices.js";
+import {
+  GROUP3_WEBP_REVISION,
+  group3AssetPath,
+} from "../../src/surfaces/group-3-8104/config.js";
 
 const GROUP3_LESSONS = await Promise.all(
   GROUP3_LESSONS_META.map((lesson) => (lesson.load ? lesson.load() : lesson)),
@@ -142,6 +146,17 @@ test("all 48 lessons resolve every scene image and srcset candidate from public"
       }
     }
   }
+});
+
+test("Group 3 WebP assets carry the current cache revision without changing audio paths", () => {
+  assert.equal(
+    group3AssetPath("/assets/group3/lesson-hsk3-l18-family-photos-v1.webp"),
+    `/assets/group3/lesson-hsk3-l18-family-photos-v1.webp?v=${GROUP3_WEBP_REVISION}`,
+  );
+  assert.equal(
+    group3AssetPath("/assets/group3/voices/example.mp3"),
+    "/assets/group3/voices/example.mp3",
+  );
 });
 
 test("every dialogueVoicePath resolves to an MP3 and a consistent manifest entry", async () => {
