@@ -86,25 +86,25 @@ export const CHARACTER_PROFILES = {
     hanzi: "王一雪",
     pinyin: "Wáng Yīxuě",
     nameTh: "หวังอี้เสวี่ย",
-    image: group3AssetPath("/assets/group3/character-wang-yixue.webp"),
+    image: group3AssetPath("/assets/group3/shared/characters/character-wang-yixue.webp"),
   },
   shopAssistant: {
     hanzi: "售货员",
     pinyin: "shòuhuòyuán",
     nameTh: "พนักงานขาย",
-    image: group3AssetPath("/assets/group3/character-shop-assistant.webp"),
+    image: group3AssetPath("/assets/group3/shared/characters/character-shop-assistant.webp"),
   },
   fruitVendor: {
     hanzi: "售货员",
     pinyin: "shòuhuòyuán",
     nameTh: "พนักงานขายผลไม้",
-    image: group3AssetPath("/assets/group3/character-fruit-vendor.webp"),
+    image: group3AssetPath("/assets/group3/shared/characters/character-fruit-vendor.webp"),
   },
   liu: {
     hanzi: "刘明",
     pinyin: "Liú Míng",
     nameTh: "หลิวหมิง",
-    image: group3AssetPath("/assets/group3/character-liu-ming.webp"),
+    image: group3AssetPath("/assets/group3/shared/characters/character-liu-ming.webp"),
   },
 };
 

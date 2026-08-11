@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Group 3 Lesson 10 dialogue voice assets.
+"""Generate the Group 3 Lesson 10 dialogue voice assets in lesson-first paths.
 
 Requires edge-tts (`python -m pip install edge-tts`). The generated MP3 files are
 checked into the web assets so learners never download a TTS model at runtime.
@@ -15,7 +15,8 @@ import edge_tts
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "apps/frontend/public/assets/group3/voices"
+ASSET_ROOT = ROOT / "apps/frontend/public/assets/group3"
+MANIFEST = ASSET_ROOT / "audio/manifest.json"
 
 VOICE_PROFILES = {
     "wang": {
@@ -72,9 +73,26 @@ LINES = [
 ]
 
 
-async def synthesize(stem: str, profile_id: str, text: str, semaphore: asyncio.Semaphore) -> dict:
+def canonical_destination(entry: dict) -> Path:
+    canonical_file = entry.get("canonicalFile")
+    if not canonical_file:
+        raise RuntimeError(f"Manifest entry has no canonicalFile: {entry.get('file', '<unknown>')}")
+    destination = (ASSET_ROOT / canonical_file).resolve()
+    if ASSET_ROOT.resolve() not in destination.parents:
+        raise RuntimeError(f"Unsafe canonicalFile outside Group 3 assets: {canonical_file}")
+    return destination
+
+
+async def synthesize(
+    stem: str,
+    profile_id: str,
+    text: str,
+    semaphore: asyncio.Semaphore,
+    existing_entry: dict,
+) -> dict:
     profile = VOICE_PROFILES[profile_id]
-    destination = OUTPUT / f"{stem}.mp3"
+    destination = canonical_destination(existing_entry)
+    destination.parent.mkdir(parents=True, exist_ok=True)
     async with semaphore:
         for attempt in range(1, 4):
             try:
@@ -94,7 +112,8 @@ async def synthesize(stem: str, profile_id: str, text: str, semaphore: asyncio.S
                     raise
                 await asyncio.sleep(attempt * 1.5)
     return {
-        "file": destination.name,
+        **existing_entry,
+        "file": f"{stem}.mp3",
         "profile": profile_id,
         "voice": profile["voice"],
         "text": text,
@@ -103,22 +122,32 @@ async def synthesize(stem: str, profile_id: str, text: str, semaphore: asyncio.S
 
 
 async def main() -> None:
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    ASSET_ROOT.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    existing_by_file = {entry["file"]: entry for entry in manifest.get("files", [])}
+    missing_entries = [f"{stem}.mp3" for stem, _, _ in LINES if f"{stem}.mp3" not in existing_by_file]
+    if missing_entries:
+        raise RuntimeError("Canonical manifest is missing rows: " + ", ".join(missing_entries))
     semaphore = asyncio.Semaphore(3)
     generated = await asyncio.gather(
-        *(synthesize(stem, profile_id, text, semaphore) for stem, profile_id, text in LINES)
+        *(
+            synthesize(stem, profile_id, text, semaphore, existing_by_file[f"{stem}.mp3"])
+            for stem, profile_id, text in LINES
+        )
     )
-    manifest = {
-        "lesson": "HSK 1 Lesson 10",
+    generated_by_file = {entry["file"]: entry for entry in generated}
+    merged_files = [generated_by_file.get(entry["file"], entry) for entry in manifest.get("files", [])]
+    updated_manifest = {
+        **manifest,
         "generator": f"edge-tts {edge_tts.__version__}",
-        "profiles": VOICE_PROFILES,
-        "files": generated,
+        "profiles": {**manifest.get("profiles", {}), **VOICE_PROFILES},
+        "files": merged_files,
     }
-    (OUTPUT / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+    MANIFEST.write_text(
+        json.dumps(updated_manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Generated {len(generated)} voice lines in {OUTPUT}")
+    print(f"Generated {len(generated)} voice lines in canonical lesson directories")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile, stat } from "node:fs/promises";
+import { access, lstat, readFile, readlink, stat } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -14,6 +14,8 @@ import { dialogueVoicePath } from "../../src/surfaces/group-3-8104/services/audi
 import {
   GROUP3_WEBP_REVISION,
   group3AssetPath,
+  group3LessonAssetPath,
+  group3SceneMedia,
 } from "../../src/surfaces/group-3-8104/app/config.js";
 
 const GROUP3_LESSONS = await Promise.all(
@@ -134,8 +136,14 @@ test("every Group 3 learning row carries a local PDF source reference", () => {
 
 test("all 48 lessons resolve every scene image and srcset candidate from public", async () => {
   for (const lesson of GROUP3_LESSONS) {
-    for (const scene of lesson.scenes) {
+    for (const [sceneIndex, scene] of lesson.scenes.entries()) {
       assert.equal(typeof scene.image, "string", `${lesson.id}/${scene.id} image`);
+      const sceneNumber = String(sceneIndex + 1).padStart(2, "0");
+      const lessonNumber = String(lesson.number).padStart(2, "0");
+      assert.match(
+        new URL(scene.image, "http://group3.test").pathname,
+        new RegExp(`/assets/group3/lessons/${lesson.level}/lesson-${lessonNumber}/scenes/scene-${sceneNumber}-1400w\\.webp$`),
+      );
       const assets = [scene.image, ...srcSetUrls(scene.imageSrcSet)];
       assert.ok(assets.length >= 1, `${lesson.id}/${scene.id} image candidates`);
       for (const asset of assets) {
@@ -149,35 +157,45 @@ test("all 48 lessons resolve every scene image and srcset candidate from public"
 });
 
 test("Group 3 WebP assets carry the current cache revision without changing audio paths", () => {
+  const lesson = { level: "hsk3", number: 18 };
   assert.equal(
-    group3AssetPath("/assets/group3/lesson-hsk3-l18-family-photos-v1.webp"),
-    `/assets/group3/lesson-hsk3-l18-family-photos-v1.webp?v=${GROUP3_WEBP_REVISION}`,
+    group3LessonAssetPath(lesson, "scenes/scene-03-1400w.webp"),
+    `/assets/group3/lessons/hsk3/lesson-18/scenes/scene-03-1400w.webp?v=${GROUP3_WEBP_REVISION}`,
   );
   assert.equal(
-    group3AssetPath("/assets/group3/voices/example.mp3"),
-    "/assets/group3/voices/example.mp3",
+    group3LessonAssetPath(lesson, "audio/scene-03/line-01.mp3"),
+    "/assets/group3/lessons/hsk3/lesson-18/audio/scene-03/line-01.mp3",
   );
+  assert.deepEqual(group3SceneMedia(lesson, 2), {
+    image: `/assets/group3/lessons/hsk3/lesson-18/scenes/scene-03-1400w.webp?v=${GROUP3_WEBP_REVISION}`,
+    imageSrcSet: `/assets/group3/lessons/hsk3/lesson-18/scenes/scene-03-720w.webp?v=${GROUP3_WEBP_REVISION} 720w, /assets/group3/lessons/hsk3/lesson-18/scenes/scene-03-1400w.webp?v=${GROUP3_WEBP_REVISION} 1400w`,
+  });
 });
 
 test("every dialogueVoicePath resolves to an MP3 and a consistent manifest entry", async () => {
-  const manifestFile = path.join(PUBLIC_ROOT, "assets/group3/voices/manifest.json");
+  const manifestFile = path.join(PUBLIC_ROOT, "assets/group3/audio/manifest.json");
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
   const manifestByFile = new Map(manifest.files.map((entry) => [entry.file, entry]));
   assert.equal(manifestByFile.size, manifest.files.length, "voice manifest filenames are unique");
 
   let expectedVoiceCount = 0;
   for (const lesson of GROUP3_LESSONS) {
-    for (const scene of lesson.scenes) {
+    for (const [sceneIndex, scene] of lesson.scenes.entries()) {
       for (const [lineIndex, line] of scene.lines.entries()) {
         expectedVoiceCount += 1;
-        const voicePath = dialogueVoicePath(scene.id, lineIndex);
+        const voicePath = dialogueVoicePath(lesson, sceneIndex, lineIndex);
         const voiceFile = publicAssetFile(voicePath);
-        const filename = path.basename(voiceFile);
+        const filename = `${scene.id}-${String(lineIndex + 1).padStart(2, "0")}.mp3`;
         const entry = manifestByFile.get(filename);
         const fileStats = await stat(voiceFile);
 
         assert.match(filename, /\.mp3$/, `${lesson.id}/${scene.id} line ${lineIndex + 1}`);
         assert.ok(entry, `${filename} is mapped in the voice manifest`);
+        assert.equal(entry.canonicalFile, voicePath.split("/assets/group3/")[1], `${filename} canonical path`);
+        assert.equal(entry.level, lesson.level, `${filename} level`);
+        assert.equal(entry.lesson, lesson.number, `${filename} lesson`);
+        assert.equal(entry.scene, sceneIndex + 1, `${filename} scene`);
+        assert.equal(entry.line, lineIndex + 1, `${filename} line`);
         assert.equal(entry.text, line.hanzi, `${filename} dialogue text`);
         assert.ok(manifest.profiles[entry.profile], `${filename} profile ${entry.profile}`);
         assert.equal(entry.voice, manifest.profiles[entry.profile].voice, `${filename} profile voice`);
@@ -189,6 +207,21 @@ test("every dialogueVoicePath resolves to an MP3 and a consistent manifest entry
 
   assert.equal(expectedVoiceCount, 868, "all Group 3 dialogue lines have local voice paths");
   assert.equal(manifest.files.length, expectedVoiceCount, "manifest has one entry per dialogue line");
+});
+
+test("Release A keeps working legacy media aliases beside canonical files", async () => {
+  const aliases = [
+    "assets/group3/lesson-hsk1-l1-office-v1.webp",
+    "assets/group3/voices/h1l1-office-01.mp3",
+    "assets/group3/voices/manifest.json",
+    "assets/group3/games/vocab-blitz-960w.webp",
+  ];
+  for (const alias of aliases) {
+    const file = path.join(PUBLIC_ROOT, alias);
+    assert.equal((await lstat(file)).isSymbolicLink(), true, `${alias} is a compatibility alias`);
+    assert.notEqual(await readlink(file), "", `${alias} has a relative target`);
+    await assert.doesNotReject(access(file), `${alias} target resolves`);
+  }
 });
 
 test("Group3App guards lazy lesson requests and keeps reader/title state keyed to the current lesson", async () => {

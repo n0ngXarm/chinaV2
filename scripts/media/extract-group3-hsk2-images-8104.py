@@ -3,7 +3,7 @@
 
 The source is the scanned ``hsk2.pdf`` textbook (not ``hsk2-2.pdf``). Each
 mapping identifies the PDF page containing one dialogue photograph and emits
-the two 16:9 WebP variants expected by the Group 3 reader.
+the two 16:9 WebP variants inside that lesson's canonical media directory.
 """
 
 from __future__ import annotations
@@ -91,20 +91,33 @@ def save_webp(image: Image.Image, path: Path) -> None:
     image.save(path, "WEBP", quality=82, method=6)
 
 
+def canonical_scene_paths(lesson_label: str, scene_index: int) -> tuple[Path, Path]:
+    lesson_number = int(lesson_label.rsplit("l", 1)[1])
+    scene_root = OUT / "lessons" / "hsk2" / f"lesson-{lesson_number:02d}" / "scenes"
+    return (
+        scene_root / f"scene-{scene_index:02d}-1400w.webp",
+        scene_root / f"scene-{scene_index:02d}-720w.webp",
+    )
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     rendered: dict[int, Image.Image] = {}
+    scene_counts: dict[str, int] = {}
     for pdf_page, lesson_label, scene_key, crop_y in SCENES:
+        scene_counts[lesson_label] = scene_counts.get(lesson_label, 0) + 1
+        scene_index = scene_counts[lesson_label]
         if pdf_page not in rendered:
             rendered[pdf_page] = render_page(pdf_page)
         page = rendered[pdf_page]
         width, height = page.size
         y0 = min(max(0, crop_y), height - BAND_H)
         band = page.crop((0, y0, min(width, BAND_W), y0 + BAND_H))
-        base = f"lesson-{lesson_label}-{scene_key}"
-        save_webp(band.resize(TARGET, Image.Resampling.LANCZOS), OUT / f"{base}-v1.webp")
-        save_webp(band.resize(TARGET_SMALL, Image.Resampling.LANCZOS), OUT / f"{base}-720w-v1.webp")
-        print(f"{base}: PDF {pdf_page}, crop y={y0}:{y0 + BAND_H}")
+        full_path, small_path = canonical_scene_paths(lesson_label, scene_index)
+        full_path.parent.mkdir(parents=True, exist_ok=True)
+        save_webp(band.resize(TARGET, Image.Resampling.LANCZOS), full_path)
+        save_webp(band.resize(TARGET_SMALL, Image.Resampling.LANCZOS), small_path)
+        print(f"{lesson_label}/{scene_key}: {full_path.relative_to(OUT)}, PDF {pdf_page}, crop y={y0}:{y0 + BAND_H}")
 
 
 if __name__ == "__main__":

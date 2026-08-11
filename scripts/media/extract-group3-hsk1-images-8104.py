@@ -4,8 +4,8 @@
 Each scene uses a full-width 16:9 band of its dialogue page. Visually verified
 scenes use explicit crop boxes; older scenes retain the saturated-band
 fallback. Use ``--lesson`` to regenerate a narrow lesson subset. Outputs:
-  public/assets/group3/lesson-hsk1-l{n}-{scene}-v1.webp      (1400x788)
-  public/assets/group3/lesson-hsk1-l{n}-{scene}-720w-v1.webp (720x405)
+  public/assets/group3/lessons/hsk1/lesson-NN/scenes/scene-NN-1400w.webp
+  public/assets/group3/lessons/hsk1/lesson-NN/scenes/scene-NN-720w.webp
 """
 
 from __future__ import annotations
@@ -62,6 +62,15 @@ SCENES = [
     (131, "hsk1-l15", "travel"),
     (133, "hsk1-l15", "airport"),
 ]
+
+
+def canonical_scene_paths(lesson_label: str, scene_index: int) -> tuple[Path, Path]:
+    lesson_number = int(lesson_label.rsplit("l", 1)[1])
+    scene_root = OUT / "lessons" / "hsk1" / f"lesson-{lesson_number:02d}" / "scenes"
+    return (
+        scene_root / f"scene-{scene_index:02d}-1400w.webp",
+        scene_root / f"scene-{scene_index:02d}-720w.webp",
+    )
 
 BAND_W = 1636
 BAND_H = 920  # 16:9 of full page width
@@ -134,7 +143,10 @@ def main() -> None:
     selected_lessons = set(args.lesson or [])
     OUT.mkdir(parents=True, exist_ok=True)
     rendered: dict[int, Image.Image] = {}
+    scene_counts: dict[str, int] = {}
     for pdf_page, label, scene in SCENES:
+        scene_counts[label] = scene_counts.get(label, 0) + 1
+        scene_index = scene_counts[label]
         if selected_lessons and label not in selected_lessons:
             continue
         if pdf_page not in rendered:
@@ -157,10 +169,11 @@ def main() -> None:
         band = page.crop(crop_box)
         full = band.resize(TARGET, Image.LANCZOS)
         small = band.resize(TARGET_SMALL, Image.LANCZOS)
-        base = f"lesson-{label}-{scene}"
-        save_webp(full, OUT / f"{base}-v1.webp")
-        save_webp(small, OUT / f"{base}-720w-v1.webp")
-        print(f"{base}: crop={crop_box} method={crop_method}")
+        full_path, small_path = canonical_scene_paths(label, scene_index)
+        full_path.parent.mkdir(parents=True, exist_ok=True)
+        save_webp(full, full_path)
+        save_webp(small, small_path)
+        print(f"{label}/{scene}: {full_path.relative_to(OUT)} crop={crop_box} method={crop_method}")
 
 
 if __name__ == "__main__":

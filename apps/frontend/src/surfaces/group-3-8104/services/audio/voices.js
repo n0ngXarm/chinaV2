@@ -1,4 +1,4 @@
-import { group3AssetPath } from "../../app/config.js";
+import { group3LessonAssetPath } from "../../app/config.js";
 
 export const GROUP3_VOICE_PROFILES = {
   teacherWang: {
@@ -207,6 +207,8 @@ export const GROUP3_VOICE_PROFILES = {
 };
 
 
-export function dialogueVoicePath(sceneId, lineIndex) {
-  return group3AssetPath(`/assets/group3/voices/${sceneId}-${String(lineIndex + 1).padStart(2, "0")}.mp3`);
+export function dialogueVoicePath(lesson, sceneIndex, lineIndex) {
+  const scene = String(Number(sceneIndex) + 1).padStart(2, "0");
+  const line = String(Number(lineIndex) + 1).padStart(2, "0");
+  return group3LessonAssetPath(lesson, `audio/scene-${scene}/line-${line}.mp3`);
 }

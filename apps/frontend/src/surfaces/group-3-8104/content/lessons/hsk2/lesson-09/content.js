@@ -14,14 +14,14 @@ const characters = {
     pinyin: "Wáng Yīxuě",
     nameTh: "หวังอี้เสวี่ย",
     nameEn: "Wang Yixue",
-    image: group3AssetPath("/assets/group3/character-wang-yixue.webp"),
+    image: group3AssetPath("/assets/group3/shared/characters/character-wang-yixue.webp"),
   },
   liu: {
     hanzi: "刘明",
     pinyin: "Liú Míng",
     nameTh: "หลิวหมิง",
     nameEn: "Liu Ming",
-    image: group3AssetPath("/assets/group3/character-liu-ming.webp"),
+    image: group3AssetPath("/assets/group3/shared/characters/character-liu-ming.webp"),
   },
 };
 

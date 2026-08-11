@@ -182,7 +182,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
     setSoundEnabled(true);
     setSoundBlocked(false);
     setManualPlaybackIntent({
-      audioSrc: dialogueVoicePath(scene.id, index),
+      audioSrc: dialogueVoicePath(lesson, sceneIndex, index),
       hanzi: line.hanzi,
       lineIndex: index,
       profileId,
@@ -190,7 +190,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
       revision: manualPlaybackSequenceRef.current,
       sceneId: scene.id,
     });
-  }, [playbackSpeed, scene]);
+  }, [lesson, playbackSpeed, scene, sceneIndex]);
 
   useEffect(() => {
     setSceneIndex(initialScene);
@@ -244,7 +244,7 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
       let audioResult = { status: "muted" };
       if (soundEnabled && !soundBlocked) {
         const playback = speakChinese(currentLine.hanzi, {
-          audioSrc: dialogueVoicePath(scene.id, lineIndex),
+          audioSrc: dialogueVoicePath(lesson, sceneIndex, lineIndex),
           maxDurationMs: GROUP3_PLAYBACK_CONFIG.audioTimeoutMs,
           profileId: currentVoiceProfile,
           rate: playbackSpeed,
@@ -284,12 +284,14 @@ export function ReadingTheatre({ initialScene, language, lesson, navigate, lowDa
     currentLine,
     currentVoiceProfile,
     lineIndex,
+    lesson,
     openChallenge,
     pendingChallengeType,
     playbackRevision,
     playbackSpeed,
     playbackStatus,
     scene.id,
+    sceneIndex,
     scene.lines.length,
     soundEnabled,
   ]);

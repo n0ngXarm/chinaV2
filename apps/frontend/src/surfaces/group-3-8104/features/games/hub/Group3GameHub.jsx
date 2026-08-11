@@ -42,7 +42,7 @@ export default function Group3GameHub({ activeGame = null, lesson, language, onB
   const games = useMemo(() => GAME_DEFINITIONS.map((definition) => {
     const localized = (GAME_COPY[language] || GAME_COPY.th).games[definition.id];
     const topScore = loadHighScores(scoreScope(definition.id))[0] || null;
-    const assetBase = `/assets/group3/games/${definition.asset}`;
+    const assetBase = `/assets/group3/games/${definition.asset}/cover`;
     return {
       ...definition,
       ...localized,

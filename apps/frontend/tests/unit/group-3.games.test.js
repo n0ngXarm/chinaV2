@@ -54,7 +54,7 @@ const TIMED_GAME_COMPONENTS = [
 ];
 
 const EXPECTED_ASSETS = ["vocab-blitz", "card-frenzy", "sound-sprint", "pinyin-dash"]
-  .flatMap((name) => [`${name}-640w.webp`, `${name}-960w.webp`]);
+  .flatMap((name) => [`${name}/cover-640w.webp`, `${name}/cover-960w.webp`]);
 
 function seededRng(initialSeed = 20260810) {
   let seed = initialSeed >>> 0;
@@ -270,6 +270,7 @@ test("[P1] game hub uses native buttons and surface-aware responsive image refer
   assert.match(hub, /<button[\s\S]*?className="g3-arcade-card"/);
   assert.doesNotMatch(hub, /<div[^>]*onClick=/);
   assert.match(hub, /group3AssetPath\(`\$\{assetBase\}-960w\.webp`\)/);
+  assert.match(hub, /`\/assets\/group3\/games\/\$\{definition\.asset\}\/cover`/);
   assert.match(hub, /imageSrcSet:/);
   assert.match(hub, /srcSet=\{game\.imageSrcSet\}/);
   assert.match(hub, /sizes="\(max-width: 700px\)/);
@@ -278,7 +279,7 @@ test("[P1] game hub uses native buttons and surface-aware responsive image refer
   assert.match(hub, /loading="lazy"/);
 
   const gatewayLocation = { hostname: "www.nongmodels.com", pathname: "/group3/home/hsk1/lesson-1/games", port: "", protocol: "https:" };
-  assert.equal(surfaceAssetPath(3, "/assets/group3/games/vocab-blitz-960w.webp", gatewayLocation), "/group3/assets/group3/games/vocab-blitz-960w.webp");
+  assert.equal(surfaceAssetPath(3, "/assets/group3/games/vocab-blitz/cover-960w.webp", gatewayLocation), "/group3/assets/group3/games/vocab-blitz/cover-960w.webp");
 });
 
 test("[P1] production WebP assets have expected dimensions and stay within 160 KiB", async () => {

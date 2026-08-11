@@ -14,7 +14,7 @@ const characters = {
     pinyin: "Wáng Yīxuě",
     nameTh: "หวังอี้เสวี่ย",
     nameEn: "Wang Yixue",
-    image: group3AssetPath("/assets/group3/character-wang-yixue.webp"),
+    image: group3AssetPath("/assets/group3/shared/characters/character-wang-yixue.webp"),
   },
   bai: {
     hanzi: "白家月",

@@ -94,7 +94,7 @@ export default function Group3App() {
     } else {
       document.documentElement.style.setProperty(
         "--g3-reading-background",
-        `url("${surfaceAssetPath(3, "/assets/group3/reading-background-v1.webp")}")`,
+        `url("${surfaceAssetPath(3, "/assets/group3/shared/backgrounds/reading-background-v1.webp")}")`,
       );
     }
     return () => {

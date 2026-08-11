@@ -20,8 +20,8 @@ import edge_tts
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "apps/frontend/public/assets/group3/voices"
-MANIFEST = OUTPUT / "manifest.json"
+ASSET_ROOT = ROOT / "apps/frontend/public/assets/group3"
+MANIFEST = ASSET_ROOT / "audio/manifest.json"
 MAX_CONCURRENT_REQUESTS = 3
 MAX_ATTEMPTS = 3
 SYNTHESIS_TIMEOUT_SECONDS = 45
@@ -903,7 +903,22 @@ LINES = [
 
 def manifest_entry(entry: dict) -> dict:
     """Keep only stable manifest fields (never persist runtime skip flags)."""
-    return {key: entry[key] for key in ("file", "profile", "voice", "text", "bytes")}
+    stable_fields = (
+        "file", "canonicalFile", "level", "lesson", "scene", "line",
+        "profile", "voice", "text", "bytes",
+    )
+    return {key: entry[key] for key in stable_fields if key in entry}
+
+
+def canonical_destination(entry: dict) -> Path:
+    """Resolve an audio row to its lesson-first location inside Group 3 assets."""
+    canonical_file = entry.get("canonicalFile")
+    if not canonical_file:
+        raise RuntimeError(f"Manifest entry has no canonicalFile: {entry.get('file', '<unknown>')}")
+    destination = (ASSET_ROOT / canonical_file).resolve()
+    if ASSET_ROOT.resolve() not in destination.parents:
+        raise RuntimeError(f"Unsafe canonicalFile outside Group 3 assets: {canonical_file}")
+    return destination
 
 
 def merge_manifest_files(existing: list[dict], current: list[dict]) -> list[dict]:
@@ -920,24 +935,24 @@ def metadata_mismatches(
     """Return semantic mismatches for reusable current-generator audio files."""
     mismatches: dict[str, list[str]] = {}
     for stem, profile_id, text in LINES:
-        destination = OUTPUT / f"{stem}.mp3"
+        file_name = f"{stem}.mp3"
+        stored = existing_by_file.get(file_name)
+        if stored is None:
+            mismatches[file_name] = ["missing manifest entry"]
+            continue
+        destination = canonical_destination(stored)
         if not destination.exists() or destination.stat().st_size < MIN_AUDIO_BYTES:
             continue
-        file_name = destination.name
-        stored = existing_by_file.get(file_name)
         expected_profile = VOICE_PROFILES[profile_id]
         reasons = []
-        if stored is None:
-            reasons.append("missing manifest entry")
-        else:
-            expected_fields = {
-                "profile": profile_id,
-                "voice": expected_profile["voice"],
-                "text": text,
-            }
-            for field, expected in expected_fields.items():
-                if stored.get(field) != expected:
-                    reasons.append(f"{field} differs")
+        expected_fields = {
+            "profile": profile_id,
+            "voice": expected_profile["voice"],
+            "text": text,
+        }
+        for field, expected in expected_fields.items():
+            if stored.get(field) != expected:
+                reasons.append(f"{field} differs")
         if stored_profiles.get(profile_id) != expected_profile:
             reasons.append(f"profile metadata differs for {profile_id}")
         if reasons:
@@ -951,13 +966,17 @@ async def synthesize(
     text: str,
     semaphore: asyncio.Semaphore,
     force_files: set[str],
+    existing_entry: dict,
 ) -> dict:
     profile = VOICE_PROFILES[profile_id]
-    destination = OUTPUT / f"{stem}.mp3"
+    destination = canonical_destination(existing_entry)
+    destination.parent.mkdir(parents=True, exist_ok=True)
     reusable = destination.exists() and destination.stat().st_size >= MIN_AUDIO_BYTES
-    if destination.name not in force_files and reusable:
+    file_name = f"{stem}.mp3"
+    if file_name not in force_files and reusable:
         return {
-            "file": destination.name,
+            **manifest_entry(existing_entry),
+            "file": file_name,
             "profile": profile_id,
             "voice": profile["voice"],
             "text": text,
@@ -994,7 +1013,8 @@ async def synthesize(
     finally:
         temporary.unlink(missing_ok=True)
     return {
-        "file": destination.name,
+        **manifest_entry(existing_entry),
+        "file": file_name,
         "profile": profile_id,
         "voice": profile["voice"],
         "text": text,
@@ -1014,7 +1034,7 @@ def parse_args() -> argparse.Namespace:
 
 async def main() -> None:
     args = parse_args()
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    ASSET_ROOT.mkdir(parents=True, exist_ok=True)
     existing = []
     old_profiles = {}
     if MANIFEST.exists():
@@ -1022,6 +1042,11 @@ async def main() -> None:
         existing = manifest_data.get("files", [])
         old_profiles = manifest_data.get("profiles", {})
     existing_by_file = {entry["file"]: entry for entry in existing}
+    missing_entries = [f"{stem}.mp3" for stem, _, _ in LINES if f"{stem}.mp3" not in existing_by_file]
+    if missing_entries:
+        raise RuntimeError(
+            "Canonical manifest is missing generator rows: " + ", ".join(missing_entries[:10])
+        )
     mismatches = metadata_mismatches(existing_by_file, old_profiles)
     if mismatches and not args.force:
         preview = "; ".join(
@@ -1037,7 +1062,17 @@ async def main() -> None:
     force_files = set(mismatches) if args.force else set()
     semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
     generated = await asyncio.gather(
-        *(synthesize(stem, profile_id, text, semaphore, force_files) for stem, profile_id, text in LINES)
+        *(
+            synthesize(
+                stem,
+                profile_id,
+                text,
+                semaphore,
+                force_files,
+                existing_by_file[f"{stem}.mp3"],
+            )
+            for stem, profile_id, text in LINES
+        )
     )
     merged = merge_manifest_files(existing, generated)
     manifest = {

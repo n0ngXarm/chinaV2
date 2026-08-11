@@ -172,7 +172,7 @@ export function MarketIllustration({ language, lowData = false }) {
 
   return (
     <div className="g3-market-art" aria-hidden="true" data-low-data={lowData}>
-      {!lowData && <img className="g3-market-insert" src={surfaceAssetPath(3, "/assets/group3/hero-market-v2.webp")} alt="" width="1536" height="1024" decoding="async" loading="eager" fetchPriority="high" />}
+      {!lowData && <img className="g3-market-insert" src={surfaceAssetPath(3, "/assets/group3/shared/backgrounds/hero-market-v2.webp")} alt="" width="1536" height="1024" decoding="async" loading="eager" fetchPriority="high" />}
       <div className="g3-market-image-shade" />
       <div className="g3-market-sign">
         <small>{text.marketLabel}</small>
