@@ -178,7 +178,7 @@ Status: In progress
 
 ## Active plan: Build Game Hub for Group 2 (Port 8103)
 Initiated: 2026-08-04
-Status: Completed
+Status: Completed — games 1/4 polished and deployed 2026-08-11
 
 | Step | Agent | Task | Status | Output |
 |---|---|---|---|---|
@@ -187,6 +187,8 @@ Status: Completed
 | 3 | Agent | Add optional `gameHub` prop to shared GroupPortalApp + games route + nav button (backward-compatible) | done | `GroupPortalApp.jsx`, `navigation.jsx`, `group.routes.js`, `group-portal.css`; `Group2App.jsx` passes `<GameHub/>` |
 | 4 | Agent | Unit tests for gameData/strokeCount + games route; run all quality gates | done | `group2-games.test.js` + games route tests in `group-routes.test.js`; 74/74 pass, `npm run build` clean |
 | 5 | Agent | Deploy + headless verify | done | `china-v2-group2-frontend` rebuilt (8103); CDP: HUB 4 cards, HSK1 match 16, writing 49 chips/canvas, HSK2 1/18 4 options, HSK3 +100; PIL: both pages non-blank |
+| 6 | Agent | Polish game 1 Match and game 4 Writing without touching other groups | done | Commit `e7a7e3d`: score/time/progress/combo/stars/restart for Match; live canvas redraw, full grid, undo, guarded scoring, 65% mission, stats/completion/next-word for Writing; scoped `group2-game-polish.css` leaves the `nobody`-owned legacy CSS untouched |
+| 7 | Agent | Final tests, responsive playtest and isolated Group 2 deploy | done | Frontend 99/99; Group 2 build 340 modules; CDP correct/wrong/win/reset + low/high/undo/next-word passed, desktop/390px overflow 0, canvas 342px, console/network errors 0; only `group2-frontend` recreated as `sha256:1b690750605d...` with restart 0 |
 
 ---
 
