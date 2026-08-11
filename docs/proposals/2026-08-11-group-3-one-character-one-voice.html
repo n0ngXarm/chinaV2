@@ -10,10 +10,10 @@
 </head>
 <body>
   <header>
-    <div class="eyebrow">Stage 2 Proposal · Dialogue Voice Casting</div>
+    <div class="eyebrow">Approved · Availability Gate Blocked</div>
     <h1>หนึ่งตัวละคร หนึ่งเสียงประจำตัว</h1>
     <p class="lead">แก้ระบบเสียง Group 3 จากการแชร์เสียง TTS เพียง 6 แบบ ให้ตัวละครแต่ละคนมี voice identity ของตนเองอย่างคงที่ตลอด 48 บท โดยไม่เพิ่มความดัง ไม่เปลี่ยนข้อความ และไม่แตะกลุ่มอื่น</p>
-    <div class="meta"><span><b>Date</b><br />2026-08-11</span><span><b>Status</b><br /><span class="pill">Draft · awaiting approval</span></span><span><b>Scope</b><br />Group 3 · 48 lessons</span><span><b>Class</b><br />Audio/content migration</span></div>
+    <div class="meta"><span><b>Date</b><br />2026-08-11</span><span><b>Status</b><br /><span class="pill">Blocked before generation</span></span><span><b>Scope</b><br />Group 3 · 48 lessons</span><span><b>Class</b><br />Audio/content migration</span></div>
   </header>
   <main>
     <nav class="nav" aria-label="Proposal navigation"><a href="#audit">Audit</a><a href="#casting">Casting contract</a><a href="#delivery">Delivery</a></nav>
@@ -47,7 +47,7 @@
         <article class="card"><h3 class="ok">Will modify</h3><ul><li>Group 3 voice casting/runtime registry</li><li>เฉพาะ profile references ที่ต้อง normalize</li><li>voice generator และ canonical manifest</li><li>MP3 868 บรรทัดใน lesson-first media</li><li>Group 3 audio/content tests</li></ul></article>
         <article class="card"><h3 class="no">Will not modify</h3><ul><li>ความดังหลักของระบบหรือ UI volume</li><li>ข้อความบทเรียน ภาพ เกม และ visual design</li><li>Group 1/2/4/5, shared infra, database</li><li>pinyin draft และ raw game JPG</li><li>production โดยไม่มีคำสั่ง upload แยก</li></ul></article>
         <article class="card wide"><h3>Quality gates</h3><ol><li>Probe 28 candidates: สร้างไฟล์ได้จริง, เป็น Mandarin, non-empty และไม่ซ้ำ voice ID</li><li>ตรวจ 28 canonical identities ↔ 28 distinct voices; ไม่มี speaker/profile conflict</li><li>Regenerate 868 MP3 แบบ atomic และ update manifest โดยไม่ทิ้งไฟล์ครึ่งสำเร็จ</li><li>ตรวจทุก scene line มีไฟล์/identity/voice/checksum ตรงกัน และ mixed line มีสอง segments</li><li>ฟัง sample อย่างน้อยทุก voice + ตรวจ loudness/peak ไม่ clip โดยไม่เพิ่มระดับเสียง</li><li>Targeted tests → full frontend tests → Group 3 build → browser audio/network QA</li></ol><p class="warn">งานนี้เปลี่ยนไฟล์เสียง production ทั้งชุด จึงต้องทำ source verification และขออนุมัติ deploy แยกหลัง regeneration เสร็จ</p></article>
-        <article class="card wide"><h3>Decision requested</h3><p>แนะนำทำครบ 28 canonical voice identities ในรอบเดียว เพราะการทำทีละบางบทจะทำให้คนเดิมมีเสียงเก่า/ใหม่ปนกันระหว่างบท หากอนุมัติจะเริ่มจาก voice availability probe และหยุดทันทีถ้าได้เสียงจีนกลางที่แตกต่างจริงไม่ครบ 28 แบบ</p><button class="button" id="copy" type="button">Copy as prompt</button></article>
+        <article class="card wide"><h3 class="warn">Availability gate result</h3><p>Owner อนุมัติเมื่อ 2026-08-11 แต่ runtime provider ที่โปรเจกต์ใช้ส่งคืนเสียงจีนกลางเพียง 6 IDs และเสียงสำเนียงท้องถิ่นอีก 2 IDs. Probe เสียง candidate <code>zh-CN-XiaohanNeural</code> และ <code>zh-CN-XiaochenNeural</code> ถูกปฏิเสธด้วย <code>NoAudioReceived</code>. ตาม acceptance gate จึงหยุดก่อนแก้ registry หรือเขียนทับ MP3 868 ไฟล์</p><p>ทางเดินต่อมีสองแบบ: เชื่อม provider ที่รองรับ 28 Mandarin voices จริง (ต้องมี credentials/authority เพิ่ม) หรือแก้ proposal ให้ยอมรับ 28 audible personas ที่ออกแบบจาก 6 native base voices ด้วย pitch/formant/rate ที่ไม่ซ้ำและ loudness เท่าเดิม</p><button class="button" id="copy" type="button">Copy blocker record</button></article>
       </div>
     </section>
   </main>
