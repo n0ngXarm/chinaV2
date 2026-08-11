@@ -3,6 +3,25 @@
 
 ---
 
+## Proposed plan: Group 3 One Character, One Voice
+Initiated: 2026-08-11
+Status: Draft — awaiting owner approval
+
+Scope: เปลี่ยน dialogue audio ทั้ง 48 lessons จาก 29 profiles ที่แชร์เสียงจริงเพียง 6 แบบ ให้เหลือ 28 canonical character identities และ 28 distinct Mandarin voice IDs; regenerate canonical MP3 ครบ 868 บรรทัดโดยไม่เพิ่มระดับเสียง
+
+| Step | Owner | Task | Status | Output |
+|---|---|---|---|---|
+| 1 | Orchestrator | Audit speaker/profile/manifest identity across 48 lessons | done | 868 lines, 29 profiles, 25 visible labels, 6 underlying TTS voices; `王一飞` duplicated across two profiles and one `白家月、安妮` mixed-speaker line found |
+| 2 | Owner | Review one-character-one-voice proposal | waiting | `docs/proposals/2026-08-11-group-3-one-character-one-voice.html` |
+| 3 | Orchestrator | Probe and lock 28 distinct Mandarin voices, then add canonical casting registry | blocked by step 2 | Must stop if 28 usable distinct `zh-CN` voices cannot be synthesized reliably |
+| 4 | Orchestrator | Normalize identity references and regenerate all 868 canonical MP3 assets atomically | blocked by step 2 | Preserve dialogue text and loudness; mixed-speaker line uses two voice segments |
+| 5 | Orchestrator | Run identity/audio/manifest, loudness, tests/build and browser gates | blocked by step 2 | — |
+| 6 | Owner + InfraAgent | Approve production upload separately | blocked | Source completion does not authorize deployment |
+
+Hard exclusions: volume increase, lesson text/images/game/visual changes, other surfaces/shared infrastructure/database, pinyin draft, raw game JPGs and production deployment without separate confirmation.
+
+---
+
 ## Active plan: Group 1 (Port 8102) 6-Point Design & Logic Overhaul
 Initiated: 2026-08-10
 Status: Completed
