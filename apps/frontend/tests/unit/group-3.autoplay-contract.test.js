@@ -19,10 +19,39 @@ Test cases:
 */
 
 const sourceRoot = new URL("../../src/surfaces/group-3-8104/", import.meta.url);
+const STORY_STYLE_FILES = [
+  "tokens-shell.css",
+  "home.css",
+  "catalog.css",
+  "reader.css",
+  "challenges.css",
+  "responsive.css",
+  "home-enhancements.css",
+  "playback.css",
+  "compatibility.css",
+  "roleplay.css",
+  "role-picker-responsive.css",
+];
 
 async function source(path) {
   return readFile(new URL(path, sourceRoot), "utf8");
 }
+
+async function storyStyles() {
+  return (await Promise.all(STORY_STYLE_FILES.map((file) => source(`styles/${file}`)))).join("\n");
+}
+
+test("Group 3 style entrypoint keeps ordered bounded feature styles", async () => {
+  const entrypoint = await source("group-3-story.css");
+  const imports = [...entrypoint.matchAll(/@import "\.\/styles\/([^\"]+)";/g)]
+    .map((match) => match[1]);
+  assert.deepEqual(imports, STORY_STYLE_FILES);
+
+  for (const file of STORY_STYLE_FILES) {
+    const css = await source(`styles/${file}`);
+    assert.ok(css.split("\n").length <= 1200, `${file} stays within the 1,200-line boundary`);
+  }
+});
 
 test("guided playback configuration is finite, ordered, and immutable", () => {
   assert.equal(Object.isFrozen(GROUP3_PLAYBACK_CONFIG), true);
@@ -111,7 +140,7 @@ test("rendered reader source uses the playback dock instead of the retired side 
 });
 
 test("responsive dock CSS protects touch size, safe areas, and reduced motion", async () => {
-  const css = await source("group-3-story.css");
+  const css = await storyStyles();
   const dockStart = css.indexOf("/* Story playback dock");
   assert.ok(dockStart >= 0);
   const dockCss = css.slice(dockStart);
@@ -159,7 +188,7 @@ test("blocked playback exposes retry state and light-theme contrast overrides", 
   const [theatre, dock, css] = await Promise.all([
     source("features/reader/ReadingTheatre.jsx"),
     source("features/reader/playback/StoryPlaybackDock.jsx"),
-    source("group-3-story.css"),
+    storyStyles(),
   ]);
 
   assert.match(theatre, /soundBlocked \? "blocked" : playbackStatus/);

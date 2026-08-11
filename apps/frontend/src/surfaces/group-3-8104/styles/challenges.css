@@ -1,0 +1,390 @@
+/* Quick-time and sentence challenges */
+.g3-challenge-backdrop {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  padding: 1rem;
+  place-items: center;
+  background: rgba(5, 9, 9, 0.78);
+  backdrop-filter: blur(12px);
+  animation: g3-backdrop-in 240ms ease both;
+}
+
+@keyframes g3-backdrop-in { from { opacity: 0; } }
+
+.g3-challenge {
+  width: min(100%, 48rem);
+  color: var(--g3-paper-ink);
+  background: var(--g3-paper);
+  box-shadow: 0 2rem 8rem rgba(0, 0, 0, 0.45);
+  animation: g3-challenge-in 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes g3-challenge-in {
+  from { opacity: 0; transform: translateY(2rem) scale(0.96); }
+}
+
+.g3-challenge > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.3rem, 4vw, 2.5rem);
+}
+
+.g3-challenge > header span,
+.g3-challenge > header strong {
+  display: block;
+}
+
+.g3-challenge > header span {
+  color: var(--g3-red-deep);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.g3-challenge > header strong {
+  max-width: 34rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  line-height: 1.45;
+}
+
+.g3-qte-clock {
+  display: grid;
+  flex: 0 0 5rem;
+  min-height: 5rem;
+  place-content: center;
+  border: 1px solid rgba(68, 52, 34, 0.22);
+  border-radius: 50%;
+  text-align: center;
+}
+
+.g3-qte-clock b {
+  color: var(--g3-red-deep);
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.8rem;
+}
+
+.g3-qte-clock small {
+  font-size: 0.68rem;
+}
+
+.g3-qte-progress {
+  height: 0.42rem;
+  margin: 0 clamp(1.3rem, 4vw, 2.5rem);
+  background: rgba(55, 44, 31, 0.1);
+}
+
+.g3-qte-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #4db08a, #2f9e6e);
+  transition: width 100ms linear, background 300ms ease;
+}
+
+.g3-qte-progress span[data-tone="warn"] {
+  background: linear-gradient(90deg, #e0ab3c, #c2922f);
+}
+
+.g3-qte-progress span[data-tone="low"] {
+  background: linear-gradient(90deg, #e0604a, var(--g3-red-deep));
+  animation: g3-qte-low 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes g3-qte-low {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.4); }
+}
+
+.g3-pause-time {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin: 0.7rem clamp(1.3rem, 4vw, 2.5rem) 0 auto;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  color: #756958;
+  background: transparent;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.g3-qte-options {
+  display: grid;
+  padding: 1rem clamp(1.3rem, 4vw, 2.5rem) 2rem;
+}
+
+.g3-qte-options button {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: center;
+  min-height: 4.7rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(68, 52, 34, 0.16);
+  color: var(--g3-paper-ink);
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: padding 180ms ease, background 180ms ease;
+}
+
+.g3-qte-options button:hover:not(:disabled) {
+  padding-inline: 0.6rem;
+  background: rgba(230, 91, 67, 0.07);
+}
+
+.g3-qte-options button > span {
+  color: var(--g3-red-deep);
+  font-weight: 900;
+}
+
+.g3-qte-options button strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.g3-qte-option-copy strong,
+.g3-qte-option-copy small,
+.g3-qte-option-copy b { display: block; }
+.g3-qte-option-copy { color: var(--g3-paper-ink); }
+.g3-qte-option-copy small { margin-top: 0.15rem; color: #665b4d; font-size: 0.82rem; }
+.g3-qte-option-copy small b { display: inline; margin-right: 0.5rem; color: #352d25; font-family: "Noto Serif SC", serif; font-size: 0.94rem; }
+
+.g3-challenge-result {
+  padding: 1.2rem clamp(1.3rem, 4vw, 2.5rem) 1.6rem;
+  color: #fff8e9;
+  background: #253d3e;
+}
+
+.g3-challenge.is-wrong .g3-challenge-result,
+.g3-challenge.is-timeout .g3-challenge-result { background: #6f3229; }
+
+.g3-challenge-result > strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.g3-challenge-result p {
+  margin: 0.7rem 0 0;
+  color: rgba(255, 248, 233, 0.78);
+  font-family: "Noto Serif SC", serif;
+}
+
+.g3-challenge-result p span {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #f1c867;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.g3-challenge-result p > small {
+  display: block;
+  margin-top: 0.28rem;
+  color: rgba(255, 248, 233, 0.72);
+  font-size: 0.84rem;
+}
+
+.g3-challenge-result > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.g3-challenge-result button {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(255, 248, 233, 0.3);
+  border-radius: 99px;
+  color: #fff8e9;
+  background: transparent;
+  cursor: pointer;
+}
+
+.g3-challenge-result button.is-primary {
+  border-color: #f1c867;
+  color: #2b2419;
+  background: #f1c867;
+}
+
+.g3-qte-restart {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.9rem clamp(1.3rem, 4vw, 2.5rem) 1.1rem;
+}
+
+.g3-qte-restart button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(53, 45, 37, 0.28);
+  border-radius: 99px;
+  color: rgba(53, 45, 37, 0.72);
+  background: rgba(0, 0, 0, 0.035);
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.g3-qte-restart button:hover {
+  border-color: #c2922f;
+  color: #8a5d0b;
+  background: rgba(241, 200, 103, 0.16);
+}
+
+.g3-qte-restart button:active {
+  transform: scale(0.97);
+}
+
+.g3-qte-restart svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.g3-builder > header > i {
+  color: rgba(51, 43, 32, 0.12);
+  font-family: "Noto Serif SC", serif;
+  font-size: 5rem;
+  font-style: normal;
+}
+
+.g3-builder-hint {
+  margin: 0;
+  padding: 0 clamp(1.3rem, 4vw, 2.5rem);
+  color: #786e5e;
+  font-size: 0.84rem;
+}
+
+.g3-sentence-track {
+  display: flex;
+  min-height: 7.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1rem clamp(1.3rem, 4vw, 2.5rem);
+  padding: 1rem 0;
+  border-top: 1px solid rgba(68, 52, 34, 0.18);
+  border-bottom: 1px solid rgba(68, 52, 34, 0.18);
+}
+
+.g3-sentence-track > span {
+  position: relative;
+  display: grid;
+  padding: 0.55rem 0.7rem;
+  color: #fff8e8;
+  background: #365f61;
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.25rem;
+}
+
+.g3-sentence-track > span > b {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.25rem;
+}
+
+.g3-sentence-track > span > em {
+  margin-top: 0.08rem;
+  color: rgba(255, 248, 232, 0.76);
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 0.7rem;
+  font-style: normal;
+}
+
+.g3-sentence-track > span small {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.25rem;
+  display: grid;
+  width: 1rem;
+  height: 1rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--g3-red-deep);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.48rem;
+}
+
+.g3-sentence-track > em {
+  color: rgba(57, 47, 34, 0.25);
+  font-family: "Noto Serif SC", serif;
+  font-size: 3rem;
+  font-style: normal;
+}
+
+.g3-word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 clamp(1.3rem, 4vw, 2.5rem);
+}
+
+.g3-word-bank button {
+  display: grid;
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(68, 52, 34, 0.24);
+  border-radius: 99px;
+  color: var(--g3-paper-ink);
+  background: transparent;
+  font-family: "Noto Serif SC", serif;
+  cursor: pointer;
+}
+
+.g3-word-bank button strong {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.14rem;
+}
+
+.g3-word-bank button small {
+  margin-top: 0.1rem;
+  color: #756958;
+  font-family: "Noto Sans Thai", sans-serif;
+  font-size: 0.7rem;
+}
+
+.g3-word-bank button:disabled {
+  opacity: 0.24;
+  cursor: default;
+}
+
+.g3-builder-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  padding: 1.2rem clamp(1.3rem, 4vw, 2.5rem) 1.5rem;
+}
+
+.g3-builder-controls button {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(68, 52, 34, 0.2);
+  border-radius: 99px;
+  color: var(--g3-paper-ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.g3-builder-controls button.is-primary {
+  border-color: var(--g3-red-deep);
+  color: #fff8e8;
+  background: var(--g3-red-deep);
+}
+
+.g3-builder-controls button:disabled { opacity: 0.35; cursor: default; }
